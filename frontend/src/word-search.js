@@ -12,11 +12,11 @@ import { beginLoading } from "./request-loading.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
 import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML, speakJapanese } from "./study-controls.js";
+import { bindToolBucket } from "./study-store.js";
 import {
   DEFAULTS,
   effectiveSettings,
   generateWordSearch,
-  JAPANESE_CLUE_UNAVAILABLE,
   LISTS,
   listStyles,
   localDay,
@@ -39,44 +39,14 @@ import {
 /** @returns {any} */
 const $ = (id) => document.getElementById(id);
 const storageKey = "nihon:word-search-v1";
-const directionDefaultsVersion = 1;
 const emptyProgress = () => ({ known: [], review: [], recent: [], completed: 0 });
 let settings = { ...DEFAULTS },
   progress = emptyProgress(),
   restoreError = "",
   customSize = false;
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-  if (saved) {
-    settings = validateSettings({ ...DEFAULTS, ...saved.settings });
-    if (listStyles(settings.list).includes("japaneseClue")) {
-      settings.list =
-        listStyles(settings.list)
-          .filter((style) => style !== "japaneseClue")
-          .join(",") || DEFAULTS.list;
-      restoreError = `${JAPANESE_CLUE_UNAVAILABLE} The unavailable style was removed from saved settings.`;
-    }
-    for (const key of ["known", "review"])
-      reviewImport({ version: 1, tool: "nihon-word-search", words: saved.progress[key] });
-    if (
-      !Array.isArray(saved.progress.recent) ||
-      !saved.progress.recent.every((value) => typeof value === "string") ||
-      !Number.isInteger(saved.progress.completed)
-    )
-      throw new Error("Invalid saved progress.");
-    const { days: _days, daily: _daily, ...savedProgress } = saved.progress;
-    progress = { ...emptyProgress(), ...savedProgress };
-    customSize = saved.customSize === true;
-    if (saved.directionDefaultsVersion !== directionDefaultsVersion) {
-      settings.directions = DEFAULTS.directions;
-    }
-  }
-} catch (error) {
-  console.error("Could not restore Word Search data.", error);
-  settings = { ...DEFAULTS };
-  progress = emptyProgress();
-  restoreError = "Saved data could not be restored. Check settings before starting.";
-}
+  localStorage.removeItem(storageKey);
+} catch {}
 let game = null,
   busy = false,
   round = 1,
@@ -102,16 +72,53 @@ function inform(message, error = false) {
   $("notice").dataset.error = String(error);
   if (error && !game) showStartError(message);
 }
-function persist() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify({ settings, progress, directionDefaultsVersion, customSize }));
-    return true;
-  } catch (error) {
-    console.error("Could not save Word Search data.", error);
-    inform("Settings and progress could not be saved. Export your notebook before leaving.", true);
-    return false;
-  }
+function wordSearchStudyEntries(list) {
+  return (list || []).map((item) => ({
+    itemKey: wordKey(item),
+    term: item.word,
+    reading: readingOf(item),
+    meaning: item.meaning || "",
+    data: compact(item),
+  }));
 }
+let wordSearchReviewBucket = null;
+let wordSearchKnownBucket = null;
+function persist() {
+  if (wordSearchReviewBucket) void wordSearchReviewBucket.save(wordSearchStudyEntries(progress.review));
+  if (wordSearchKnownBucket) void wordSearchKnownBucket.save(wordSearchStudyEntries(progress.known));
+  return true;
+}
+void bindToolBucket({
+  tool: "kotoba-sagashi",
+  bucket: "missed",
+  hasLocalStorageValue: false,
+  currentEntries: wordSearchStudyEntries(progress.review),
+  onHydrate: (records) => {
+    try {
+      const words = records.map((rec) => rec.data).filter(Boolean);
+      reviewImport({ version: 1, tool: "nihon-word-search", words });
+      progress = { ...progress, review: words };
+      if ($("reviewCount")) updateLifetime();
+    } catch {}
+  },
+}).then((bucket) => {
+  wordSearchReviewBucket = bucket;
+});
+void bindToolBucket({
+  tool: "kotoba-sagashi",
+  bucket: "known",
+  hasLocalStorageValue: false,
+  currentEntries: wordSearchStudyEntries(progress.known),
+  onHydrate: (records) => {
+    try {
+      const words = records.map((rec) => rec.data).filter(Boolean);
+      reviewImport({ version: 1, tool: "nihon-word-search", words });
+      progress = { ...progress, known: words };
+    } catch {}
+  },
+}).then((bucket) => {
+  wordSearchKnownBucket = bucket;
+});
 function compact(item) {
   return {
     word: item.word,
@@ -141,15 +148,7 @@ mountChips($("setting-list"), {
   exclusive: "hidden",
   exclusiveLabel: "Hidden",
   fieldClass: "wide",
-  options: [
-    ...listRegular.map((value) => ({
-      value,
-      label: value === "japaneseClue" ? "Japanese clue — unavailable (no dataset)" : LISTS[value],
-      disabled: value === "japaneseClue",
-      description: value === "japaneseClue" ? JAPANESE_CLUE_UNAVAILABLE : undefined,
-    })),
-    { value: "hidden", label: "Hidden" },
-  ],
+  options: [...listRegular.map((value) => ({ value, label: LISTS[value] })), { value: "hidden", label: "Hidden" }],
   decode: (value) => listStyles(value),
   encode: (values) =>
     values.includes("hidden") ? "hidden" : listRegular.filter((value) => values.includes(value)).join(","),

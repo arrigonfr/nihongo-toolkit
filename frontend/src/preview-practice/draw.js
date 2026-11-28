@@ -26,23 +26,15 @@ const choices = [
   ["all", "All supported kanji"],
   ["custom", "One character or a custom list"],
 ];
+let sessionLivePrefs = { grid: true, numbers: true, liveCheck: true };
+try {
+  localStorage.removeItem(LIVE_STORAGE_KEY);
+} catch {}
 function readLivePrefs() {
-  const defaults = { grid: true, numbers: true, liveCheck: true };
-  try {
-    const saved = JSON.parse(localStorage.getItem(LIVE_STORAGE_KEY) || "{}");
-    return {
-      grid: typeof saved.grid === "boolean" ? saved.grid : defaults.grid,
-      numbers: typeof saved.numbers === "boolean" ? saved.numbers : defaults.numbers,
-      liveCheck: typeof saved.liveCheck === "boolean" ? saved.liveCheck : defaults.liveCheck,
-    };
-  } catch {
-    return defaults;
-  }
+  return { ...sessionLivePrefs };
 }
 function saveLivePrefs(prefs) {
-  try {
-    localStorage.setItem(LIVE_STORAGE_KEY, JSON.stringify(prefs));
-  } catch {}
+  sessionLivePrefs = { ...sessionLivePrefs, ...prefs };
 }
 function checkbox(c, id, text, checked = true) {
   const label = el(c, "label", null, { class: "check-label" });

@@ -34,7 +34,7 @@ try {
   ]) {
     await page.goto(`${base}/yomi.html`);
     await page.locator("#readingDirection").waitFor({ state: "attached" });
-    assert.deepEqual(await page.locator("#readingDirection option").allTextContents(), ["On'yomi", "Kun'yomi", "Both"]);
+    assert.deepEqual(await page.locator("#readingDirection option").allTextContents(), ["All", "On'yomi", "Kun'yomi"]);
     await change("readingDirection", direction);
     await page.click("#startSessionButton");
     await page.waitForFunction(() => !document.getElementById("answerInput").disabled);

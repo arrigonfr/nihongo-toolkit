@@ -47,9 +47,9 @@ export function renderPractice(kind) {
           <option value="meaning-reverse">English meaning → Kanji</option>
         </select></label>`
         : `<label>Answer options<select id="readingDirection">
+          <option value="reading-any-kana" selected>All</option>
           <option value="reading-katakana">On'yomi</option>
           <option value="reading-hiragana">Kun'yomi</option>
-          <option value="reading-any-kana" selected>Both</option>
         </select></label>`;
   setHTML(
     document.getElementById("practiceRoot"),
@@ -69,13 +69,14 @@ export function renderPractice(kind) {
             <details class="settings" id="settingsPanel" open>
               <summary>Quiz settings</summary>
               <div class="settings-body">
-              <p class="study-settings-note">Settings save automatically and apply to your next session. The top study controls stay live.</p>
+              <p class="study-settings-note">Settings apply to your next session. Sign in with Google to save your preferred settings across visits.</p>
                 <div class="settings-row practice-settings-row">
                 ${
                   kanji
                     ? `<label>JLPT level<select id="levelSelect">
+                  <option value="5,4,3,2,1" hidden selected>N5–N1</option>
                   <option value="all">All</option>
-                  <option value="5" selected>N5</option><option value="4">N4</option><option value="3">N3</option>
+                  <option value="5">N5</option><option value="4">N4</option><option value="3">N3</option>
                   <option value="2">N2</option><option value="1">N1</option>
                   <option value="unrated">Non-JLPT</option>
                 </select><small>Levels are estimates; Non-JLPT means unrated.</small></label>`

@@ -23,11 +23,20 @@ export const taskList = (value) =>
     : String(value)
         .split(",")
         .filter((task) => reverseTasks.includes(task));
+/** @param {number[]} levels */
+export function formsForLevels(levels) {
+  if (!Array.isArray(levels) || !levels.length) return [];
+  const minLevel = Math.min(...levels);
+  return Object.entries(formCatalog)
+    .filter(([, form]) => form.level >= minLevel)
+    .map(([id]) => id);
+}
+
 export const defaults = {
   mode: "classic",
   levels: [5],
   types: Object.keys(wordCategories),
-  forms: ["basic", "te"],
+  forms: formsForLevels([5]),
   politeness: "both",
   polarity: "both",
   tense: "both",
@@ -35,11 +44,11 @@ export const defaults = {
   input: "either",
   language: "both",
   prompt: "name",
-  questions: 10,
+  questions: 20,
   seconds: 120,
   mistakes: 3,
-  hints: "unlimited",
-  reveals: "unlimited",
+  hints: "disabled",
+  reveals: "disabled",
   hintLimit: 3,
   revealLimit: 3,
   repeat: true,

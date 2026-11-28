@@ -4,6 +4,7 @@ import { contactForm, discordContactReply } from "./contact.js";
 import { scheduleContactDelivery } from "./contact-delivery.js";
 import { createD1Cache } from "./d1-cache.js";
 import { createSentenceFallback } from "./examples.js";
+import { googleSyncAuth } from "./google-sync-auth.js";
 import { createHandler } from "./handler.js";
 import { pageViews } from "./page-views.js";
 import { createWordFallback } from "./shiritori.js";
@@ -29,7 +30,10 @@ function selectRateLimiter(pathname, method, env) {
   if (pathname === "/api/discord/contact") {
     return { limiter: env.API_RATE_LIMITER, bucket: `discord:${pathname}`, period: 60 };
   }
-  if (method === "POST" && (pathname === "/api/page-views" || pathname === "/api/contact")) {
+  if (
+    method === "POST" &&
+    (pathname === "/api/page-views" || pathname === "/api/contact" || pathname.startsWith("/api/auth/google/"))
+  ) {
     return { limiter: env.WRITE_RATE_LIMITER, bucket: `write:${pathname}`, period: 60 };
   }
   if (pathname === "/api/analyze" || pathname === "/api/sentences") {
@@ -71,6 +75,7 @@ function isEdgeCacheable(method, url) {
     pathname === "/api/page-views" ||
     pathname === "/api/contact" ||
     pathname === "/api/discord/contact" ||
+    pathname.startsWith("/api/auth/") ||
     pathname === "/api/kanji/batch" ||
     pathname === "/api/words/batch"
   )
@@ -103,6 +108,7 @@ export default {
     if (url.pathname === "/api/contact") return contactForm(request, env, ctx);
     if (url.pathname === "/api/discord/contact") return discordContactReply(request, env, ctx);
     if (url.pathname === "/api/page-views") return pageViews(request, env, ctx);
+    if (url.pathname.startsWith("/api/auth/google/")) return googleSyncAuth(request, env, ctx);
     if (!url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
 
     const origin = request.headers.get("Origin");

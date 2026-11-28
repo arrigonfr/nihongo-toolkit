@@ -134,9 +134,9 @@ export const helpSteps = {
   ],
   "yomi.html": [
     [
-      "Choose on’yomi (Chinese-origin readings), kun’yomi (native Japanese readings) or both, along with a JLPT level and session length.",
-      "Elige on’yomi (lecturas de origen chino), kun’yomi (lecturas japonesas nativas) o ambos, además del nivel JLPT y la duración de la sesión.",
-      "Escolha on’yomi (leituras de origem chinesa), kun’yomi (leituras japonesas nativas) ou ambos, além do nível JLPT e da duração da sessão.",
+      "Choose All, on’yomi (Chinese-origin readings) or kun’yomi (native Japanese readings), along with a JLPT level and session length.",
+      "Elige Todas, on’yomi (lecturas de origen chino) o kun’yomi (lecturas japonesas nativas), además del nivel JLPT y la duración de la sesión.",
+      "Escolha Todas, on’yomi (leituras de origem chinesa) ou kun’yomi (leituras japonesas nativas), além do nível JLPT e da duração da sessão.",
     ],
     [
       "Start the session and type a reading for the displayed kanji. Romaji converts automatically to kana, and either hiragana or katakana is accepted.",

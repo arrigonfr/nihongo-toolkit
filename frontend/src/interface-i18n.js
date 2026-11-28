@@ -30,6 +30,7 @@ const commonScopes = [
   ".cw-intro",
   ".brand-name",
   ".cw-brand-name",
+  ".study-sync",
   ".study-palette",
   ".study-theme",
   ".study-toolbar",
@@ -216,6 +217,19 @@ export function translateInterface(source, language = currentLanguage()) {
   }
   const review = source.match(/^Review list \((\d+)\)$/);
   if (review) return `${es ? "Lista de repaso" : "Lista de revisão"} (${review[1]})`;
+  const syncCount = source.match(/^(\d+) study items? (synced|in this session)$/);
+  if (syncCount) {
+    const n = syncCount[1];
+    const synced = syncCount[2] === "synced";
+    if (es) {
+      return synced
+        ? `${n} ${n === "1" ? "elemento de estudio sincronizado" : "elementos de estudio sincronizados"}`
+        : `${n} ${n === "1" ? "elemento de estudio en esta sesión" : "elementos de estudio en esta sesión"}`;
+    }
+    return synced
+      ? `${n} ${n === "1" ? "item de estudo sincronizado" : "itens de estudo sincronizados"}`
+      : `${n} ${n === "1" ? "item de estudo nesta sessão" : "itens de estudo nesta sessão"}`;
+  }
   const group = source.match(/^(No JLPT estimate|No dictionary radical) \(([\d,]+)\)$/);
   if (group) return `${translateInterface(group[1], language)} (${group[2]})`;
   const strokes = source.match(/^(\d+) strokes? \(([\d,]+)\)$/);

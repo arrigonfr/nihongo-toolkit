@@ -6,6 +6,7 @@ import { pageFile } from "./routes.js";
 import { createSessionView } from "./session-view.js";
 import { rememberControls } from "./settings-storage.js";
 import { mountStudyControls } from "./study-controls.js";
+import { recordToolMisses } from "./study-store.js";
 import "./editorial-session.css";
 import "./tool-intro.css";
 
@@ -55,11 +56,23 @@ const text = (tag, value) => Object.assign(document.createElement(tag), { textCo
 
 function mountActivity(definition) {
   const numericLength = ["particle", "counter", "draw", "crossroads", "train", "karuta"].includes(key);
+  const defaultLength = ["train", "karuta"].includes(key) ? "10" : "extended";
+  const lengthOptions = numericLength
+    ? [
+        ["short", "5"],
+        ["10", "10"],
+        ["extended", "20"],
+        ["50", "50"],
+        ["100", "100"],
+      ]
+        .map(([val, text]) => `<option value="${val}"${val === defaultLength ? " selected" : ""}>${text}</option>`)
+        .join("")
+    : '<option value="short">Short · up to 5</option><option value="extended" selected>Extended · up to 20</option>';
   setHTML(
     workspace,
     `<details id="settingsPanel" class="settings" open><summary>Session settings</summary>
     <div class="settings-body"><div id="toolFilters"></div>
-    <label><span>Session length</span><select id="editorialLength">${numericLength ? '<option value="short">5</option><option value="10">10</option><option value="extended">20</option><option value="50">50</option><option value="100">100</option>' : '<option value="short">Short · up to 5</option><option value="extended">Extended · up to 20</option>'}</select></label>
+    <label><span>Session length</span><select id="editorialLength">${lengthOptions}</select></label>
     <p id="${numericLength ? "poolError" : "poolCount"}" role="status"></p><p id="prefError" role="alert"></p></div></details>
     <button type="button" class="primary" id="startButton">Start session</button>
     <section id="play" hidden><div class="session-heading"><h2 id="roundLabel" tabindex="-1"></h2><button id="stopSessionButton">Stop session</button></div>
@@ -322,7 +335,26 @@ function mountActivity(definition) {
       showAnswer(row, item, result);
       $("reviewList").append(row);
     }
-    $("retryMissed").hidden = !log.some(({ result }) => result.correct === false);
+    const missedRounds = log.filter(({ result }) => result.correct === false);
+    if (missedRounds.length > 0) {
+      void recordToolMisses(
+        slug,
+        missedRounds.map(({ item, result }) => {
+          const itemId = String(item?.id || result.answer || result.prompt || "").slice(0, 240);
+          return {
+            itemKey: itemId,
+            term: String(result.answer || result.prompt || itemId).slice(0, 160),
+            meaning: String(result.prompt || "").slice(0, 240),
+            data: {
+              id: item?.id ?? null,
+              prompt: String(result.prompt || "").slice(0, 240),
+              answer: String(result.answer || "").slice(0, 240),
+            },
+          };
+        }),
+      );
+    }
+    $("retryMissed").hidden = !missedRounds.length;
     view.finish();
     results.querySelector("h2").focus();
   }

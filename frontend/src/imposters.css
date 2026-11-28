@@ -9,6 +9,9 @@ body details #settingsForm .imposters-question-settings { grid-template-columns:
 body details #settingsForm .imposters-question-settings > .level-field { grid-column: auto; }
 body details #settingsForm .imposters-display-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .imposters-settings .setting > label, .imposters-settings .setting > .field-label { font-size: .85em; font-weight: 650; }
+body details.imposters-settings .help-group .settings-grid { align-items: start; }
+body details.imposters-settings .help-group .setting { gap: 0; }
+body details.imposters-settings .help-group .setting > .setting-availability { margin-top: 6px; }
 .imposters-settings .setting[hidden] { display: none; }
 .imposters-settings .check-label { align-self: start; }
 .imposters-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }

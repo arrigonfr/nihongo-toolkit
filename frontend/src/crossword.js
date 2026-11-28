@@ -13,35 +13,28 @@ import {
   defaultStats,
   formatTime,
   GAME_MODES,
-  loadCrosswordJSON,
   effectiveAnswerMode as resolveAnswerMode,
   STORAGE_KEYS,
-  saveCrosswordJSON,
 } from "./crossword-storage.js";
 import { mountGameExport } from "./game-export.js";
 import { beginLoading } from "./request-loading.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { mountStudyControls, speakJapanese, study } from "./study-controls.js";
+import { recordToolMisses } from "./study-store.js";
 
 (() => {
-  let storageWarning = "";
+  const storageWarning = "";
 
-  function reportStorageError(message, error) {
-    console.warn(message, error);
-    storageWarning = message;
-    const banner = document.getElementById("settingsStorageError");
-    if (banner) {
-      banner.textContent = message;
-      banner.hidden = false;
-    }
-  }
+  try {
+    localStorage.removeItem(STORAGE_KEYS.settings);
+    localStorage.removeItem(STORAGE_KEYS.stats);
+  } catch {}
 
-  const loadJSON = (key, fallbackFn) => loadCrosswordJSON(key, fallbackFn, reportStorageError);
-  const saveJSON = (key, value) => saveCrosswordJSON(key, value, reportStorageError);
+  const saveJSON = (_key, _value) => {};
 
   const state = {
-    settings: loadJSON(STORAGE_KEYS.settings, defaultSettings),
-    stats: loadJSON(STORAGE_KEYS.stats, defaultStats),
+    settings: defaultSettings(),
+    stats: defaultStats(),
     poolCache: new Map(),
     kanjiCache: new Map(),
     puzzle: null,
@@ -69,7 +62,6 @@ import { mountStudyControls, speakJapanese, study } from "./study-controls.js";
   delete state.settings.themeCategory;
   if (state.settings.gameMode === "daily") state.settings.gameMode = "classic";
   if (!storageWarning) {
-    saveJSON(STORAGE_KEYS.settings, state.settings);
     saveJSON(STORAGE_KEYS.stats, state.stats);
   }
 
@@ -739,7 +731,6 @@ import { mountStudyControls, speakJapanese, study } from "./study-controls.js";
 
   function updateSetting(key, value) {
     pendingSettings[key] = value;
-    saveJSON(STORAGE_KEYS.settings, pendingSettings);
     syncControlsFromSettings();
   }
 
@@ -831,6 +822,23 @@ import { mountStudyControls, speakJapanese, study } from "./study-controls.js";
   document.getElementById("cwEmpty").hidden = true;
   function showResults(title) {
     const solved = state.puzzle.entries.filter((entry) => entry.completed && !entry.revealed).length;
+    const missedEntries = state.puzzle.entries.filter((entry) => !entry.completed || entry.revealed);
+    if (missedEntries.length > 0) {
+      void recordToolMisses(
+        "pazuru",
+        missedEntries.map((entry) => ({
+          itemKey: `${entry.item.word}|${entry.item.furigana || ""}`,
+          term: entry.item.word,
+          reading: entry.item.furigana || "",
+          meaning: entry.item.meaning || "",
+          data: {
+            word: entry.item.word,
+            reading: entry.item.furigana || "",
+            meaning: entry.item.meaning || "",
+          },
+        })),
+      );
+    }
     setHTML(
       results,
       html`<h2 data-i18n-scope>${title}</h2><p data-i18n-scope>${solved} / ${state.puzzle.entries.length} words solved · ${state.stats.wordsRevealed} revealed · ${state.hintsUsed} hints</p>`,

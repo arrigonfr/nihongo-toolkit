@@ -98,8 +98,13 @@ for a description. Expand **How to use this tool** for numbered instructions
 and any additional rules. Choose settings and start a session where applicable.
 Audio looks for a voice explicitly labeled Japanese on every browser. It prefers
 enhanced voices when available, and never asks the browser to choose an unspecified voice.
-Settings and supported
-progress are stored in your browser, not in an account or across devices.
+Without signing in, settings, saved words, and missed/review study items start
+at their defaults, stay active while you remain on the page, and reset when you
+leave. Signing in with Google from the header sets an encrypted session cookie
+and automatically caches your per-tool saved words, missed terms, and preferred
+settings in your browser's `IndexedDB` (`nihon-study-v1`), syncing them to your
+own Google Drive (`appDataFolder`) across devices without a NihongoToolkit user
+database. Signing out clears the local `IndexedDB` cache.
 Use the flag picker in the header to choose English, Spanish or Brazilian
 Portuguese. The picker is hidden, and the site stays in English, until study
 content is fully translated; build with `VITE_LANGUAGE_SELECTION=true` to enable
@@ -258,7 +263,15 @@ crawler files in development and the production build.
 ### Shared appearance and help
 
 Every tool uses the same header, brand sizing, centered button content and study
-controls. The palette selector beside the light/dark toggle offers Matcha, Sakura,
+controls. Alongside the palette selector and light/dark toggle, a cloud-sync
+button lets learners sign in with Google to back up saved words and per-tool
+missed study items automatically to their own Google Drive (`drive.appdata`
+scope, stored as `nihon-study-sync-v1.json.gz`). Without signing in, `IndexedDB`
+still stores study lists locally. The Worker (`backend/src/google-sync-auth.js`)
+handles PKCE login and silent refresh statelessly using `GOOGLE_SYNC_CLIENT_ID`,
+`GOOGLE_SYNC_CLIENT_SECRET`, and `SYNC_COOKIE_SECRET` (no user database or
+table); run `npm run test:cloud-sync` to verify OAuth, `IndexedDB` merging, and
+automatic Drive sync. The palette selector beside the light/dark toggle offers Matcha, Sakura,
 Ocean, Wisteria, Amber and Sumi, each with light and dark styles. Sumi combines a
 nearly-black dark palette with a paper-like light palette; Sakura has pinker accents.
 Within tools, blue identifies lookup and configuration, plum highlights study

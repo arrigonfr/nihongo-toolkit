@@ -76,8 +76,8 @@ test("particle settings use the full pool and retain answer selection", async ()
     for (const id of ["editorialLength"]) {
       assert.equal(await page.locator(`#${id}`).locator("..").locator(".chips-title[data-study-help]").count(), 0);
     }
+    assert.equal(await page.locator("#editorialLength").inputValue(), "extended");
     await page.locator('#editorialLength + .chips [data-value="100"]').click();
-    await page.reload();
     assert.equal(await page.locator("#editorialLength").inputValue(), "100");
     for (const width of [360, 1200]) {
       await page.setViewportSize({ width, height: 800 });
@@ -116,7 +116,7 @@ test("particle settings use the full pool and retain answer selection", async ()
     const examplePage = await browser.newPage();
     await examplePage.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     let example;
-    await examplePage.route("**/api/study/deck/particle", route => route.fulfill({ json: { items: Array(5).fill(example) } }));
+    await examplePage.route("**/api/study/deck/particle", route => route.fulfill({ json: { items: Array(20).fill(example) } }));
     for (const [sentence, expected] of [
       ["大学|昨日行きました。", [["大学","だいがく"],["昨日","きのう"],["行","い"]]],
       ["映画館|昨日友達と会いました。", [["映画館","えいがかん"],["昨日","きのう"],["友達","ともだち"],["会","あ"]]]
@@ -152,9 +152,11 @@ test("particle settings use the full pool and retain answer selection", async ()
     assert.ok(counterPositions.table.top > counterPositions.len.top);
     await counterPage.locator("summary").filter({hasText:"Browse counter readings"}).click();
     assert.equal(await counterPage.locator(".preview-practice-table tr").count(), 13);
+    assert.equal(await counterPage.locator("#counter-mode").inputValue(), "mixed");
+    assert.equal(await counterPage.locator("#editorialLength").inputValue(), "extended");
     await counterPage.locator('#editorialLength + .chips [data-value="100"]').click();
     await counterPage.reload();
-    assert.equal(await counterPage.locator("#editorialLength").inputValue(), "100");
+    assert.equal(await counterPage.locator("#editorialLength").inputValue(), "extended");
     assert.ok(await counterPage.locator("#startButton").isEnabled());
     await counterPage.locator('#editorialLength + .chips [data-value="short"]').click();
     await counterPage.locator('#counter-mode + .chips [data-value="family"]').click();
@@ -316,9 +318,9 @@ test("kanji kaki returns metadata, shows memory cues, highlights mismatches, sup
     assert.equal(await page.locator("#draw-mode").locator("..").locator(".chips-title [data-study-help]").count(), 0);
     assert.equal(await page.locator("#draw-mode + .chips .chip-option[data-study-help]").count(), 4);
     assert.equal(await page.locator("#draw-collection").locator("..").locator("[data-study-help]").count(), 0);
-    // Deep-link should not overwrite saved draw-collection in localStorage.
-    const savedBefore = JSON.parse(await page.evaluate(() => localStorage.getItem("nihon:editorial:kanji-draw:v1")));
-    assert.equal(savedBefore["draw-collection"], "grade1");
+    // Logged-out settings are not persisted in localStorage; deep-link uses custom collection on this visit.
+    assert.equal(await page.evaluate(() => localStorage.getItem("nihon:editorial:kanji-draw:v1")), null);
+    assert.equal(await page.locator("#editorialLength").inputValue(), "extended");
     await page.locator('#draw-mode + .chips [data-value="memory"]').click();
     await page.locator("#startButton").click();
     await page.locator(".draw-meta").waitFor();

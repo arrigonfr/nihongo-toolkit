@@ -44,8 +44,6 @@ export const GROUPS = {
 };
 export const DISPLAYS = {
   text: "Japanese text",
-  furigana: "Japanese with furigana",
-  romaji: "Japanese with romaji",
   meaning: "Japanese with English",
   english: "English-only clue",
   audio: "Audio-only clue",
@@ -70,12 +68,12 @@ export const BACKS = {
 export const SHUFFLE_MODES = { never: "Never", match: "After match", mismatch: "After mismatch", all: "All" };
 export const DEFAULTS = {
   content: "words",
-  pairing: "kh",
+  pairing: "same-kanji",
   mode: "classic",
-  level: "5",
+  level: "all",
   groups: ["hiragana"],
-  grid: "4x3",
-  count: 6,
+  grid: "6x5",
+  count: 15,
   players: 1,
   back: "seigaiha",
   disappear: false,
@@ -88,15 +86,15 @@ export const DEFAULTS = {
   mistakes: 3,
   rounds: 3,
   display: "text",
-  hints: "limited",
+  hints: "disabled",
   hintLimit: 3,
-  reveals: "limited",
+  reveals: "disabled",
   revealLimit: 1,
   learning: true,
   correction: false,
   details: true,
   meanings: true,
-  examples: true,
+  examples: false,
   fontSize: 30,
   font: "Noto Sans JP",
   contrast: false,
@@ -174,7 +172,11 @@ export const romajiOf = (item) => item.romaji || romanizeKana(item.reading);
 
 export function validateSettings(value) {
   const { category: _category, ...current } = value;
-  value = { ...current, mode: current.mode === "daily" ? DEFAULTS.mode : current.mode };
+  value = {
+    ...current,
+    mode: current.mode === "daily" ? DEFAULTS.mode : current.mode,
+    display: current.display === "furigana" || current.display === "romaji" ? "text" : current.display,
+  };
   value = {
     ...value,
     shuffle: typeof value.shuffle === "boolean" ? (value.shuffle ? "mismatch" : "never") : value.shuffle,
