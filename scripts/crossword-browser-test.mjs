@@ -94,7 +94,8 @@ try {
     async function customize() {
       if (await page.locator("#newPuzzleBtn").isVisible()) return;
       if (!await page.locator("#puzzleResults").isVisible()) {
-        await page.click("#revealPuzzleBtn");
+        const endBtn = await page.locator("#revealPuzzleBtn").isDisabled() ? "#endPuzzleBtn" : "#revealPuzzleBtn";
+        await page.click(endBtn);
         const confirmation = page.locator(".study-confirm-dialog[open]");
         if (await confirmation.count()) await confirmation.locator("button").last().click();
       }
@@ -146,11 +147,10 @@ try {
     }
 
     await page.goto(`http://127.0.0.1:${vite.httpServer.address().port}/${encodeURIComponent("パズル")}.html`);
-    const migrated = await page.evaluate(() => JSON.parse(localStorage.getItem("nihon:crossword-settings-v1")));
-    assert.equal(migrated.gameMode, "classic");
-    assert.equal("themeCategory" in migrated, false);
+    assert.equal(await page.evaluate(() => localStorage.getItem("nihon:crossword-settings-v1")), null, "Legacy crossword settings storage is cleared on load");
     assert.equal(await page.locator('#themeSelect, #gameModeSelect option[value="daily"]').count(), 0);
     assert.equal(await page.locator("#crosswordGrid .cw-cell").count(), 0, "Opening the tool does not generate a puzzle");
+    await page.selectOption("#sizeSelect", "small", { force: true });
     await page.click("#newPuzzleBtn");
     await page.waitForFunction(() => document.querySelector("#crosswordGrid .cw-cell:not(.block)"));
     assert.equal(batchCalls, 1, "one initial vocabulary request");
@@ -188,6 +188,7 @@ try {
     await page.locator("#kanjiFocusToggle").check();
     const initial = await snapshot();
     await page.click('[data-mode="suddenDeath"]');
+    await page.selectOption("#revealAvailSelect", "unlimited", { force: true });
     await page.selectOption("#answerModeSelect", "kanji", { force: true });
     assert.deepEqual(await snapshot(), initial, "Answer-mode changes wait for New puzzle");
     await newPuzzle();
@@ -215,6 +216,9 @@ try {
       assert.deepEqual(await snapshot(), previous, "An impossible selection preserves the previous puzzle");
     }
     await page.reload();
+    await page.click('[data-mode="kanjiChallenge"]');
+    await page.selectOption("#levelSelect", "2", { force: true });
+    await page.selectOption("#sizeSelect", "small", { force: true });
     await page.click("#newPuzzleBtn");
     await page.waitForFunction(() => !document.getElementById("startError")?.hidden);
     assert.equal(await page.locator("#crosswordGrid .cw-cell").count(), 0);
@@ -222,17 +226,21 @@ try {
     assert.equal(await page.textContent("#activeClueText"), "No crossword available.");
     await page.selectOption("#levelSelect", "5", { force: true });
     await page.click('[data-mode="kanaChallenge"]');
+    await page.selectOption("#revealAvailSelect", "unlimited", { force: true });
     await newPuzzle();
     await revealAndCheck("kana");
 
     async function inputPuzzle(answerMode, gameMode = "classic") {
-      await page.evaluate(({ answerMode, gameMode }) => {
-        localStorage.setItem("nihon:crossword-settings-v1", JSON.stringify({
-          answerMode, gameMode, inputStyle: "cell", level: "5", size: "small", timerEnabled: false
-        }));
-        localStorage.removeItem("nihon:crossword-stats-v1");
-      }, { answerMode, gameMode });
       await page.reload();
+      await page.click(`[data-mode="${gameMode}"]`);
+      if (!(await page.locator("#answerModeSelect").isDisabled())) {
+        await page.selectOption("#answerModeSelect", answerMode, { force: true });
+      }
+      await page.selectOption("#checkAvailSelect", "unlimited", { force: true });
+      await page.selectOption("#revealAvailSelect", "unlimited", { force: true });
+      await page.selectOption("#inputStyleSelect", "cell", { force: true });
+      await page.selectOption("#levelSelect", "5", { force: true });
+      await page.selectOption("#sizeSelect", "small", { force: true });
       await page.click("#newPuzzleBtn");
       await page.waitForFunction(() => document.querySelector("#crosswordGrid .cw-cell:not(.block)")
         || document.getElementById("feedbackBanner")?.classList.contains("bad"));
