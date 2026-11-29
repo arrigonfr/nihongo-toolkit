@@ -41,6 +41,10 @@ const tools = {
     "Kotoba",
     "Look up Japanese words, readings, romaji or English meanings. Kanji mode explores individual characters, readings, components and compounds. Example sentences include translations and source credits; request another example to see the word in a different context.",
   ],
+  "koza.html": [
+    "Kōza",
+    "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Toggle Audio, Furigana and Romaji live on every dialogue and example, hide or reveal English translations to test reading comprehension, try the quick checks at the end of each lesson, and mark lessons complete to track your place. Narratives, dialogues and teaching sentences are original AI-written study content.",
+  ],
   "fumitoki.html": [
     "Fumitoki",
     "Enter Japanese text and analyze it into words and particles. Select a token for its dictionary form, readings, definitions and examples. Enable translation for a sentence-level translation. Analysis and translation can be imperfect; use the dictionary details to check them.",
@@ -119,6 +123,11 @@ const descriptions = {
     "Filter by how the expression is used grammatically in Japanese: as an adverb (often with と), a する verb, a な/の adjective, a noun, or an interjection.",
   guideFrequency:
     "Filter by whether JMdict marks the entry as common. Many everyday onomatopoeia are not marked common in JMdict.",
+  readingSizeSelect: "Adjust the story and Japanese dialogue text size for comfortable long-form reading.",
+  showTranslationsToggle:
+    "Display English translations beneath dialogue scenes and example cards automatically. Turn this off to hide translations behind a per-section reveal button while testing comprehension.",
+  literalGlossToggle:
+    "Display literal word-by-word glosses under Japanese sentences when English translations are shown.",
 };
 const modeHelp = {
   classic: "A standard crossword with clues and an optional timer.",

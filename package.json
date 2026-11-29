@@ -58,6 +58,7 @@
     "test:memory": "node --test frontend/test/memory.test.js && node scripts/memory-browser-test.mjs",
     "test:crossword": "node --test frontend/test/crossword.test.js && node scripts/crossword-browser-test.mjs",
     "test:game-exports": "node scripts/game-export-browser-test.mjs",
+    "test:lessons": "node --test frontend/test/lessons.test.js && node scripts/lessons-browser-test.mjs",
     "seed:vocab": "npm run seed:vocab -w backend --",
     "db:enrich": "node --use-system-ca backend/scripts/enrich.js",
     "db:enrich-jlpt": "node --max-old-space-size=4096 --use-system-ca backend/scripts/enrich-jlpt.js",

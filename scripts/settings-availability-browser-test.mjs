@@ -204,8 +204,17 @@ try {
   }
   await change("setting-mode", "relaxed");
   await disabled("setting-timer");
+  await go("koza");
+  await enabled("literalGlossToggle");
+  await change("literalGlossToggle", false);
+  await change("showTranslationsToggle", false);
+  await disabled("literalGlossToggle");
+  await checkNotes();
+  await change("showTranslationsToggle", true);
+  await enabled("literalGlossToggle");
+  assert.equal(await page.locator("#literalGlossToggle").isChecked(), false, "Disabling a dependent toggle preserves saved choice");
   await raw.setViewportSize({ width: 390, height: 844 });
-  for (const file of ["eawase", "kotoba-sagashi", "katsuyo-renshuu", "katsuyo", "pazuru"]) {
+  for (const file of ["eawase", "kotoba-sagashi", "katsuyo-renshuu", "katsuyo", "pazuru", "koza"]) {
     await go(file);
     await checkNotes();
     const overflow = await page.evaluate(() => [...document.querySelectorAll("fieldset")].filter((node) => {

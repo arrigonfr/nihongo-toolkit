@@ -535,4 +535,26 @@ export const helpSteps = {
       "Use Compare with dentro de um sentido para colocar duas expressões parecidas lado a lado (como しとしと e ザーザー) e comparar suas nuances.",
     ],
   ],
+  "koza.html": [
+    [
+      "Start with Lesson 1 or switch between the six stages (Zero through JLPT N1) using the stage bar or sidebar tabs, or search across all lessons by topic or grammar point. Open Reader options to adjust text size or Japanese font.",
+      "Empieza por la Lección 1 o cambia entre las seis etapas (de Cero a JLPT N1) con la barra de etapas o las pestañas laterales, o busca entre todas las lecciones por tema o gramática. Abre Reader options para ajustar el tamaño del texto o la fuente japonesa.",
+      "Comece pela Lição 1 ou alterne entre os seis estágios (do Zero ao JLPT N1) pela barra de estágios ou abas laterais, ou pesquise entre todas as lições por tema ou gramática. Abra Reader options para ajustar o tamanho do texto ou a fonte japonesa.",
+    ],
+    [
+      "Read through the story scenes, grammar explanations and pitfall cards. Use Audio, Furigana and Romaji in the top bar at any time, or turn off Show English translations to test your reading before revealing translations.",
+      "Lee las escenas, explicaciones gramaticales y tarjetas de errores comunes. Usa Audio, Furigana y Romaji en la barra superior cuando quieras, o desactiva las traducciones al inglés para poner a prueba tu lectura antes de revelarlas.",
+      "Leia as cenas da história, explicações gramaticais e cartões de armadilhas comuns. Use Áudio, Furigana e Romaji na barra superior quando quiser, ou desative as traduções em inglês para testar sua leitura antes de revelá-las.",
+    ],
+    [
+      "Review the lesson’s key vocabulary list and answer the four quick story & grammar checks at the end to verify that the main concepts clicked.",
+      "Repasa el vocabulario clave de la lección y responde las cuatro preguntas rápidas al final para comprobar que has comprendido los puntos principales.",
+      "Revise o vocabulário principal da lição e responda às quatro perguntas rápidas no final para confirmar que os conceitos principais ficaram claros.",
+    ],
+    [
+      "Press Mark lesson complete to save your place, continue to the next ordered lesson, or follow the tool links below the lesson to practice what you just read.",
+      "Pulsa Marcar lección como completada para guardar tu avance, pasa a la siguiente lección en orden o abre las herramientas recomendadas al final para practicar lo aprendido.",
+      "Clique em Marcar lição como concluída para salvar seu progresso, siga para a próxima lição em ordem ou abra as ferramentas recomendadas abaixo para praticar o que acabou de ler.",
+    ],
+  ],
 };

@@ -173,7 +173,7 @@ export function translateInterface(source, language = currentLanguage()) {
   if (parenthesized && interfaceMessages[parenthesized[1]])
     return `(${translateInterface(parenthesized[1], language)})`;
   const about = source.match(
-    /^About (Kana|Imi|Yomi|Goi|Kotoba|Fumitoki|Kanji Chizuchō|Kanji Kuizu|Katsuyō|Katsuyō Renshuū|Eawase|Kotoba Sagashi|Pazuru|Shiryō)$/,
+    /^About (Kana|Imi|Yomi|Goi|Kōza|Kotoba|Fumitoki|Kanji Chizuchō|Kanji Kuizu|Katsuyō|Katsuyō Renshuū|Eawase|Kotoba Sagashi|Pazuru|Shiryō)$/,
   );
   if (about) return `${language === "es" ? "Acerca de" : "Sobre"} ${about[1]}`;
   const home = source.match(/^(Kana|Imi|Yomi) at NihongoToolkit home$/);

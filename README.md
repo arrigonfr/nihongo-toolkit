@@ -1,8 +1,10 @@
 # Nihon
 
 NihonTools is a browser-based collection of Japanese learning tools: practice
-hiragana, katakana, kanji, vocabulary and conjugation; look up words and sentence
-breakdowns; and learn through memory, word-search, crossword and shiritori games.
+hiragana, katakana, kanji, vocabulary and conjugation; read ordered, story-driven
+Japanese lessons (`Kōza`) from beginner sounds to advanced nuance; look up words
+and sentence breakdowns; and learn through memory, word-search, crossword and
+shiritori games.
 The project lives at [arrigonfr/nihongo-toolkit](https://github.com/arrigonfr/nihongo-toolkit).
 
 Node.js 24 backend (`backend/`) and Vite multi-page frontend (`frontend/`).
