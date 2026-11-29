@@ -49,7 +49,6 @@ try {
           answerMode: "kana", gameMode: "daily", themeCategory: "food", level: "5", size: "small", timerEnabled: false
         }));
       }
-      localStorage.setItem("nihon:study-controls-v1", JSON.stringify({ audio: false, furigana: false, romaji: false }));
     });
     const errors = [];
     let crossingFixture = false;
@@ -146,7 +145,14 @@ try {
       assert.equal(await page.textContent("#progressMetric"), `${entries.length} / ${entries.length}`);
     }
 
+    async function muteAudio() {
+      const toggle = page.locator("#audioQuickToggle");
+      if (await toggle.count() && await toggle.getAttribute("aria-pressed") === "true") {
+        await toggle.click();
+      }
+    }
     await page.goto(`http://127.0.0.1:${vite.httpServer.address().port}/${encodeURIComponent("パズル")}.html`);
+    await muteAudio();
     assert.equal(await page.evaluate(() => localStorage.getItem("nihon:crossword-settings-v1")), null, "Legacy crossword settings storage is cleared on load");
     assert.equal(await page.locator('#themeSelect, #gameModeSelect option[value="daily"]').count(), 0);
     assert.equal(await page.locator("#crosswordGrid .cw-cell").count(), 0, "Opening the tool does not generate a puzzle");
@@ -216,6 +222,7 @@ try {
       assert.deepEqual(await snapshot(), previous, "An impossible selection preserves the previous puzzle");
     }
     await page.reload();
+    await muteAudio();
     await page.click('[data-mode="kanjiChallenge"]');
     await page.selectOption("#levelSelect", "2", { force: true });
     await page.selectOption("#sizeSelect", "small", { force: true });
@@ -232,6 +239,7 @@ try {
 
     async function inputPuzzle(answerMode, gameMode = "classic") {
       await page.reload();
+      await muteAudio();
       await page.click(`[data-mode="${gameMode}"]`);
       if (!(await page.locator("#answerModeSelect").isDisabled())) {
         await page.selectOption("#answerModeSelect", answerMode, { force: true });
