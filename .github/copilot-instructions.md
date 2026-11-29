@@ -69,7 +69,9 @@ exceptions instead of silently omitting them.
    `frontend/src/study-controls.js` after the expected page DOM exists; it
    integrates appearance, support, tool help, and applicable shared controls.
    For pages without study controls, use the appropriate existing
-   `mountAppearance`/site-header pattern instead. Avoid mounting either twice.
+   `mountAppearance`/site-header pattern instead (`mountAppearance` also mounts
+   the shared Google Drive progress-sync button in `.study-appearance`). Avoid
+   mounting either twice.
    Respect the shared palette and light/dark/system preference across pages and
    tabs; use existing CSS variables and components rather than hardcoded colors.
 4. **Study controls and content:** Include shared Audio, Furigana, and Romaji
@@ -94,10 +96,17 @@ exceptions instead of silently omitting them.
    disable irrelevant dependent controls with an explanation using
    `setSettingAvailability`, without overwriting the user's saved choice.
    Restore valid preferences and synchronize their visual controls and
-   dependencies before interaction. Use `rememberControls` or the comparable
-   established page-specific persistence for supported settings; validate
-   values and report storage errors. Do not persist drafts or active rounds as
-   preferences or add a redundant Save button.
+   dependencies before interaction. For logged-out users, shared controls, tool
+   settings, and saved/missed study lists start at their defaults, apply
+   in-memory while remaining on the page, and reset on reload/navigation (do not
+   persist settings or study lists to `localStorage` or `IndexedDB` while
+   signed out). For logged-in users, settings (`frontend/src/settings-reset.js`),
+   shared appearance/study controls, and per-tool saved/missed lists
+   (`frontend/src/study-store.js`) save and sync automatically to Google Drive
+   `appDataFolder` via `frontend/src/cloud-sync.js` without a Save button or
+   backend user database; signing out clears the local `IndexedDB` cache. Keep
+   API and SVG caches in `CacheStorage`. Do not persist drafts or active rounds
+   as preferences or add a redundant Save button.
 6. **Session behavior:** For games and practice pages, follow the shared
    setup/play/results flow in `frontend/src/session-view.js` when suitable:
    settings start expanded, starting hides setup, finishing or stopping shows
@@ -161,7 +170,7 @@ review and must never be treated as production approval.
 - Choose the smallest relevant existing checks from `package.json`. Useful
   starting points include `npm run build`, `npm run test:e2e`,
   `npm run test:tool-fixes`, `npm run test:settings`,
-  `npm run test:language`, and `npm run test:session-flow`; use the relevant
+  `npm run test:language`, `npm run test:cloud-sync`, and `npm run test:session-flow`; use the relevant
   tool-specific `test:*` command for page behavior. `npm test` runs Node unit
   tests; some database tests require an imported local SQLite database. Browser
   checks use Playwright. Run additional backend/Cloudflare checks when those

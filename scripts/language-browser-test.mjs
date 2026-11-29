@@ -194,6 +194,7 @@ try {
   assert.equal(kanjiDetailRequests, 1, "Switching languages does not repeat a dictionary lookup");
   await chooseLanguage("Español");
   await page.reload();
+  await page.locator("#kanjiMode").check();
   await page.locator("#query").fill("日");
   await page.locator("#searchButton").click();
   await meanings.filter({ hasText: "día" }).waitFor();
@@ -210,6 +211,7 @@ try {
     localStorage.setItem(key, JSON.stringify(cache));
   }, { legacyKanji: { "本": kanji[1], "水": kanji[2] } });
   await page.reload();
+  await page.locator("#kanjiMode").check();
   await page.route(kanjiDetailRoute, (route) => route.fulfill({ status: 404 }));
   await page.locator("#query").fill("水");
   await page.locator("#searchButton").click();
@@ -317,6 +319,7 @@ try {
   await page.goto(`${base}/eawase.html`);
   await page.getByText("Parejas personalizadas", { exact: true }).waitFor();
   await page.locator("#setting-content").selectOption("kana", { force: true });
+  await page.locator("#setting-reveals").selectOption("unlimited", { force: true });
   await page.locator("#startButton").click();
   await page.locator("#board [data-card]").first().waitFor();
   await page.locator("#stats").getByText("Movimientos", { exact: true }).waitFor();
@@ -335,6 +338,8 @@ try {
 
   await chooseLanguage("Español");
   await page.goto(`${base}/kotoba-sagashi.html`);
+  await page.locator("#setting-hints").selectOption("unlimited", { force: true });
+  await page.locator("#setting-reveals").selectOption("unlimited", { force: true });
   await page.locator("#startButton").click();
   await page.locator("#grid [data-cell]").first().waitFor();
   await page.waitForFunction(() => !document.getElementById("startButton").disabled);
@@ -402,6 +407,9 @@ try {
     const variants = document.getElementById("variants");
     variants.value = "kanji-reading";
     variants.dispatchEvent(new Event("change", { bubbles: true }));
+    const revealMode = document.getElementById("revealMode");
+    revealMode.value = "unlimited";
+    revealMode.dispatchEvent(new Event("change", { bubbles: true }));
   });
   await page.locator("#start").click();
   await page.locator("#choices [data-choice]").first().waitFor();

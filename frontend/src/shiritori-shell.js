@@ -3,8 +3,8 @@ import { escapeHTML as escape, setHTML } from "./html.js";
 import { JAPANESE_FONTS } from "./japanese-fonts.js";
 
 export const modes = {
-  classic: "Classic",
   relaxed: "Relaxed",
+  classic: "Classic",
   timed: "Timed",
   sudden: "Sudden Death",
   kanji: "Kanji Shiritori",
@@ -40,7 +40,7 @@ function checkboxSetting(key, label, description, noHelp = false) {
 }
 
 function settingsMarkup() {
-  return `<p class="small">Valid settings save automatically and apply to your next game. The top reading, audio and appearance controls stay live.</p>
+  return `<p class="small">Settings apply to your next game. Sign in with Google to save your preferred settings across visits. The top reading, audio and appearance controls stay live.</p>
   <form id="settingsForm">
   <div class="mode-pills" id="modePills" role="group" aria-label="Game mode">${Object.entries(modes)
     .map(
@@ -61,7 +61,7 @@ function settingsMarkup() {
   </div></fieldset>
   <fieldset class="settings-section help-section"><legend>Help during play</legend><div class="help-pair">
   <fieldset class="help-group" id="hintSettings"><legend>Hints</legend><div class="settings-grid">
-  ${selectSetting("hints", "Hint availability", { limited: "Limited per player", unlimited: "Unlimited", disabled: "Disabled" }, "", true)}
+  ${checkboxSetting("hints", "Allow Hints", "", true)}
   ${numberSetting("hintLimit", "Hints per player", 0, 30, "", true)}
   </div></fieldset>
   <fieldset class="help-group" id="revealSettings"><legend>Reveal answer</legend><div class="settings-grid">
@@ -93,7 +93,7 @@ export function renderShiritoriShell(root) {
   <section class="intro"><span class="eyebrow"><span lang="ja">しりとり</span> · <span>Word chain</span></span>
         <h1>Follow the last sound. <br><span>Find the next word.</span> <button id="helpButton" class="help-button" type="button" aria-label="How to play Shiritori">?</button></h1><p>One word leads to another. Follow the last sound, discover new words, and see how far your Japanese can take you.</p></section>
   <details id="settingsPanel" class="card game-settings" open><summary>Game settings</summary><div class="settings-body">${settingsMarkup()}</div></details>
-  <div class="toolbar" data-i18n-scope><span id="modeBadge" class="tag">Classic · vs. computer</span><button id="reviewButton" type="button">Review list <span id="reviewCount">0</span></button><button id="newGame" class="primary" type="button">Start game →</button></div>
+  <div class="toolbar" data-i18n-scope><span id="modeBadge" class="tag">Relaxed · vs. computer</span><button id="reviewButton" type="button">Review list <span id="reviewCount">0</span></button><button id="newGame" class="primary" type="button">Start game →</button></div>
   <p id="startError" class="feedback start-error" role="alert" hidden></p>
   <div class="layout"><main class="main-column">
     <section class="card" aria-label="Current turn">

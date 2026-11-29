@@ -98,7 +98,7 @@ test("removed word entry and modes cannot change classic rules", () => {
   assert.match(eligibility(word("ほん", { word: "本" }), rules({ entry: "both" })), /ん \/ ン/);
   assert.equal(validateWord(word("ヒーロー"), word("コーヒー"), [], rules({ entry: "both" })).ok, true);
   const daily = rules({ entry: "kana", mode: "daily" });
-  assert.equal(daily.mode, "classic");
+  assert.equal(daily.mode, "relaxed");
   assert.equal(Object.hasOwn(daily, "entry"), false);
   assert.equal(eligibility(word("コーヒー"), daily), "");
 });
@@ -146,8 +146,11 @@ test("scoring uses true level metadata, optional overlap, bonus kana and maratho
   assert.equal(scoreWord(word("からす"), null, rules({ mode: "marathon" })).total, 15);
 });
 test("presets and malformed rules are explicit rather than silently relaxed", () => {
+  assert.equal(rules().mode, "relaxed");
   assert.equal(rules().voicing, false);
-  assert.equal(rules({ mode: "relaxed", hints: "disabled" }).hints, "unlimited");
+  assert.equal(rules({ mode: "relaxed", hints: "disabled" }).hints, true);
+  assert.equal(rules({ mode: "classic" }).hints, false);
+  assert.equal(rules({ mode: "classic" }).reveal, false);
   assert.match(eligibility(word("ねこ"), rules({ mode: "katakana" })), /Katakana/);
   assert.equal(rules({ mode: "kanji", entry: "kana" }).mode, "kanji");
   for (const mode of ["daily", "category"]) assert.deepEqual(rules({ mode }), rules());
@@ -156,19 +159,23 @@ test("presets and malformed rules are explicit rather than silently relaxed", ()
   }
 });
 
-test("reveal limit is validated, defaulted and enforced per player", () => {
+test("reveal and hint limits are validated, defaulted and enforced per player", () => {
   assert.equal(rules().revealLimit, 3);
+  assert.equal(rules().hintLimit, 3);
   assert.equal(rules({ revealLimit: 0 }).revealLimit, 0);
   for (const bad of [-1, 31, 1.5, "2"]) assert.throws(() => parseRules({ revealLimit: bad }), /revealLimit/);
-  const limited = rules({ revealLimit: 2 });
+  const limited = rules({ mode: "classic", reveal: true, revealLimit: 2, hints: true, hintLimit: 2 });
   assert.equal(assistAllowed(limited, { reveals: 1 }, "reveal"), true);
   assert.equal(assistAllowed(limited, { reveals: 2 }, "reveal"), false);
-  assert.equal(assistAllowed(rules({ reveal: false }), { reveals: 0 }, "reveal"), false);
-  const relaxed = rules({ mode: "relaxed", hints: "disabled", reveal: false, revealLimit: 0 });
+  assert.equal(assistAllowed(limited, { hints: 1 }, "hint"), true);
+  assert.equal(assistAllowed(limited, { hints: 2 }, "hint"), false);
+  assert.equal(assistAllowed(rules({ mode: "classic", reveal: false }), { reveals: 0 }, "reveal"), false);
+  assert.equal(assistAllowed(rules({ mode: "classic", hints: false }), { hints: 0 }, "hint"), false);
+  const relaxed = rules({ mode: "relaxed", hints: false, reveal: false, revealLimit: 0 });
   assert.equal(assistAllowed(relaxed, { hints: 100, reveals: 100 }, "hint"), true);
   assert.equal(assistAllowed(relaxed, { hints: 100, reveals: 100 }, "reveal"), true);
   assert.equal(assistAllowed(rules({ mode: "daily" }), { reveals: 0 }, "reveal"), true);
-  assert.equal(assistAllowed(rules({ hintLimit: 1 }), { hints: 1 }, "hint"), false);
+  assert.equal(assistAllowed(rules({ mode: "classic", hints: true, hintLimit: 1 }), { hints: 1 }, "hint"), false);
   assert.equal(assistAllowed(rules({ hints: "unlimited" }), { hints: 99 }, "hint"), true);
 });
 

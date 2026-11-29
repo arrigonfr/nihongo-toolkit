@@ -15,8 +15,6 @@ import {
   normalizedAnswer,
   normalizeWord,
   parseMode,
-  readBoolean,
-  readString,
   STORAGE,
 } from "./goi-helpers.js";
 import { fontList, isFontSetting, mountFontControls } from "./japanese-fonts.js";
@@ -26,6 +24,7 @@ import { meaningChoices } from "./quiz-choices.js";
 import { romanizeKana } from "./romanize.js";
 import { rememberControls } from "./settings-storage.js";
 import { japaneseHTML, mountStudyControls, speakJapanese } from "./study-controls.js";
+import { recordToolMisses } from "./study-store.js";
 
 (() => {
   const batches = new BatchQueue(
@@ -61,11 +60,11 @@ import { japaneseHTML, mountStudyControls, speakJapanese } from "./study-control
     totalAnswerMs: 0,
     timedAnswers: 0,
     questionStartedAt: 0,
-    showExample: readBoolean(STORAGE.showExample, true),
-    showStats: readBoolean(STORAGE.showStats, true),
-    kanaDirection: readString(STORAGE.kanaDirection, "to-romaji"),
+    showExample: true,
+    showStats: true,
+    kanaDirection: "to-romaji",
     questionDirection: "to-romaji",
-    font: readString(STORAGE.font, "Noto Sans JP"),
+    font: "Noto Sans JP",
     failedTerms: [],
     suddenPending: false,
     advanceTimer: null,
@@ -394,6 +393,24 @@ import { japaneseHTML, mountStudyControls, speakJapanese } from "./study-control
           : raw("<p data-i18n-scope>No failed terms. Great work!</p>")
       }`,
     );
+    if (state.failedTerms.length > 0) {
+      void recordToolMisses(
+        "goi",
+        state.failedTerms.map((item) => ({
+          itemKey: `${item.word}|${item.furigana || ""}`,
+          term: item.word,
+          reading: item.furigana || "",
+          meaning: item.meaning || "",
+          data: {
+            word: item.word,
+            furigana: item.furigana || "",
+            romaji: item.romaji || "",
+            meaning: item.meaning || "",
+            level: item.level || "Unrated",
+          },
+        })),
+      );
+    }
     setStatus("Quiz complete. Start another quiz whenever you're ready.");
     sessionView.finish();
   }
@@ -683,40 +700,25 @@ import { japaneseHTML, mountStudyControls, speakJapanese } from "./study-control
     ["levelSelect", "modeSelect", "sessionType", "questionLimit", "timeLimit"],
     setWarning,
   );
+  try {
+    for (const k of Object.values(STORAGE)) localStorage.removeItem(k);
+  } catch {}
   $("#showExampleToggle").checked = state.showExample;
   $("#showExampleToggle").addEventListener("change", (event) => {
     state.showExample = event.target.checked;
     syncAnswerReview();
-    try {
-      localStorage.setItem(STORAGE.showExample, String(state.showExample));
-    } catch (error) {
-      console.warn("Could not save example preference.", error);
-      setStatus("Could not save example preference.", true);
-    }
   });
   $("#showStatsToggle").checked = state.showStats;
   $("#showStatsToggle").addEventListener("change", (event) => {
     state.showStats = event.target.checked;
     $("#sessionStatsContent").hidden = !currentSettings().showStats;
-    try {
-      localStorage.setItem(STORAGE.showStats, String(state.showStats));
-    } catch (error) {
-      console.warn("Could not save stats preference.", error);
-      setStatus("Could not save stats preference.", true);
-    }
   });
   mountFontControls();
-  $("#fontChoice").value = isFontSetting(state.font) ? state.font : "random";
+  $("#fontChoice").value = isFontSetting(state.font) ? state.font : "Noto Sans JP";
   state.font = $("#fontChoice").value;
   $("#fontChoice").addEventListener("change", (event) => {
     state.font = event.target.value;
     if (!state.session.settings) useFont();
-    try {
-      localStorage.setItem(STORAGE.font, state.font);
-    } catch (error) {
-      console.warn("Could not save font preference.", error);
-      setStatus("Could not save font preference.", true);
-    }
   });
   $("#kanaDirection").value = ["to-romaji", "to-kana", "random"].includes(state.kanaDirection)
     ? state.kanaDirection
@@ -726,12 +728,6 @@ import { japaneseHTML, mountStudyControls, speakJapanese } from "./study-control
   $("#kanaDirection").addEventListener("change", (event) => {
     state.kanaDirection = event.target.value;
     updateKanaDirection();
-    try {
-      localStorage.setItem(STORAGE.kanaDirection, state.kanaDirection);
-    } catch (error) {
-      console.warn("Could not save kana direction preference.", error);
-      setStatus("Could not save kana direction preference.", true);
-    }
   });
   $("#sessionType").addEventListener("change", updateSessionTypeFields);
   for (const id of ["levelSelect", "sessionType", "questionLimit", "timeLimit"])

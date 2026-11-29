@@ -91,15 +91,13 @@ try {
     }
     if (["kotoba-sagashi", "shiritori"].includes(file)) assert.equal(await page.locator("#modeBadge").isVisible(), false);
     if (file === "shiritori") {
-      await page.evaluate(() => localStorage.setItem("nihon:shiritori-settings-v1", JSON.stringify({ bonus: false })));
-      await page.reload();
-      assert.equal(await page.locator("#setting-bonusKana").isChecked(), false, "Old combined bonus preference migrates");
-      await page.check("#setting-bonus");
-      assert.equal(await page.locator("#setting-bonusKana").isChecked(), false, "Bonus switches are independent");
+      assert.equal(await page.locator("#setting-bonus").isChecked(), true);
+      assert.equal(await page.locator("#setting-bonusKana").isChecked(), true);
+      await page.uncheck("#setting-bonusKana");
+      assert.equal(await page.locator("#setting-bonus").isChecked(), true, "Bonus switches are independent");
       await page.reload();
       assert.equal(await page.locator("#setting-bonus").isChecked(), true);
-      assert.equal(await page.locator("#setting-bonusKana").isChecked(), false);
-      await page.check("#setting-bonusKana");
+      assert.equal(await page.locator("#setting-bonusKana").isChecked(), true, "Logged-out reload resets settings to defaults");
     }
     if (file === "eawase") assert.equal(await page.locator(".content-choice, #chooseWords, #chooseKana").count(), 0);
     if (file === "kotoba-sagashi") {

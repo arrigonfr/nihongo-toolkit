@@ -151,7 +151,7 @@ test("settings validate all limits and modes, and preset dimensions have exact c
   assert.equal(rules({ timer: "down" }).timeLimit, true);
   assert.equal(rules({ mode: "listening" }).display, "audio");
   assert.equal(rules({ mode: "meaning" }).display, "english");
-  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "marathon" }, 3).count, 10);
+  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "marathon" }, 3).count, 19);
 });
 test("deck generation is deterministic and prioritizes fresh items", () => {
   const r = rules(), first = generateDeck([], r, { seed: "one" });
@@ -248,7 +248,7 @@ test("last-pair success beats flip exhaustion; limits and elapsed time stop imme
   assert.equal(sudden.resolvingAt, null);
 });
 test("hints and reveals obey budgets, block mid-turn, and never award unassisted credit", () => {
-  const game = round({ hintLimit: 1, revealLimit: 1 });
+  const game = round({ hints: "limited", hintLimit: 1, reveals: "limited", revealLimit: 1 });
   const hinted = assist(game, "hints", 2000);
   assert.ok(hinted);
   assert.equal(canAssist(game, "hints"), false);

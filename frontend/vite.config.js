@@ -45,6 +45,10 @@ const seoPages = {
     title: "Japanese Conjugation Practice | NihongoToolkit",
     description: "Practice Japanese verb and adjective conjugations with focused interactive exercises."
   },
+  "koza.html": {
+    title: "Story-Driven Japanese Lessons | NihongoToolkit",
+    description: "Read fun, story-driven Japanese lessons in order from beginner kana and particles to advanced keigo and N1 nuance, with audio, furigana, and quick checks."
+  },
   "kotoba.html": {
     title: "Japanese Dictionary | NihongoToolkit",
     description: "Look up Japanese words, readings, meanings, and example information in an interactive dictionary."

@@ -26,8 +26,13 @@ export function toWebRequest(req) {
 export async function sendWebResponse(res, response) {
   res.statusCode = response.status;
   response.headers.forEach((value, key) => {
+    if (key.toLowerCase() === "set-cookie") return;
     res.setHeader(key, value);
   });
+  const setCookies = typeof response.headers.getSetCookie === "function" ? response.headers.getSetCookie() : [];
+  if (setCookies.length > 0) {
+    res.setHeader("set-cookie", setCookies);
+  }
   const buffer = Buffer.from(await response.arrayBuffer());
   res.end(buffer);
 }

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b18">
+  <title>NihongoToolkit</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;800&family=Sawarabi+Mincho&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/koza.css">
+</head>
+<body>
+  <div class="shell koza-shell">
+    <header class="study-header">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><img src="/tool-icons/koza.webp" alt=""></span><span class="brand-name">Kōza<span class="brand-note">NihongoToolkit</span></span></a>
+      <button id="themeButton" type="button" aria-label="Change theme"></button>
+    </header>
+    <main>
+      <section class="intro">
+        <span class="eyebrow"><span lang="ja">講座</span> · <span>Japanese lessons</span></span>
+        <h1>Read a story. <br><span>Learn how Japanese thinks.</span></h1>
+        <p>Follow an ordered path from your first sounds to advanced nuance through light, story-driven 15-minute lessons with audio and quick checks.</p>
+      </section>
+
+      <details id="readerOptionsPanel" class="settings ui-panel" data-i18n-scope>
+        <summary>Reader options</summary>
+        <div class="settings-body" id="readerSettingsBody">
+          <p class="study-settings-note">Reading options update immediately. Sign in with Google to sync your completed lessons and reader preferences across visits.</p>
+          <p id="settingsStorageError" class="koza-storage-error" role="alert" hidden></p>
+          <label for="readingSizeSelect">
+            <span>Reading text size</span>
+            <select id="readingSizeSelect">
+              <option value="standard">Standard</option>
+              <option value="relaxed" selected>Comfortable</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+          <label class="check" for="showTranslationsToggle">
+            <input id="showTranslationsToggle" type="checkbox" checked>
+            <span>Show English translations</span>
+          </label>
+          <label class="check" for="literalGlossToggle">
+            <input id="literalGlossToggle" type="checkbox" checked>
+            <span>Show literal word-by-word glosses</span>
+          </label>
+          <select id="fontChoice" aria-label="Japanese fonts">
+            <option value="Noto Sans JP" selected>Noto Sans JP</option>
+            <option value="Sawarabi Mincho">Sawarabi Mincho</option>
+            <option value="M PLUS Rounded 1c">M PLUS Rounded 1c</option>
+            <option value="Zen Kurenaido">Zen Kurenaido</option>
+            <option value="random">Rotate fonts</option>
+          </select>
+        </div>
+      </details>
+
+      <section class="koza-overview" aria-label="Course progress" data-i18n-scope>
+        <div class="koza-progress-row">
+          <div class="koza-progress-copy">
+            <strong id="progressSummaryText">0 of 14 ready lessons completed</strong>
+            <span id="progressStageHint" class="koza-muted">Ordered path from Zero to JLPT N1</span>
+          </div>
+          <button type="button" id="continueLessonButton" class="koza-btn koza-btn-primary">Start Lesson 1 →</button>
+        </div>
+        <div class="koza-progress-track" aria-hidden="true"><span id="progressFill" class="koza-progress-fill" style="width: 0%"></span></div>
+        <div id="stageStrip" class="koza-stage-strip" role="group" aria-label="Browse by curriculum stage"></div>
+        <details class="koza-cast-drawer">
+          <summary>Meet the recurring cast in Kichijōji</summary>
+          <div id="castGrid" class="koza-cast-grid"></div>
+        </details>
+      </section>
+
+      <div class="koza-layout">
+        <aside class="koza-sidebar side-panel" aria-label="Stage lessons">
+          <details id="curriculumDrawer" class="koza-curriculum-drawer" open>
+            <summary data-i18n-scope><span id="curriculumDrawerTitle">Stage 1 · First Footing</span> <small id="curriculumCountLabel">2 lessons</small></summary>
+            <div class="koza-sidebar-controls">
+              <div id="sidebarStageTabs" class="koza-stage-tabs" role="group" aria-label="Switch stage"></div>
+              <div class="koza-search-wrap" data-i18n-scope>
+                <label class="koza-sr-only" for="lessonSearchInput">Search all lessons</label>
+                <input id="lessonSearchInput" class="koza-search-input" type="search" autocomplete="off" placeholder="Search lessons (e.g. keigo, て, 15)…">
+                <button type="button" id="clearSearchButton" class="koza-search-clear" aria-label="Clear lesson search" hidden>×</button>
+              </div>
+              <p id="activeStageDescription" class="koza-stage-desc"></p>
+            </div>
+            <nav id="curriculumNav" aria-label="Lesson list"></nav>
+            <div id="stagePagerRow" class="koza-stage-pager" data-i18n-scope>
+              <button type="button" id="prevStageButton" class="koza-btn koza-btn-small" hidden>← Prev stage</button>
+              <button type="button" id="nextStageButton" class="koza-btn koza-btn-small" hidden>Next stage →</button>
+            </div>
+          </details>
+        </aside>
+
+        <div class="koza-main-column main-column">
+          <div id="lessonLoadingState" class="koza-state-card request-loading-status" role="status" aria-live="polite" hidden data-i18n-scope>
+            Loading lesson…
+          </div>
+          <div id="lessonErrorState" class="koza-state-card koza-error-card" role="alert" hidden>
+            <h2 id="lessonErrorTitle" data-i18n-scope>Lesson unavailable</h2>
+            <p id="lessonErrorMessage"></p>
+            <div class="koza-state-actions" data-i18n-scope>
+              <button type="button" id="retryLessonButton" class="koza-btn koza-btn-primary">Retry loading lesson</button>
+              <button type="button" id="fallbackLessonOneButton" class="koza-btn">Open Lesson 1</button>
+            </div>
+          </div>
+
+          <div id="lessonPlannedState" class="koza-state-card koza-planned-card" hidden>
+            <div class="koza-meta-top">
+              <span id="plannedPositionBadge" class="koza-pill koza-pill-warm"></span>
+              <span id="plannedLevelBadge" class="koza-pill koza-pill-accent"></span>
+              <span class="koza-pill" data-i18n-scope>Curriculum roadmap</span>
+            </div>
+            <h2 id="plannedTitle" tabindex="-1"></h2>
+            <p id="plannedSubtitle" class="koza-subtitle"></p>
+            <p id="plannedSummary" class="koza-planned-summary"></p>
+            <ul id="plannedFocusList" class="koza-focus-list" aria-label="Planned topics"></ul>
+            <div class="koza-state-actions" data-i18n-scope>
+              <button type="button" id="plannedOpenAvailableButton" class="koza-btn koza-btn-primary">Continue available lessons →</button>
+              <button type="button" id="plannedPrevButton" class="koza-btn" hidden>← Previous lesson</button>
+              <button type="button" id="plannedNextButton" class="koza-btn" hidden>Next lesson →</button>
+            </div>
+          </div>
+
+          <article id="lessonArticle" class="koza-reader" aria-labelledby="lessonTitle" data-reading-size="relaxed">
+            <header class="koza-article-header">
+              <div class="koza-meta-top">
+                <span id="lessonPositionBadge" class="koza-pill koza-pill-warm">Lesson 1 of 12</span>
+                <span id="lessonLevelBadge" class="koza-pill koza-pill-accent">Zero → N5</span>
+                <span id="lessonTimeBadge" class="koza-pill">14 min read</span>
+                <span id="lessonCompletedBadge" class="koza-pill koza-pill-done" hidden data-i18n-scope>Completed ✓</span>
+              </div>
+              <h2 id="lessonTitle" tabindex="-1">Loading lesson…</h2>
+              <p id="lessonSubtitle" class="koza-subtitle"></p>
+              <ul id="lessonFocusList" class="koza-focus-list" aria-label="Lesson topics"></ul>
+              <nav id="lessonToc" class="koza-toc" aria-label="In this lesson"></nav>
+            </header>
+
+            <section id="lessonHook" class="koza-hook" aria-label="Opening scene"></section>
+            <div id="lessonSections" class="koza-sections"></div>
+
+            <section id="lessonVocabSection" class="koza-section koza-vocab-section" aria-labelledby="vocabHeading">
+              <div class="koza-section-head" data-i18n-scope>
+                <h3 id="vocabHeading">Key vocabulary &amp; expressions</h3>
+                <p class="koza-muted">Use the top toolbar to toggle Furigana, Romaji, or Audio at any time.</p>
+              </div>
+              <div id="lessonVocabGrid" class="koza-vocab-grid"></div>
+            </section>
+
+            <section id="lessonChecksSection" class="koza-section koza-checks-section" aria-labelledby="checksHeading">
+              <div class="koza-section-head">
+                <div class="koza-checks-title-row" data-i18n-scope>
+                  <h3 id="checksHeading">Quick story &amp; grammar check</h3>
+                  <button type="button" id="resetChecksButton" class="koza-btn koza-btn-small" hidden>Try checks again</button>
+                </div>
+                <p id="checksStatus" class="koza-checks-status" role="status" aria-live="polite" data-i18n-scope>Answer each quick question to test what you just read.</p>
+              </div>
+              <div id="lessonChecksList" class="koza-checks-list"></div>
+            </section>
+
+            <section id="lessonTakeawaySection" class="koza-takeaway" aria-labelledby="takeawayHeading">
+              <h3 id="takeawayHeading" data-i18n-scope>Story takeaway</h3>
+              <p id="lessonTakeawayText"></p>
+            </section>
+
+            <footer class="koza-lesson-footer">
+              <div class="koza-complete-bar" data-i18n-scope>
+                <button type="button" id="markCompleteButton" class="koza-btn koza-btn-primary" aria-pressed="false">Mark lesson complete</button>
+                <span id="completionNote" class="koza-muted" role="status" aria-live="polite"></span>
+              </div>
+              <nav class="koza-pager" aria-label="Lesson navigation">
+                <button type="button" id="prevLessonButton" class="koza-pager-btn" hidden>
+                  <small data-i18n-scope>← Previous lesson</small>
+                  <strong id="prevLessonLabel"></strong>
+                </button>
+                <button type="button" id="nextLessonButton" class="koza-pager-btn koza-pager-next" hidden>
+                  <small data-i18n-scope>Next lesson →</small>
+                  <strong id="nextLessonLabel"></strong>
+                </button>
+              </nav>
+            </footer>
+
+            <section id="lessonToolsSection" class="koza-tools-handoff" aria-labelledby="practiceNextHeading">
+              <h3 id="practiceNextHeading" data-i18n-scope>Put this lesson into practice</h3>
+              <p class="koza-muted" data-i18n-scope>Jump straight into an interactive NihongoToolkit tool to drill what you just learned.</p>
+              <div id="lessonToolsGrid" class="koza-tools-grid"></div>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="koza-page-footer" data-i18n-scope>
+      <p>Kōza narratives, character dialogues, and lesson examples are original AI-written study content created for NihongoToolkit, not imported third-party quotations. Verify nuances with a dictionary or native speaker as you advance. · <a href="data-sources.html">Data sources and licenses</a></p>
+    </footer>
+  </div>
+  <noscript>Enable JavaScript to read the interactive Japanese lessons.</noscript>
+  <script type="module" src="./src/koza.js"></script>
+</body>
+</html>

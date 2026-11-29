@@ -43,6 +43,12 @@ not imported Tatoeba quotations. Their JLPT labels are approximate study
 assignments. Kanji and compound details shown in the trainer retain the
 dictionary attributions above.
 
+The narrative Japanese lessons, character dialogues, vocabulary notes, and
+mini-checks in `frontend/src/lessons/` (`Kōza`) are original AI-written
+application content created for NihongoToolkit, not imported third-party
+textbook or Tatoeba quotations. Stage JLPT labels are approximate study
+milestones.
+
 Changes made by Nihon: JSON-to-SQLite conversion, flattened searchable fields,
 derived kanji/word relations across spellings, category classification, and joins
 to form-specific JLPT records. Original sense restrictions and reading/meaning

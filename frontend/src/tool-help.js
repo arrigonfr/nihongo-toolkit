@@ -11,7 +11,7 @@ const tools = {
   ],
   "kotoba-sagashi.html": [
     "Kotoba Sagashi",
-    "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Japanese descriptions are disabled because the dictionary has no Japanese definitions. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.",
+    "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.",
   ],
   "katsuyo-renshuu.html": [
     "Katsuyō Renshuū",
@@ -31,7 +31,7 @@ const tools = {
   ],
   "yomi.html": [
     "Yomi",
-    "Choose on'yomi, kun'yomi or both, a JLPT level and a session length. Romaji converts automatically; either kana script is accepted for the selected reading type. Kanji input is cleared. Toggle Pause to review kanji details at any time during the quiz.",
+    "Choose All, on'yomi or kun'yomi, a JLPT level and a session length. Romaji converts automatically; either kana script is accepted for the selected reading type. Kanji input is cleared. Toggle Pause to review kanji details at any time during the quiz.",
   ],
   "goi.html": [
     "Goi",
@@ -40,6 +40,10 @@ const tools = {
   "kotoba.html": [
     "Kotoba",
     "Look up Japanese words, readings, romaji or English meanings. Kanji mode explores individual characters, readings, components and compounds. Example sentences include translations and source credits; request another example to see the word in a different context.",
+  ],
+  "koza.html": [
+    "Kōza",
+    "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Toggle Audio, Furigana and Romaji live on every dialogue and example, hide or reveal English translations to test reading comprehension, try the quick checks at the end of each lesson, and mark lessons complete to track your place. Narratives, dialogues and teaching sentences are original AI-written study content.",
   ],
   "fumitoki.html": [
     "Fumitoki",
@@ -74,7 +78,7 @@ const descriptions = {
   kanaDirection:
     "Choose which script appears in the question and which you type. Random mixes directions; either script accepts hiragana or katakana.",
   meaningDirection: "Practice kanji to English, English to kanji, or alternate between both directions.",
-  readingDirection: "Choose on'yomi, kun'yomi or both. Either kana script is accepted; romaji converts automatically.",
+  readingDirection: "Choose All, on'yomi or kun'yomi. Either kana script is accepted; romaji converts automatically.",
   modeSelect: "Choose multiple-choice or typing vocabulary practice.",
   sessionMode: "Free practice continues until you stop; question count and timed practice end at the selected limit.",
   sessionType: "Free practice continues until you stop; questions and timed practice end at the selected limit.",
@@ -119,6 +123,11 @@ const descriptions = {
     "Filter by how the expression is used grammatically in Japanese: as an adverb (often with と), a する verb, a な/の adjective, a noun, or an interjection.",
   guideFrequency:
     "Filter by whether JMdict marks the entry as common. Many everyday onomatopoeia are not marked common in JMdict.",
+  readingSizeSelect: "Adjust the story and Japanese dialogue text size for comfortable long-form reading.",
+  showTranslationsToggle:
+    "Display English translations beneath dialogue scenes and example cards automatically. Turn this off to hide translations behind a per-section reveal button while testing comprehension.",
+  literalGlossToggle:
+    "Display literal word-by-word glosses under Japanese sentences when English translations are shown.",
 };
 const modeHelp = {
   classic: "A standard crossword with clues and an optional timer.",

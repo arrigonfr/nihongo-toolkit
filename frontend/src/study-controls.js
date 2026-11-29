@@ -5,25 +5,39 @@ import "./settings-panel.css";
 import "./select-controls.css";
 import "./ui-kit.css";
 import "./navigation.js";
-import { mountAppearance } from "./appearance.js";
+import { getAppearance, mountAppearance } from "./appearance.js";
 import { audioIcon } from "./audio-icon.js";
+import { getCloudSyncState, initializeCloudSync } from "./cloud-sync.js";
 import { alignFuriganaRuby, formatFurigana } from "./furigana.js";
 import { mountFontControls } from "./japanese-fonts.js";
 import { japaneseVoice } from "./japanese-voice.js";
 import { mountLevelControls } from "./jlpt-levels.js";
 import { cancelLocalSpeech, speakLocalJapanese } from "./local-speech.js";
 import { romanizeKana } from "./romanize.js";
+import { getSavedToolSettingsRecord, saveToolSettingsRecord, subscribeStudyStore } from "./study-store.js";
 import { createSupportButton } from "./support.js";
 import { mountToolHelp } from "./tool-help.js";
 
-const key = "nihon:study-controls-v1";
+const legacyKey = "nihon:study-controls-v1";
 export const study = { audio: true, furigana: true, romaji: false };
 let speechGeneration = 0;
+let activeController = null;
 try {
-  const saved = JSON.parse(localStorage.getItem(key) || "{}");
-  for (const name of Object.keys(study)) if (typeof saved[name] === "boolean") study[name] = saved[name];
-} catch (error) {
-  console.warn("Could not read study preferences.", error);
+  localStorage.removeItem(legacyKey);
+} catch {}
+
+export function getStudyPreferences() {
+  return { ...study };
+}
+
+export function setStudyPreferences(update) {
+  if (activeController) {
+    activeController.setPreferences(update);
+    return;
+  }
+  for (const name of Object.keys(study)) {
+    if (typeof update?.[name] === "boolean") study[name] = update[name];
+  }
 }
 
 export function japaneseHTML(word, reading = "", base = word) {
@@ -110,13 +124,11 @@ export function mountStudyControls({
     button.hidden = !visible;
     button.addEventListener("click", () => {
       study[name] = !study[name];
-      try {
-        localStorage.setItem(key, JSON.stringify(study));
-      } catch (error) {
-        console.warn("Could not save study preferences.", error);
-      }
       refresh();
       onChange(study);
+      if (getCloudSyncState().signedIn) {
+        void saveToolSettingsRecord("shared", { ...getAppearance(), ...study });
+      }
     });
     toolbar.insertBefore(button, toolbar.querySelector(".study-support"));
   }
@@ -141,15 +153,25 @@ export function mountStudyControls({
       cancelLocalSpeech();
     }
   }
-  window.addEventListener("storage", (event) => {
-    if (event.key !== key) return;
-    try {
-      const saved = JSON.parse(event.newValue || "{}");
-      for (const name of Object.keys(study)) if (typeof saved[name] === "boolean") study[name] = saved[name];
+  async function syncSavedSharedStudy() {
+    if (!getCloudSyncState().signedIn) return;
+    const saved = await getSavedToolSettingsRecord("shared");
+    if (!saved) return;
+    let changed = false;
+    for (const name of Object.keys(study)) {
+      if (typeof saved[name] === "boolean" && study[name] !== saved[name]) {
+        study[name] = saved[name];
+        changed = true;
+      }
+    }
+    if (changed) {
       refresh();
       onChange(study);
-    } catch (error) {
-      console.warn("Could not synchronize study preferences.", error);
+    }
+  }
+  subscribeStudyStore(({ tools, source }) => {
+    if (source !== "local" && tools.includes("shared")) {
+      void syncSavedSharedStudy();
     }
   });
   document.addEventListener("click", (event) => {
@@ -158,21 +180,19 @@ export function mountStudyControls({
     speakJapanese(button.dataset.studySpeak);
   });
   refresh();
+  void initializeCloudSync().then(() => syncSavedSharedStudy());
   window.addEventListener("pagehide", () => {
     speechGeneration++;
     window.speechSynthesis?.cancel();
     cancelLocalSpeech();
   });
-  return {
+  const controller = {
     setPreferences(update) {
       for (const name of Object.keys(study)) if (typeof update[name] === "boolean") study[name] = update[name];
-      try {
-        localStorage.setItem(key, JSON.stringify(study));
-      } catch (error) {
-        console.warn("Could not save study preferences.", error);
-      }
       refresh();
       onChange(study);
     },
   };
+  activeController = controller;
+  return controller;
 }

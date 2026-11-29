@@ -3,7 +3,7 @@ import { isFontSetting } from "./japanese-fonts.js";
 import { matchesLevel, selectedLevels } from "./jlpt-levels.js";
 
 export const MODES = {
-  classic: "Classic",
+  classic: "Practice",
   timed: "Timed",
   quick: "Quick Puzzle",
   marathon: "Marathon",
@@ -46,17 +46,17 @@ export const DIRECTIONS = {
 };
 export const DEFAULTS = {
   mode: "classic",
-  script: "kana",
-  level: "5",
+  script: "both",
+  level: "all",
   size: 10,
   count: 8,
   directions: "all",
   overlap: true,
   list: "japanese",
-  meanings: true,
-  hints: "limited",
+  meanings: false,
+  hints: "disabled",
   hintLimit: 5,
-  reveals: "limited",
+  reveals: "disabled",
   revealLimit: 2,
   timer: false,
   seconds: 300,
@@ -71,7 +71,6 @@ export const LISTS = {
   japanese: "Japanese word",
   english: "English word",
   clue: "English clue",
-  japaneseClue: "Japanese clue",
   first: "First kana only",
   hidden: "Hidden",
 };
@@ -81,12 +80,12 @@ export const JAPANESE_CLUE_UNAVAILABLE =
 export function listStyles(value) {
   if (typeof value !== "string" || !value) throw new Error("Invalid list setting.");
   if (value === "hidden") return ["hidden"];
-  // "furigana" is the legacy name of the merged Japanese clue style.
+  // "furigana" is the legacy name of the merged Japanese clue style; removed "japaneseClue" is stripped.
   const styles = [
     ...new Set(
       value
         .split(",")
-        .filter((style) => style !== "icon")
+        .filter((style) => style !== "icon" && style !== "japaneseClue")
         .map((style) => (style === "furigana" ? "japanese" : style)),
     ),
   ];

@@ -30,6 +30,7 @@ try {
     ["eawase.html", ["setting-players"]],
     ["kotoba-sagashi.html", ["sizePreset"]],
     ["shiritori.html", ["setting-opponent"]],
+    ["koza.html", ["readingSizeSelect"]],
     ["kotoba.html", []], ["fumitoki.html", []], ["kanji-chizucho.html", []]
   ];
   for (const viewport of [{ width: 390, height: 844 }, { width: 760, height: 420 }]) {
@@ -111,11 +112,12 @@ try {
     group.getAttribute("aria-label"), [...group.querySelectorAll("[data-file]")].map((node) => node.dataset.file)
   ])), [
     ["Practice", ["kana.html", "yomi.html", "imi.html", "goi.html", "katsuyo-renshuu.html"]],
-    ["Reference", ["kotoba.html", "kanji-chizucho.html", "kanji/", "kanji-of-the-day.html", "katsuyo.html", "fumitoki.html", "shiryo.html"]],
+    ["Reference", ["koza.html", "kotoba.html", "kanji-chizucho.html", "kanji/", "kanji-of-the-day.html", "katsuyo.html", "fumitoki.html", "shiryo.html"]],
     ["Games", ["kanji-kuizu.html", "eawase.html", "kotoba-sagashi.html", "pazuru.html", "shiritori.html"]],
     ["Support", ["faq.html", "contact.html"]]
   ]);
   for (const [file, name, title] of [
+    ["koza.html", "Kōza", "Story-Driven Japanese Lessons"],
     ["katsuyo-renshuu.html", "Katsuyō Renshuū", "Japanese Conjugation Practice"],
     ["kotoba-sagashi.html", "Kotoba Sagashi", "Japanese Vocabulary Word Search"]
   ]) {

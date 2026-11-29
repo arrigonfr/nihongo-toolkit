@@ -13,9 +13,9 @@ try {
   await page.route("**/*", (route) => new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
   const base = `http://127.0.0.1:${server.httpServer.address().port}`;
   let switches = 0, chips = 0;
-  for (const file of ["kana.html", "imi.html", "yomi.html", "goi.html", "kotoba.html", "fumitoki.html", "kanji-chizucho.html", "katsuyo.html", "katsuyo-renshuu.html", "pazuru.html", "shiritori.html", "kotoba-sagashi.html", "eawase.html", "shiryo.html"]) {
+  for (const file of ["kana.html", "imi.html", "yomi.html", "goi.html", "koza.html", "kotoba.html", "fumitoki.html", "kanji-chizucho.html", "katsuyo.html", "katsuyo-renshuu.html", "pazuru.html", "shiritori.html", "kotoba-sagashi.html", "eawase.html", "shiryo.html"]) {
     await page.goto(`${base}/${encodeURIComponent(file)}${file === "shiryo.html" ? "#worksheet" : ""}`);
-    if (["kana.html", "imi.html", "yomi.html", "katsuyo.html", "katsuyo-renshuu.html"].includes(file)) {
+    if (["kana.html", "imi.html", "yomi.html", "koza.html", "katsuyo.html", "katsuyo-renshuu.html"].includes(file)) {
       const eyebrow = page.locator(".study-intro-content > .eyebrow, .study-intro-content > .cw-eyebrow");
       await eyebrow.waitFor();
       assert.equal(await eyebrow.evaluate((node) => {

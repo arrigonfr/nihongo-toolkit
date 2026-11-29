@@ -17,6 +17,7 @@ export const NAVIGATION_GROUPS = [
   {
     label: "Reference",
     items: [
+      { file: "koza.html", name: "Kōza", icon: "koza", japanese: "講座", description: "Story-driven Japanese lessons" },
       { file: "kotoba.html", name: "Kotoba", icon: "kotoba", japanese: "言葉", description: "Japanese dictionary" },
       { file: "kanji-chizucho.html", name: "Kanji Chizuchō", icon: "kanji-chizucho", japanese: "漢字地図帳", description: "Explore kanji and compounds" },
       { file: "kanji/", href: "/kanji/", name: "Kanji catalogue", icon: "kanji-catalogue", description: "Browse and look up kanji", separateIcon: true },

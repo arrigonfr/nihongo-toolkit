@@ -65,13 +65,12 @@ try {
     await change("setting-mode", "classic");
     await disabled("setting-hintLimit");
     await checkNotes();
-    await page.reload();
-    await disabled("setting-hintLimit", "setting-seconds");
-    await change("setting-mode", "classic");
     await change("setting-hints", "limited");
     await enabled("setting-hintLimit");
     assert.equal(await page.inputValue("#setting-hintLimit"), "7");
     assert.equal(await page.inputValue("#setting-seconds"), "83");
+    await page.reload();
+    await disabled("setting-hintLimit", "setting-seconds");
     await change("setting-mode", "sudden");
     await enabled("setting-mistakes");
     await change("setting-mode", "marathon");
@@ -81,7 +80,6 @@ try {
       await disabled("setting-display", "setting-pairing");
       await change("setting-content", "kana");
       assert.equal(await page.textContent("#settingsError"), "");
-      assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("nihon:memory-v1")).settings.content), "kana");
       await change("setting-mode", "classic");
       await enabled("setting-display", "setting-pairing");
       await change("setting-mode", "moves");
@@ -134,6 +132,8 @@ try {
     return fields[0].right <= fields[1].left && fields[1].right <= fields[2].left;
   }), "Display controls share one desktop row");
   await go("pazuru");
+  await disabled("checkAvailSelect", "revealAvailSelect", "hintLimitInput", "timedMinutesInput", "customWordsInput");
+  await page.click('[data-mode="classic"]');
   await disabled("hintLimitInput", "timedMinutesInput", "customWordsInput");
   await change("checkAvailSelect", "limited");
   await enabled("hintLimitInput");
@@ -204,8 +204,17 @@ try {
   }
   await change("setting-mode", "relaxed");
   await disabled("setting-timer");
+  await go("koza");
+  await enabled("literalGlossToggle");
+  await change("literalGlossToggle", false);
+  await change("showTranslationsToggle", false);
+  await disabled("literalGlossToggle");
+  await checkNotes();
+  await change("showTranslationsToggle", true);
+  await enabled("literalGlossToggle");
+  assert.equal(await page.locator("#literalGlossToggle").isChecked(), false, "Disabling a dependent toggle preserves saved choice");
   await raw.setViewportSize({ width: 390, height: 844 });
-  for (const file of ["eawase", "kotoba-sagashi", "katsuyo-renshuu", "katsuyo", "pazuru"]) {
+  for (const file of ["eawase", "kotoba-sagashi", "katsuyo-renshuu", "katsuyo", "pazuru", "koza"]) {
     await go(file);
     await checkNotes();
     const overflow = await page.evaluate(() => [...document.querySelectorAll("fieldset")].filter((node) => {

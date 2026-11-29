@@ -1,7 +1,15 @@
-import { setHTML } from "./html.js";
+import { escapeHTML, setHTML } from "./html.js";
 import "./appearance.css";
 import { mountAnalyticsConsent } from "./analytics-consent.js";
+import {
+  getCloudSyncState,
+  initializeCloudSync,
+  signOutGoogleSync,
+  startGoogleSignIn,
+  subscribeCloudSync,
+} from "./cloud-sync.js";
 import { translateInterface } from "./interface-i18n.js";
+import { getSavedToolSettingsRecord, saveToolSettingsRecord, subscribeStudyStore } from "./study-store.js";
 
 const key = "nihon:appearance-v1";
 const languageKey = "nihon:language-v1";
@@ -104,12 +112,6 @@ export function setInterfaceLanguage(value) {
   }
 }
 
-function restore(value) {
-  const saved = JSON.parse(value || "{}");
-  if (saved.palette in colorThemes) preference.palette = saved.palette;
-  if (["system", "light", "dark"].includes(saved.mode)) preference.mode = saved.mode;
-}
-
 function render() {
   const root = document.documentElement;
   const mode = preference.mode === "system" ? (media.matches ? "dark" : "light") : preference.mode;
@@ -132,18 +134,26 @@ function render() {
   if (meta) meta.content = getComputedStyle(root).getPropertyValue("--page").trim();
 }
 
-export function setAppearance(update) {
+async function persistSharedSettingsFromAppearance() {
+  if (!getCloudSyncState().signedIn) return;
+  const existing = (await getSavedToolSettingsRecord("shared")) || {};
+  await saveToolSettingsRecord("shared", { ...existing, ...preference });
+}
+
+export function setAppearance(update, { persistCache = true, fromSync = false } = {}) {
   if (update.palette && !(update.palette in colorThemes)) throw new Error("Unknown color theme.");
   if (update.mode && !["system", "light", "dark"].includes(update.mode)) throw new Error("Unknown appearance mode.");
   preference = { ...preference, ...update };
   render();
-  try {
-    localStorage.setItem(key, JSON.stringify(preference));
-  } catch (error) {
-    console.warn("Could not save appearance preferences.", error);
-    showStorageNotice(
-      translateInterface("This appearance could not be saved. It may not carry over to your other tools."),
-    );
+  if (persistCache && getCloudSyncState().signedIn) {
+    try {
+      localStorage.setItem(key, JSON.stringify(preference));
+    } catch (error) {
+      console.warn("Could not cache appearance preferences.", error);
+    }
+    if (!fromSync) {
+      void persistSharedSettingsFromAppearance();
+    }
   }
 }
 
@@ -151,14 +161,28 @@ export function getAppearance() {
   return { ...preference };
 }
 
+async function syncSavedSharedAppearance() {
+  if (!getCloudSyncState().signedIn) {
+    try {
+      localStorage.removeItem(key);
+    } catch {}
+    return;
+  }
+  const saved = await getSavedToolSettingsRecord("shared");
+  if (!saved) return;
+  const next = {};
+  if (typeof saved.palette === "string" && saved.palette in colorThemes) next.palette = saved.palette;
+  if (typeof saved.mode === "string" && ["system", "light", "dark"].includes(saved.mode)) next.mode = saved.mode;
+  if (Object.keys(next).length > 0) {
+    setAppearance(next, { persistCache: true, fromSync: true });
+  }
+}
+
 export function initializeAppearance() {
   if (initialized) return;
   initialized = true;
-  try {
-    restore(localStorage.getItem(key));
-  } catch (error) {
-    console.warn("Could not restore appearance preferences.", error);
-  }
+  // Reset any legacy logged-out appearance storage unless a signed-in session restores it.
+  preference = { ...defaultPreference };
   try {
     const savedLanguage = languageSelectionEnabled ? localStorage.getItem(languageKey) : null;
     language = Object.hasOwn(interfaceLanguages, savedLanguage) ? savedLanguage : browserLanguage();
@@ -176,13 +200,10 @@ export function initializeAppearance() {
         console.warn("Could not synchronize interface language preference.", error);
       }
     }
-    if (event.key !== key && event.key !== null) return;
-    try {
-      preference = { ...defaultPreference };
-      restore(event.newValue);
-      render();
-    } catch (error) {
-      console.warn("Could not synchronize appearance preferences.", error);
+  });
+  subscribeStudyStore(({ tools, source }) => {
+    if (source !== "local" && tools.includes("shared")) {
+      void syncSavedSharedAppearance();
     }
   });
   render();
@@ -209,6 +230,155 @@ function bindPicker(picker, optionSelector, onSelect) {
   });
 }
 
+const googleBadgeIcon =
+  '<svg class="study-sync-google-icon" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.59.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/></svg>';
+const syncCloudIcon =
+  '<svg class="study-sync-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.3 8.1a4 4 0 0 1-.8 10.9Z"/><path d="m9.5 13.5 2.5-2.5 2.5 2.5"/><path d="M12 11v5"/></svg>';
+
+function createSyncPicker() {
+  const picker = document.createElement("details");
+  picker.className = "study-sync";
+  picker.dataset.syncState = "signed-out";
+  setHTML(
+    picker,
+    `<summary data-i18n-attr aria-label="Save progress with Google" title="Save progress with Google"><span class="study-sync-knob" aria-hidden="true">${syncCloudIcon}</span><span class="study-sync-dot" aria-hidden="true"></span></summary>
+    <div class="study-sync-panel" data-i18n-scope>
+      <strong class="study-sync-heading">Save your progress</strong>
+      <p class="study-sync-account" hidden></p>
+      <p class="study-sync-copy">Sign in with Google to save your words, missed terms, and preferred settings automatically to your own Google Drive across visits. Without signing in, progress and settings last only while you stay on the page.</p>
+      <p class="study-sync-privacy">Signing in uses an encrypted session cookie and accesses only NihongoToolkit's app-data folder. <a href="/data-sources#privacy">Cookie &amp; cloud details</a></p>
+      <p class="study-sync-counts" hidden></p>
+      <p class="study-sync-error" role="alert" hidden></p>
+      <button type="button" class="study-sync-action study-sync-signin" id="googleSignInButton">${googleBadgeIcon}<span>Sign in with Google</span></button>
+      <button type="button" class="study-sync-action study-sync-signout" id="googleSignOutButton" hidden>Sign out</button>
+    </div>`,
+  );
+
+  const summary = picker.querySelector("summary");
+  const knob = picker.querySelector(".study-sync-knob");
+  const heading = picker.querySelector(".study-sync-heading");
+  const account = picker.querySelector(".study-sync-account");
+  const copy = picker.querySelector(".study-sync-copy");
+  const counts = picker.querySelector(".study-sync-counts");
+  const errorEl = picker.querySelector(".study-sync-error");
+  const signInBtn = picker.querySelector("#googleSignInButton");
+  const signOutBtn = picker.querySelector("#googleSignOutButton");
+
+  function closePicker() {
+    picker.open = false;
+    summary.focus();
+  }
+
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && picker.open) closePicker();
+  });
+
+  signInBtn.addEventListener("click", () => {
+    startGoogleSignIn();
+  });
+
+  signOutBtn.addEventListener("click", async () => {
+    signOutBtn.disabled = true;
+    try {
+      try {
+        localStorage.removeItem(key);
+      } catch {}
+      await signOutGoogleSync();
+      picker.open = false;
+    } finally {
+      signOutBtn.disabled = false;
+    }
+  });
+
+  let shownInitialError = "";
+  const applySnapshot = (snapshot) => {
+    const { signedIn, user, status, errorMessage, summary: progressSummary } = snapshot;
+    picker.dataset.syncState = signedIn ? status || "synced" : "signed-out";
+
+    if (signedIn) {
+      const displayIdentity = user?.email || user?.name || "Google account";
+      const initial = (user?.name || user?.email || "G").trim().charAt(0).toUpperCase();
+      setHTML(knob, `<span class="study-sync-initial">${escapeHTML(initial)}</span>`);
+      const label =
+        status === "syncing"
+          ? "Syncing progress with Google Drive"
+          : status === "error"
+            ? "Cloud sync paused — click for details"
+            : "Cloud sync active";
+      summary.setAttribute("aria-label", translateInterface(label));
+      summary.title = `${translateInterface(label)} (${displayIdentity})`;
+      heading.textContent = translateInterface(
+        status === "syncing"
+          ? "Syncing progress…"
+          : status === "offline"
+            ? "Offline — saved in browser"
+            : "Cloud sync active",
+      );
+      account.textContent = displayIdentity;
+      account.hidden = false;
+      copy.textContent = translateInterface(
+        "Your saved words, missed terms, and preferred settings sync automatically to your Google Drive app folder.",
+      );
+      signInBtn.hidden = true;
+      signOutBtn.hidden = false;
+    } else {
+      setHTML(knob, syncCloudIcon);
+      const label = translateInterface("Save progress with Google");
+      summary.setAttribute("aria-label", label);
+      summary.title = label;
+      heading.textContent = translateInterface("Save your progress");
+      account.textContent = "";
+      account.hidden = true;
+      copy.textContent = translateInterface(
+        "Sign in with Google to save your words, missed terms, and preferred settings automatically to your own Google Drive across visits. Without signing in, progress and settings last only while you stay on the page.",
+      );
+      signInBtn.hidden = false;
+      signOutBtn.hidden = true;
+    }
+
+    const total = progressSummary?.totalCount || 0;
+    if (total > 0) {
+      counts.hidden = false;
+      counts.textContent = signedIn
+        ? total === 1
+          ? translateInterface("1 study item synced")
+          : translateInterface(`${total} study items synced`)
+        : total === 1
+          ? translateInterface("1 study item in this session")
+          : translateInterface(`${total} study items in this session`);
+    } else {
+      counts.hidden = true;
+      counts.textContent = "";
+    }
+
+    if (errorMessage) {
+      errorEl.hidden = false;
+      errorEl.textContent = translateInterface(errorMessage);
+      if (errorMessage !== shownInitialError) {
+        shownInitialError = errorMessage;
+        showStorageNotice(translateInterface(errorMessage));
+      }
+    } else {
+      errorEl.hidden = true;
+      errorEl.textContent = "";
+    }
+  };
+
+  subscribeCloudSync(applySnapshot);
+  document.addEventListener("nihon:language-change", () => {
+    void initializeCloudSync().then(() => {
+      // Re-apply localized labels when interface language changes.
+      const unsubscribe = subscribeCloudSync((snap) => applySnapshot(snap));
+      unsubscribe();
+    });
+  });
+  void initializeCloudSync().then(() => syncSavedSharedAppearance());
+  return picker;
+}
+
 export function mountAppearance(header, toggle) {
   initializeAppearance();
   const navigation = document.querySelector(".navigation");
@@ -230,6 +400,7 @@ export function mountAppearance(header, toggle) {
     bindPicker(languagePicker, "[data-language]", (option) => setInterfaceLanguage(option.dataset.language));
     controls.append(languagePicker);
   }
+  controls.append(createSyncPicker());
   const label = document.createElement("details");
   label.className = "study-palette";
   setHTML(

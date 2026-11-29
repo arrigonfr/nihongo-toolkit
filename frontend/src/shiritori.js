@@ -27,6 +27,7 @@ import { applyJapaneseFont, isFontSetting } from "./japanese-fonts.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { modes, renderShiritoriShell } from "./shiritori-shell.js";
 import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML, speakJapanese, study } from "./study-controls.js";
+import { bindToolBucket } from "./study-store.js";
 
 const startOptionList = (word, rules) => {
   const o = startOptions(word, rules);
@@ -47,7 +48,7 @@ const defaults = {
 };
 let settings = { ...defaults };
 let progress = { known: [], review: [] };
-let restoreError = "";
+const restoreError = "";
 function validateSettings(value) {
   parseRules(value);
   for (const [key, options] of Object.entries({
@@ -63,27 +64,9 @@ function validateSettings(value) {
     throw new Error("Choose one to six local players.");
 }
 try {
-  const saved = JSON.parse(localStorage.getItem(settingsKey) || "{}");
-  if (!Object.hasOwn(saved, "bonusKana") && typeof saved.bonus === "boolean") saved.bonusKana = saved.bonus;
-  delete saved.level;
-  validateSettings(saved);
-  settings = {
-    ...defaults,
-    ...Object.fromEntries(Object.entries(saved).filter(([key]) => Object.hasOwn(defaults, key))),
-    ...parseRules(saved),
-  };
-  for (const key of ["hints", "reveal"]) if (Object.hasOwn(saved, key)) settings[key] = saved[key];
-  localStorage.setItem(settingsKey, JSON.stringify(settings));
-  const stored = JSON.parse(localStorage.getItem(progressKey) || "null");
-  if (stored) {
-    if (!Array.isArray(stored.known) || !Array.isArray(stored.review)) throw new Error("Invalid saved progress");
-    progress = { known: stored.known, review: stored.review };
-    localStorage.setItem(progressKey, JSON.stringify(progress));
-  }
-} catch (error) {
-  console.error("Could not restore Shiritori preferences.", error);
-  restoreError = "Some saved preferences or progress could not be restored. Check your settings before starting.";
-}
+  localStorage.removeItem(settingsKey);
+  localStorage.removeItem(progressKey);
+} catch {}
 let game = null;
 let generation = 0;
 let detailGeneration = 0;
@@ -105,17 +88,40 @@ const info = (message, error = false) => {
   $("feedback").textContent = message;
   $("feedback").dataset.error = String(error);
 };
+function shiritoriReviewEntries(items) {
+  return (items || [])
+    .filter((item) => item && typeof item.word === "string" && typeof item.reading === "string")
+    .map((item) => ({
+      itemKey: `${item.word}|${item.reading}`,
+      term: item.word,
+      reading: item.reading,
+      meaning: typeof item.meaning === "string" ? item.meaning : "",
+      data: item,
+    }));
+}
+let shiritoriReviewBucket = null;
 function persist(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch (error) {
-    console.error("Could not save Shiritori data.", error);
-    info("Your browser could not save settings and progress. Export your review list before leaving.", true);
-    return false;
+  if (key === progressKey && shiritoriReviewBucket) {
+    void shiritoriReviewBucket.save(shiritoriReviewEntries(value?.review));
   }
+  return true;
 }
 renderShiritoriShell($("shiritoriRoot"));
+void bindToolBucket({
+  tool: "shiritori",
+  bucket: "saved",
+  hasLocalStorageValue: false,
+  currentEntries: shiritoriReviewEntries(progress.review),
+  onHydrate: (records) => {
+    const restored = records
+      .map((rec) => rec.data)
+      .filter((item) => item && typeof item.word === "string" && typeof item.reading === "string");
+    progress = { ...progress, review: restored };
+    if ($("reviewCount")) $("reviewCount").textContent = progress.review.length;
+  },
+}).then((bucket) => {
+  shiritoriReviewBucket = bucket;
+});
 
 mountStudyControls();
 bind($("wordInput"), { IMEMode: true });
@@ -150,9 +156,12 @@ function syncAvailability() {
   const reasons = {
     players: $("setting-opponent").value !== "local" ? "Choose local players." : "",
     timer: mode !== "timed" ? "Used in Timed mode." : "",
-    hints: forcedHints ? "Hint availability is determined by this mode." : "",
-    hintLimit:
-      forcedHints || $("setting-hints").value !== "limited" ? "Choose limited hints outside a fixed-hint mode." : "",
+    hints: forcedHints ? "This mode allows unlimited hints." : "",
+    hintLimit: forcedHints
+      ? "This mode allows unlimited hints."
+      : !$("setting-hints").checked
+        ? "Allow Hints to set a limit."
+        : "",
     reveal: mode === "relaxed" ? "Relaxed mode allows unlimited reveals." : "",
     revealLimit:
       mode === "relaxed"
@@ -196,10 +205,6 @@ function saveSettings() {
   applyAccessibility();
   renderChain();
   if (!game) render();
-  if (!persist(settingsKey, settings)) {
-    showSettingsError("Your browser could not save these settings. They may be lost when you leave.");
-    return;
-  }
   $("settingsError").hidden = true;
 }
 $("modePills").addEventListener("click", (event) => {
@@ -261,13 +266,10 @@ function enableControls() {
   const playable = humanTurn() && !busy;
   for (const id of ["wordInput", "playWord"]) $(id).disabled = !playable;
   const player = game?.players[game.turn];
-  $("hintButton").disabled =
-    !playable ||
-    game.rules.hints === "disabled" ||
-    (game.rules.hints === "limited" && player.hints >= game.rules.hintLimit);
+  $("hintButton").disabled = !playable || !assistAllowed(game.rules, player, "hint");
   $("revealButton").disabled = !playable || !assistAllowed(game.rules, player, "reveal");
   $("hintButton").textContent =
-    game?.active && game.rules.hints === "limited"
+    game?.active && game.rules.hints && !["relaxed", "beginner"].includes(game.rules.mode)
       ? `Hint · ${Math.max(0, game.rules.hintLimit - player.hints)} left`
       : "Hint";
   $("revealButton").textContent =
@@ -761,12 +763,7 @@ function pass() {
 async function assist(reveal, automatic = false) {
   if (!humanTurn() || busy || expired()) return;
   const player = game.players[game.turn];
-  if (
-    reveal
-      ? !assistAllowed(game.rules, player, "reveal")
-      : game.rules.hints === "disabled" || (game.rules.hints === "limited" && player.hints >= game.rules.hintLimit)
-  )
-    return;
+  if (!assistAllowed(game.rules, player, reveal ? "reveal" : "hint")) return;
   const token = generation;
   const doneLoading = beginLoading([$("hintButton"), $("revealButton")], $("choices"));
   busy = true;
