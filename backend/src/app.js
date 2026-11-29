@@ -1,5 +1,6 @@
 import { contactForm, discordContactReply } from "./contact.js";
 import { openDatabase } from "./database.js";
+import { googleSyncAuth } from "./google-sync-auth.js";
 import { createHandler as createPortableHandler } from "./handler.js";
 import { openLocalD1 } from "./local-d1.js";
 import { sendWebResponse, toWebRequest } from "./node-fetch-adapter.js";
@@ -25,8 +26,13 @@ export function createHandler(options = {}) {
     },
   };
   const getEnv = () => {
+    const defaultAllowed = [
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+      ...(Array.isArray(options.origins) ? options.origins : []),
+    ].join(",");
     const base = {
-      ALLOWED_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173",
+      ALLOWED_ORIGINS: defaultAllowed,
       ...process.env,
       ...(options.env || {}),
     };
@@ -40,7 +46,7 @@ export function createHandler(options = {}) {
 
   return async function handler(req, res) {
     const pathname = new URL(req.url || "/", "http://localhost").pathname;
-    const workerRoute = WORKER_ROUTES[pathname];
+    const workerRoute = pathname.startsWith("/api/auth/google/") ? googleSyncAuth : WORKER_ROUTES[pathname];
     if (workerRoute) {
       const response = await workerRoute(toWebRequest(req), getEnv(), ctx);
       await sendWebResponse(res, response);

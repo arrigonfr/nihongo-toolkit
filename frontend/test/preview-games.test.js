@@ -314,10 +314,11 @@ test("shuden filters, persists view, confirms selections, recovers on multi-leg 
     assert.equal(await desktop.locator("#roundFeedback .journey-leg").count(), 3);
     assert.equal(await desktop.locator('#roundFeedback button[aria-label="Replay instruction"]').count(), 3);
 
-    // Reload preserves Route display = list
+    // Reload when logged out resets Route display to default = map
     await desktop.reload();
     await desktop.locator("#startButton").waitFor();
-    assert.equal(await desktop.locator("#train-view").inputValue(), "list");
+    assert.equal(await desktop.locator("#train-view").inputValue(), "map");
+    assert.equal(await desktop.locator("#editorialLength").inputValue(), "10");
     await desktop.close();
 
     // Mobile layout check: no horizontal overflow, keyboard shortcuts hidden

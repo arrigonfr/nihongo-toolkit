@@ -27,9 +27,9 @@ test("review questions resolve identities without trusting imported clues", () =
   assert.deepEqual(resolveReviewWords(saved, pool), [pool[0]]);
   assert.deepEqual(resolveReviewWords(saved, []), []);
 });
-test("Japanese description questions fail explicitly without a dataset", () => {
-  assert.throws(() => effectiveSettings({ ...DEFAULTS, list: "japaneseClue" }), /unavailable.*dictionary/);
-  assert.throws(() => effectiveSettings({ ...DEFAULTS, list: "english,japaneseClue" }), /unavailable.*dictionary/);
+test("removed Japanese clue option normalizes cleanly to available styles", () => {
+  assert.equal(effectiveSettings({ ...DEFAULTS, list: "japaneseClue" }).list, "japanese");
+  assert.equal(effectiveSettings({ ...DEFAULTS, list: "english,japaneseClue" }).list, "english");
 });
 
 test("new puzzles default to all eight directions without overriding saved preferences", () => {
@@ -134,14 +134,14 @@ test("mode overrides, validation, and import safety", () => {
 
 test("clue-list display accepts legacy singles and combinations, hidden is exclusive", () => {
   assert.deepEqual(listStyles("japanese"), ["japanese"]);
-  assert.deepEqual(listStyles("english,furigana,japaneseClue"), ["japanese", "english", "japaneseClue"]);
+  assert.deepEqual(listStyles("english,furigana,japaneseClue"), ["japanese", "english"]);
   assert.deepEqual(listStyles("hidden"), ["hidden"]);
   for (const bad of ["", "hidden,english", "nope", "english,nope"]) assert.throws(() => listStyles(bad));
   assert.equal(validateSettings({ ...DEFAULTS, list: "furigana,english" }).list, "japanese,english");
   assert.equal(validateSettings({ ...DEFAULTS, list: "furigana" }).list, "japanese");
   assert.equal(validateSettings({ ...DEFAULTS, list: "japanese,furigana" }).list, "japanese");
   assert.equal(DEFAULTS.font, "Noto Sans JP");
-  assert.equal(DEFAULTS.level, "5");
+  assert.equal(DEFAULTS.level, "all");
   assert.throws(() => validateSettings({ ...DEFAULTS, list: "hidden,english" }));
   assert.equal(effectiveSettings({ ...DEFAULTS, mode: "clue", list: "japanese,icon" }).list, "english");
   assert.equal(effectiveSettings({ ...DEFAULTS, mode: "daily", list: "icon,clue" }).list, "clue");

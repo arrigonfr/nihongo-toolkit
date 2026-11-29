@@ -8,12 +8,11 @@ import { romanizeKana } from "./romanize.js";
 import { audioHTML, japaneseHTML, mountStudyControls, study } from "./study-controls.js";
 import "./conjugator.css";
 import { mountChips } from "./chips.js";
-import { validFilter } from "./conjugation-filter-match.js";
 import { mountConjugationFilters } from "./conjugation-filters.js";
 import { mountGameExport } from "./game-export.js";
-import { selectedLevels } from "./jlpt-levels.js";
 import { plainCheck, plainSelect, removeChipsTooltip } from "./plain-fields.js";
 import { groupSettings, setSettingAvailability } from "./settings-panel.js";
+import { bindToolBucket } from "./study-store.js";
 
 /** @returns {any} */
 const $ = (id) => document.getElementById(id);
@@ -28,7 +27,7 @@ const defaults = {
   kanji: true,
   contrast: false,
   fontSize: "25",
-  level: "5",
+  level: "all",
   category: "all",
 };
 const choices = {
@@ -72,45 +71,43 @@ function cleanSaved(item) {
   };
 }
 try {
-  const stored = JSON.parse(localStorage.getItem(key) || "{}");
-  for (const [name, value] of Object.entries(stored.settings || {})) {
-    if (name === "level") {
-      selectedLevels(value);
-      settings.level = value;
-      continue;
-    }
-    if (
-      ["politeness", "polarity", "tense"].includes(name)
-        ? validFilter(name, value)
-        : name === "category"
-          ? /^(all|verb|adjective)$/.test(value)
-          : choices[name]?.includes(value) || (typeof defaults[name] === "boolean" && typeof value === "boolean")
-    )
-      settings[name] = value;
-  }
-  if (Array.isArray(stored.settings?.groups))
-    settings.groups = stored.settings.groups.filter((group) => Object.hasOwn(groups, group));
-  for (const name of ["recent", "saved", "randomHistory"])
-    if (stored[name] !== undefined && !Array.isArray(stored[name])) throw new Error("Invalid stored word list.");
-  recent = (stored.recent || []).filter(validSaved).slice(0, 30).map(cleanSaved);
-  saved = (stored.saved || []).filter(validSaved).slice(0, 500).map(cleanSaved);
-  randomHistory = (stored.randomHistory || [])
-    .filter((word) => typeof word === "string" && word.length <= 100)
-    .slice(-80);
-} catch (error) {
-  console.warn("Could not restore conjugator preferences.", error);
-  status("Saved settings could not be restored. Default settings are in use.", true);
-}
+  localStorage.removeItem(key);
+} catch {}
 settings.kanji = true;
 settings.examples = true;
+function savedToStudyEntries(items) {
+  return items.map((item) => ({
+    itemKey: `${item.word}|${item.reading}|${item.type}`,
+    term: item.word,
+    reading: item.reading,
+    data: cleanSaved(item),
+  }));
+}
+let savedStudyBucket = null;
 function persist() {
-  try {
-    localStorage.setItem(key, JSON.stringify({ settings, recent, saved, randomHistory }));
-  } catch (error) {
-    console.warn("Could not save conjugator data.", error);
-    status("Your browser could not save these changes. Export saved words to keep a copy.", true);
+  if (savedStudyBucket) {
+    void savedStudyBucket.save(savedToStudyEntries(saved));
   }
 }
+void bindToolBucket({
+  tool: "katsuyo",
+  bucket: "saved",
+  hasLocalStorageValue: false,
+  currentEntries: savedToStudyEntries(saved),
+  onHydrate: (records) => {
+    saved = records
+      .map((rec) => rec.data)
+      .filter(validSaved)
+      .slice(0, 500)
+      .map(cleanSaved);
+    if ($("savedWords")) renderLists();
+    if (current && $("saveWord")) {
+      $("saveWord").textContent = saved.some((item) => sameWord(item, current)) ? "Word saved" : "Save word";
+    }
+  },
+}).then((bucket) => {
+  savedStudyBucket = bucket;
+});
 const select = (id, label, entries) =>
   `<label for="setting-${id}">${label}<select id="setting-${id}" data-setting="${id}">${entries.map(([value, text]) => `<option value="${value}">${text}</option>`).join("")}</select></label>`;
 setHTML(

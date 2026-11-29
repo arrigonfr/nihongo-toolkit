@@ -55,7 +55,8 @@ function applyConsent(value) {
 
 /** @param {ConsentChoice | null} choice */
 function bannerCopy(choice) {
-  const base = "We use privacy-friendly analytics to improve NihongoToolkit. No ads or cross-site tracking.";
+  const base =
+    "We use privacy-friendly analytics to improve NihongoToolkit (no ads or cross-site tracking). An encrypted session cookie is used only if you sign in with Google.";
   if (choice === "granted") return `${base} Analytics are currently enabled.`;
   if (choice === "denied") return `${base} Analytics are currently disabled.`;
   return base;

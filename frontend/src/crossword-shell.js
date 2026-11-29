@@ -24,7 +24,7 @@ export function renderCrosswordShell(root, { gameMode, storageWarning }) {
           </section>
 
           <section class="cw-top-card ui-panel" aria-label="Game mode and puzzle configuration" data-i18n-scope>
-            <p class="study-settings-note">Settings save automatically and apply to your next puzzle. The top reading, audio and appearance controls stay live.</p>
+            <p class="study-settings-note">Settings apply to your next puzzle. Sign in with Google to save your preferred settings across visits.</p>
             <div class="cw-mode-pills" id="modePills" role="group" aria-label="Game modes">
               ${Object.entries(GAME_MODES)
                 .map(

@@ -363,7 +363,7 @@ test("hints and reveals obey independent session limits and count as assisted", 
 });
 
 test("revealing a checked wrong answer retains the original answer and never double scores", () => {
-  const session = sessionFor();
+  const session = sessionFor({ reveals: "unlimited" });
   session.submit("まちがい", {}, 100);
   assert.equal(session.submit("", { reveal: true }, 150), "revealed");
   assert.equal(session.canAnswer(), false);

@@ -21,6 +21,7 @@ import { createSessionView } from "./session-view.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
 import { japaneseHTML, mountStudyControls, readingsHTML, speakJapanese } from "./study-controls.js";
+import { recordToolMisses } from "./study-store.js";
 
 (() => {
   const $ = (selector) => document.querySelector(selector);
@@ -293,6 +294,18 @@ import { japaneseHTML, mountStudyControls, readingsHTML, speakJapanese } from ".
       $("#sessionResults"),
       `<strong data-i18n>${escapeHTML(message)}</strong><span data-i18n>${stats.correct} / ${stats.total} correct · ${accuracy} accuracy${skippedText} · ${escapeHTML(formatElapsed(elapsed))} total</span><div><strong data-i18n>Incorrect terms</strong>${missed}</div>`,
     );
+    if (wrongQuestions.length > 0) {
+      const mojiToolId = tool === "reading" ? "yomi" : tool === "meaning" ? "imi" : "kana";
+      void recordToolMisses(
+        mojiToolId,
+        wrongQuestions.map(({ term, type, answer }) => ({
+          itemKey: `${type}:${term}`,
+          term,
+          meaning: answer || "",
+          data: { term, type, answer: answer || "" },
+        })),
+      );
+    }
     $("#sessionResults").hidden = false;
     sessionView.finish();
   }

@@ -6,8 +6,8 @@ export const STORAGE_KEYS = {
 };
 
 export const GAME_MODES = {
-  classic: { label: "Classic Mode", desc: "Standard crossword with clues and a timer." },
   relaxed: { label: "Relaxed Mode", desc: "No timer, unlimited hints, and no pressure." },
+  classic: { label: "Classic Mode", desc: "Standard crossword with clues and a timer." },
   timed: { label: "Timed Challenge", desc: "Complete the puzzle before the countdown runs out." },
   suddenDeath: {
     label: "Sudden Death",
@@ -35,7 +35,7 @@ export const LEVEL_OPTIONS = [
 ];
 
 export const defaultSettings = () => ({
-  gameMode: "classic",
+  gameMode: "relaxed",
   answerMode: "kana", // "kana" | "kanji" | "both"
   level: "5",
   size: "medium", // "small" | "medium" | "large" | "custom"
@@ -46,8 +46,8 @@ export const defaultSettings = () => ({
   romanization: false,
   audio: true,
   kanjiFocus: false,
-  checkAvailability: "unlimited", // "unlimited" | "limited" | "disabled"
-  revealAvailability: "unlimited", // "unlimited" | "limited" | "disabled"
+  checkAvailability: "disabled", // "unlimited" | "limited" | "disabled"
+  revealAvailability: "disabled", // "unlimited" | "limited" | "disabled"
   hintLimit: 5,
   timedLimitMinutes: 5,
   layoutDirection: "ltr", // "ltr" | "rtl"

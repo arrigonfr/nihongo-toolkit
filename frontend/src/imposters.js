@@ -8,9 +8,13 @@ import { createSessionView } from "./session-view.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
 import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML, speakJapanese, study } from "./study-controls.js";
+import { bindToolBucket } from "./study-store.js";
 
 const root = document.getElementById("impostersRoot");
-const options = (values) => values.map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
+const options = (values, selectedValue = values[0]?.[0]) =>
+  values
+    .map(([value, label]) => `<option value="${value}"${value === selectedValue ? " selected" : ""}>${label}</option>`)
+    .join("");
 const modes = [
   ["practice", "Practice"],
   ["timed", "Timed Challenge"],
@@ -38,8 +42,9 @@ setHTML(
       ["50", "50"],
       ["custom", "Custom"],
     ],
+    "20",
   )}</select></div>
-<div class="setting" id="customWrap" hidden><label for="customCount">Custom question count</label><input id="customCount" type="number" min="1" max="200" value="10"></div>
+<div class="setting" id="customWrap" hidden><label for="customCount">Custom question count</label><input id="customCount" type="number" min="1" max="200" value="20"></div>
 <div class="setting"><span class="field-label" id="secondsLabel">Seconds per question</span><select id="seconds" aria-labelledby="secondsLabel">${options(
     [
       ["10", "10 seconds"],
@@ -75,6 +80,7 @@ setHTML(
       ["unlimited", "Unlimited"],
       ["disabled", "Disabled"],
     ],
+    "disabled",
   )}</select></div><div class="setting"><span class="field-label" id="hintLimitLabel">Hints per session</span><input id="hintLimit" type="number" min="0" max="200" value="3" aria-labelledby="hintLimitLabel"></div></div></fieldset>
 <fieldset class="help-group"><legend>Reveal answer</legend><div class="settings-grid"><div class="setting"><span class="field-label" id="revealModeLabel">Availability</span><select id="revealMode" aria-labelledby="revealModeLabel">${options(
     [
@@ -82,6 +88,7 @@ setHTML(
       ["unlimited", "Unlimited"],
       ["disabled", "Disabled"],
     ],
+    "disabled",
   )}</select></div><div class="setting"><span class="field-label" id="revealLimitLabel">Reveals per session</span><input id="revealLimit" type="number" min="0" max="200" value="3" aria-labelledby="revealLimitLabel"></div></div></fieldset>
 </div></fieldset></form></div></details>
 <div class="imposters-controls" data-i18n-scope><button id="start" class="primary" type="button">Start session</button><button id="reviewList" type="button">Review list</button></div><p id="error" class="imposters-error" role="alert" data-i18n-scope></p>
@@ -143,6 +150,10 @@ mountChips($("mode"), {
     review: "Practice kanji from your saved mistake review list.",
   },
 });
+mountChips($("count"), {
+  presentation: "radio",
+  label: "Questions per session",
+});
 mountChips($("variants"), {
   multiple: true,
   options: variants.map(([value, label]) => ({ value, label })),
@@ -157,21 +168,26 @@ mountStudyControls({
   },
 });
 const reviewKey = "nihon:imposters-review-v1";
-function load(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) || fallback;
-  } catch {
-    return fallback;
-  }
+try {
+  localStorage.removeItem(reviewKey);
+} catch {}
+function reviewMapToStudyEntries(map) {
+  return Object.entries(map || {})
+    .filter(([k, item]) => k && item && typeof item === "object")
+    .map(([k, item]) => ({
+      itemKey: k,
+      term: item.kanji || k,
+      meaning: typeof item.meaning === "string" ? item.meaning : "",
+      data: item,
+    }));
 }
+let impostersStudyBucket = null;
 function save(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    $("error").textContent = "Could not save your progress on this device.";
+  if (key === reviewKey && impostersStudyBucket) {
+    void impostersStudyBucket.save(reviewMapToStudyEntries(value));
   }
 }
-let review = load(reviewKey, {}),
+let review = {},
   session = null,
   timerHandle = null;
 const sessionView = createSessionView({
@@ -225,6 +241,24 @@ function status() {
   $("reviewList").textContent = `Review list (${Object.keys(review).length})`;
 }
 status();
+void bindToolBucket({
+  tool: "kanji-kuizu",
+  bucket: "missed",
+  hasLocalStorageValue: false,
+  currentEntries: reviewMapToStudyEntries(review),
+  onHydrate: (records) => {
+    const nextReview = {};
+    for (const rec of records) {
+      if (rec.data && typeof rec.data.kanji === "string") {
+        nextReview[rec.data.kanji] = rec.data;
+      }
+    }
+    review = nextReview;
+    status();
+  },
+}).then((bucket) => {
+  impostersStudyBucket = bucket;
+});
 $("count").addEventListener("change", () => {
   $("customWrap").hidden = $("count").value !== "custom";
 });

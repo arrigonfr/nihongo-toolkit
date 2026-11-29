@@ -27,7 +27,6 @@ import {
   KANA_PAIRS,
   katakanaOf,
   MODES,
-  PICTURE_UNAVAILABLE,
   resolveReviewItems,
   reviewImport,
   romajiOf,
@@ -40,6 +39,7 @@ import { beginLoading } from "./request-loading.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
 import { audioHTML, japaneseHTML, mountStudyControls, speakJapanese, study } from "./study-controls.js";
+import { bindToolBucket } from "./study-store.js";
 import { localDay } from "./word-search-engine.js";
 
 /** @returns {any} */
@@ -50,32 +50,8 @@ let settings = { ...DEFAULTS, groups: [...DEFAULTS.groups] },
   progress = freshProgress(),
   restoreError = "";
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-  if (saved) {
-    settings = validateSettings({ ...DEFAULTS, ...saved.settings });
-    if (settings.display === "picture") {
-      settings.display = DEFAULTS.display;
-      restoreError = `${PICTURE_UNAVAILABLE} Saved picture mode was changed to Japanese text.`;
-    }
-    const review = reviewImport({ tool: "nihon-memory", version: 1, items: saved.progress?.review });
-    if (
-      !Array.isArray(saved.progress.recent) ||
-      saved.progress.recent.length > 5000 ||
-      !saved.progress.recent.every((v) => typeof v === "string" && v.length <= 2000) ||
-      !Number.isInteger(saved.progress.completed) ||
-      saved.progress.completed < 0
-    )
-      throw new Error("Invalid saved progress.");
-    const { days: _days, daily: _daily, ...savedProgress } = saved.progress;
-    progress = { ...freshProgress(), ...savedProgress, review };
-  }
-} catch (error) {
-  console.error("Could not restore Memory data.", error);
-  settings = { ...DEFAULTS, groups: [...DEFAULTS.groups] };
-  progress = freshProgress();
-  restoreError =
-    "Saved Memory data could not be restored. Check settings before starting; the original storage has not been overwritten.";
-}
+  localStorage.removeItem(storageKey);
+} catch {}
 let game = null,
   busy = false,
   round = 1,
@@ -252,16 +228,41 @@ function notify(text, error = false) {
   $("notice").textContent = text;
   $("notice").dataset.error = String(error);
 }
-function persist() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify({ settings, progress }));
-    return true;
-  } catch (error) {
-    console.error("Could not save Memory data.", error);
-    notify("Settings and progress could not be saved. Export your notebook before leaving.", true);
-    return false;
-  }
+function memoryReviewEntries(items) {
+  return (items || []).map((item) => ({
+    itemKey: itemKey(item),
+    term: item.word || item.hiragana || item.katakana || itemKey(item),
+    reading: item.reading || "",
+    meaning: item.meaning || "",
+    data: item,
+  }));
 }
+let memoryStudyBucket = null;
+function persist() {
+  if (memoryStudyBucket) {
+    void memoryStudyBucket.save(memoryReviewEntries(progress.review));
+  }
+  return true;
+}
+void bindToolBucket({
+  tool: "eawase",
+  bucket: "missed",
+  hasLocalStorageValue: false,
+  currentEntries: memoryReviewEntries(progress.review),
+  onHydrate: (records) => {
+    try {
+      const imported = reviewImport({
+        tool: "nihon-memory",
+        version: 1,
+        items: records.map((rec) => rec.data).filter(Boolean),
+      });
+      progress = { ...progress, review: imported };
+      if ($("reviewCount")) updateLifetime();
+    } catch {}
+  },
+}).then((bucket) => {
+  memoryStudyBucket = bucket;
+});
 function saveReview(item) {
   if (!progress.review.some((saved) => itemKey(saved) === itemKey(item))) progress.review.push(item);
   progress.review = progress.review.slice(-5000);
@@ -338,7 +339,7 @@ function displaySettings() {
   document.documentElement.style.setProperty("--memory-font", `${display.fontSize}px`);
   document.documentElement.dataset.contrast = String(display.contrast);
 }
-const controls = mountStudyControls({
+mountStudyControls({
   onChange: () => {
     renderBoard();
     if (game?.rules.display === "audio" && !study.audio && !game.ended)
@@ -463,8 +464,6 @@ async function startGame(nextRound = false) {
     }
     game = createRound(deck, rules);
     displaySettings();
-    if (game.rules.display === "furigana") controls.setPreferences({ furigana: true });
-    if (game.rules.display === "romaji") controls.setPreferences({ romaji: true });
     baseSettings = base;
     round = next;
     finalized = false;

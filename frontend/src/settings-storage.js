@@ -20,27 +20,12 @@ function validValue(control, value) {
 }
 
 export function rememberControls(key, ids, onError) {
-  const controls = ids.map((id) => document.getElementById(id)).filter(Boolean);
-  const report = (message, error) => {
-    console.warn(`${message} (${key})`, error);
-    onError(message);
-  };
-  let saved = {};
   try {
-    saved = JSON.parse(localStorage.getItem(key) || "{}");
-    if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw new Error("Invalid saved preferences.");
-  } catch (error) {
-    saved = {};
-    report("Saved settings could not be restored. Defaults are in use.", error);
-  }
+    localStorage.removeItem(key);
+  } catch {}
+  const controls = ids.map((id) => document.getElementById(id)).filter(Boolean);
   const values = {};
   for (const control of controls) {
-    if (Object.hasOwn(saved, control.id)) {
-      if (validValue(control, saved[control.id])) {
-        if (control.type === "checkbox") control.checked = saved[control.id];
-        else control.value = String(saved[control.id]);
-      } else report("Some saved settings were invalid. Defaults are in use for those settings.", new Error(control.id));
-    }
     values[control.id] = controlValue(control);
     control.chipsApi?.sync();
   }
@@ -48,11 +33,6 @@ export function rememberControls(key, ids, onError) {
     for (const control of controls) {
       const value = controlValue(control);
       if (validValue(control, value)) values[control.id] = value;
-    }
-    try {
-      localStorage.setItem(key, JSON.stringify(values));
-    } catch (error) {
-      report("Your browser could not save these settings. They may be lost when you leave.", error);
     }
   }
   for (const control of controls) {

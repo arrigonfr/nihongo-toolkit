@@ -6,6 +6,7 @@ import {
   cleanSettings,
   createPool,
   defaults,
+  formsForLevels,
   loadPracticeEntries,
   modes,
   normalizeAnswer,
@@ -25,6 +26,7 @@ import { confirmAction } from "./confirm-dialog.js";
 import { mountConjugationFilters } from "./conjugation-filters.js";
 import { plainCheck, plainNumber, plainSelect, removeChipsTooltip } from "./plain-fields.js";
 import { groupSettings, setSettingAvailability } from "./settings-panel.js";
+import { bindToolBucket } from "./study-store.js";
 
 /** @returns {any} */
 const $ = (id) => document.getElementById(id);
@@ -60,49 +62,60 @@ const notice = (message) => {
   $("notice").textContent = message;
 };
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-  const records = saved.progress || {};
-  if (!records || typeof records !== "object" || Array.isArray(records)) throw new Error("Invalid progress records.");
-  for (const [key, value] of Object.entries(records)) {
-    if (
-      key.length > 200 ||
-      !value ||
-      !["attempts", "correct", "wrong"].every((field) => Number.isSafeInteger(value[field]) && value[field] >= 0) ||
-      value.attempts !== value.correct + value.wrong ||
-      !Number.isFinite(value.last)
-    )
-      throw new Error("Invalid progress totals.");
-  }
-  const savedWords = saved.previousSessionWords ?? [];
-  if (
-    !Array.isArray(savedWords) ||
-    savedWords.length > 5000 ||
-    savedWords.some((word) => typeof word !== "string" || word.length > 200)
-  ) {
-    throw new Error("Invalid previous session words.");
-  }
-  if (saved.completed !== undefined && (!Number.isSafeInteger(saved.completed) || saved.completed < 0))
-    throw new Error("Invalid completed count.");
-  settings = cleanSettings(saved.settings);
-  progress = records;
-  previousSessionWords = [...new Set(savedWords)];
-  completed = saved.completed || 0;
-} catch (error) {
-  console.warn("Could not restore conjugation practice.", error);
-  notice("Saved practice data could not be restored. Defaults are in use; your other tools are unaffected.");
+  localStorage.removeItem(storageKey);
+} catch {}
+function validProgressRecord(key, value) {
+  return (
+    typeof key === "string" &&
+    key.length > 0 &&
+    key.length <= 200 &&
+    Boolean(value) &&
+    ["attempts", "correct", "wrong"].every((field) => Number.isSafeInteger(value[field]) && value[field] >= 0) &&
+    value.attempts === value.correct + value.wrong &&
+    Number.isFinite(value.last)
+  );
 }
+function progressToStudyEntries(records) {
+  return Object.entries(records)
+    .filter(([, rec]) => rec && (rec.wrong > 0 || rec.review))
+    .map(([pairKey, rec]) => ({
+      itemKey: pairKey,
+      term: pairKey.split("|")[0] || pairKey,
+      misses: rec.wrong || 1,
+      data: rec,
+    }));
+}
+let practiceStudyBucket = null;
 function persist() {
   if (session && !session.completedRecorded && (session.completionReady || session.reason === "Time is up")) {
     completed++;
     session.completedRecorded = true;
   }
-  try {
-    localStorage.setItem(storageKey, JSON.stringify({ settings, progress, previousSessionWords, completed }));
-  } catch (error) {
-    console.warn("Could not save conjugation practice.", error);
-    notice("Your browser could not save practice progress. Keep this tab open; progress may be lost when it closes.");
+  if (practiceStudyBucket) {
+    void practiceStudyBucket.save(progressToStudyEntries(progress));
   }
 }
+void bindToolBucket({
+  tool: "katsuyo-renshuu",
+  bucket: "missed",
+  hasLocalStorageValue: false,
+  currentEntries: progressToStudyEntries(progress),
+  onHydrate: (records) => {
+    const nextProgress = {};
+    for (const [k, v] of Object.entries(progress)) {
+      if (v && !v.wrong && !v.review) nextProgress[k] = v;
+    }
+    for (const rec of records) {
+      if (validProgressRecord(rec.itemKey, rec.data)) {
+        nextProgress[rec.itemKey] = rec.data;
+      }
+    }
+    progress = nextProgress;
+    if ($("missedWords")) renderProgress();
+  },
+}).then((bucket) => {
+  practiceStudyBucket = bucket;
+});
 const select = (id, label, options, tip) =>
   `<label for="setting-${id}"${tip ? ` data-setting-description="${escape(tip)}"` : ""}>${label}<select id="setting-${id}" data-setting="${id}">${options.map(([value, name]) => `<option value="${value}">${escape(name)}</option>`).join("")}</select></label>`;
 const number = (id, label, min, max, tip) =>
@@ -342,7 +355,12 @@ function updateSettings(event) {
   if (!setting && !list) return;
   if (list) {
     const picked = event.target.chipsApi.current();
-    settings[list] = list === "levels" ? picked.map(Number) : picked;
+    if (list === "levels") {
+      settings.levels = picked.map(Number);
+      settings.forms = formsForLevels(settings.levels);
+    } else {
+      settings[list] = picked;
+    }
   } else {
     const input = event.target;
     let value = input.type === "checkbox" ? input.checked : input.value;

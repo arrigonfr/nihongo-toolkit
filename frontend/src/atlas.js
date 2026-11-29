@@ -8,8 +8,24 @@ import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML } from "./stu
 (() => {
   const API = API_BASE;
   const HISTORY_KEY = "nihon:kanji-atlas:history";
-  const CACHE_PREFIX = "nihon:kanji-atlas:cache:v2:";
-  const STROKE_CACHE_PREFIX = "nihon:kanji-atlas:stroke:";
+  const LEGACY_CACHE_PREFIX = "nihon:kanji-atlas:cache:";
+  const LEGACY_STROKE_PREFIX = "nihon:kanji-atlas:stroke:";
+  const ATLAS_CACHE_NAME = "nihon-kanji-atlas-v1";
+  const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  const MAX_CACHE_ENTRIES = 120;
+  const memoryCache = new Map();
+
+  // Purge legacy API/SVG entries that previously bloated localStorage.
+  try {
+    const legacyKeys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith(LEGACY_CACHE_PREFIX) || k.startsWith(LEGACY_STROKE_PREFIX))) {
+        legacyKeys.push(k);
+      }
+    }
+    for (const k of legacyKeys) localStorage.removeItem(k);
+  } catch {}
   const elements = {
     query: document.getElementById("query"),
     form: document.getElementById("searchForm"),
@@ -59,15 +75,57 @@ import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML } from "./stu
     elements.randomButton.disabled = loading;
   }
 
-  async function fetchJson(url, { persist = true } = {}) {
-    const cacheKey = CACHE_PREFIX + url;
-    let cached = null;
-    try {
-      const raw = localStorage.getItem(cacheKey);
-      cached = raw === null ? null : JSON.parse(raw);
-    } catch (error) {
-      console.warn("Could not read cached Kanji API data.", error);
+  function atlasCacheUrl(cacheKey) {
+    return `${window.location.origin}/__nihon_atlas_cache__/${encodeURIComponent(cacheKey)}`;
+  }
+
+  async function readAtlasCache(cacheKey) {
+    const inMemory = memoryCache.get(cacheKey);
+    if (inMemory) {
+      if (Date.now() - inMemory.savedAt <= CACHE_TTL_MS) return inMemory.value;
+      memoryCache.delete(cacheKey);
     }
+    if (typeof caches === "undefined") return null;
+    try {
+      const store = await caches.open(ATLAS_CACHE_NAME);
+      const response = await store.match(atlasCacheUrl(cacheKey));
+      if (!response) return null;
+      const item = await response.json();
+      if (!item || Date.now() - item.savedAt > CACHE_TTL_MS) {
+        store.delete(atlasCacheUrl(cacheKey)).catch(() => {});
+        return null;
+      }
+      memoryCache.set(cacheKey, item);
+      return item.value;
+    } catch {
+      return null;
+    }
+  }
+
+  async function writeAtlasCache(cacheKey, value) {
+    const entry = { savedAt: Date.now(), value };
+    memoryCache.delete(cacheKey);
+    memoryCache.set(cacheKey, entry);
+    while (memoryCache.size > MAX_CACHE_ENTRIES) {
+      memoryCache.delete(memoryCache.keys().next().value);
+    }
+    if (typeof caches === "undefined") return;
+    try {
+      const store = await caches.open(ATLAS_CACHE_NAME);
+      await store.put(
+        atlasCacheUrl(cacheKey),
+        new Response(JSON.stringify(entry), { headers: { "Content-Type": "application/json" } }),
+      );
+      const keys = await store.keys();
+      if (keys.length > MAX_CACHE_ENTRIES) {
+        await Promise.all(keys.slice(0, keys.length - MAX_CACHE_ENTRIES).map((req) => store.delete(req)));
+      }
+    } catch {}
+  }
+
+  async function fetchJson(url, { persist = true } = {}) {
+    const cacheKey = `json:${url}`;
+    const cached = await readAtlasCache(cacheKey);
     try {
       const data = await fetchJSON(url, {
         notFoundError: "We couldn’t find that character in our dictionary.",
@@ -75,14 +133,7 @@ import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML } from "./stu
       });
       window.dispatchEvent(new CustomEvent("kanji-network", { detail: { online: true } }));
       if (persist) {
-        const serialized = JSON.stringify(data);
-        if (serialized.length < 450000) {
-          try {
-            localStorage.setItem(cacheKey, serialized);
-          } catch (error) {
-            console.warn("Could not cache Kanji API data.", error);
-          }
-        }
+        await writeAtlasCache(cacheKey, data);
       }
       return data;
     } catch (error) {
@@ -279,12 +330,7 @@ import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML } from "./stu
   }
 
   async function getStrokeSvg(url, cacheKey) {
-    let cached = null;
-    try {
-      cached = localStorage.getItem(cacheKey);
-    } catch (error) {
-      console.warn("Could not read cached stroke order data.", error);
-    }
+    const cached = await readAtlasCache(cacheKey);
     try {
       const response = await fetch(url);
       if (!response.ok) {
@@ -293,14 +339,10 @@ import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML } from "./stu
         throw error;
       }
       const svg = await response.text();
-      try {
-        localStorage.setItem(cacheKey, svg);
-      } catch (error) {
-        console.warn("Could not cache stroke order data.", error);
-      }
+      await writeAtlasCache(cacheKey, svg);
       return svg;
     } catch (error) {
-      if (cached) return cached;
+      if (typeof cached === "string" && cached) return cached;
       throw error;
     }
   }
@@ -318,10 +360,7 @@ import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML } from "./stu
   }
 
   async function getStrokeData(character) {
-    const svgText = await getStrokeSvg(
-      `${API}/api/kanji/${encode(character)}/strokes`,
-      STROKE_CACHE_PREFIX + API + character,
-    );
+    const svgText = await getStrokeSvg(`${API}/api/kanji/${encode(character)}/strokes`, `stroke:${API}:${character}`);
     const data = parseStrokeData(svgText);
     if (!data.paths.length) throw new Error("No local stroke paths for this kanji.");
     return { source: "kanjivg", ...data };

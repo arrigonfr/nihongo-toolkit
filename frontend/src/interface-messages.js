@@ -8,6 +8,71 @@ export const interfaceMessages = {
       .map(([en, es, pt]) => [en, [es, pt]]),
   ),
   "How to use this tool": ["Cómo usar esta herramienta", "Como usar esta ferramenta"],
+  "Allow Hints": ["Permitir pistas", "Permitir dicas"],
+  "Allow Hints to set a limit.": [
+    "Activa Permitir pistas para fijar un límite.",
+    "Ative Permitir dicas para definir um limite.",
+  ],
+  "Sign in with Google to save your words, missed terms, and preferred settings automatically to your own Google Drive across visits. Without signing in, progress and settings last only while you stay on the page.":
+    [
+      "Inicia sesión con Google para guardar automáticamente tus palabras, términos fallados y ajustes preferidos en tu Google Drive entre visitas. Sin iniciar sesión, el progreso y los ajustes solo duran mientras permaneces en la página.",
+      "Entre com o Google para salvar automaticamente suas palavras, termos errados e configurações preferidas no seu Google Drive entre visitas. Sem entrar, o progresso e as configurações duram apenas enquanto você permanece na página.",
+    ],
+  "Your saved words, missed terms, and preferred settings sync automatically to your Google Drive app folder.": [
+    "Tus palabras guardadas, términos fallados y ajustes preferidos se sincronizan automáticamente en la carpeta de la aplicación en tu Google Drive.",
+    "Suas palavras salvas, termos errados e configurações preferidas são sincronizados automaticamente na pasta do aplicativo no seu Google Drive.",
+  ],
+  "Signing in uses an encrypted session cookie and accesses only NihongoToolkit's app-data folder.": [
+    "Iniciar sesión usa una cookie de sesión cifrada y solo accede a la carpeta de datos de NihongoToolkit.",
+    "Entrar usa um cookie de sessão criptografado e acessa apenas a pasta de dados do NihongoToolkit.",
+  ],
+  "Cookie & cloud details": ["Detalles de cookies y nube", "Detalhes de cookies e nuvem"],
+  "Settings apply to your next session. Sign in with Google to save your preferred settings across visits.": [
+    "Los ajustes se aplican a tu próxima sesión. Inicia sesión con Google para guardar tus preferencias para futuras visitas.",
+    "As configurações valem para sua próxima sessão. Entre com o Google para salvar suas preferências para próximas visitas.",
+  ],
+  "Settings apply to your next puzzle. Sign in with Google to save your preferred settings across visits.": [
+    "Los ajustes se aplican a tu próximo crucigrama. Inicia sesión con Google para guardar tus preferencias para futuras visitas.",
+    "As configurações valem para seu próximo jogo. Entre com o Google para salvar suas preferências para próximas visitas.",
+  ],
+  "Settings apply to your next puzzle. Sign in with Google to save your preferred settings across visits. The top reading, audio and appearance controls stay live.":
+    [
+      "Los ajustes se aplican a tu próximo tablero. Inicia sesión con Google para guardar tus preferencias. Los controles superiores de lectura, audio y apariencia se aplican al instante.",
+      "As configurações valem para seu próximo jogo. Entre com o Google para salvar suas preferências. Os controles superiores de leitura, áudio e aparência valem imediatamente.",
+    ],
+  "Settings apply to your next game. Sign in with Google to save your preferred settings across visits. The top reading, audio and appearance controls stay live.":
+    [
+      "Los ajustes se aplican a tu próxima partida. Inicia sesión con Google para guardar tus preferencias. Los controles superiores de lectura, audio y apariencia se aplican al instante.",
+      "As configurações valem para sua próxima partida. Entre com o Google para salvar suas preferências. Os controles superiores de leitura, áudio e aparência valem imediatamente.",
+    ],
+  "Save progress with Google": ["Guardar progreso con Google", "Salvar progresso com o Google"],
+  "Save your progress": ["Guarda tu progreso", "Salve seu progresso"],
+  "Saved words and missed terms stay in this browser. Sign in with Google to sync them to your Google Drive automatically.":
+    [
+      "Las palabras guardadas y los términos fallados se conservan en este navegador. Inicia sesión con Google para sincronizarlos automáticamente en tu Google Drive.",
+      "As palavras salvas e os termos errados ficam neste navegador. Entre com o Google para sincronizá-los automaticamente no seu Google Drive.",
+    ],
+  "Sign in with Google": ["Iniciar sesión con Google", "Entrar com o Google"],
+  "Sign out": ["Cerrar sesión", "Sair"],
+  "Cloud sync active": ["Sincronización en la nube activa", "Sincronização na nuvem ativa"],
+  "Syncing progress…": ["Sincronizando progreso…", "Sincronizando progresso…"],
+  "Syncing progress with Google Drive": [
+    "Sincronizando progreso con Google Drive",
+    "Sincronizando progresso com o Google Drive",
+  ],
+  "Offline — saved in browser": ["Sin conexión — guardado en el navegador", "Offline — salvo no navegador"],
+  "Cloud sync paused — click for details": [
+    "Sincronización en pausa — haz clic para más detalles",
+    "Sincronização pausada — clique para ver detalhes",
+  ],
+  "Your saved words and missed terms sync automatically with your Google Drive.": [
+    "Tus palabras guardadas y términos fallados se sincronizan automáticamente con tu Google Drive.",
+    "Suas palavras salvas e termos errados são sincronizados automaticamente com o seu Google Drive.",
+  ],
+  "Free learning tools · Sign in to save progress": [
+    "Herramientas gratuitas · Inicia sesión para guardar tu progreso",
+    "Ferramentas gratuitas · Entre para salvar seu progresso",
+  ],
   "Build a word chain by starting each Japanese word with the ending of the previous one.": [
     "Forma una cadena empezando cada palabra japonesa con el final de la anterior.",
     "Forme uma corrente começando cada palavra japonesa com o final da anterior.",
@@ -813,10 +878,10 @@ export const interfaceMessages = {
       "Practica significados de kanji del japonés al inglés o a la inversa. Elige un nivel JLPT, escribe una respuesta y compruébala. Pausa para repasar las lecturas y palabras de ejemplo antes de continuar.",
       "Pratique significados de kanji do japonês para o inglês ou na direção inversa. Escolha um nível JLPT, digite uma resposta e confira. Pause para revisar leituras e palavras de exemplo antes de continuar.",
     ],
-  "Choose on'yomi, kun'yomi or both, a JLPT level and a session length. Romaji converts automatically; either kana script is accepted for the selected reading type. Kanji input is cleared. Toggle Pause to review kanji details at any time during the quiz.":
+  "Choose All, on'yomi or kun'yomi, a JLPT level and a session length. Romaji converts automatically; either kana script is accepted for the selected reading type. Kanji input is cleared. Toggle Pause to review kanji details at any time during the quiz.":
     [
-      "Elige on'yomi, kun'yomi o ambos, un nivel JLPT y la duración de la sesión. El romaji se convierte automáticamente; se aceptan ambas escrituras kana para el tipo de lectura elegido. La entrada de kanji se borra. Activa la pausa para repasar los detalles del kanji en cualquier momento.",
-      "Escolha on'yomi, kun'yomi ou ambos, um nível JLPT e a duração da sessão. O romaji é convertido automaticamente; ambas as escritas kana são aceitas para o tipo de leitura escolhido. Kanji digitados são apagados. Ative a pausa para revisar os detalhes do kanji a qualquer momento.",
+      "Elige Todas, on'yomi o kun'yomi, un nivel JLPT y la duración de la sesión. El romaji se convierte automáticamente; se aceptan ambas escrituras kana para el tipo de lectura elegido. La entrada de kanji se borra. Activa la pausa para repasar los detalles del kanji en cualquier momento.",
+      "Escolha Todas, on'yomi ou kun'yomi, um nível JLPT e a duração da sessão. O romaji é convertido automaticamente; ambas as escritas kana são aceitas para o tipo de leitura escolhido. Kanji digitados são apagados. Ative a pausa para revisar os detalhes do kanji a qualquer momento.",
     ],
   "Build Japanese vocabulary with multiple-choice, typing and fill-in-the-blank practice. Choose a JLPT level and a session length, then start. Review definitions and example sentences after each answer; use Next when ready.":
     [
@@ -862,10 +927,10 @@ export const interfaceMessages = {
       "Voltea dos cartas para emparejar representaciones de la misma palabra o kana. Elige Palabras o Silabarios, una dirección y un tamaño de tablero en Ajustes. Las flechas mueven la selección; Enter o Espacio voltea una carta. En partidas locales de dos jugadores, un acierto conserva el turno y un fallo lo pasa. Las pistas y respuestas reveladas no suman puntos ni precisión sin ayuda. Escuchar requiere audio activado y voces japonesas en el dispositivo. Las pistas de significado de kana describen sonidos, no significados de vocabulario. Las conversiones de escritura son ejercicios de reconocimiento. Las pistas con imágenes están desactivadas porque no hay datos de imágenes del diccionario. Repaso de errores vuelve a cargar las palabras guardadas del diccionario; las pistas importadas no son fuente de preguntas.",
       "Vire duas cartas para combinar representações da mesma palavra ou kana. Escolha Palavras ou Silabários, uma direção e um tamanho de tabuleiro nas configurações. As setas movem a seleção; Enter ou Espaço vira uma carta. Em partidas locais de dois jogadores, um acerto mantém o turno e um erro o passa. Dicas e respostas reveladas não rendem pontos nem precisão sem ajuda. A escuta exige áudio ativado e vozes japonesas no dispositivo. As dicas de significado de kana descrevem sons, não significados de vocabulário. Conversões de escrita são exercícios de reconhecimento. Dicas com imagens estão desativadas porque não há dados de imagens do dicionário. Revisão de erros recarrega as palavras salvas do dicionário; dicas importadas não são fontes de questões.",
     ],
-  "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Japanese descriptions are disabled because the dictionary has no Japanese definitions. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.":
+  "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.":
     [
-      "Encuentra palabras japonesas en líneas rectas. Arrastra desde el primer carácter hasta el último o toca ambos extremos. Con el teclado, usa las flechas para moverte, Enter o Espacio para marcar cada extremo y Esc para cancelar. Las palabras de un carácter usan la misma casilla dos veces. Los ajustes se aplican a juegos nuevos; los controles de lectura y apariencia se aplican de inmediato. Rápido usa una cuadrícula de 8×8 con cinco palabras. Maratón aumenta la cuadrícula y las palabras entre rondas. Muerte súbita termina al alcanzar el límite de errores elegido. Las pistas y respuestas reveladas respetan tus límites; las palabras falladas o reveladas pasan a repaso. Las descripciones en japonés están desactivadas porque el diccionario no las incluye. El repaso vuelve a cargar palabras del diccionario, no pistas importadas. Las palabras con kanji conservan el okurigana necesario. Los niveles JLPT son estimaciones de estudio.",
-      "Encontre palavras japonesas em linhas retas. Arraste do primeiro ao último caractere ou toque nas duas extremidades. No teclado, use as setas para mover, Enter ou Espaço para marcar cada extremidade e Esc para cancelar. Palavras de um caractere usam a mesma casa duas vezes. As configurações valem para novos jogos; os controles de leitura e aparência são aplicados imediatamente. Rápido usa uma grade 8×8 com cinco palavras. Maratona aumenta a grade e o número de palavras entre rodadas. Morte súbita termina ao atingir o limite de erros escolhido. Dicas e respostas reveladas seguem seus limites; palavras erradas ou reveladas vão para revisão. Descrições em japonês estão desativadas porque o dicionário não as inclui. A revisão recarrega palavras do dicionário, não dicas importadas. Palavras com kanji mantêm o okurigana necessário. Os níveis JLPT são estimativas de estudo.",
+      "Encuentra palabras japonesas en líneas rectas. Arrastra desde el primer carácter hasta el último o toca ambos extremos. Con el teclado, usa las flechas para moverte, Enter o Espacio para marcar cada extremo y Esc para cancelar. Las palabras de un carácter usan la misma casilla dos veces. Los ajustes se aplican a juegos nuevos; los controles de lectura y apariencia se aplican de inmediato. Rápido usa una cuadrícula de 8×8 con cinco palabras. Maratón aumenta la cuadrícula y las palabras entre rondas. Muerte súbita termina al alcanzar el límite de errores elegido. Las pistas y respuestas reveladas respetan tus límites; las palabras falladas o reveladas pasan a repaso. El repaso vuelve a cargar palabras del diccionario, no pistas importadas. Las palabras con kanji conservan el okurigana necesario. Los niveles JLPT son estimaciones de estudio.",
+      "Encontre palavras japonesas em linhas retas. Arraste do primeiro ao último caractere ou toque nas duas extremidades. No teclado, use as setas para mover, Enter ou Espaço para marcar cada extremidade e Esc para cancelar. Palavras de um caractere usam a mesma casa duas vezes. As configurações valem para novos jogos; os controles de leitura e aparência são aplicados imediatamente. Rápido usa uma grade 8×8 com cinco palavras. Maratona aumenta a grade e o número de palavras entre rodadas. Morte súbita termina ao atingir o limite de erros escolhido. Dicas e respostas reveladas seguem seus limites; palavras erradas ou reveladas vão para revisão. A revisão recarrega palavras do dicionário, não dicas importadas. Palavras com kanji mantêm o okurigana necessário. Os níveis JLPT são estimativas de estudo.",
     ],
   "Solve a Japanese vocabulary crossword. Choose a mode, JLPT range, answer script and puzzle size, then create a puzzle. Select a cell or clue to type; check, hint or reveal according to your settings. Inspect words for definitions, example sentences and kanji details. New puzzles vary and prioritize recently unused words.":
     [
@@ -2917,6 +2982,143 @@ export const interfaceMessages = {
   ],
   "Display stations as a connected route map or as a vertical numbered list. You can switch views during a round.": [
     "Muestra las estaciones como un mapa de ruta conectado o como una lista numerada vertical. Puedes cambiar de vista durante la ronda.",
-    "Exiba as estações como um mapa de rota conectado ou como uma lista numerada vertical. Você pode alternar a visualização durante a rodada.",
+    "Exiba as estações como um mapa de ruta conectado ou como uma lista numerada vertical. Você pode alternar a visualização durante a rodada.",
   ],
+  "Story-driven Japanese lessons": ["Lecciones de japonés con historias", "Lições de japonês com histórias"],
+  "Story-Driven Japanese Lessons": ["Lecciones de japonés con historias", "Lições de japonês com histórias"],
+  "Japanese lessons": ["Lecciones de japonés", "Lições de japonês"],
+  "Read a story.": ["Lee una historia.", "Leia uma história."],
+  "Learn how Japanese thinks.": ["Aprende cómo piensa el japonés.", "Aprenda como o japonês pensa."],
+  "Follow an ordered path from your first sounds to advanced nuance through light, story-driven 15-minute lessons with audio and quick checks.":
+    [
+      "Sigue un camino ordenado desde tus primeros sonidos hasta los matices avanzados con lecciones amenas de 15 minutos con historias, audio y preguntas rápidas.",
+      "Siga um caminho ordenado dos primeiros sons às nuances avançadas com lições leves de 15 minutos com histórias, áudio e verificações rápidas.",
+    ],
+  "Read ordered lessons": ["Leer lecciones en orden", "Ler lições em ordem"],
+  "Story-driven lessons": ["Lecciones con historias", "Lições com histórias"],
+  "Read the story": ["Leer la historia", "Ler a história"],
+  "Quick check": ["Pregunta rápida", "Verificação rápida"],
+  "Read light, story-driven Japanese lessons in order from your first kana and particles to polite speech, keigo, and advanced nuance.":
+    [
+      "Lee lecciones amenas de japonés en orden, desde tus primeros kana y partículas hasta el habla cortés, el keigo y los matices avanzados.",
+      "Leia lições leves de japonês em ordem, dos primeiros kana e partículas até a fala polida, o keigo e nuances avançadas.",
+    ],
+  "Reader options": ["Opciones de lectura", "Opções de leitura"],
+  "Reading layout": ["Diseño de lectura", "Layout de leitura"],
+  "Search all lessons": ["Buscar en todas las lecciones", "Pesquisar todas as lições"],
+  "Clear lesson search": ["Borrar búsqueda de lecciones", "Limpar busca de lições"],
+  "Search lessons (e.g. keigo, て, 15)…": [
+    "Buscar lecciones (p. ej. keigo, て, 15)…",
+    "Pesquisar lições (ex.: keigo, て, 15)…",
+  ],
+  "Browse by curriculum stage": ["Explorar por etapa del temario", "Explorar por etapa do currículo"],
+  "Switch stage": ["Cambiar de etapa", "Trocar etapa"],
+  "← Prev stage": ["← Etapa anterior", "← Etapa anterior"],
+  "Next stage →": ["Siguiente etapa →", "Próxima etapa →"],
+  "Side by side": ["Lado a lado", "Lado a lado"],
+  Overlapped: ["Superpuestos", "Sobrepostos"],
+  "Shape comparison view": ["Vista de comparación de formas", "Visualização de comparação de formas"],
+  "Reader & curriculum options": ["Opciones de lectura y temario", "Opções de leitura e currículo"],
+  "Curriculum & reading": ["Temario y lectura", "Currículo e leitura"],
+  "Translations & Japanese display": ["Traducciones y visualización japonesa", "Traduções e exibição em japonês"],
+  "Reading options update immediately. Sign in with Google to sync your completed lessons and reader preferences across visits.":
+    [
+      "Las opciones de lectura se aplican al instante. Inicia sesión con Google para sincronizar tus lecciones completadas y preferencias entre visitas.",
+      "As opções de leitura são aplicadas na hora. Entre com o Google para sincronizar suas lições concluídas e preferências entre visitas.",
+    ],
+  "Curriculum stage": ["Etapa del temario", "Etapa do currículo"],
+  "All stages (Zero → N1)": ["Todas las etapas (Cero → N1)", "Todas as etapas (Zero → N1)"],
+  "Stage 1 · First Footing (Zero)": ["Etapa 1 · Primeros pasos (Cero)", "Etapa 1 · Primeiros passos (Zero)"],
+  "Stage 2 · Daily Survival (JLPT N5)": [
+    "Etapa 2 · Supervivencia diaria (JLPT N5)",
+    "Etapa 2 · Sobrevivência diária (JLPT N5)",
+  ],
+  "Stage 3 · Everyday Momentum (JLPT N4)": [
+    "Etapa 3 · Fluidez cotidiana (JLPT N4)",
+    "Etapa 3 · Ritmo cotidiano (JLPT N4)",
+  ],
+  "Stage 4 · Real-World Texture (JLPT N3)": ["Etapa 4 · Matices reales (JLPT N3)", "Etapa 4 · Textura real (JLPT N3)"],
+  "Stage 5 · Social Precision (JLPT N2)": [
+    "Etapa 5 · Precisión social (JLPT N2)",
+    "Etapa 5 · Precisão social (JLPT N2)",
+  ],
+  "Stage 6 · Literary Echoes (JLPT N1)": ["Etapa 6 · Ecos literarios (JLPT N1)", "Etapa 6 · Ecos literários (JLPT N1)"],
+  "Reading text size": ["Tamaño del texto de lectura", "Tamanho do texto de leitura"],
+  Comfortable: ["Cómodo", "Confortável"],
+  "Show English translations": ["Mostrar traducciones al inglés", "Mostrar traduções em inglês"],
+  "Show literal word-by-word glosses": [
+    "Mostrar glosas literales palabra por palabra",
+    "Mostrar glosas literais palavra por palavra",
+  ],
+  "Enable Show English translations to display literal word-by-word glosses automatically.": [
+    "Activa Mostrar traducciones al inglés para ver automáticamente las glosas literales.",
+    "Ative Mostrar traduções em inglês para exibir automaticamente as glosas literais.",
+  ],
+  "Show every ordered lesson from Zero to JLPT N1, or filter the curriculum sidebar to a single stage.": [
+    "Muestra todas las lecciones en orden desde Cero hasta JLPT N1, o filtra el menú lateral por una sola etapa.",
+    "Mostre todas as lições em ordem do Zero ao JLPT N1, ou filtre a barra lateral por uma única etapa.",
+  ],
+  "Adjust the story and Japanese dialogue text size for comfortable long-form reading.": [
+    "Ajusta el tamaño del texto de las historias y diálogos en japonés para leer con comodidad.",
+    "Ajuste o tamanho do texto das histórias e diálogos em japonês para uma leitura confortável.",
+  ],
+  "Display English translations beneath dialogue scenes and example cards automatically. Turn this off to hide translations behind a per-section reveal button while testing comprehension.":
+    [
+      "Muestra automáticamente las traducciones al inglés bajo los diálogos y ejemplos. Desactívalo para ocultarlas tras un botón por sección y practicar tu comprensión.",
+      "Exiba automaticamente as traduções em inglês abaixo dos diálogos e exemplos. Desative para ocultá-las atrás de um botão por seção enquanto testa sua compreensão.",
+    ],
+  "Display literal word-by-word glosses under Japanese sentences when English translations are shown.": [
+    "Muestra glosas literales palabra por palabra debajo de las frases japonesas cuando las traducciones están activas.",
+    "Exiba glosas literais palavra por palavra sob as frases em japonês quando as traduções estiverem visíveis.",
+  ],
+  "Meet the recurring cast in Kichijōji": [
+    "Conoce a los personajes recurrentes en Kichijōji",
+    "Conheça os personagens recorrentes em Kichijōji",
+  ],
+  "Ordered lessons": ["Lecciones en orden", "Lições em ordem"],
+  "Loading lesson…": ["Cargando lección…", "Carregando lição…"],
+  "Lesson unavailable": ["Lección no disponible", "Lição indisponível"],
+  "Retry loading lesson": ["Reintentar carga de la lección", "Tentar carregar a lição novamente"],
+  "Open Lesson 1": ["Abrir Lección 1", "Abrir Lição 1"],
+  Roadmap: ["Temario", "Roteiro"],
+  "Curriculum roadmap": ["Temario planificado", "Roteiro do currículo"],
+  "Continue available lessons →": [
+    "Continuar con las lecciones disponibles →",
+    "Continuar com as lições disponíveis →",
+  ],
+  "Completed ✓": ["Completada ✓", "Concluída ✓"],
+  "In this lesson:": ["En esta lección:", "Nesta lição:"],
+  "Show translations": ["Mostrar traducciones", "Mostrar traduções"],
+  "Hide translations": ["Ocultar traducciones", "Ocultar traduções"],
+  "Tempting mistake": ["Error tentador", "Erro tentador"],
+  "Natural Japanese": ["Japonés natural", "Japonês natural"],
+  "Key vocabulary & expressions": ["Vocabulario y expresiones clave", "Vocabulário e expressões-chave"],
+  "Use the top toolbar to toggle Furigana, Romaji, or Audio at any time.": [
+    "Usa la barra superior para activar o desactivar Furigana, Romaji o Audio en cualquier momento.",
+    "Use a barra superior para alternar Furigana, Romaji ou Áudio a qualquer momento.",
+  ],
+  "Quick story & grammar check": [
+    "Comprobación rápida de historia y gramática",
+    "Verificação rápida de história e gramática",
+  ],
+  "Try checks again": ["Repetir preguntas", "Tentar novamente"],
+  "Answer each quick question to test what you just read.": [
+    "Responde cada pregunta rápida para poner a prueba lo que acabas de leer.",
+    "Responda a cada pergunta rápida para testar o que acabou de ler.",
+  ],
+  "Story takeaway": ["Idea clave de la lección", "Resumo da história"],
+  "Mark lesson complete": ["Marcar lección como completada", "Marcar lição como concluída"],
+  "Completed ✓ — mark unread": ["Completada ✓ — marcar como no leída", "Concluída ✓ — marcar como não lida"],
+  "← Previous lesson": ["← Lección anterior", "← Lição anterior"],
+  "Next lesson →": ["Siguiente lección →", "Próxima lição →"],
+  "Put this lesson into practice": ["Pon esta lección en práctica", "Coloque esta lição em prática"],
+  "Jump straight into an interactive NihongoToolkit tool to drill what you just learned.": [
+    "Abre directamente una herramienta interactiva de NihongoToolkit para practicar lo que acabas de aprender.",
+    "Abra diretamente uma ferramenta interativa do NihongoToolkit para praticar o que acabou de aprender.",
+  ],
+  "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Toggle Audio, Furigana and Romaji live on every dialogue and example, hide or reveal English translations to test reading comprehension, try the quick checks at the end of each lesson, and mark lessons complete to track your place. Narratives, dialogues and teaching sentences are original AI-written study content.":
+    [
+      "Lee lecciones ordenadas de 15 minutos con historias, desde los silabarios y partículas básicas hasta la prosa formal JLPT N1. Activa Audio, Furigana y Romaji al instante en cada diálogo y ejemplo, oculta o revela las traducciones para comprobar tu comprensión, responde las preguntas rápidas al final y marca las lecciones completadas para guardar tu avance. Las historias, diálogos y ejemplos son contenido didáctico original generado con IA.",
+      "Leia lições ordenadas de 15 minutos com histórias, dos silabários e partículas básicas até a prosa formal JLPT N1. Alterne Áudio, Furigana e Romaji em tempo real nos diálogos e exemplos, oculte ou revele as traduções para testar sua compreensão, responda às perguntas rápidas no final e marque as lições concluídas para acompanhar seu avanço. As narrativas, diálogos e frases didáticas são conteúdo original gerado por IA.",
+    ],
 };

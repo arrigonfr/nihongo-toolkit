@@ -31,6 +31,12 @@ const introductions = {
     "食べる",
     ["Choose a form", "Practice"],
   ],
+  "koza.html": [
+    "Read light, story-driven Japanese lessons in order from your first kana and particles to polite speech, keigo, and advanced nuance.",
+    "Story-driven lessons",
+    "第1課",
+    ["Read the story", "Quick check"],
+  ],
   "kotoba.html": [
     "Look up Japanese words when curiosity strikes. Explore dictionary results, readings, and meanings as you work through something you are learning.",
     "Dictionary",
@@ -111,6 +117,7 @@ const purposes = {
   "imi.html": "Recognize kanji meanings",
   "goi.html": "Practice vocabulary",
   "katsuyo-renshuu.html": "Practice conjugations",
+  "koza.html": "Read ordered lessons",
   "kotoba.html": "Look up words",
   "kanji-chizucho.html": "Explore kanji connections",
   "kanji/": "Browse kanji",
@@ -129,6 +136,7 @@ const previewPairs = {
   "yomi.html": ["日", "にち"],
   "imi.html": ["山", "mountain"],
   "goi.html": ["食べる", "to eat"],
+  "koza.html": ["講座", "Zero → JLPT N1"],
   "kotoba.html": ["日本語", "Japanese"],
   "kanji/": ["字", "character"],
   "fumitoki.html": ["日本語を読む", "日本語 / を / 読む"],

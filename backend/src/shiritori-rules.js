@@ -1,12 +1,12 @@
 import { matchesLevel } from "@nihon/shared/jlpt-levels";
 
 export const DEFAULT_RULES = {
-  mode: "classic",
+  mode: "relaxed",
   level: "all",
   voicing: false,
-  hints: "limited",
+  hints: false,
   hintLimit: 3,
-  reveal: true,
+  reveal: false,
   revealLimit: 3,
   timer: 30,
   bonus: true,
@@ -173,13 +173,15 @@ export function parseRules(input = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Invalid Shiritori settings.");
   const rules = { ...DEFAULT_RULES };
   const enums = {
-    mode: ["classic", "relaxed", "timed", "sudden", "kanji", "katakana", "beginner", "marathon"],
-    hints: ["unlimited", "limited", "disabled"],
+    mode: ["relaxed", "classic", "timed", "sudden", "kanji", "katakana", "beginner", "marathon"],
   };
   for (const key of Object.keys(DEFAULT_RULES)) {
     if (!(key in input)) continue;
-    const value = input[key];
+    let value = input[key];
     if (key === "mode" && ["daily", "category"].includes(value)) continue;
+    if (key === "hints" && ["unlimited", "limited", "disabled"].includes(value)) {
+      value = value !== "disabled";
+    }
     if (
       enums[key]
         ? !enums[key].includes(value)
@@ -196,10 +198,10 @@ export function parseRules(input = {}) {
     rules[key] = value;
   }
   if (rules.mode === "relaxed") {
-    rules.hints = "unlimited";
+    rules.hints = true;
     rules.reveal = true;
   }
-  if (rules.mode === "beginner") rules.hints = "unlimited";
+  if (rules.mode === "beginner") rules.hints = true;
   return rules;
 }
 
@@ -207,5 +209,5 @@ export function parseRules(input = {}) {
 export function assistAllowed(rules, used, kind) {
   if (kind === "reveal")
     return Boolean(rules.reveal) && (rules.mode === "relaxed" || (used.reveals || 0) < rules.revealLimit);
-  return rules.hints === "unlimited" || (rules.hints === "limited" && (used.hints || 0) < rules.hintLimit);
+  return Boolean(rules.hints) && (["relaxed", "beginner"].includes(rules.mode) || (used.hints || 0) < rules.hintLimit);
 }
