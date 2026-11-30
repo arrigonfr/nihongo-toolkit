@@ -98,14 +98,14 @@ try {
   assert.equal(await firstCheck.locator(".koza-check-feedback").isVisible(), false);
 
   // 6. Ordered progress tracking, stage-scoped sidebar, kana shape comparison, search, & History popstate
-  assert.equal(await page.locator("#progressSummaryText").textContent(), "0 of 86 ready lessons completed");
+  assert.equal(await page.locator("#progressSummaryText").textContent(), "0 of 160 ready lessons completed");
   assert.equal(
     await page.locator("#curriculumNav .koza-lesson-item-btn").count(),
     12,
     "Sidebar only displays lessons for the active stage (Stage 1 · Zero), not all 210 lessons at once",
   );
   await page.click("#markCompleteButton");
-  assert.equal(await page.locator("#progressSummaryText").textContent(), "1 of 86 ready lessons completed");
+  assert.equal(await page.locator("#progressSummaryText").textContent(), "1 of 160 ready lessons completed");
   assert.equal(await page.locator("#lessonCompletedBadge").isVisible(), true);
   assert.match(await page.locator("#continueLessonButton").textContent(), /Continue Lesson 2/);
 
@@ -133,13 +133,13 @@ try {
   assert.equal(await page.locator("#nextLessonButton").isVisible(), true);
   assert.equal(await page.locator("#prevLessonButton").isVisible(), true);
 
-  // Search across all lessons for keigo and jump to N2 roadmap preview
+  // Search across all lessons for keigo and open published N2 Lesson 113
   await page.fill("#lessonSearchInput", "keigo");
   assert.ok((await page.locator("#curriculumNav .koza-lesson-item-btn").count()) >= 4);
   await page.click('[data-lesson-slug="surviving-conference-room-keigo"]');
-  await page.locator("#lessonPlannedState").waitFor();
-  assert.equal(await page.locator("#lessonPlannedState").isVisible(), true);
-  assert.match(await page.locator("#plannedTitle").textContent(), /^113\. Surviving the Conference Room/);
+  await page.waitForFunction(() => document.getElementById("lessonTitle")?.textContent?.startsWith("113."));
+  assert.equal(await page.locator("#lessonArticle").isVisible(), true);
+  assert.match(await page.locator("#lessonTitle").textContent(), /^113\. Surviving the Conference Room/);
   await page.click("#clearSearchButton");
   assert.equal(
     await page.locator("#curriculumNav .koza-lesson-item-btn").count(),
