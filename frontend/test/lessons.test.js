@@ -89,7 +89,7 @@ test("all 46 hiragana and 46 katakana have SVG mnemonics and appear across the f
 });
 
 test("published lessons load as complete 10-20 minute narratives and roadmap entries resolve cleanly", async () => {
-  assert.equal(PUBLISHED_LESSONS.length, 86);
+  assert.equal(PUBLISHED_LESSONS.length, 160);
   assert.equal(
     lessonsForStage("zero").every((lesson) => lesson.available),
     true,
@@ -104,6 +104,16 @@ test("published lessons load as complete 10-20 minute narratives and roadmap ent
     lessonsForStage("n4").every((lesson) => lesson.available),
     true,
     "All 34 Stage 3 (JLPT N4) lessons are published",
+  );
+  assert.equal(
+    lessonsForStage("n3").every((lesson) => lesson.available),
+    true,
+    "All 38 Stage 4 (JLPT N3) lessons are published",
+  );
+  assert.equal(
+    lessonsForStage("n2").every((lesson) => lesson.available),
+    true,
+    "All 44 Stage 5 (JLPT N2) lessons are published",
   );
   for (const meta of CURRICULUM) {
     const loaded = await loadLessonBySlug(meta.slug);
