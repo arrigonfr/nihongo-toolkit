@@ -1717,7 +1717,7 @@ const RAW_CURRICULUM = [
       "Inference / origin of a name: 〜ことから",
       "Formal reason connectors: なぜなら & そのために",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 78,
@@ -1734,7 +1734,7 @@ const RAW_CURRICULUM = [
       "What it takes to achieve X: 〜には",
       "Upon / after doing & in doing: 〜上で",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 79,
@@ -1751,7 +1751,7 @@ const RAW_CURRICULUM = [
       "Outcome of sustained effort: 〜た結果",
       "After all / finally: 結局 & dramatic ついに",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 80,
@@ -1769,7 +1769,7 @@ const RAW_CURRICULUM = [
       "Right in the middle of (often interrupted): 〜最中に",
       "On the way / mid-process (途中で / 途中に) & formal 'when' (際に)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 81,
@@ -1787,7 +1787,7 @@ const RAW_CURRICULUM = [
       "Only after X did I realize: 〜てはじめて",
       "First time in X (〜ぶりに), freshly done (〜たて), すでに & しばらく",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 82,
@@ -1805,7 +1805,7 @@ const RAW_CURRICULUM = [
       "During / throughout: 〜中 (ちゅう vs. じゅう)",
       "While at it (〜ついでに), all at once (一度に) & apiece (〜ずつ)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 83,
@@ -1822,7 +1822,7 @@ const RAW_CURRICULUM = [
       "Gradual parallel change: 〜につれて, 〜にしたがって & 〜と共に",
       "One-way ongoing trend: 〜一方だ",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 84,
@@ -1840,7 +1840,7 @@ const RAW_CURRICULUM = [
       "Emphatic hypothetical: もしも〜たら",
       "'Even' (〜さえ) & 'if only / as long as' (〜さえ〜ば)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 85,
@@ -1858,7 +1858,7 @@ const RAW_CURRICULUM = [
       "Even if (hypothetical extreme): たとえ〜ても & casual 〜たって",
       "No matter what / simply can't help: どうしても",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 86,
@@ -1875,7 +1875,7 @@ const RAW_CURRICULUM = [
       "Critical 'even though': 〜くせに",
       "Formal 'although' (〜ながらも) & 'even granting that' (〜にしても)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 87,
@@ -1893,7 +1893,7 @@ const RAW_CURRICULUM = [
       "Qualifying a claim: 〜といっても & 〜ことは〜が",
       "Conversational contrast / soft lead-in: だけど",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 88,
@@ -1911,7 +1911,7 @@ const RAW_CURRICULUM = [
       "Reframing: 〜というより ('rather than') & むしろ ('rather / if anything')",
       "Choosing between alternatives in questions: それとも",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 89,
@@ -1928,7 +1928,7 @@ const RAW_CURRICULUM = [
       "Goes without saying: 〜はもちろん",
       "Both A and B (〜も〜ば〜も) & furthermore (さらに)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 90,
@@ -1946,7 +1946,7 @@ const RAW_CURRICULUM = [
       "Not as X as Y: 〜ほど〜ない",
       "Comparing formally: 〜に比べて & emphatic 〜よりも",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 91,
@@ -1964,7 +1964,7 @@ const RAW_CURRICULUM = [
       "Only / unchanged since: 〜きり",
       "At least ([Number]+は), at most (せいぜい) & as much as possible (なるべく)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 92,
@@ -1982,7 +1982,7 @@ const RAW_CURRICULUM = [
       "From someone's standpoint: 〜にとって",
       "Towards / in contrast with (〜に対して) & in the role of (〜として)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 93,
@@ -2000,7 +2000,7 @@ const RAW_CURRICULUM = [
       "Means, cause, authorship & variation: 〜によって / 〜による",
       "Through / throughout (〜を通じて / を通して) & formal setting (〜において / における)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 94,
@@ -2018,7 +2018,7 @@ const RAW_CURRICULUM = [
       "Setting aside (〜は別として) & famous for (〜は〜で有名)",
       "Across a span / area: 〜から〜にかけて & 〜にかけて",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 95,
@@ -2036,7 +2036,7 @@ const RAW_CURRICULUM = [
       "Filled with feeling (〜を込めて) & vivid 'just like' (まるで〜ようだ)",
       "Pretending (〜ふりをする) & getting used to (〜に慣れる)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 96,
@@ -2054,7 +2054,7 @@ const RAW_CURRICULUM = [
       "Prone to (〜がち) vs. slightly feeling (〜気味)",
       "-ish / seems like (〜っぽい) & turning nouns into な-adjectives (〜的)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 97,
@@ -2072,7 +2072,7 @@ const RAW_CURRICULUM = [
       "Left in an unfinished/on state: 〜っぱなし",
       "Doing nothing but (critical): 〜ばかりで & 〜てばかりいる",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 98,
@@ -2089,7 +2089,7 @@ const RAW_CURRICULUM = [
       "Bring to completion / polish up: 〜上げる (作り上げる・書き上げる)",
       "Redo (〜直す) & mutual action together (〜合う)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 99,
@@ -2107,7 +2107,7 @@ const RAW_CURRICULUM = [
       "Half-done / on the verge of: 〜かける (食べかけ・言いかけた)",
       "See through to the end (〜通す) & hard to do (〜がたい)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 100,
@@ -2125,7 +2125,7 @@ const RAW_CURRICULUM = [
       "Unintentionally / couldn't resist: つい",
       "Suddenly / spontaneously occurring to you: ふと",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 101,
@@ -2143,7 +2143,7 @@ const RAW_CURRICULUM = [
       "Checking memory (〜っけ) & casual hearsay (〜んだって)",
       "Surprise/confirmation じゃない & polite wondering 〜のでしょうか",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 102,
@@ -2161,7 +2161,7 @@ const RAW_CURRICULUM = [
       "Exasperated emphasis ('what on earth?!'): 一体",
       "Positive なかなか ('quite / surprisingly good') vs. negative なかなか〜ない",
     ],
-    available: false,
+    available: true,
   },
 
   // ── Stage 5 · Social Precision (JLPT N2) ────────────────────────────────────
@@ -2180,7 +2180,7 @@ const RAW_CURRICULUM = [
       "Formal request frame: お〜願う ('could you please...')",
       "Recognizing literary/superior command: V(ます-stem) + たまえ",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 104,
@@ -2197,7 +2197,7 @@ const RAW_CURRICULUM = [
       "Productive patterns: お〜になる, お〜する & 〜ていただく",
       "Spotting & avoiding 二重敬語 (double keigo) and baito-keigo",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 105,
@@ -2214,7 +2214,7 @@ const RAW_CURRICULUM = [
       "Polite refusal / inability: 〜かねる (いたしかねます・わかりかねます)",
       "Unwanted possibility / risk: 〜かねない ('might very well...')",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 106,
@@ -2231,7 +2231,7 @@ const RAW_CURRICULUM = [
       "Formal obligation: 〜ねばならない",
       "Having no choice but to: 〜ざるを得ない & 〜よりほかない",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 107,
@@ -2249,7 +2249,7 @@ const RAW_CURRICULUM = [
       "Cannot afford to keep doing: 〜てはいられない & 〜てばかりはいられない",
       "Formal prohibition / moral rule: 〜てはならない",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 108,
@@ -2267,7 +2267,7 @@ const RAW_CURRICULUM = [
       "Cannot refrain from doing: 〜ないではいられない",
       "Seeing something through to the very end: 〜抜く (やり抜く・考え抜く)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 109,
@@ -2285,7 +2285,7 @@ const RAW_CURRICULUM = [
       "Without doing even once: 〜ことなく",
       "Leaving out (〜抜きにして / 抜きで) & without caring (〜もかまわず)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 110,
@@ -2302,7 +2302,7 @@ const RAW_CURRICULUM = [
       "Emphatic spoken 'no chance of': 〜っこない",
       "Softened double negative: 〜なくはない / 〜なくもない",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 111,
@@ -2320,7 +2320,7 @@ const RAW_CURRICULUM = [
       "Not properly / barely: ろくに〜ない",
       "Not even a single one: [Counter] として〜ない",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 112,
@@ -2337,7 +2337,7 @@ const RAW_CURRICULUM = [
       "Far from A, actually B: 〜どころか",
       "No time/place for / anything but: 〜どころではない",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 113,
@@ -2355,7 +2355,7 @@ const RAW_CURRICULUM = [
       "Deep impression ('there is something truly...'): 〜ものがある",
       "Explanatory excuse: casual 〜もの / もん & polite 〜ものだから",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 114,
@@ -2373,7 +2373,7 @@ const RAW_CURRICULUM = [
       "If one could / if you dare (〜ものなら) & formal 'although' (〜ものの)",
       "That's what X really is (〜というものだ) vs. no guarantee (〜というものではない)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 115,
@@ -2391,7 +2391,7 @@ const RAW_CURRICULUM = [
       "Exclamation (どんなに〜ことか) & emotional framing (〜ことに / 幸いなことに)",
       "Just because X doesn't mean Y: 〜ことにはならない",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 116,
@@ -2409,7 +2409,7 @@ const RAW_CURRICULUM = [
       "Only natural / as a matter of course: 〜も当然だ & 〜て当然だ",
       "Understandable / no wonder: 〜のももっともだ",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 117,
@@ -2426,7 +2426,7 @@ const RAW_CURRICULUM = [
       "Judging from clues: 〜からすると / からすれば & 〜ところを見ると",
       "Even judging from one small detail: 〜からして",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 118,
@@ -2444,7 +2444,7 @@ const RAW_CURRICULUM = [
       "In terms of / on the level of: 〜の上では & 〜上 (じょう)",
       "Objective inference (〜と考えられる) & manner (〜ふうに / 〜というふうに)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 119,
@@ -2462,7 +2462,7 @@ const RAW_CURRICULUM = [
       "Formal risk warning: 〜恐れがある",
       "Appears to feel (〜げ) & vivid 'as if' (〜かのように)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 120,
@@ -2479,7 +2479,7 @@ const RAW_CURRICULUM = [
       "All the more because: 〜だけに",
       "Precisely because (〜からこそ) & only after doing (〜てこそ)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 121,
@@ -2496,7 +2496,7 @@ const RAW_CURRICULUM = [
       "Silver linings: 〜だけましだ & 〜ならまだしも",
       "Special effort / don't waste it (せっかく) & modest 'at least' (せめて)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 122,
@@ -2513,7 +2513,7 @@ const RAW_CURRICULUM = [
       "Formal 'now that / since': 〜上は",
       "Logical pivot in conversation: それなら ('if that's the case...')",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 123,
@@ -2531,7 +2531,7 @@ const RAW_CURRICULUM = [
       "Ominous condition: 〜ようでは & 〜ていては",
       "Habitual/conditional 〜ては / では & alternating 〜ては〜ては",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 124,
@@ -2548,7 +2548,7 @@ const RAW_CURRICULUM = [
       "Regardless of whether A or B: 〜にしても〜にしても",
       "Even assuming (〜としても) & emphatic 'even if' (〜とも)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 125,
@@ -2566,7 +2566,7 @@ const RAW_CURRICULUM = [
       "Excluding / except for: 〜を除いて & 〜以外",
       "Setting aside for now: 〜はともかく",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 126,
@@ -2583,7 +2583,7 @@ const RAW_CURRICULUM = [
       "Of all times / uniquely: 〜に限って",
       "Not limited to / not only: 〜に限らず",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 127,
@@ -2601,7 +2601,7 @@ const RAW_CURRICULUM = [
       "Sharp colloquial 'even though': 〜くせして",
       "Even if I have to (〜てでも) & going so far as to (〜てまで)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 128,
@@ -2619,7 +2619,7 @@ const RAW_CURRICULUM = [
       "Reversal & irony: 逆に & かえって ('on the contrary / all the more')",
       "Qualification & contrast: もっとも, それなのに & それにしても",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 129,
@@ -2636,7 +2636,7 @@ const RAW_CURRICULUM = [
       "Formal written 'not only': 〜のみならず",
       "Goes without saying / from the start: 〜はもとより",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 130,
@@ -2653,7 +2653,7 @@ const RAW_CURRICULUM = [
       "Stacking points: その上 & しかも",
       "As a bonus / to make matters worse: おまけに",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 131,
@@ -2670,7 +2670,7 @@ const RAW_CURRICULUM = [
       "Based on facts/rules (〜に基づいて) vs. inspired by source material (〜をもとに)",
       "Along / in line with (〜に沿って) & under the guidance/condition of (〜の下で)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 132,
@@ -2688,7 +2688,7 @@ const RAW_CURRICULUM = [
       "In response to expectations/demands (〜に応えて) & heading towards (〜に向かって)",
       "Just as / letting things carry you: 〜ままに",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 133,
@@ -2705,7 +2705,7 @@ const RAW_CURRICULUM = [
       "Prior to (〜に先立ち) & spanning across time/space (〜にわたって)",
       "Formal location/means particle (〜にて) & formal 'from' (〜より)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 134,
@@ -2722,7 +2722,7 @@ const RAW_CURRICULUM = [
       "Negative/ironic end after much effort: 〜あげく (に)",
       "Hard-won or final outcome after a long process: 〜末に",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 135,
@@ -2739,7 +2739,7 @@ const RAW_CURRICULUM = [
       "Tentative negative/neutral cause ('maybe because...'): 〜せいか",
       "Formal notice 'due to' & 'per unit': 〜につき",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 136,
@@ -2757,7 +2757,7 @@ const RAW_CURRICULUM = [
       "In the process of changing (〜つつある) vs. worsening trend (〜ばかりだ)",
       "Formal 'while doing' & 'although': 〜つつ",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 137,
@@ -2774,7 +2774,7 @@ const RAW_CURRICULUM = [
       "Formal 'as soon as': V(ます-stem) + 次第",
       "Simultaneously (〜と同時に) & immediately (直ちに)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 138,
@@ -2792,7 +2792,7 @@ const RAW_CURRICULUM = [
       "Just at the moment (〜ところに) & in the midst of (〜中を / 中では)",
       "Ever since (〜て以来) & whenever / whether (〜につけ)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 139,
@@ -2809,7 +2809,7 @@ const RAW_CURRICULUM = [
       "Once more (再び)",
       "In one go (一気に) & abruptly without warning (いきなり)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 140,
@@ -2827,7 +2827,7 @@ const RAW_CURRICULUM = [
       "At least (少なくとも) & slightly / barely (わずかに)",
       "Formal approximate quantity: [Number] ばかり",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 141,
@@ -2845,7 +2845,7 @@ const RAW_CURRICULUM = [
       "Resigned 'anyhow / in any case': どうせ",
       "Suspense / 'sure enough' (果たして) & 'the so-called' (いわゆる)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 142,
@@ -2863,7 +2863,7 @@ const RAW_CURRICULUM = [
       "Asides & transitions: ちなみに, そう言えば & そうすると",
       "Formal rally 'let us...': 〜ようではないか",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 143,
@@ -2881,7 +2881,7 @@ const RAW_CURRICULUM = [
       "Illustrative grouping 'such as': 〜といった",
       "Overwhelmed / mixed listing: 〜やら〜やら",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 144,
@@ -2898,7 +2898,7 @@ const RAW_CURRICULUM = [
       "Formal copula chaining: 〜であり / 〜であって",
       "Newspaper compression & noun-ending headlines (体言止め)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 145,
@@ -2915,7 +2915,7 @@ const RAW_CURRICULUM = [
       "Everyday states & emotions: すっきり・もやもや・うっかり・ばったり",
       "Grammar slots: と adverbs, する verbs & の adjectives",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 146,
@@ -2932,7 +2932,7 @@ const RAW_CURRICULUM = [
       "Recognizing indirect refusals & polite warnings",
       "Balancing 建前 (social harmony) and 本音 (true intent)",
     ],
-    available: false,
+    available: true,
   },
 
   // ── Stage 6 · Literary Echoes (JLPT N1) ─────────────────────────────────────
@@ -2952,7 +2952,7 @@ const RAW_CURRICULUM = [
       "Unacceptable for one's role: 〜まじき & 〜たるもの / たる",
       "Rightful / appropriate expectation: 〜てしかるべきだ",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 148,
@@ -2969,7 +2969,7 @@ const RAW_CURRICULUM = [
       "Inevitable natural course: 〜べくして",
       "Cannot possibly be: 〜べくもない",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 149,
@@ -2987,7 +2987,7 @@ const RAW_CURRICULUM = [
       "Endless deep feeling (〜てやまない) & unbearable (〜て敵わない)",
       "Experiencing a feeling: 〜思いをする",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 150,
@@ -3005,7 +3005,7 @@ const RAW_CURRICULUM = [
       "Must / cannot get away without doing: 〜ずには済まない / ないでは済まない",
       "Won't end with just X: 〜では済まない & 〜て済むことではない",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 151,
@@ -3956,6 +3956,24 @@ const LESSON_CHUNK_LOADERS = {
   "n3-a": () => import("./lessons-n3-a.js"),
   "n3-b": () => import("./lessons-n3-b.js"),
   "n3-c": () => import("./lessons-n3-c.js"),
+  "n3-d": () => import("./lessons-n3-d.js"),
+  "n3-e": () => import("./lessons-n3-e.js"),
+  "n3-f": () => import("./lessons-n3-f.js"),
+  "n3-g": () => import("./lessons-n3-g.js"),
+  "n3-h": () => import("./lessons-n3-h.js"),
+  "n3-i": () => import("./lessons-n3-i.js"),
+  "n2-a": () => import("./lessons-n2-a.js"),
+  "n2-b": () => import("./lessons-n2-b.js"),
+  "n2-c": () => import("./lessons-n2-c.js"),
+  "n2-d": () => import("./lessons-n2-d.js"),
+  "n2-e": () => import("./lessons-n2-e.js"),
+  "n2-f": () => import("./lessons-n2-f.js"),
+  "n2-g": () => import("./lessons-n2-g.js"),
+  "n2-h": () => import("./lessons-n2-h.js"),
+  "n2-i": () => import("./lessons-n2-i.js"),
+  "n2-j": () => import("./lessons-n2-j.js"),
+  "n2-k": () => import("./lessons-n2-k.js"),
+  "n1-a": () => import("./lessons-n1-a.js"),
 };
 
 /** @type {Record<string, keyof typeof LESSON_CHUNK_LOADERS>} */
@@ -4046,6 +4064,80 @@ const SLUG_TO_CHUNK = {
   "not-necessarily-and-limits-n3": "n3-c",
   "never-rarely-and-masaka": "n3-c",
   "certainty-and-gut-feelings-n3": "n3-c",
+  "cause-okage-sei-kotokara": "n3-d",
+  "purpose-tame-youni-niwa": "n3-d",
+  "so-much-that-amari-kekka": "n3-d",
+  "timing-uchini-saichuu-tochuu": "n3-d",
+  "instant-totan-tehajimete": "n3-e",
+  "frequency-tabi-goto-tsuide": "n3-e",
+  "proportion-ba-hodo-tsurete": "n3-e",
+  "hypotheticals-toshitara-saeba": "n3-e",
+  "no-matter-what-temo-tatte": "n3-f",
+  "contrast-warini-kuseni-nishitewa": "n3-f",
+  "contrast-tokoroga-toittemo": "n3-f",
+  "alternatives-kawarini-mushiro": "n3-f",
+  "escalation-dakedenaku-mochiron": "n3-g",
+  "extent-hodo-kurai-kurabete": "n3-g",
+  "scope-koso-kiri-seizei": "n3-g",
+  "framing-nitsuite-nitotte-taishite": "n3-g",
+  "sources-niyoruto-niyotte-tsujite": "n3-h",
+  "focus-chuushin-hajime-betsu": "n3-h",
+  "manner-toorini-komete-furi": "n3-h",
+  "tendencies-darake-gachi-ppoi": "n3-h",
+  "suitability-muke-muki-ppanashi": "n3-h",
+  "compound-verbs-part-1": "n3-i",
+  "compound-verbs-part-2": "n3-i",
+  "intent-wazato-wazawaza-tsui": "n3-i",
+  "spoken-nuance-tamono-kke": "n3-i",
+  "vagueness-nanka-ittai-nakanaka": "n3-i",
+  "surviving-conference-room-keigo": "n2-a",
+  "respectful-humble-baito-keigo": "n2-a",
+  "cushion-words-business-emails": "n2-a",
+  "classic-negatives-zaru-o-enai": "n2-a",
+  "will-not-and-cannot-afford-n2": "n2-b",
+  "cant-help-it-naranai-tamaranai": "n2-b",
+  "getting-by-without-n2": "n2-b",
+  "possible-impossible-eru-kkonai": "n2-b",
+  "strong-negatives-mattaku-rokuni": "n2-c",
+  "merely-and-far-from-dokoroka": "n2-c",
+  "mono-family-part-1": "n2-c",
+  "mono-family-part-2": "n2-c",
+  "koto-family-n2": "n2-d",
+  "certainty-and-natural-touzen": "n2-d",
+  "judging-from-kara-miruto": "n2-d",
+  "perspective-nishitara-jou": "n2-d",
+  "apparently-and-fear-osore": "n2-e",
+  "precisely-because-dakeni": "n2-e",
+  "worth-it-kai-sekkaku-semete": "n2-e",
+  "now-that-ijouwa-karaniwa": "n2-e",
+  "unless-and-bad-if-n2": "n2-f",
+  "whether-or-nishiro-toshitemo": "n2-f",
+  "regardless-and-excluding-n2": "n2-f",
+  "kagiru-family-n2": "n2-f",
+  "just-because-and-tedemo": "n2-g",
+  "on-the-other-hand-hanmen": "n2-g",
+  "not-only-formal-bakari-ka": "n2-g",
+  "moreover-and-on-top-of-that": "n2-g",
+  "formal-framing-n2": "n2-h",
+  "depending-on-oujite-shidai": "n2-h",
+  "occasion-and-span-saishite": "n2-h",
+  "turning-points-kikkake-ageku": "n2-h",
+  "cause-bakarini-seika-nitsuki": "n2-i",
+  "trends-tomonatte-tsutsuaru": "n2-i",
+  "no-sooner-than-n2": "n2-i",
+  "timing-tokorodatta-teirai": "n2-i",
+  "time-adverbs-tokkuni-iyoiyo": "n2-j",
+  "degree-ijouni-wazukani-yohodo": "n2-j",
+  "stance-ichiou-douse-hatashite": "n2-j",
+  "discourse-yousuruni-chinamini": "n2-j",
+  "listing-oyobi-aruiwa-yarayara": "n2-k",
+  "written-conjunctions-news": "n2-k",
+  "onomatopoeia-mimetic-precision": "n2-k",
+  "pragmatics-indirectness-irony": "n2-k",
+  "classical-prohibitions-bekarazu": "n1-a",
+  "beku-and-ngatameni-n1": "n1-a",
+  "irresistible-emotion-kinjienai": "n1-a",
+  "cannot-leave-undone-okanai": "n1-a",
 };
 
 /** @type {Map<string, Promise<Record<string, LessonContent>>>} */
