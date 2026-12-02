@@ -31,6 +31,9 @@ exceptions instead of silently omitting them.
   `frontend/src/`. The Node backend and Cloudflare Worker live in `backend/`.
   Shared UI and behavior belong in the existing shared modules, not in a
   parallel framework or page-specific copy.
+- Vite proxies local `/api` requests to the Node backend on 127.0.0.1:3000.
+  Cloudflare Pages builds require `VITE_API_BASE_URL` to be the deployed
+  Worker's HTTPS origin; the Worker is hosted separately from Pages.
 - `README.md` documents the current user-visible behavior and development
   commands. Check the relevant section before changing a flow, and update it
   when behavior or setup changes.
