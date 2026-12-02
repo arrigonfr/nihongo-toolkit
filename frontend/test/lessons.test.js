@@ -89,7 +89,7 @@ test("all 46 hiragana and 46 katakana have SVG mnemonics and appear across the f
 });
 
 test("published lessons load as complete 10-20 minute narratives and roadmap entries resolve cleanly", async () => {
-  assert.equal(PUBLISHED_LESSONS.length, 160);
+  assert.equal(PUBLISHED_LESSONS.length, 168);
   assert.equal(
     lessonsForStage("zero").every((lesson) => lesson.available),
     true,

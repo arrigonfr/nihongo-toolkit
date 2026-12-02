@@ -3023,7 +3023,7 @@ const RAW_CURRICULUM = [
       "Ending up stuck (〜羽目になる) & regrettable end result (〜始末だ)",
       "Ended up never doing: 〜ずじまい",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 152,
@@ -3041,7 +3041,7 @@ const RAW_CURRICULUM = [
       "Not even the smallest unit: [Minimal unit] たりとも〜ない",
       "Even without doing (〜ずとも) & without even doing (〜もしないで)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 153,
@@ -3059,7 +3059,7 @@ const RAW_CURRICULUM = [
       "Formal 'without doing / without': 〜ことなしに & 〜なしに / なしで",
       "Careful prevention ('so as not to'): 〜ことのないように",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 154,
@@ -3077,7 +3077,7 @@ const RAW_CURRICULUM = [
       "Even if I wanted to, I couldn't: 〜ようにも〜ない",
       "Helplessness (どうにも〜ない・てもどうにもならない) & unrealistic (〜には無理がある)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 155,
@@ -3095,7 +3095,7 @@ const RAW_CURRICULUM = [
       "Unwarranted / unnecessary: 〜には当たらない & 〜には及ばない",
       "Formal permission (〜ても差し支えない) & 'all we can do is' (ただ〜のみだ)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 156,
@@ -3113,7 +3113,7 @@ const RAW_CURRICULUM = [
       "Deserving of merit: 〜に値する",
       "Able / unable to bear (〜に耐える / に耐えない) & easy to imagine (〜に難くない)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 157,
@@ -3131,7 +3131,7 @@ const RAW_CURRICULUM = [
       "Hedged agreement: 〜と言えなくもない",
       "Wistful 'can't we...?' (〜ないものか / ないものだろうか) & 可能性がある",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 158,
@@ -3149,7 +3149,7 @@ const RAW_CURRICULUM = [
       "Strong spoken negative: 〜やしない",
       "Never once happened (〜ためしがない) & doesn't even count as (〜うちに入らない)",
     ],
-    available: false,
+    available: true,
   },
   {
     number: 159,
@@ -3974,6 +3974,8 @@ const LESSON_CHUNK_LOADERS = {
   "n2-j": () => import("./lessons-n2-j.js"),
   "n2-k": () => import("./lessons-n2-k.js"),
   "n1-a": () => import("./lessons-n1-a.js"),
+  "n1-b": () => import("./lessons-n1-b.js"),
+  "n1-c": () => import("./lessons-n1-c.js"),
 };
 
 /** @type {Record<string, keyof typeof LESSON_CHUNK_LOADERS>} */
@@ -4138,6 +4140,14 @@ const SLUG_TO_CHUNK = {
   "beku-and-ngatameni-n1": "n1-a",
   "irresistible-emotion-kinjienai": "n1-a",
   "cannot-leave-undone-okanai": "n1-a",
+  "forced-by-fate-yoginaku": "n1-b",
+  "not-even-dani-sura-taritomo": "n1-b",
+  "indispensable-nakushitewa": "n1-b",
+  "no-way-to-subeganai": "n1-b",
+  "no-need-mademonai-ataranai": "n1-c",
+  "worthy-of-nitaru-niatai": "n1-c",
+  "hedged-possibility-n1": "n1-c",
+  "emphatic-denial-yashinai": "n1-c",
 };
 
 /** @type {Map<string, Promise<Record<string, LessonContent>>>} */
