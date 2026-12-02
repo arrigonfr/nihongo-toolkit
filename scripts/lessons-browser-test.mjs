@@ -98,14 +98,14 @@ try {
   assert.equal(await firstCheck.locator(".koza-check-feedback").isVisible(), false);
 
   // 6. Ordered progress tracking, stage-scoped sidebar, kana shape comparison, search, & History popstate
-  assert.equal(await page.locator("#progressSummaryText").textContent(), "0 of 160 ready lessons completed");
+  assert.equal(await page.locator("#progressSummaryText").textContent(), "0 of 168 ready lessons completed");
   assert.equal(
     await page.locator("#curriculumNav .koza-lesson-item-btn").count(),
     12,
     "Sidebar only displays lessons for the active stage (Stage 1 · Zero), not all 210 lessons at once",
   );
   await page.click("#markCompleteButton");
-  assert.equal(await page.locator("#progressSummaryText").textContent(), "1 of 160 ready lessons completed");
+  assert.equal(await page.locator("#progressSummaryText").textContent(), "1 of 168 ready lessons completed");
   assert.equal(await page.locator("#lessonCompletedBadge").isVisible(), true);
   assert.match(await page.locator("#continueLessonButton").textContent(), /Continue Lesson 2/);
 

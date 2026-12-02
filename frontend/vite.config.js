@@ -231,6 +231,15 @@ export default defineConfig(({ mode, command, isPreview }) => {
     throw new Error("DISABLED_PAGES requires a production build. Do not expose the Vite development server; it serves source files.");
   }
   const isDev = command === "serve" && !isPreview;
+  if (command === "build" && env.CF_PAGES === "1") {
+    let api;
+    try { api = new URL(env.VITE_API_BASE_URL); } catch {
+      throw new Error("Cloudflare Pages builds require VITE_API_BASE_URL set to the deployed Worker HTTPS origin.");
+    }
+    if (api.protocol !== "https:" || api.username || api.password || api.pathname !== "/" || api.search || api.hash) {
+      throw new Error("VITE_API_BASE_URL must be an HTTPS origin without credentials, path, query, or fragment.");
+    }
+  }
   const analyticsAllowed = !isDev || env.VITE_ANALYTICS_DEV === "true";
   const sanitizeAnalyticsId = (value) => (/^[A-Za-z0-9_-]+$/.test(value || "") ? value : "");
   const gaId = analyticsAllowed ? sanitizeAnalyticsId((env.VITE_GA_ID || "").trim()) : "";
@@ -294,7 +303,11 @@ export default defineConfig(({ mode, command, isPreview }) => {
       writeFileSync(`${directory}/sitemap.xml`, sitemap());
     }
   }],
-  server: { port: 5173, strictPort: true },
+  server: {
+    port: 5173,
+    strictPort: true,
+    proxy: { "/api": "http://127.0.0.1:3000" }
+  },
   build: {
     emptyOutDir: true,
     sourcemap: false,

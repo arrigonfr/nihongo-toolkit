@@ -1094,8 +1094,9 @@ Open http://localhost:5173. The backend runs at http://localhost:3000.
 If an imported database is already present at `backend/data/nihon.sqlite`, importing
 is only needed to regenerate it. The database is not committed.
 
-Copy `frontend/.env.example` to `frontend/.env.local` for the local API URL,
-or set a build environment variable. Vite exposes this public URL
+Without an override, Vite proxies `/api` to the local backend on port 3000.
+Alternatively, copy `frontend/.env.example` to `frontend/.env.local` or set
+`VITE_API_BASE_URL` to target a different API origin. Vite exposes this public URL
 to browsers; never put secrets in `VITE_*` variables. Restart Vite after changes.
 Backend optional settings are documented in `backend/.env.example`; copy to
 `backend/.env` when needed. `DATABASE_PATH` can override the database location.
@@ -1625,6 +1626,11 @@ sites that already use it.
 The production Worker serves **only `/api/*`**, backed by Turso. Host the frontend
 separately, for example on Cloudflare Pages: build it with `npm run build`, set
 `VITE_API_BASE_URL` to the Worker's HTTPS origin, and publish `frontend/dist`.
+Set this variable in the Pages build environment for both production and any
+previews that need the API; an empty or missing value fails the Pages build
+instead of sending requests to the Pages site. Rebuild and redeploy Pages after
+changing it. For an already deployed site returning HTML 404s from `/api/*`,
+configure the Worker origin and redeploy the frontend.
 Set `ALLOWED_ORIGINS` in `wrangler.jsonc` to the exact frontend origin. The Worker
 still needs its static asset binding for internal tokenizer data; `run_worker_first`
 must remain `true` to prevent public access to assets.
