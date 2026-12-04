@@ -98,14 +98,27 @@ try {
   assert.equal(await firstCheck.locator(".koza-check-feedback").isVisible(), false);
 
   // 6. Ordered progress tracking, stage-scoped sidebar, kana shape comparison, search, & History popstate
-  assert.equal(await page.locator("#progressSummaryText").textContent(), "0 of 168 ready lessons completed");
+  assert.equal(
+    await page.locator("#stageStrip .koza-stage-card-meta").count(),
+    0,
+    "Stage card user progress meta is hidden when signed out",
+  );
+  // Verify Lesson 1 renders both its unique hero story banner and scene banner
+  assert.equal(await page.locator("#lessonHook .koza-hero-banner img").count(), 1);
+  assert.equal(await page.locator(".koza-scene .koza-scene-banner img").count(), 1);
+  const heroLoaded = await page.evaluate(() => {
+    const img = document.querySelector("#lessonHook .koza-hero-banner img");
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  });
+  assert.equal(heroLoaded, true, "Lesson 1 hero banner image should load cleanly");
+  assert.equal(await page.locator("#progressSummaryText").textContent(), "0 of 210 ready lessons completed");
   assert.equal(
     await page.locator("#curriculumNav .koza-lesson-item-btn").count(),
     12,
     "Sidebar only displays lessons for the active stage (Stage 1 · Zero), not all 210 lessons at once",
   );
   await page.click("#markCompleteButton");
-  assert.equal(await page.locator("#progressSummaryText").textContent(), "1 of 168 ready lessons completed");
+  assert.equal(await page.locator("#progressSummaryText").textContent(), "1 of 210 ready lessons completed");
   assert.equal(await page.locator("#lessonCompletedBadge").isVisible(), true);
   assert.match(await page.locator("#continueLessonButton").textContent(), /Continue Lesson 2/);
 
@@ -151,14 +164,14 @@ try {
   await page.click('#sidebarStageTabs [data-stage-select="n3"]');
   assert.equal(await page.locator("#curriculumNav .koza-lesson-item-btn").count(), 38);
 
-  // Switch to Stage 6 (N1) via sidebar stage tab and inspect the final lesson (210)
+  // Switch to Stage 6 (N1) via sidebar stage tab and open the published series finale (Lesson 210)
   await page.click('#sidebarStageTabs [data-stage-select="n1"]');
   assert.equal(await page.locator("#curriculumNav .koza-lesson-item-btn").count(), 54);
   await page.click('[data-lesson-slug="last-pour-kissaten-kohaku"]');
-  await page.waitForFunction(() => document.getElementById("plannedTitle")?.textContent?.startsWith("210."));
-  assert.equal(await page.locator("#plannedNextButton").isVisible(), false);
-  await page.click("#plannedOpenAvailableButton");
-  await page.waitForFunction(() => document.getElementById("lessonTitle")?.textContent?.startsWith("2."));
+  await page.waitForFunction(() => document.getElementById("lessonTitle")?.textContent?.startsWith("210."));
+  assert.equal(await page.locator("#lessonArticle").isVisible(), true);
+  assert.equal(await page.locator("#nextLessonButton").isVisible(), false);
+  assert.equal(await page.locator("#prevLessonButton").isVisible(), true);
 
   // 7. Unknown lesson slug recovery
   await page.goto(`${origin}/koza.html?lesson=unknown-slug`);

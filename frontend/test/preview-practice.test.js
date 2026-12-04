@@ -355,6 +355,11 @@ test("kanji kaki returns metadata, shows memory cues, highlights mismatches, sup
     assert.ok(await page.getByRole("button", { name: "Undo last stroke" }).isDisabled());
     // Switch to Trace mode and verify live mismatch highlight + Hide model toggle + review snapshot.
     await page.getByRole("button", { name: "Stop session" }).click();
+    assert.equal(await page.locator("#sessionResults .replay-actions").evaluate(el => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)");
+    assert.ok(await page.locator("#sessionResults [data-play-again]").evaluate(el => {
+      const button = el.getBoundingClientRect(), footer = el.parentElement.getBoundingClientRect();
+      return Math.abs(footer.right - button.right) <= 1 && button.left >= footer.left && button.height >= 44;
+    }));
     await page.getByRole("button", { name: "Practice again" }).click();
     await page.locator('#draw-mode + .chips [data-value="trace"]').click();
     await page.locator("#startButton").click();

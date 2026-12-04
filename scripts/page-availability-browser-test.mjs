@@ -119,6 +119,7 @@ try {
   for (const path of ["/kana", "/kana.html"]) {
     await page.goto(`${origin}${path}`);
     assert.match(await page.locator("h1").textContent(), /unavailable/);
+    assert.equal(await page.locator("body").getAttribute("data-mascot"), null);
   }
   for (const path of ["/src/resources.js", "/src/worksheet.js", "/src/worksheet-kanji.json", "/src/worksheet-strokes.json", "/src/worksheet-strokes/kana.json", "/src/cheatsheet-data.js", "/shiryo.html.map", `/${fullChunk.fileName}`]) {
     const response = await fetch(`${origin}${path}`);

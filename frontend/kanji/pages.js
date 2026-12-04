@@ -127,7 +127,7 @@ function catalogueIndex(shell, entries, site) {
     groups.set(level, group);
   }
   const radicals = enrichRadicals(Array.from({ length: 214 }, (_, index) => ({ value: index + 1 })));
-  return document(shell, {
+  return document(shell.replace("<body>", '<body data-mascot="kanji-catalogue">'), {
     title: "Japanese Kanji Catalogue",
     description: "Browse Japanese kanji by stroke count, dictionary radical, or estimated JLPT level. Find meanings, readings, and stroke-order diagrams where available.",
     canonical: site && new URL(cataloguePath, site).href,

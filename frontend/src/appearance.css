@@ -73,7 +73,7 @@ body .token[data-token-type="adjective"] { color: var(--text-warm); }
     background-color: color-mix(in srgb, var(--text-blue) 13%, var(--card));
     color: var(--text-blue);
   }
-  body :is(.session-setup > .start-line, .replay-actions) {
+  body .session-setup > .start-line {
     background-color: color-mix(in srgb, var(--accent) 8%, var(--card));
   }
 }

@@ -769,6 +769,8 @@ import { recordToolMisses } from "./study-store.js";
   });
   document.addEventListener("keydown", (event) => {
     if (
+      !state.session.startedAt ||
+      state.session.finished ||
       event.altKey ||
       event.ctrlKey ||
       event.metaKey ||
