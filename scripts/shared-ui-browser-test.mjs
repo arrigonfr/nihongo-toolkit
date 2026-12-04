@@ -26,6 +26,72 @@ try {
   context.on("page", (tab) => tab.on("pageerror", (error) => errors.push(error.message)));
   page.on("pageerror", (error) => errors.push(error.message));
   const go = (file) => page.goto(`${origin}/${encodeURIComponent(file)}`);
+  for (const [route, mascot, cards] of [
+    ["kana", "kana", [".quiz-card"]], ["yomi", "yomi", [".quiz-card"]], ["imi", "imi", [".quiz-card"]],
+    ["goi", "goi", [".session-setup", ".session-stats", ".results-panel"]],
+    ["katsuyo-renshuu", "katsuyo-renshuu", ["#setup", "#practice", "#results", ".quiet-panel"]],
+    ["fumitoki", "fumitoki", [".input-panel", ".layout > .card", ".side-panel .card", ".history-panel"]],
+    ["kanji-chizucho", "kanji-chizucho", ["#searchForm", "#detail", ".side-panel"]],
+    ["katsuyo", "katsuyo", [".search-panel", "#emptyState", "#settingsPanel"]],
+    ["kotoba", "kotoba", [".search-panel", ".empty-state", ".history-panel"]],
+    ["koza", "koza", ["#readerOptionsPanel", ".koza-overview", ".koza-sidebar", ".koza-reader", ".koza-state-card"]],
+    ["kanji/", "kanji-catalogue", []],
+    ["joshi-renshuu", "joshi-renshuu", [".session-setup", "#roundBody"]],
+    ["josushi-renshuu", "josushi-renshuu", [".session-setup", "#roundBody"]],
+    ["kanji-kaki", "kanji-kaki", [".session-setup", "#roundBody"]]
+  ]) {
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`${origin}/${route}`);
+      await page.waitForFunction(() => getComputedStyle(document.body, "::before").backgroundImage !== "none");
+      if (["joshi-renshuu", "josushi-renshuu", "kanji-kaki"].includes(route)) {
+        await page.locator('#workspace[aria-busy="false"]').waitFor();
+      }
+      for (const theme of ["light", "dark"]) {
+        await page.evaluate((theme) => { document.documentElement.dataset.theme = theme; }, theme);
+        await page.waitForFunction((opacity) => Number(getComputedStyle(document.body, "::before").opacity) === opacity, theme === "dark" ? 0.14 : 0.2);
+        const background = await page.evaluate(async (mascot) => {
+          const image = new Image();
+          image.src = `/tool-mascots/mascot-${mascot}.webp`;
+          await image.decode();
+          const style = getComputedStyle(document.body, "::before");
+          return {
+            mascot: document.body.dataset.mascot, image: style.backgroundImage,
+            opacity: Number(style.opacity), position: style.position,
+            pointerEvents: style.pointerEvents, width: parseFloat(style.width)
+          };
+        }, mascot);
+        assert.equal(background.mascot, mascot, route);
+        assert.ok(background.image.includes(`/tool-mascots/mascot-${mascot}.webp`), route);
+        assert.equal(background.opacity, theme === "dark" ? 0.14 : 0.2, route);
+        assert.equal(background.position, "fixed", route);
+        assert.equal(background.pointerEvents, "none", route);
+        assert.ok(background.width <= width, route);
+        for (const palette of ["sumi", "sakura"]) {
+          await page.evaluate((palette) => { document.documentElement.dataset.colorTheme = palette; }, palette);
+          for (const selector of cards) {
+            const alpha = await page.locator(selector).first().evaluate((element) => {
+              const canvas = document.createElement("canvas");
+              const context = canvas.getContext("2d");
+              context.fillStyle = getComputedStyle(element).backgroundColor;
+              context.fillRect(0, 0, 1, 1);
+              return context.getImageData(0, 0, 1, 1).data[3];
+            });
+            assert.ok(Math.abs(alpha - 199) <= 1, `${route} ${selector} ${theme} ${palette} background alpha: ${alpha}`);
+          }
+          if (route === "goi") {
+            assert.equal(await page.locator(".session-setup > .settings-panel").evaluate(
+              (element) => getComputedStyle(element).backgroundColor
+            ), "rgba(0, 0, 0, 0)", "Goi settings do not hide the translucent setup card");
+          }
+        }
+      }
+    }
+  }
+  for (const route of ["kanji-of-the-day", "kanji/水", "embed/kanji-of-the-day"]) {
+    await page.goto(`${origin}/${route}`);
+    assert.equal(await page.locator("body").getAttribute("data-mascot"), null, route);
+  }
   await go("");
   await page.evaluate(() => { localStorage.removeItem("nihon:recent-tool"); localStorage.removeItem("nihon:last-helper"); });
   for (const width of [320, 390, 1280]) {

@@ -77,6 +77,13 @@ exceptions instead of silently omitting them.
    mounting either twice.
    Respect the shared palette and light/dark/system preference across pages and
    tabs; use existing CSS variables and components rather than hardcoded colors.
+   Tools with dedicated mascot backgrounds use `data-mascot` and
+   `frontend/src/mascot-background.css` with optimized images in
+   `frontend/public/tool-mascots/`. Let the mascot show through primary
+   workspace cards using Kana's 78% surface treatment, retaining contextual
+   palette colors and opaque input and feedback controls. Apply the shared
+   treatment only to the matching tool; the generated kanji catalogue index is set in
+   `frontend/kanji/pages.js`, not its shared shell.
 4. **Study controls and content:** Include shared Audio, Furigana, and Romaji
    controls when meaningful; use the existing options to hide irrelevant
    controls, as Kana does. Render Japanese and speech through the helpers in
@@ -114,6 +121,8 @@ exceptions instead of silently omitting them.
    setup/play/results flow in `frontend/src/session-view.js` when suitable:
    settings start expanded, starting hides setup, finishing or stopping shows
    results, and Practice again returns to setup without starting a session.
+   Results use the shared `.replay-actions` footer: a transparent, separated,
+   right-aligned action row that stays within the results content.
    Keep the start action accessible in the settings footer where the existing
    flow calls for it. Snapshot session-specific settings at start; changes
    apply to the next session unless a control is explicitly live. Shared

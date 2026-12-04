@@ -1,4 +1,5 @@
 import "../src/select-controls.css";
+import "../src/mascot-background.css";
 import { catalogueGroupLabel, compareCatalogueGroups } from "./catalogue-groups.js";
 import "./daily.js";
 import { mountHelpDialog } from "../src/tool-help.js";

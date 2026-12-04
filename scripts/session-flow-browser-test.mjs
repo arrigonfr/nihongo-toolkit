@@ -121,6 +121,14 @@ try {
     await page.waitForFunction(() => !document.querySelector(".request-loading-panel"));
     assert.equal(await page.locator(settings).isVisible(), false, `${file} settings hidden in play`);
     assert.equal(await page.locator(start).isVisible(), false, `${file} start hidden in play`);
+    if (file === "goi") {
+      await page.locator("#options .option").first().waitFor();
+      await page.evaluate(() => document.activeElement.blur());
+      await page.keyboard.press("1");
+      assert.equal(await page.locator("#nextButton").isVisible(), true, "Goi quiz shortcuts work during play");
+      await page.keyboard.press("Enter");
+      await page.locator("#nextButton").waitFor({ state: "hidden" });
+    }
     if (file === "kanji-kuizu") {
       await page.locator('#choices button[data-choice="0"]').click();
       await page.click("#check");
@@ -157,12 +165,42 @@ try {
         await page.screenshot({ path: screenshotPath(`pazuru-review-${width}`) });
       }
     }
-    assert.equal(await page.locator(`${results} .replay-actions`).evaluate((node) => getComputedStyle(node).justifyContent), "flex-end");
+    const footer = page.locator(`${results} .replay-actions`);
+    const again = footer.locator("[data-play-again]");
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(([theme, palette]) => {
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.colorTheme = palette;
+      }, width === 320 ? ["light", "sakura"] : ["dark", "sumi"]);
+      const layout = await footer.evaluate((node) => {
+        const style = getComputedStyle(node), button = node.querySelector("button");
+        const bounds = node.getBoundingClientRect(), action = button.getBoundingClientRect();
+        return { alignment: style.justifyContent, background: style.backgroundColor,
+          rightGap: bounds.right - action.right, leftGap: action.left - bounds.left,
+          buttonHeight: action.height, border: parseFloat(style.borderTopWidth) };
+      });
+      assert.equal(layout.alignment, "flex-end", file);
+      assert.equal(layout.background, "rgba(0, 0, 0, 0)", file);
+      assert.ok(Math.abs(layout.rightGap) <= 1 && layout.leftGap >= 0, `${file} replay fits and aligns with results at ${width}px`);
+      assert.ok(layout.buttonHeight >= 44 && layout.border > 0, `${file} replay has a separated touch-friendly footer`);
+    }
     assert.equal(await page.locator(play).isVisible(), false, `${file} play hidden at results`);
     assert.equal(await page.locator(settings).isVisible(), false, `${file} settings hidden at results`);
-    await page.locator(`${results} [data-play-again]`).click();
+    await again.focus();
+    await page.keyboard.press("Enter");
     assert.equal(await page.locator(settings).isVisible(), true, `${file} replay returns to setup`);
     assert.equal(await page.locator(results).isVisible(), false);
+    if (file === "goi") {
+      await page.click(start);
+      await page.locator(play).waitFor();
+      await page.click(end);
+      const dialog = page.locator(".study-confirm-dialog[open]");
+      if (await dialog.count()) await dialog.locator("button").last().click();
+      await again.focus();
+      await page.keyboard.press("Space");
+      assert.equal(await page.locator(settings).isVisible(), true, "Goi replay also works with Space");
+    }
     console.log(`${file}: setup, play, results, replay and responsive layout passed`);
   }
   await page.goto(`${base}/katsuyo-renshuu.html`);
@@ -177,6 +215,25 @@ try {
   assert.equal(await reset.isVisible(), true);
   await reset.scrollIntoViewIfNeeded();
   await page.screenshot({ path: screenshotPath("renshuu-reset") });
+  await page.locator("#startButton").click();
+  await page.locator("#practice").waitFor();
+  await page.locator("#endButton").click();
+  await page.locator(".study-confirm-dialog[open] button").last().click();
+  await page.locator("#results").waitFor();
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await page.locator("#results .replay-actions").evaluate((node) => {
+      const bounds = node.getBoundingClientRect(), button = node.querySelector("button").getBoundingClientRect();
+      return { background: getComputedStyle(node).backgroundColor, rightGap: bounds.right - button.right,
+        leftGap: button.left - bounds.left, height: button.height };
+    });
+    assert.equal(layout.background, "rgba(0, 0, 0, 0)");
+    assert.ok(Math.abs(layout.rightGap) <= 1 && layout.leftGap >= 0 && layout.height >= 44, `conjugation replay fits at ${width}px`);
+  }
+  await page.locator("#restartButton").focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator("#setup").isVisible(), true);
+  assert.equal(await page.locator("#practice").isVisible(), false);
   await page.goto(`${base}/index.html`);
   await page.click("#menuButton");
   for (const width of [360, 1280]) {

@@ -22,6 +22,8 @@ Homepage category links and FAQ topic links scroll to their headings without cha
 The homepage links directly to the shared menu and offers a shortcut to the most
 recently visited learning tool. Appearance preferences carry across the homepage
 and tool pages.
+Selected tools display a subtle, theme-aware mascot background that stays behind
+the workspace as you scroll and shows through translucent workspace cards.
 
 ## Getting started
 
@@ -198,9 +200,9 @@ changes in an issue before implementing them.
 ## Using the tools
 
 Games and practice pages open in setup with their settings expanded. Starting a
-session hides setup; finishing or stopping shows results. **Practice again**
-returns to setup without starting another session. Shiritori keeps its word chain
-and sidebar after the round; Eawase keeps its sidebar, and Pazuru keeps its study
+session hides setup; finishing or stopping shows results. The **Practice again**
+action sits in the results footer and returns to setup without starting another
+session. Shiritori keeps its word chain and sidebar after the round; Eawase keeps its sidebar, and Pazuru keeps its study
 inspector. Start buttons in Kanji Kuizu, Pazuru, Shiritori, Eawase, Kotoba Sagashi and Goi remain
 available in the settings footer even when settings are collapsed.
 Japanese font controls for conjugation practice

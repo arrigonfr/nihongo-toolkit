@@ -603,6 +603,33 @@ body .koza-lesson-item-btn {
   line-height: 1.8;
   color: var(--ink);
 }
+.koza-hero-banner,
+.koza-scene-banner {
+  margin: 0 0 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.koza-scene-banner {
+  margin: 4px 0 14px;
+}
+.koza-hero-banner img,
+.koza-scene-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.koza-hero-banner figcaption,
+.koza-scene-banner figcaption {
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
 
 /* Narrative sections */
 .koza-sections { display: grid; gap: 34px; }

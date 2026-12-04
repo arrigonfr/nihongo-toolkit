@@ -1,5 +1,6 @@
 // @ts-check
 
+import { getCloudSyncState, subscribeCloudSync } from "./cloud-sync.js";
 import { escapeHTML, setHTML } from "./html.js";
 import { applyJapaneseFont, isFontSetting } from "./japanese-fonts.js";
 import {
@@ -14,6 +15,7 @@ import {
   searchCurriculum,
 } from "./lessons/curriculum.js";
 import { getKanaMnemonic } from "./lessons/kana-mnemonics.js";
+import { getLessonHeroMedia, getSceneMedia } from "./lessons/lesson-media.js";
 import { publicPath } from "./routes.js";
 import { groupSettings, setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
@@ -205,22 +207,21 @@ import { bindToolBucket } from "./study-store.js";
     renderStageControls();
   }
 
+  let isSignedIn = getCloudSyncState().signedIn;
+
   function renderStageControls() {
     const isSearching = Boolean(searchQuery.trim());
     setHTML(
       stageStrip,
       LESSON_STAGES.map((stage) => {
         const items = lessonsForStage(stage.id);
-        const readyCount = items.filter((item) => item.available).length;
         const doneCount = items.filter((item) => completedSlugs.has(item.slug)).length;
         const firstNum = items[0]?.number ?? 0;
         const lastNum = items.at(-1)?.number ?? 0;
         const rangeLabel = `L${firstNum}–${lastNum}`;
-        const metaLabel = readyCount
-          ? doneCount
-            ? `${doneCount}/${readyCount} done`
-            : `${readyCount}/${items.length} ready`
-          : `${items.length} planned`;
+        const metaMarkup = isSignedIn
+          ? `<span class="koza-stage-card-meta">${escapeHTML(`${doneCount}/${items.length} done`)}</span>`
+          : "";
         const pressed = !isSearching && selectedStage === stage.id;
         return `<button
           type="button"
@@ -233,7 +234,7 @@ import { bindToolBucket } from "./study-store.js";
             <span class="koza-stage-card-range">${escapeHTML(rangeLabel)}</span>
           </span>
           <span class="koza-stage-card-name">${escapeHTML(stage.shortLabel)}</span>
-          <span class="koza-stage-card-meta">${escapeHTML(metaLabel)}</span>
+          ${metaMarkup}
         </button>`;
       }).join(""),
     );
@@ -428,6 +429,13 @@ import { bindToolBucket } from "./study-store.js";
       </div>`;
     }
     if (block.type === "scene") {
+      const sceneMedia = getSceneMedia(activeSlug, block.title);
+      const sceneBannerMarkup = sceneMedia
+        ? `<figure class="koza-scene-banner">
+            <img src="${escapeHTML(sceneMedia.src)}" alt="${escapeHTML(sceneMedia.alt)}" loading="lazy" decoding="async" width="864" height="576" />
+            ${sceneMedia.caption ? `<figcaption>${escapeHTML(sceneMedia.caption)}</figcaption>` : ""}
+          </figure>`
+        : "";
       const lines = block.lines
         .map(
           (line) => `<div class="koza-dialogue-line">
@@ -449,6 +457,7 @@ import { bindToolBucket } from "./study-store.js";
           </div>
           <button type="button" class="koza-btn koza-btn-small koza-reveal-translations" data-toggle-reveal="${escapeHTML(key)}" aria-pressed="false" data-i18n-scope>Show translations</button>
         </div>
+        ${sceneBannerMarkup}
         <div class="koza-scene-lines">${lines}</div>
         ${block.punchline ? `<p class="koza-punchline">${escapeHTML(block.punchline)}</p>` : ""}
       </div>`;
@@ -574,9 +583,16 @@ import { bindToolBucket } from "./study-store.js";
         )}<a href="#lessonVocabSection" data-section-jump="lessonVocabSection" data-i18n-scope>Vocabulary</a><a href="#lessonChecksSection" data-section-jump="lessonChecksSection" data-i18n-scope>Quick check</a>`,
     );
 
+    const heroMedia = getLessonHeroMedia(meta.slug);
+    const heroBannerMarkup = heroMedia
+      ? `<figure class="koza-hero-banner">
+          <img src="${escapeHTML(heroMedia.src)}" alt="${escapeHTML(heroMedia.alt)}" loading="eager" decoding="async" width="864" height="576" />
+          ${heroMedia.caption ? `<figcaption>${escapeHTML(heroMedia.caption)}</figcaption>` : ""}
+        </figure>`
+      : "";
     setHTML(
       lessonHook,
-      `<span class="koza-hook-setting">${escapeHTML(content.hook.setting)}</span><p>${escapeHTML(content.hook.text)}</p>`,
+      `${heroBannerMarkup}<span class="koza-hook-setting">${escapeHTML(content.hook.setting)}</span><p>${escapeHTML(content.hook.text)}</p>`,
     );
 
     setHTML(
@@ -921,6 +937,14 @@ import { bindToolBucket } from "./study-store.js";
   };
   syncDrawerForViewport();
   mobileLayoutQuery.addEventListener("change", syncDrawerForViewport);
+
+  subscribeCloudSync((snapshot) => {
+    const nextSignedIn = Boolean(snapshot.signedIn);
+    if (nextSignedIn !== isSignedIn) {
+      isSignedIn = nextSignedIn;
+      renderStageControls();
+    }
+  });
 
   // Initial boot
   renderCast();
