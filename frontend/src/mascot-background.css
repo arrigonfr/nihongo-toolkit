@@ -1,8 +1,17 @@
-body[data-mascot="kana"] { --mascot-image: url("/mascot-kana.webp"); }
-body[data-mascot="yomi"] { --mascot-image: url("/mascot-yomi.webp"); }
-body[data-mascot="imi"] { --mascot-image: url("/mascot-imi.webp"); }
-body[data-mascot="goi"] { --mascot-image: url("/mascot-goi.webp"); }
-body[data-mascot="katsuyo-renshuu"] { --mascot-image: url("/mascot-katsuyo-renshuu.webp"); }
+body[data-mascot="kana"] { --mascot-image: url("/tool-mascots/mascot-kana.webp"); }
+body[data-mascot="yomi"] { --mascot-image: url("/tool-mascots/mascot-yomi.webp"); }
+body[data-mascot="imi"] { --mascot-image: url("/tool-mascots/mascot-imi.webp"); }
+body[data-mascot="goi"] { --mascot-image: url("/tool-mascots/mascot-goi.webp"); }
+body[data-mascot="katsuyo-renshuu"] { --mascot-image: url("/tool-mascots/mascot-katsuyo-renshuu.webp"); }
+body[data-mascot="fumitoki"] { --mascot-image: url("/tool-mascots/mascot-fumitoki.webp"); }
+body[data-mascot="joshi-renshuu"] { --mascot-image: url("/tool-mascots/mascot-joshi-renshuu.webp"); }
+body[data-mascot="josushi-renshuu"] { --mascot-image: url("/tool-mascots/mascot-josushi-renshuu.webp"); }
+body[data-mascot="kanji-catalogue"] { --mascot-image: url("/tool-mascots/mascot-kanji-catalogue.webp"); }
+body[data-mascot="kanji-chizucho"] { --mascot-image: url("/tool-mascots/mascot-kanji-chizucho.webp"); }
+body[data-mascot="kanji-kaki"] { --mascot-image: url("/tool-mascots/mascot-kanji-kaki.webp"); }
+body[data-mascot="katsuyo"] { --mascot-image: url("/tool-mascots/mascot-katsuyo.webp"); }
+body[data-mascot="kotoba"] { --mascot-image: url("/tool-mascots/mascot-kotoba.webp"); }
+body[data-mascot="koza"] { --mascot-image: url("/tool-mascots/mascot-koza.webp"); }
 body[data-mascot="kana"], body[data-mascot="goi"] {
   --mascot-aspect-ratio: 864 / 1232;
 }
@@ -32,10 +41,42 @@ body[data-mascot]::before {
 }
 @supports (background: color-mix(in srgb, red 50%, transparent)) {
   body[data-mascot] :is(.quiz-card, .practice-layout .panel),
-  body[data-mascot="goi"] :is(.settings-panel, .session-stats) {
+  body[data-mascot="goi"] :is(.session-setup, .session-stats) {
     background: color-mix(in srgb, var(--card) 78%, transparent);
+  }
+  body[data-mascot="goi"] .session-setup > .settings-panel {
+    background: transparent;
   }
   body[data-mascot="katsuyo-renshuu"] .quiet-panel {
     background: color-mix(in srgb, var(--soft) 78%, transparent);
+  }
+  body[data-mascot="goi"] .results-panel {
+    background: color-mix(in srgb, var(--soft) 78%, transparent);
+  }
+  body[data-mascot="katsuyo"] .panel,
+  body[data-mascot="kanji-chizucho"] .panel,
+  body[data-mascot="fumitoki"] :is(.input-panel, .card),
+  body[data-mascot="kotoba"] :is(.result-card, .kanji-card, .empty-state),
+  body[data-mascot="koza"] :is(#readerOptionsPanel, .koza-reader, .koza-state-card),
+  body[data-mascot] #workspace .session-setup {
+    background: color-mix(in srgb, var(--card) 78%, transparent);
+  }
+  body[data-mascot="katsuyo"] .search-panel,
+  body[data-mascot="kanji-chizucho"] .search-panel,
+  body[data-mascot="kotoba"] .search-panel {
+    background: color-mix(in srgb, var(--lookup-surface, var(--card)) 78%, transparent);
+  }
+  body[data-mascot="kanji-chizucho"] .panel.detail,
+  body[data-mascot] #workspace #roundBody {
+    background: color-mix(in srgb, var(--study-surface, var(--card)) 78%, transparent);
+  }
+  body[data-mascot="kanji-chizucho"] .side-panel,
+  body[data-mascot="fumitoki"] .history-panel,
+  body[data-mascot="kotoba"] .history-panel,
+  body[data-mascot="koza"] :is(.koza-overview, .koza-sidebar) {
+    background: color-mix(in srgb, var(--context-surface, var(--card)) 78%, transparent);
+  }
+  body[data-mascot="fumitoki"] .side-panel {
+    background: transparent;
   }
 }

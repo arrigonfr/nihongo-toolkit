@@ -48,7 +48,6 @@ body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: var(--ink); backg
   .game-answer :is([data-field=prompt], [data-field=explanation]) { grid-column: 1 / -1; }
 }
 #reviewList > details { padding: .75rem 0; border-top: 1px solid var(--line); }
-#workspace .replay-actions { margin-block: 1rem; }
 #workspace .session-setup { width: 100%; }
 #workspace #settingsPanel :is(select,input:not([type=checkbox])) { inline-size: min(100%, 22rem); }
 #workspace #settingsPanel .chips { flex-wrap: wrap; }
