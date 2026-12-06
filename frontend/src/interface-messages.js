@@ -24,13 +24,19 @@ export const interfaceMessages = {
   "Reading practice →": ["Práctica de lectura →", "Prática de leitura →"],
   "← Practice quiz": ["← Cuestionario de práctica", "← Questionário de prática"],
   "Hide translation": ["Ocultar traducción", "Ocultar tradução"],
-  "Translations": ["Traducciones", "Traduções"],
+  Translations: ["Traducciones", "Traduções"],
   "Practice quiz →": ["Cuestionario de práctica →", "Questionário de prática →"],
   "← Study": ["← Estudiar", "← Estudar"],
   "Loading review…": ["Cargando repaso…", "Carregando revisão…"],
-  "This review could not be loaded. Please try again.": ["No se pudo cargar el repaso. Inténtalo de nuevo.", "Não foi possível carregar a revisão. Tente novamente."],
+  "This review could not be loaded. Please try again.": [
+    "No se pudo cargar el repaso. Inténtalo de nuevo.",
+    "Não foi possível carregar a revisão. Tente novamente.",
+  ],
   "Retry review": ["Reintentar repaso", "Tentar revisão novamente"],
-  "Progress could not be loaded or saved.": ["No se pudo cargar o guardar el progreso.", "Não foi possível carregar ou salvar o progresso."],
+  "Progress could not be loaded or saved.": [
+    "No se pudo cargar o guardar el progreso.",
+    "Não foi possível carregar ou salvar o progresso.",
+  ],
   "Retry progress": ["Reintentar progreso", "Tentar progresso novamente"],
   "Allow Hints": ["Permitir pistas", "Permitir dicas"],
   "Allow Hints to set a limit.": [

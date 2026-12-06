@@ -139,7 +139,9 @@ export function mountAnalyticsConsent() {
     }
   });
 
-  const existingFooter = [...document.querySelectorAll("footer")].find((footer) => !footer.closest("main, article, section"));
+  const existingFooter = [...document.querySelectorAll("footer")].find(
+    (footer) => !footer.closest("main, article, section"),
+  );
   if (existingFooter) {
     (existingFooter.querySelector(".home-footer-layout") || existingFooter).append(trigger);
   } else {

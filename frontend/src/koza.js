@@ -3,6 +3,9 @@
 import { getCloudSyncState, subscribeCloudSync } from "./cloud-sync.js";
 import { escapeHTML, setHTML } from "./html.js";
 import { applyJapaneseFont, isFontSetting } from "./japanese-fonts.js";
+import { mountLessonCheckpoint } from "./lessons/checkpoint.js";
+import { CHECKPOINT_GROUPS } from "./lessons/checkpoint-content.js";
+import { lessonConjugationTables } from "./lessons/conjugation-tables.js";
 import {
   CURRICULUM,
   estimateLessonLength,
@@ -14,13 +17,10 @@ import {
   PUBLISHED_LESSONS,
   searchCurriculum,
 } from "./lessons/curriculum.js";
-import { getKanaMnemonic } from "./lessons/kana-mnemonics.js";
-import { lessonConjugationTables } from "./lessons/conjugation-tables.js";
-import { CHECKPOINT_GROUPS } from "./lessons/checkpoint-content.js";
-import { mountLessonCheckpoint } from "./lessons/checkpoint.js";
-import { readingPracticeFor } from "./lessons/reading-practice.js";
 import { renderLessonInline, renderLessonText } from "./lessons/inline-format.js";
+import { getKanaMnemonic } from "./lessons/kana-mnemonics.js";
 import { getLessonHeroMedia, getSceneMedia, getSectionMedia } from "./lessons/lesson-media.js";
+import { readingPracticeFor } from "./lessons/reading-practice.js";
 import { publicPath } from "./routes.js";
 import { groupSettings, setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
@@ -316,13 +316,19 @@ import { bindToolBucket } from "./study-store.js";
 
   /** @param {import("./lessons/curriculum.js").LessonMeta[]} items @param {boolean} showStageBadge */
   function renderCurriculumItems(items, showStageBadge) {
-    return items.map((lesson) => {
-      const group = CHECKPOINT_GROUPS.find((item) => item.end === lesson.number);
-      return renderLessonListItem(lesson, showStageBadge) + (group
-        ? renderCheckpointListItem(group, "study") + renderCheckpointListItem(group, "quiz") +
-          (readingPracticeFor(group.id) ? renderCheckpointListItem(group, "reading") : "")
-        : "");
-    }).join("");
+    return items
+      .map((lesson) => {
+        const group = CHECKPOINT_GROUPS.find((item) => item.end === lesson.number);
+        return (
+          renderLessonListItem(lesson, showStageBadge) +
+          (group
+            ? renderCheckpointListItem(group, "study") +
+              renderCheckpointListItem(group, "quiz") +
+              (readingPracticeFor(group.id) ? renderCheckpointListItem(group, "reading") : "")
+            : "")
+        );
+      })
+      .join("");
   }
 
   function renderCurriculumNav() {
@@ -333,11 +339,15 @@ import { bindToolBucket } from "./study-store.js";
     if (trimmed) {
       const matches = searchCurriculum(trimmed);
       const query = trimmed.toLocaleLowerCase();
-      const matchingGroups = CHECKPOINT_GROUPS.filter((group) =>
-        matches.some((lesson) => lesson.number >= group.start && lesson.number <= group.end) ||
-        `vocabulary kanji study practice quiz ${readingPracticeFor(group.id) ? "reading stories dialogue" : ""} ${group.start}-${group.end} ${group.anchor}`.toLocaleLowerCase().includes(query),
+      const matchingGroups = CHECKPOINT_GROUPS.filter(
+        (group) =>
+          matches.some((lesson) => lesson.number >= group.start && lesson.number <= group.end) ||
+          `vocabulary kanji study practice quiz ${readingPracticeFor(group.id) ? "reading stories dialogue" : ""} ${group.start}-${group.end} ${group.anchor}`
+            .toLocaleLowerCase()
+            .includes(query),
       );
-      const resultCount = matches.length + matchingGroups.reduce((count, group) => count + 2 + (readingPracticeFor(group.id) ? 1 : 0), 0);
+      const resultCount =
+        matches.length + matchingGroups.reduce((count, group) => count + 2 + (readingPracticeFor(group.id) ? 1 : 0), 0);
       curriculumDrawerTitle.textContent = "Search results";
       curriculumCountLabel.textContent = `${resultCount} ${resultCount === 1 ? "match" : "matches"}`;
       activeStageDescription.textContent = "";
@@ -356,7 +366,9 @@ import { bindToolBucket } from "./study-store.js";
         ...matches.map((lesson) => ({ order: lesson.number, html: renderLessonListItem(lesson, true) })),
         ...matchingGroups.map((group) => ({
           order: group.end + 0.5,
-          html: renderCheckpointListItem(group, "study") + renderCheckpointListItem(group, "quiz") +
+          html:
+            renderCheckpointListItem(group, "study") +
+            renderCheckpointListItem(group, "quiz") +
             (readingPracticeFor(group.id) ? renderCheckpointListItem(group, "reading") : ""),
         })),
       ].sort((a, b) => a.order - b.order);
@@ -375,10 +387,7 @@ import { bindToolBucket } from "./study-store.js";
     activeStageDescription.textContent = stage.description;
     activeStageDescription.hidden = false;
 
-    setHTML(
-      curriculumNav,
-      `<ul class="koza-lesson-list">${renderCurriculumItems(items, false)}</ul>`,
-    );
+    setHTML(curriculumNav, `<ul class="koza-lesson-list">${renderCurriculumItems(items, false)}</ul>`);
 
     const prevStage = LESSON_STAGES[stageIdx - 1] || null;
     const nextStage = LESSON_STAGES[stageIdx + 1] || null;
@@ -648,24 +657,24 @@ import { bindToolBucket } from "./study-store.js";
     setHTML(
       lessonSections,
       content.sections
-        .map(
-          (
-            section,
-            sIdx,
-          ) => {
-            return `<section class="koza-section" id="section-${escapeHTML(section.id)}" aria-labelledby="heading-${escapeHTML(section.id)}">
+        .map((section, sIdx) => {
+          return `<section class="koza-section" id="section-${escapeHTML(section.id)}" aria-labelledby="heading-${escapeHTML(section.id)}">
             <h3 id="heading-${escapeHTML(section.id)}">${renderLessonInline(section.heading)}</h3>
-            ${section.blocks.map((block, bIdx) => {
-              const media = getSectionMedia(meta.slug, section.id, bIdx);
-              const banner = media
-                ? `<figure class="koza-scene-banner koza-section-banner">
+            ${section.blocks
+              .map((block, bIdx) => {
+                const media = getSectionMedia(meta.slug, section.id, bIdx);
+                const banner = media
+                  ? `<figure class="koza-scene-banner koza-section-banner">
                     <img src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt)}" loading="lazy" decoding="async" width="864" height="576" />
                     ${media.caption ? `<figcaption>${escapeHTML(media.caption)}</figcaption>` : ""}
                   </figure>`
-                : "";
-              return renderBlock(block, `${sIdx}-${bIdx}`) + banner;
-            }).join("")}
-            ${lessonConjugationTables(meta.slug, section.id).map((table) => `
+                  : "";
+                return renderBlock(block, `${sIdx}-${bIdx}`) + banner;
+              })
+              .join("")}
+            ${lessonConjugationTables(meta.slug, section.id)
+              .map(
+                (table) => `
               <div class="koza-conjugation">
                 <h4>${escapeHTML(table.title)}</h4>
                 <p>${escapeHTML(table.note)}</p>
@@ -674,16 +683,21 @@ import { bindToolBucket } from "./study-store.js";
                   <table${table.columns.length === 1 ? ' class="koza-conjugation-compact"' : ""}>
                     <caption class="koza-sr-only">${escapeHTML(table.title)}</caption>
                     <thead><tr><th scope="col">Type and example</th>${table.columns.map((column) => `<th scope="col">${escapeHTML(column)}</th>`).join("")}</tr></thead>
-                    <tbody>${table.rows.map((row) => `<tr>
+                    <tbody>${table.rows
+                      .map(
+                        (row) => `<tr>
                       <th scope="row"><span>${escapeHTML(row.label)}</span>${japaneseHTML(row.example.word, row.example.reading)}</th>
                       ${row.cells.map((cell) => `<td><span class="koza-conjugation-form">${japaneseHTML(cell.word, cell.reading)}${audioHTML(cell.word)}</span></td>`).join("")}
-                    </tr>`).join("")}</tbody>
+                    </tr>`,
+                      )
+                      .join("")}</tbody>
                   </table>
                 </div>
-              </div>`).join("")}
+              </div>`,
+              )
+              .join("")}
           </section>`;
-          },
-        )
+        })
         .join(""),
     );
 
@@ -841,7 +855,13 @@ import { bindToolBucket } from "./study-store.js";
    * @param {{updateHistory?: "push" | "replace" | "none", focusHeading?: boolean}} [options]
    */
   async function openCheckpoint(id, { updateHistory = "push", focusHeading = false } = {}) {
-    const type = id.endsWith("-study") ? "study" : id.endsWith("-quiz") ? "quiz" : id.endsWith("-reading") ? "reading" : null;
+    const type = id.endsWith("-study")
+      ? "study"
+      : id.endsWith("-quiz")
+        ? "quiz"
+        : id.endsWith("-reading")
+          ? "reading"
+          : null;
     const group = type ? CHECKPOINT_GROUPS.find((item) => `${item.id}-${type}` === id) : null;
     ++activeRequestId;
     checkpoint.hide();
@@ -1041,7 +1061,10 @@ import { bindToolBucket } from "./study-store.js";
       const isCorrect = choiceIndex === check.answerIndex;
       feedback.hidden = false;
       feedback.dataset.correct = String(isCorrect);
-      setHTML(feedback, `<strong>${isCorrect ? "Spot on!" : "Not quite —"}</strong> ${renderLessonInline(check.explanation)}`);
+      setHTML(
+        feedback,
+        `<strong>${isCorrect ? "Spot on!" : "Not quite —"}</strong> ${renderLessonInline(check.explanation)}`,
+      );
     }
     updateChecksStatus();
   });
@@ -1080,5 +1103,9 @@ import { bindToolBucket } from "./study-store.js";
   const initialParams = new URLSearchParams(location.search);
   const initialCheckpoint = initialParams.get("checkpoint");
   if (initialCheckpoint) void openCheckpoint(initialCheckpoint, { updateHistory: "replace" });
-  else void openLesson(initialParams.get("lesson") || CURRICULUM[0].slug, { updateHistory: "replace", focusHeading: false });
+  else
+    void openLesson(initialParams.get("lesson") || CURRICULUM[0].slug, {
+      updateHistory: "replace",
+      focusHeading: false,
+    });
 })();

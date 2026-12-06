@@ -137,33 +137,38 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l015-kosoado-distance.webp",
           alt: "Leo and Mika stand beside a basket of tongs while the bakery clerk holds out a bread across the counter",
-          caption: "From Leo's perspective, これ could refer to the tongs near him; それ could refer to the bread by the clerk.",
+          caption:
+            "From Leo's perspective, これ could refer to the tongs near him; それ could refer to the bread by the clerk.",
         },
       },
       "kono-sono-ano-dono": {
         0: {
           src: "/koza-scenes/l015-kosoado-bread-comparison.webp",
           alt: "Two views of Leo holding the same melon bread near himself while talking to Mika",
-          caption: "Left: これはおいしいです — This one is tasty. Right: このパンはおいしいです — This bread is tasty. The bread stays in the same place: これ stands alone, while この needs a noun.",
+          caption:
+            "Left: これはおいしいです — This one is tasty. Right: このパンはおいしいです — This bread is tasty. The bread stays in the same place: これ stands alone, while この needs a noun.",
         },
         1: {
           src: "/koza-scenes/l015-kosoado-far-and-which.webp",
           alt: "Left, Leo points to a loaf across the bakery, far from him and Mika. Right, they consider three different breads.",
-          caption: "Left: あれ — that one over there; あのパン — that bread over there. Right: どれ — which one? どのパン — which bread? あれ and どれ stand alone; あの and どの need a noun.",
+          caption:
+            "Left: あれ — that one over there; あのパン — that bread over there. Right: どれ — which one? どのパン — which bread? あれ and どれ stand alone; あの and どの need a noun.",
         },
       },
       "koko-soko-asoko-kochira": {
         0: {
           src: "/koza-scenes/l015-kosoado-places.webp",
           alt: "Leo and Mika stand across the room from a clerk who gestures toward a nearby seat; a doorway is farther away behind her",
-          caption: "From Leo's perspective: ここ is where he stands, そこ is by the clerk, and あそこ is the distant doorway. The clerk can say こちらへどうぞ — This way, please — while gesturing toward the seat.",
+          caption:
+            "From Leo's perspective: ここ is where he stands, そこ is by the clerk, and あそこ is the distant doorway. The clerk can say こちらへどうぞ — This way, please — while gesturing toward the seat.",
         },
       },
       "ordering-kudasai-ni-suru": {
         0: {
           src: "/koza-scenes/l015-kosoado-ordering.webp",
           alt: "Left, Leo chooses a curry bread while talking to Mika. Right, he asks the clerk for the same kind of bread.",
-          caption: "Left: カレーパンにします — I'll choose the curry bread. Right: カレーパンをください — Curry bread, please. にします announces a choice; をください requests it from the clerk.",
+          caption:
+            "Left: カレーパンにします — I'll choose the curry bread. Right: カレーパンをください — Curry bread, please. にします announces a choice; をください requests it from the clerk.",
         },
       },
     },

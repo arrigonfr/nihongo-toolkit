@@ -410,7 +410,9 @@ export function mountAppearance(header, toggle) {
     <select id="colorThemeSelect" aria-label="Color theme" hidden>${Object.entries(colorThemes)
       .map(([value, name]) => `<option value="${value}">${name}</option>`)
       .join("")}</select>
-    <div class="study-palette-panel"><div class="study-palette-options" role="group" aria-label="Color theme">${Object.entries(colorThemes)
+    <div class="study-palette-panel"><div class="study-palette-options" role="group" aria-label="Color theme">${Object.entries(
+      colorThemes,
+    )
       .map(
         ([value, name]) =>
           `<button type="button" data-palette="${value}" aria-label="${name}" title="${name}" aria-pressed="false"><span class="study-palette-dot" aria-hidden="true"></span></button>`,
