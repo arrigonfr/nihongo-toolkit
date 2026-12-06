@@ -39,7 +39,9 @@ try {
     ["shiritori", "#settingsPanel", "#newGame", "section[aria-label='Current turn']", "#stopGame", "#results"]
   ]) {
     await page.goto(`${base}/${file}.html`);
-    await page.locator("#audioQuickToggle").waitFor();
+    await page.locator(".study-toolbar").waitFor({ state: "attached" });
+    assert.equal(await page.locator("header .study-toolbar").count(), 0, `${file}: reading controls are outside the header`);
+    assert.equal(await page.locator(".study-toolbar").isVisible(), file !== "kana", `${file}: reading controls shown when relevant`);
     await page.locator(start).waitFor();
     assert.doesNotMatch(await page.locator(settings).textContent(), /\bdaily\b|Vocabulary category|Theme category|Word Rules|Category Shiritori/i, `${file} has no removed settings`);
     const helpText = await page.locator("[data-setting-description], [data-study-help]").evaluateAll((nodes) =>
@@ -121,6 +123,19 @@ try {
     await page.waitForFunction(() => !document.querySelector(".request-loading-panel"));
     assert.equal(await page.locator(settings).isVisible(), false, `${file} settings hidden in play`);
     assert.equal(await page.locator(start).isVisible(), false, `${file} start hidden in play`);
+    if (file !== "kana") {
+      await page.setViewportSize({ width: 360, height: 900 });
+      await page.locator(play).scrollIntoViewIfNeeded();
+      const bar = await page.locator(".study-toolbar").boundingBox();
+      assert.ok(bar.y >= 0 && bar.y + bar.height <= 900, `${file}: reading bar remains visible during play`);
+      const control = page.locator("#romajiQuickToggle");
+      const initial = await control.getAttribute("aria-pressed");
+      await control.click();
+      assert.notEqual(await control.getAttribute("aria-pressed"), initial, `${file}: reading option updates during play`);
+      assert.equal(await page.locator(play).isVisible(), true);
+      await control.click();
+      await page.setViewportSize({ width: 1280, height: 900 });
+    }
     if (file === "goi") {
       await page.locator("#options .option").first().waitFor();
       await page.evaluate(() => document.activeElement.blur());
@@ -217,6 +232,17 @@ try {
   await page.screenshot({ path: screenshotPath("renshuu-reset") });
   await page.locator("#startButton").click();
   await page.locator("#practice").waitFor();
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.locator("#practice").scrollIntoViewIfNeeded();
+  const practiceBar = await page.locator(".study-toolbar").boundingBox();
+  assert.ok(practiceBar.y >= 0 && practiceBar.y + practiceBar.height <= 900, "Conjugation reading controls remain visible during practice");
+  const furigana = page.locator("#furiganaQuickToggle");
+  const initialFurigana = await furigana.getAttribute("aria-pressed");
+  await furigana.focus();
+  await page.keyboard.press("Space");
+  assert.notEqual(await furigana.getAttribute("aria-pressed"), initialFurigana, "Conjugation reading controls work by keyboard during practice");
+  assert.equal(await page.locator("#practice").isVisible(), true);
+  await page.keyboard.press("Space");
   await page.locator("#endButton").click();
   await page.locator(".study-confirm-dialog[open] button").last().click();
   await page.locator("#results").waitFor();

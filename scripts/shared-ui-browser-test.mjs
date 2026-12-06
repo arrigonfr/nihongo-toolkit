@@ -1,3 +1,4 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { toolPage } from "./tool-page.mjs";
 import { createServer } from "node:http";
@@ -5,6 +6,7 @@ import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { createServer as createVite } from "vite";
 import { chromium } from "playwright";
+import sharp from "sharp";
 import { createHandler } from "../backend/src/app.js";
 
 const api = createServer();
@@ -26,6 +28,10 @@ try {
   context.on("page", (tab) => tab.on("pageerror", (error) => errors.push(error.message)));
   page.on("pageerror", (error) => errors.push(error.message));
   const go = (file) => page.goto(`${origin}/${encodeURIComponent(file)}`);
+  const newMascots = new Set([
+    "eawase", "kotoba-sagashi", "shiritori", "kanji-kuizu", "pazuru",
+    "kanji-anaume", "shuden", "kikitori-karuta", "onomatope-jiten"
+  ]);
   for (const [route, mascot, cards] of [
     ["kana", "kana", [".quiz-card"]], ["yomi", "yomi", [".quiz-card"]], ["imi", "imi", [".quiz-card"]],
     ["goi", "goi", [".session-setup", ".session-stats", ".results-panel"]],
@@ -38,13 +44,22 @@ try {
     ["kanji/", "kanji-catalogue", []],
     ["joshi-renshuu", "joshi-renshuu", [".session-setup", "#roundBody"]],
     ["josushi-renshuu", "josushi-renshuu", [".session-setup", "#roundBody"]],
-    ["kanji-kaki", "kanji-kaki", [".session-setup", "#roundBody"]]
+    ["kanji-kaki", "kanji-kaki", [".session-setup", "#roundBody"]],
+    ["eawase", "eawase", [".session-setup", ".board-panel", ".notebook", "#results"]],
+    ["kotoba-sagashi", "kotoba-sagashi", [".session-setup", ".board-card", ".notebook", "#results"]],
+    ["shiritori", "shiritori", [".session-setup", '[aria-label="Current turn"]', "#wordDetails", ".rule-note", "#results"]],
+    ["kanji-kuizu", "kanji-kuizu", [".session-setup", "#game", "#results"]],
+    ["pazuru", "pazuru", [".session-setup", ".cw-status-bar", ".cw-board-panel", ".cw-clues-panel", "#studyInspector", "#puzzleResults"]],
+    ["kanji-anaume", "kanji-anaume", [".session-setup", "#roundBody"]],
+    ["shuden", "shuden", [".session-setup", "#roundBody"]],
+    ["kikitori-karuta", "kikitori-karuta", [".session-setup", "#roundBody"]],
+    ["onomatope-jiten", "onomatope-jiten", [".preview-guide form"]]
   ]) {
     for (const width of [320, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`${origin}/${route}`);
       await page.waitForFunction(() => getComputedStyle(document.body, "::before").backgroundImage !== "none");
-      if (["joshi-renshuu", "josushi-renshuu", "kanji-kaki"].includes(route)) {
+      if (["joshi-renshuu", "josushi-renshuu", "kanji-kaki", "kanji-anaume", "shuden", "kikitori-karuta", "onomatope-jiten"].includes(route)) {
         await page.locator('#workspace[aria-busy="false"]').waitFor();
       }
       for (const theme of ["light", "dark"]) {
@@ -67,17 +82,98 @@ try {
         assert.equal(background.position, "fixed", route);
         assert.equal(background.pointerEvents, "none", route);
         assert.ok(background.width <= width, route);
+        if (["shiritori", "shuden"].includes(route)) {
+          assert.match(await page.evaluate(() => getComputedStyle(document.body, "::before").backgroundPosition), /^30%/);
+        }
+        if (newMascots.has(route)) {
+          const visible = await page.screenshot({ animations: "disabled" });
+          const hideMascot = await page.addStyleTag({ content: "body[data-mascot]::before { visibility: hidden !important; }" });
+          const hidden = await page.screenshot({ animations: "disabled" });
+          await hideMascot.evaluate((style) => style.remove());
+          const [withMascot, withoutMascot] = await Promise.all([
+            sharp(visible).removeAlpha().raw().toBuffer(),
+            sharp(hidden).removeAlpha().raw().toBuffer()
+          ]);
+          let changedPixels = 0;
+          for (let i = 0; i < withMascot.length; i += 3) {
+            if (Math.max(
+              Math.abs(withMascot[i] - withoutMascot[i]),
+              Math.abs(withMascot[i + 1] - withoutMascot[i + 1]),
+              Math.abs(withMascot[i + 2] - withoutMascot[i + 2])
+            ) > 2) changedPixels++;
+          }
+          assert.ok(changedPixels > 1000, `${route} ${width}px ${theme}: mascot must visibly affect the page`);
+        }
         for (const palette of ["sumi", "sakura"]) {
           await page.evaluate((palette) => { document.documentElement.dataset.colorTheme = palette; }, palette);
           for (const selector of cards) {
-            const alpha = await page.locator(selector).first().evaluate((element) => {
+            const surface = await page.locator(selector).first().evaluate((element) => {
               const canvas = document.createElement("canvas");
               const context = canvas.getContext("2d");
-              context.fillStyle = getComputedStyle(element).backgroundColor;
+              const rgba = (color) => {
+                context.clearRect(0, 0, 1, 1);
+                context.fillStyle = color;
+                context.fillRect(0, 0, 1, 1);
+                return [...context.getImageData(0, 0, 1, 1).data];
+              };
+              const root = getComputedStyle(document.documentElement);
+              const background = rgba(getComputedStyle(element).backgroundColor);
+              const page = rgba(root.getPropertyValue("--page"));
+              const ink = rgba(root.getPropertyValue("--ink"));
+              const muted = rgba(root.getPropertyValue("--muted"));
+              const mascotOpacity = Number(getComputedStyle(document.body, "::before").opacity);
+              const luminance = (rgb) => rgb.slice(0, 3).map((value) => {
+                value /= 255;
+                return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+              }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+              const contrast = (textColor, backgroundLum) => {
+                const textLum = luminance(textColor);
+                return (Math.max(textLum, backgroundLum) + 0.05) / (Math.min(textLum, backgroundLum) + 0.05);
+              };
+              const alpha = background[3] / 255;
+              const worst = [0, 255].map((extreme) => luminance(page.map((value, i) =>
+                i < 3 ? background[i] * alpha + (value * (1 - mascotOpacity) + extreme * mascotOpacity) * (1 - alpha) : value
+              )));
+              return { alpha: background[3], contrast: Math.min(...worst.map((lum) => contrast(ink, lum))),
+                mutedContrast: Math.min(...worst.map((lum) => contrast(muted, lum))) };
+            });
+            assert.ok(Math.abs(surface.alpha - 179) <= 1, `${route} ${selector} ${theme} ${palette} background alpha: ${surface.alpha}`);
+            assert.ok(surface.contrast >= 4.5, `${route} ${selector} ${theme} ${palette} body text contrast: ${surface.contrast}`);
+            assert.ok(surface.mutedContrast >= 4.5, `${route} ${selector} ${theme} ${palette} muted text contrast: ${surface.mutedContrast}`);
+          }
+          const toolbar = page.locator(".study-toolbar:not([hidden])");
+          if (await toolbar.count()) {
+            const style = await toolbar.evaluate((element) => {
+              const css = getComputedStyle(element);
+              const canvas = document.createElement("canvas"), context = canvas.getContext("2d");
+              const rgba = (color) => {
+                context.clearRect(0, 0, 1, 1);
+                context.fillStyle = color;
+                context.fillRect(0, 0, 1, 1);
+                return [...context.getImageData(0, 0, 1, 1).data];
+              };
+              const background = rgba(css.backgroundColor);
+              const text = rgba(getComputedStyle(element.querySelector(".study-toolbar-label")).color);
+              const luminance = (rgb) => rgb.slice(0, 3).map((value) => {
+                value /= 255;
+                return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+              }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+              const alpha = background[3] / 255, textLum = luminance(text);
+              const contrast = Math.min(...[0, 255].map((behind) => {
+                const lum = luminance(background.map((value, i) => i < 3 ? value * alpha + behind * (1 - alpha) : value));
+                return (Math.max(lum, textLum) + .05) / (Math.min(lum, textLum) + .05);
+              }));
+              return { alpha: background[3], filter: css.backdropFilter, contrast };
+            });
+            assert.ok(style.alpha >= 223 && style.alpha <= 225, `${route} reading bar is translucent`);
+            assert.notEqual(style.filter, "none", `${route} reading bar blurs content behind it`);
+            assert.ok(style.contrast >= 4.5, `${route} ${theme} ${palette} reading label contrast: ${style.contrast}`);
+            assert.equal(await toolbar.locator("button:not([hidden])").first().evaluate((button) => {
+              const canvas = document.createElement("canvas"), context = canvas.getContext("2d");
+              context.fillStyle = getComputedStyle(button).backgroundColor;
               context.fillRect(0, 0, 1, 1);
               return context.getImageData(0, 0, 1, 1).data[3];
-            });
-            assert.ok(Math.abs(alpha - 199) <= 1, `${route} ${selector} ${theme} ${palette} background alpha: ${alpha}`);
+            }), 255, `${route} reading buttons remain opaque`);
           }
           if (route === "goi") {
             assert.equal(await page.locator(".session-setup > .settings-panel").evaluate(
@@ -147,7 +243,7 @@ try {
     await page.setViewportSize({ width, height: 900 });
     await go("faq");
     assert.equal(await page.locator("h1").textContent(), "How can we help?");
-    assert.equal(await page.locator(".study-toolbar .study-support").count(), 1);
+    assert.equal(await page.locator(".study-appearance .study-support").count(), 1);
     assert.equal(await page.locator('a.helper-link[data-file="faq.html"]').getAttribute("aria-current"), "page");
     assert.ok(await page.locator(".faq").textContent().then((text) => text.includes("xtsu") && text.includes("xya")));
     assert.ok(await page.locator(".faq details summary").first().evaluate((element) => parseFloat(getComputedStyle(element).fontSize)) >= 16, "FAQ questions remain readable");
@@ -159,7 +255,7 @@ try {
     assert.equal(await answer.locator(".faq-answer").isVisible(), true);
     await page.click(".study-palette > summary");
     await page.click('[data-palette="ocean"]');
-    await page.click("#themeButton");
+    await toggleTheme(page);
     const theme = await page.locator("html").getAttribute("data-theme");
     await page.reload();
     assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
@@ -198,7 +294,7 @@ try {
   await page.goBack();
   await page.locator(".study-palette > summary").click();
   await page.locator('[data-palette="ocean"]').click();
-  await page.locator("#themeButton").click();
+  await toggleTheme(page);
   const homepageTheme = await page.locator("html").getAttribute("data-theme");
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("data-theme"), homepageTheme);
@@ -257,7 +353,7 @@ try {
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.click(".study-palette > summary");
   await page.click('[data-palette="ocean"]');
-  await page.click("#themeButton");
+  await toggleTheme(page);
   await page.reload();
   await page.locator(".study-palette > summary").waitFor();
   assert.equal(await page.locator("#colorThemeSelect").inputValue(), "ocean");
@@ -278,7 +374,7 @@ try {
   assert.notEqual(sakuraLightBackground, oceanBackground, "Changing palettes updates the homepage immediately");
   const sakuraLightShowcase = await showcaseBackground();
   assert.notEqual(sakuraLightShowcase, oceanShowcase, "Changing palettes updates the showcase");
-  await page.click("#themeButton");
+  await toggleTheme(page);
   const sakuraDarkBackground = await pageBackground();
   assert.notEqual(sakuraDarkBackground, sakuraLightBackground, "Dark mode updates the homepage background");
   assert.notEqual(await showcaseBackground(), sakuraLightShowcase, "Dark mode updates the showcase");
@@ -299,12 +395,12 @@ try {
       await page.locator(".study-palette > summary").waitFor();
       const support = page.locator(".study-support");
       assert.equal(await support.locator("form > img, form > span, .study-support-brand").count(), 0);
-      assert.equal(await page.locator(".study-toolbar .study-support").count(), 1);
+      assert.equal(await page.locator(".study-appearance .study-support").count(), 1);
       assert.equal(await support.locator("form").getAttribute("action"), "https://www.paypal.com/ncp/payment/BGUN4RBRVZKKJ");
       assert.equal(await support.locator("form").getAttribute("method"), "post");
       assert.equal(await support.locator("form").getAttribute("target"), "_blank");
       const supportButton = support.locator("button");
-      assert.equal(await supportButton.locator('img[alt="PayPal"]').count(), 1);
+      assert.equal(await supportButton.getAttribute("aria-label"), "Support these tools with PayPal");
       assert.equal(await supportButton.getAttribute("type"), "submit");
       if (width <= 600) {
         const bounds = await supportButton.boundingBox();
@@ -426,7 +522,7 @@ try {
     await touch.keyboard.press("Escape");
     await input.dispose();
     await title.tap();
-    await touch.locator("#audioQuickToggle").tap();
+    await touch.locator(".study-palette > summary").tap();
     assert.equal(await touch.locator("#studySettingTooltip").isVisible(), false, `${file}: tapping elsewhere dismisses help`);
   }
   await touchContext.close();
@@ -442,7 +538,7 @@ try {
     await other.waitForFunction((value) => document.documentElement.dataset.colorTheme === value, palette);
     await frame.locator(`#colorThemeSelect option[value="${palette}"]:checked`).waitFor({ state: "attached" });
     for (let i = 0; i < 2; i++) {
-      await page.click("#themeButton");
+      await toggleTheme(page);
       const mode = await page.locator("html").getAttribute("data-theme");
       await other.waitForFunction((value) => document.documentElement.dataset.theme === value, mode);
       await frame.locator(`html[data-theme="${mode}"]`).waitFor({ state: "attached" });

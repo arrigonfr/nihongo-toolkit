@@ -78,12 +78,22 @@ try {
     const url = new URL(route.request().url());
     if (url.searchParams.get("corpus") !== "1") return route.continue();
     assert.equal(url.searchParams.get("q"), "食べませんでした");
-    return route.fulfill({ json: { data: [{ id: 123, text: "昨日は食べませんでした。", source: "Tatoeba",
+    return route.fulfill({ json: { data: [{ id: 123, text: "昨日は食べませんでした。", furigana: "{昨日|きのう}は{食|た}べませんでした。", source: "Tatoeba",
       translations: [{ lang: "eng", text: "I did not eat yesterday." }] }] } });
   });
   await form.locator("[data-example]").click();
   await form.locator(".sentence-item").waitFor();
   assert.match(await form.locator(".form-examples").textContent(), /I did not eat yesterday/);
+  const sentence = form.locator(".sentence-item");
+  assert.equal(await sentence.locator("rt").first().isVisible(), true);
+  assert.equal(await sentence.locator(".study-romaji").isVisible(), false);
+  await page.locator("#furiganaQuickToggle").click();
+  assert.equal(await sentence.locator("rt").first().isVisible(), false, "Reading bar updates the open example");
+  await page.locator("#romajiQuickToggle").click();
+  assert.equal(await sentence.locator(".study-romaji").isVisible(), true, "Romaji appears in the open example");
+  assert.equal(await sentence.locator(".study-audio").isVisible(), true, "Pronunciation remains available");
+  await page.locator("#furiganaQuickToggle").click();
+  await page.locator("#romajiQuickToggle").click();
   await context.unroute("**/api/sentences?**");
   await form.locator("summary").click();
   assert.doesNotMatch(await page.textContent("#tables"), /Original teaching example/);
@@ -97,7 +107,7 @@ try {
     assert.match(await item.textContent(), new RegExp(example.english.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     if (example.id) assert.equal(await item.locator(".sentence-credit").first().getAttribute("href"), `https://tatoeba.org/sentences/show/${example.id}`);
   }
-  for (const id of ["furiganaQuickToggle", "romajiQuickToggle", "audioQuickToggle"]) {
+  for (const id of ["furiganaQuickToggle", "romajiQuickToggle"]) {
     await page.click(`#${id}`);
     assert.ok((await page.textContent("#baseExamples")).includes(examples[0].english), "Translations survive shared study toggles");
   }

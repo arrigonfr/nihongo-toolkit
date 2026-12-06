@@ -7,7 +7,7 @@ import { navigationPage } from "./routes.js";
 const tools = {
   "eawase.html": [
     "Eawase",
-    "Flip two cards to match representations of the same word or kana. Choose Words or Syllabaries, a matching direction, and a board size in Settings. Arrow keys move between cards; Enter or Space flips one. A correct match keeps the turn in local two-player games; a mismatch passes it. Hints and reveals do not earn points or unassisted accuracy. Listening needs Audio On and Japanese device voices. Kana meaning clues describe sounds, not vocabulary meanings. Script conversions are recognition exercises. Mistake Review reloads saved word identities from the dictionary; imported clues are not question sources.",
+    "Flip two cards to match representations of the same word or kana. Choose Words or Syllabaries, a matching direction, and a board size in Settings. Arrow keys move between cards; Enter or Space flips one. A correct match keeps the turn in local two-player games; a mismatch passes it. Hints and reveals do not earn points or unassisted accuracy. Automatic audio is off by default; listening mode prompts you to enable it. Tap a face-up audio card to replay it. Kana meaning clues describe sounds, not vocabulary meanings. Script conversions are recognition exercises. Mistake Review reloads saved word identities from the dictionary; imported clues are not question sources.",
   ],
   "kotoba-sagashi.html": [
     "Kotoba Sagashi",
@@ -43,7 +43,7 @@ const tools = {
   ],
   "koza.html": [
     "Kōza",
-    "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Toggle Audio, Furigana and Romaji live on every dialogue and example, hide or reveal English translations to test reading comprehension, try the quick checks at the end of each lesson, and mark lessons complete to track your place. Narratives, dialogues and teaching sentences are original AI-written study content.",
+    "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its English translation. Review content and translations are in English. Narratives, dialogues and teaching sentences are original AI-written study content.",
   ],
   "fumitoki.html": [
     "Fumitoki",

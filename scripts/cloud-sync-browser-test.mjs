@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 import { createServer as createVite } from "vite";
 import { createHandler } from "../backend/src/app.js";
 import { toBase64Url } from "../backend/src/google-sync-auth.js";
+import { CURRICULUM, loadLessonBySlug } from "../frontend/src/lessons/curriculum.js";
 import { toolPage } from "./tool-page.mjs";
 
 function makeFakeIdToken(claims) {
@@ -205,6 +206,15 @@ try {
 
   // --- DEVICE 1: Anonymous IndexedDB usage -> Header UI sizing -> Google Login -> Auto Sync & Silent Refresh ---
   const ctx1 = await browser.newContext({ reducedMotion: "reduce" });
+  await ctx1.addInitScript(() => {
+    window.__nihonAnalytics = { load() {} };
+    if (!localStorage.getItem("nihon:analytics-consent-v1")) localStorage.setItem("nihon:analytics-consent-v1", "denied");
+    window.__spoken = [];
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+    speechSynthesis.getVoices = () => [{ lang: "ja-JP", name: "Japanese", localService: true }];
+    speechSynthesis.speak = (utterance) => window.__spoken.push(utterance.text);
+    speechSynthesis.cancel = () => {};
+  });
   const page1 = toolPage(await ctx1.newPage());
   const errors = [];
   page1.on("pageerror", (err) => errors.push(err.message));
@@ -218,7 +228,9 @@ try {
     await page1.goto(`${frontendOrigin}/`);
     const syncBox = await page1.locator(".study-sync").boundingBox();
     const paletteBox = await page1.locator(".study-palette").boundingBox();
+    await page1.locator(".study-palette > summary").click();
     const themeBox = await page1.locator("#themeButton").boundingBox();
+    await page1.keyboard.press("Escape");
     assert.equal(Math.round(syncBox.width), expectedSize, `Sync button width at ${width}px`);
     assert.equal(Math.round(syncBox.height), expectedSize, `Sync button height at ${width}px`);
     assert.equal(Math.round(syncBox.width), Math.round(paletteBox.width));
@@ -235,6 +247,19 @@ try {
 
   await page1.setViewportSize({ width: 1280, height: 844 });
 
+  const audioTools = [
+    ["kana", "#startSessionButton"],
+    ["eawase", "#startButton"],
+    ["kotoba-sagashi", "#startButton"],
+    ["shiritori", "#newGame"],
+    ["pazuru", "#newPuzzleBtn"],
+  ];
+  for (const [tool] of audioTools) {
+    await page1.goto(`${frontendOrigin}/${tool}.html`);
+    await page1.locator("#automaticAudio").waitFor({ state: "attached" });
+    assert.equal(await page1.locator("#automaticAudio").isChecked(), false, `${tool}: guest audio defaults off`);
+  }
+
   // Verify Shared + Tool defaults & logged-out session-only reset across tools
   await page1.goto(`${frontendOrigin}/yomi.html`);
   assert.deepEqual(
@@ -245,7 +270,7 @@ try {
       document.documentElement.dataset.studyFurigana,
       document.documentElement.dataset.studyRomaji,
     ]),
-    ["sumi", "dark", "true", "true", "false"],
+    ["sumi", "dark", undefined, "true", "false"],
   );
   assert.equal(await page1.inputValue("#sessionMode"), "free");
   assert.equal(await page1.inputValue("#levelSelect"), "5,4,3,2,1");
@@ -350,7 +375,48 @@ try {
     { timeout: 10000 },
   );
   assert.ok(tokenRefreshCount >= 1, "Expired 1-hour access token was refreshed silently without user interaction");
+  assert.equal(await page1.locator(".analytics-consent-trigger").isVisible(), true, "Analytics consent remains available after sign-in");
   await page1.waitForFunction(() => document.querySelector("#savedWords")?.textContent?.includes("食べる"));
+  await page1.locator("#furiganaQuickToggle").click();
+  await page1.waitForFunction(async () => (await (await import("/src/study-store.js")).getSavedToolSettingsRecord("shared"))?.furigana === false);
+  await page1.locator("#romajiQuickToggle").click();
+  await page1.waitForFunction(async () => (await (await import("/src/study-store.js")).getSavedToolSettingsRecord("shared"))?.romaji === true);
+  await page1.reload();
+  await page1.waitForFunction(() => document.getElementById("furiganaQuickToggle")?.getAttribute("aria-pressed") === "false"
+    && document.getElementById("romajiQuickToggle")?.getAttribute("aria-pressed") === "true");
+
+  // Change each live game control and verify independent signed-in settings survive reload.
+  for (const [tool, start] of audioTools) {
+    await page1.goto(`${frontendOrigin}/${tool}.html`);
+    await page1.waitForFunction(() => ["synced", "syncing"].includes(document.querySelector(".study-sync")?.dataset.syncState));
+    assert.equal(await page1.locator("#automaticAudio").isChecked(), false, `${tool}: signed-in default`);
+    if (tool === "eawase") await page1.selectOption("#setting-content", "kana", { force: true });
+    await page1.click(start);
+    await page1.locator("#automaticAudio").check();
+    await page1.evaluate(async (slug) => {
+      const store = await import("/src/study-store.js");
+      const deadline = Date.now() + 10000;
+      while (Date.now() < deadline) {
+        if ((await store.getSavedToolSettingsRecord(slug))?.controls?.automaticAudio === true) return;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      throw new Error(`${slug}: automatic audio setting was not saved`);
+    }, tool);
+    await page1.reload();
+    await page1.waitForFunction(() => document.getElementById("automaticAudio")?.checked);
+  }
+  await page1.goto(`${frontendOrigin}/kana.html`);
+  await page1.waitForFunction(() => document.getElementById("automaticAudio")?.checked);
+  await page1.click("#startSessionButton");
+  await page1.locator("#answerInput").fill("not-an-answer");
+  await page1.click("#checkButton");
+  assert.equal(await page1.evaluate(() => window.__spoken.length), 1, "Restored Kana setting enables live playback");
+  await page1.evaluate(async () => (await import("/src/cloud-sync.js")).syncWithGoogleDrive());
+  const audioPayload = JSON.parse(gunzipSync([...driveFiles.values()][0].bytes).toString("utf8"));
+  for (const [tool] of audioTools) {
+    assert.ok(audioPayload.items.some((item) => item.tool === tool && item.bucket === "settings" &&
+      item.active && item.data?.controls?.automaticAudio === true), `${tool}: audio setting uploaded independently`);
+  }
 
   // Navigate to Kanji Kuizu while signed in: verify defaults, chips, alignment, auto-saved settings & missed kanji!
   await page1.goto(`${frontendOrigin}/kanji-kuizu.html`);
@@ -395,8 +461,38 @@ try {
     .sort();
   assert.deepEqual(syncedNonSettings, ["kanji-kuizu:missed:日", "katsuyo:saved:食べる"]);
 
+  await page1.evaluate(async () => {
+    const store = await import("/src/study-store.js");
+    await store.syncToolCollection("koza-checkpoint-after-14", "known", [{ itemKey: "after-14", term: "Lessons 13–14 checkpoint" }]);
+  });
+  await page1.goto(`${frontendOrigin}/koza.html?checkpoint=13-14-quiz`);
+  await page1.waitForFunction(() => document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
+  await page1.goto(`${frontendOrigin}/koza.html?checkpoint=1-3-quiz`);
+  await page1.locator('[data-checkpoint-question="vocabulary"] [data-choice-index="1"]').click();
+  for (const number of [1, 2, 3]) {
+    const lesson = await loadLessonBySlug(CURRICULUM[number - 1].slug);
+    await page1.locator(`[data-checkpoint-question="lesson-${number}"] [data-choice-index="${lesson.content.miniChecks[0].answerIndex}"]`).click();
+  }
+  await page1.waitForFunction(() => document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
+  await page1.goto(`${frontendOrigin}/koza.html?checkpoint=4-6-quiz`);
+  await page1.locator('[data-checkpoint-question="vocabulary"] [data-choice-index="1"]').click();
+  for (const question of ["kanji", "kanji-1", "kanji-2"]) {
+    await page1.locator(`[data-checkpoint-question="${question}"] [data-choice-index="2"]`).click();
+  }
+  for (const number of [4, 5, 6]) {
+    const lesson = await loadLessonBySlug(CURRICULUM[number - 1].slug);
+    await page1.locator(`[data-checkpoint-question="lesson-${number}"] [data-choice-index="${lesson.content.miniChecks[0].answerIndex}"]`).click();
+  }
+  await page1.waitForFunction(() => document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
+  await new Promise((r) => setTimeout(r, 3200));
+  await page1.waitForFunction(() => document.querySelector(".study-sync")?.dataset.syncState === "synced");
+  const checkpointPayload = JSON.parse(gunzipSync([...driveFiles.values()][0].bytes).toString("utf8"));
+  assert.ok(checkpointPayload.items.some((item) => item.tool === "koza-checkpoints" && item.itemKey === "1-3" && item.active));
+  assert.ok(checkpointPayload.items.some((item) => item.tool === "koza-checkpoints" && item.itemKey === "4-6" && item.active));
+  assert.ok(checkpointPayload.items.some((item) => item.tool === "koza-checkpoint-after-14" && item.itemKey === "after-14" && item.active));
+
   // Reloading on Device 1 automatically restores settings & review list because user is signed in
-  await page1.reload();
+  await page1.goto(`${frontendOrigin}/kanji-kuizu.html`);
   await page1.waitForFunction(() => document.getElementById("count")?.value === "30");
   assert.equal(await page1.inputValue("#fontSize"), "80");
   assert.equal(await page1.getAttribute("html", "data-color-theme"), "ocean");
@@ -424,6 +520,17 @@ try {
   await page2.waitForFunction(() => document.querySelector("#savedWords")?.textContent?.includes("食べる"));
   assert.match(await page2.locator("#savedWords").textContent(), /食べる/);
   assert.equal(await page2.getAttribute("html", "data-color-theme"), "ocean");
+  await page2.waitForFunction(() => document.getElementById("furiganaQuickToggle")?.getAttribute("aria-pressed") === "false"
+    && document.getElementById("romajiQuickToggle")?.getAttribute("aria-pressed") === "true");
+
+  await page2.goto(`${frontendOrigin}/koza.html?checkpoint=1-3-quiz`);
+  await page2.waitForFunction(() => document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
+  assert.match(await page2.locator("[data-checkpoint-status]").textContent(), /0 of 4/);
+  assert.equal(await page2.locator("#lessonCompletedBadge").isVisible(), false);
+  await page2.goto(`${frontendOrigin}/koza.html?checkpoint=13-14-quiz`);
+  await page2.waitForFunction(() => document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
+  await page2.goto(`${frontendOrigin}/koza.html?checkpoint=4-6-quiz`);
+  await page2.waitForFunction(() => document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
 
   // Navigate to Kanji Kuizu on Device 2 -> Mistake review list has 日 AND saved settings (count=30, fontSize=80) restore!
   await page2.goto(`${frontendOrigin}/kanji-kuizu.html`);
@@ -431,13 +538,31 @@ try {
   await page2.waitForFunction(() => document.getElementById("count")?.value === "30");
   assert.equal(await page2.inputValue("#fontSize"), "80");
 
+  for (const [tool] of audioTools) {
+    await page2.goto(`${frontendOrigin}/${tool}.html`);
+    await page2.waitForFunction(() => document.getElementById("automaticAudio")?.checked);
+  }
+
   // Sign out on Device 2 -> revokes Google session and clears local IndexedDB cache back to clean guest state
+  await page2.goto(`${frontendOrigin}/koza.html?checkpoint=4-6-quiz`);
+  await page2.waitForFunction(() => document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
   await page2.locator(".study-sync > summary").click();
   assert.equal(await page2.locator(".study-sync-account").textContent(), "tanaka@gmail.com");
+  const logoutResponse = page2.waitForResponse((response) =>
+    response.url().includes("/api/auth/google/logout") && response.request().method() === "POST",
+  );
   await page2.locator("#googleSignOutButton").click();
   await page2.waitForFunction(() => document.querySelector(".study-sync")?.dataset.syncState === "signed-out");
+  assert.ok((await logoutResponse).ok());
   assert.ok(revokedTokens.includes("mock_refresh_token_forever"), "Logout revokes refresh token");
+  await page2.waitForFunction(() => !document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
+  await page2.goto(`${frontendOrigin}/kanji-kuizu.html`);
   await page2.waitForFunction(() => document.querySelector("#reviewList")?.textContent === "Review list (0)");
+  for (const [tool] of audioTools) {
+    await page2.goto(`${frontendOrigin}/${tool}.html`);
+    await page2.locator("#automaticAudio").waitFor({ state: "attached" });
+    assert.equal(await page2.locator("#automaticAudio").isChecked(), false, `${tool}: sign-out resets audio`);
+  }
 
   assert.deepEqual(errors, []);
   await ctx1.close();

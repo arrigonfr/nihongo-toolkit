@@ -281,13 +281,10 @@ test("shuden filters, persists view, confirms selections, recovers on multi-leg 
     await desktop.locator("#startButton").click();
     await desktop.locator("#roundBody .pg-service.is-active").waitFor();
 
-    // Audio toggle syncs disabled state live
+    // Manual audio remains available without a shared toggle.
     const hear = desktop.locator('#roundBody button[aria-label="Hear instruction"]');
     assert.equal(await hear.isDisabled(), false);
-    await desktop.locator("#audioQuickToggle").click();
-    assert.equal(await hear.isDisabled(), true);
-    await desktop.locator("#audioQuickToggle").click();
-    assert.equal(await hear.isDisabled(), false);
+    assert.equal(await desktop.locator("#audioQuickToggle").count(), 0);
 
     // Leg 1: wrong stop (bay instead of bridge)
     await desktop.locator('#roundBody [data-station="bay"]').click();

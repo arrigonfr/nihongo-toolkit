@@ -8,6 +8,36 @@ export const interfaceMessages = {
       .map(([en, es, pt]) => [en, [es, pt]]),
   ),
   "How to use this tool": ["Cómo usar esta herramienta", "Como usar esta ferramenta"],
+  "Review checkpoint · Lessons 13–14": ["Repaso · Lecciones 13–14", "Revisão · Lições 13–14"],
+  "Before Lesson 15, review words and kanji, then try four short questions. This checkpoint is optional.": [
+    "Antes de la Lección 15, repasa palabras y kanji y responde cuatro preguntas breves. Este repaso es opcional.",
+    "Antes da Lição 15, revise palavras e kanji e responda a quatro perguntas curtas. Esta revisão é opcional.",
+  ],
+  "Review content is in English.": ["El contenido del repaso está en inglés.", "O conteúdo da revisão está em inglês."],
+  "Translations are in English.": ["Las traducciones están en inglés.", "As traduções estão em inglês."],
+  "Open checkpoint": ["Abrir repaso", "Abrir revisão"],
+  "Retry checkpoint": ["Reintentar repaso", "Tentar revisão novamente"],
+  "Vocabulary & kanji": ["Vocabulario y kanji", "Vocabulário e kanji"],
+  "Vocabulary & kanji study": ["Estudio de vocabulario y kanji", "Estudo de vocabulário e kanji"],
+  "Practice quiz": ["Cuestionario de práctica", "Questionário de prática"],
+  "Reading practice": ["Práctica de lectura", "Prática de leitura"],
+  "Reading practice →": ["Práctica de lectura →", "Prática de leitura →"],
+  "← Practice quiz": ["← Cuestionario de práctica", "← Questionário de prática"],
+  "Hide translation": ["Ocultar traducción", "Ocultar tradução"],
+  Translations: ["Traducciones", "Traduções"],
+  "Practice quiz →": ["Cuestionario de práctica →", "Questionário de prática →"],
+  "← Study": ["← Estudiar", "← Estudar"],
+  "Loading review…": ["Cargando repaso…", "Carregando revisão…"],
+  "This review could not be loaded. Please try again.": [
+    "No se pudo cargar el repaso. Inténtalo de nuevo.",
+    "Não foi possível carregar a revisão. Tente novamente.",
+  ],
+  "Retry review": ["Reintentar repaso", "Tentar revisão novamente"],
+  "Progress could not be loaded or saved.": [
+    "No se pudo cargar o guardar el progreso.",
+    "Não foi possível carregar ou salvar o progresso.",
+  ],
+  "Retry progress": ["Reintentar progreso", "Tentar progresso novamente"],
   "Allow Hints": ["Permitir pistas", "Permitir dicas"],
   "Allow Hints to set a limit.": [
     "Activa Permitir pistas para fijar un límite.",
@@ -187,10 +217,23 @@ export const interfaceMessages = {
     "Elige una escena y compara las palabras japonesas para lo que oyes o sientes, desde una llovizna suave hasta un aguacero.",
     "Escolha uma cena e compare as palavras japonesas para o que você ouve ou sente, de uma garoa leve a um temporal.",
   ],
-  "Editorial preview": ["Vista previa editorial", "Prévia editorial"],
-  "· Japanese content and English glosses await review.": [
-    "· El contenido japonés y las glosas en inglés están pendientes de revisión.",
-    "· O conteúdo em japonês e as glosas em inglês aguardam revisão.",
+  "Japanese content and English glosses await review.": [
+    "El contenido japonés y las glosas en inglés están pendientes de revisión.",
+    "O conteúdo em japonês e as glosas em inglês aguardam revisão.",
+  ],
+  "KanjiVG stroke models · stroke feedback tolerances await calibration.": [
+    "Modelos de trazos KanjiVG · los márgenes de evaluación de trazos están pendientes de calibración.",
+    "Modelos de traços KanjiVG · as tolerâncias de avaliação dos traços aguardam calibração.",
+  ],
+  "Loading tool…": ["Cargando herramienta…", "Carregando ferramenta…"],
+  "This tool could not load. Reload to try again.": [
+    "No se pudo cargar esta herramienta. Recarga para intentarlo de nuevo.",
+    "Não foi possível carregar esta ferramenta. Recarregue para tentar novamente.",
+  ],
+  "Reload tool": ["Recargar herramienta", "Recarregar ferramenta"],
+  "The strokes match the shown model within the current tolerances.": [
+    "Los trazos coinciden con el modelo mostrado dentro de los márgenes actuales.",
+    "Os traços correspondem ao modelo mostrado dentro das tolerâncias atuais.",
   ],
   "Session settings": ["Ajustes de la sesión", "Configurações da sessão"],
   "Session length": ["Duración de la sesión", "Duração da sessão"],
@@ -207,7 +250,6 @@ export const interfaceMessages = {
   "Short · up to 5": ["Corta · hasta 5", "Curta · até 5"],
   "Extended · up to 20": ["Larga · hasta 20", "Longa · até 20"],
   "Review this answer": ["Repasa esta respuesta", "Revise esta resposta"],
-  "Reload preview": ["Volver a cargar la vista previa", "Recarregar prévia"],
   "This preview uses local draft content. Your responses are not saved. Shared study and appearance controls stay live.":
     [
       "Esta vista previa usa borradores locales. No se guardan tus respuestas. Puedes ajustar las opciones de estudio y apariencia en cualquier momento.",
@@ -290,19 +332,23 @@ export const interfaceMessages = {
   ],
   "Data sources and licenses": ["Fuentes de datos y licencias", "Fontes de dados e licenças"],
   "Color theme": ["Tema de color", "Tema de cores"],
+  "Reading options": ["Opciones de lectura", "Opções de leitura"],
+  On: ["Activado", "Ativado"],
+  Off: ["Desactivado", "Desativado"],
   "Switch to light mode": ["Cambiar al modo claro", "Mudar para o modo claro"],
   "Switch to dark mode": ["Cambiar al modo oscuro", "Mudar para o modo escuro"],
   Ocean: ["Océano", "Oceano"],
   Wisteria: ["Glicina", "Glicínia"],
   Amber: ["Ámbar", "Âmbar"],
   "Study options": ["Opciones de estudio", "Opções de estudo"],
-  "Enable audio": ["Activar audio", "Ativar áudio"],
   "Disable audio": ["Desactivar audio", "Desativar áudio"],
   "Enable furigana": ["Activar furigana", "Ativar furigana"],
   "Disable furigana": ["Desactivar furigana", "Desativar furigana"],
   "Enable romaji": ["Activar romaji", "Ativar romaji"],
   "Disable romaji": ["Desactivar romaji", "Desativar romaji"],
   "Support these tools": ["Apoya estas herramientas", "Apoie estas ferramentas"],
+  "Support these tools with PayPal": ["Apoya estas herramientas con PayPal", "Apoie estas ferramentas com PayPal"],
+  "Privacy settings": ["Configuración de privacidad", "Configurações de privacidade"],
   "Coffee?": ["¿Un café?", "Um café?"],
   "Pizza?": ["¿Una pizza?", "Uma pizza?"],
   "Sushi?": ["¿Un sushi?", "Um sushi?"],
@@ -927,6 +973,11 @@ export const interfaceMessages = {
       "Voltea dos cartas para emparejar representaciones de la misma palabra o kana. Elige Palabras o Silabarios, una dirección y un tamaño de tablero en Ajustes. Las flechas mueven la selección; Enter o Espacio voltea una carta. En partidas locales de dos jugadores, un acierto conserva el turno y un fallo lo pasa. Las pistas y respuestas reveladas no suman puntos ni precisión sin ayuda. Escuchar requiere audio activado y voces japonesas en el dispositivo. Las pistas de significado de kana describen sonidos, no significados de vocabulario. Las conversiones de escritura son ejercicios de reconocimiento. Las pistas con imágenes están desactivadas porque no hay datos de imágenes del diccionario. Repaso de errores vuelve a cargar las palabras guardadas del diccionario; las pistas importadas no son fuente de preguntas.",
       "Vire duas cartas para combinar representações da mesma palavra ou kana. Escolha Palavras ou Silabários, uma direção e um tamanho de tabuleiro nas configurações. As setas movem a seleção; Enter ou Espaço vira uma carta. Em partidas locais de dois jogadores, um acerto mantém o turno e um erro o passa. Dicas e respostas reveladas não rendem pontos nem precisão sem ajuda. A escuta exige áudio ativado e vozes japonesas no dispositivo. As dicas de significado de kana descrevem sons, não significados de vocabulário. Conversões de escrita são exercícios de reconhecimento. Dicas com imagens estão desativadas porque não há dados de imagens do dicionário. Revisão de erros recarrega as palavras salvas do dicionário; dicas importadas não são fontes de questões.",
     ],
+  "Flip two cards to match representations of the same word or kana. Choose Words or Syllabaries, a matching direction, and a board size in Settings. Arrow keys move between cards; Enter or Space flips one. A correct match keeps the turn in local two-player games; a mismatch passes it. Hints and reveals do not earn points or unassisted accuracy. Automatic audio is off by default; listening mode prompts you to enable it. Tap a face-up audio card to replay it. Kana meaning clues describe sounds, not vocabulary meanings. Script conversions are recognition exercises. Mistake Review reloads saved word identities from the dictionary; imported clues are not question sources.":
+    [
+      "Voltea dos cartas para emparejar representaciones de la misma palabra o kana. Elige palabras o silabarios, una dirección y un tamaño de tablero en Ajustes. Usa las flechas y pulsa Intro o Espacio para voltear. Un acierto conserva el turno y un fallo lo pasa. Las pistas y respuestas reveladas no suman puntos ni precisión sin ayuda. El audio automático está desactivado inicialmente; el modo de escucha te pide activarlo. Toca una carta de audio descubierta para repetirla. Las pistas de kana describen sonidos, no significados. Las conversiones son ejercicios de reconocimiento. El repaso de errores carga palabras del diccionario, no pistas importadas.",
+      "Vire duas cartas para combinar representações da mesma palavra ou kana. Escolha palavras ou silabários, uma direção e um tamanho de tabuleiro nas configurações. Use as setas e pressione Enter ou Espaço para virar. Um acerto mantém o turno e um erro o passa. Dicas e respostas reveladas não rendem pontos nem precisão sem ajuda. O áudio automático começa desativado; o modo de escuta pede para ativá-lo. Toque em uma carta de áudio virada para ouvi-la novamente. As dicas de kana descrevem sons, não significados. As conversões são exercícios de reconhecimento. A revisão de erros carrega palavras do dicionário, não dicas importadas.",
+    ],
   "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.":
     [
       "Encuentra palabras japonesas en líneas rectas. Arrastra desde el primer carácter hasta el último o toca ambos extremos. Con el teclado, usa las flechas para moverte, Enter o Espacio para marcar cada extremo y Esc para cancelar. Las palabras de un carácter usan la misma casilla dos veces. Los ajustes se aplican a juegos nuevos; los controles de lectura y apariencia se aplican de inmediato. Rápido usa una cuadrícula de 8×8 con cinco palabras. Maratón aumenta la cuadrícula y las palabras entre rondas. Muerte súbita termina al alcanzar el límite de errores elegido. Las pistas y respuestas reveladas respetan tus límites; las palabras falladas o reveladas pasan a repaso. El repaso vuelve a cargar palabras del diccionario, no pistas importadas. Las palabras con kanji conservan el okurigana necesario. Los niveles JLPT son estimaciones de estudio.",
@@ -1110,10 +1161,10 @@ export const interfaceMessages = {
   ],
   "English meanings in word details": ["Significados en inglés en los detalles", "Significados em inglês nos detalhes"],
   "Example sentences in word details": ["Frases de ejemplo en los detalles", "Frases de exemplo nos detalhes"],
-  "Hints and reveals do not earn accuracy or player points. Missed, assisted, and unfinished pairs are saved to your notebook. Furigana and romaji hints can also be enabled using the shared top controls.":
+  "Hints and reveals do not earn accuracy or player points. Missed, assisted, and unfinished pairs are saved to your notebook. Furigana and romaji hints can also be enabled using the reading bar.":
     [
-      "Las pistas y las respuestas reveladas no suman precisión ni puntos. Las parejas falladas, con ayuda o pendientes se guardan en tu cuaderno. También puedes activar las pistas de furigana y romaji con los controles superiores.",
-      "Dicas e respostas reveladas não somam precisão nem pontos. Pares errados, com ajuda ou não concluídos são salvos no seu caderno. Você também pode ativar dicas de furigana e romaji nos controles superiores.",
+      "Las pistas y las respuestas reveladas no suman precisión ni puntos. Las parejas falladas, con ayuda o pendientes se guardan en tu cuaderno. También puedes activar las pistas de furigana y romaji en la barra de lectura.",
+      "Dicas e respostas reveladas não somam precisão nem pontos. Pares errados, com ajuda ou não concluídos são salvos no seu caderno. Você também pode ativar dicas de furigana e romaji na barra de leitura.",
     ],
   "Japanese font size (px)": ["Tamaño de fuente japonesa (px)", "Tamanho da fonte japonesa (px)"],
   "A little practice goes a long way.": [
@@ -1608,10 +1659,16 @@ export const interfaceMessages = {
     "Vuelve a jugar con los elementos guardados en tu cuaderno.",
     "Jogue novamente com os itens salvos no seu caderno.",
   ],
-  "Match audio clues to their written forms (needs Audio On).": [
-    "Empareja pistas de audio con sus formas escritas (requiere activar Audio).",
-    "Combine dicas de áudio com suas formas escritas (exige áudio ativado).",
+  "Match audio clues to their written forms (requires automatic audio).": [
+    "Empareja pistas de audio con sus formas escritas (requiere audio automático).",
+    "Combine dicas de áudio com suas formas escritas (exige áudio automático).",
   ],
+  "Automatic audio": ["Audio automático", "Áudio automático"],
+  "Listening cards need automatic audio. Enable it for this game?": [
+    "Las cartas de escucha necesitan audio automático. ¿Activarlo para esta partida?",
+    "As cartas de escuta precisam de áudio automático. Ativá-lo nesta partida?",
+  ],
+  "Enable audio": ["Activar audio", "Ativar áudio"],
   "Match Japanese with English meanings or sound descriptions.": [
     "Empareja el japonés con significados en inglés o descripciones de sonidos.",
     "Combine o japonês com significados em inglês ou descrições de sons.",
@@ -3093,9 +3150,9 @@ export const interfaceMessages = {
   "Tempting mistake": ["Error tentador", "Erro tentador"],
   "Natural Japanese": ["Japonés natural", "Japonês natural"],
   "Key vocabulary & expressions": ["Vocabulario y expresiones clave", "Vocabulário e expressões-chave"],
-  "Use the top toolbar to toggle Furigana, Romaji, or Audio at any time.": [
-    "Usa la barra superior para activar o desactivar Furigana, Romaji o Audio en cualquier momento.",
-    "Use a barra superior para alternar Furigana, Romaji ou Áudio a qualquer momento.",
+  "Use the reading bar to toggle Furigana and Romaji. Play buttons pronounce Japanese on request.": [
+    "Usa la barra de lectura para activar o desactivar Furigana y Romaji. Los botones de reproducción pronuncian japonés cuando los pulsas.",
+    "Use a barra de leitura para ativar ou desativar Furigana e Romaji. Os botões de reprodução pronunciam japonês quando acionados.",
   ],
   "Quick story & grammar check": [
     "Comprobación rápida de historia y gramática",
@@ -3116,9 +3173,9 @@ export const interfaceMessages = {
     "Abre directamente una herramienta interactiva de NihongoToolkit para practicar lo que acabas de aprender.",
     "Abra diretamente uma ferramenta interativa do NihongoToolkit para praticar o que acabou de aprender.",
   ],
-  "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Toggle Audio, Furigana and Romaji live on every dialogue and example, hide or reveal English translations to test reading comprehension, try the quick checks at the end of each lesson, and mark lessons complete to track your place. Narratives, dialogues and teaching sentences are original AI-written study content.":
+  "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its English translation. Review content and translations are in English. Narratives, dialogues and teaching sentences are original AI-written study content.":
     [
-      "Lee lecciones ordenadas de 15 minutos con historias, desde los silabarios y partículas básicas hasta la prosa formal JLPT N1. Activa Audio, Furigana y Romaji al instante en cada diálogo y ejemplo, oculta o revela las traducciones para comprobar tu comprensión, responde las preguntas rápidas al final y marca las lecciones completadas para guardar tu avance. Las historias, diálogos y ejemplos son contenido didáctico original generado con IA.",
-      "Leia lições ordenadas de 15 minutos com histórias, dos silabários e partículas básicas até a prosa formal JLPT N1. Alterne Áudio, Furigana e Romaji em tempo real nos diálogos e exemplos, oculte ou revele as traduções para testar sua compreensão, responda às perguntas rápidas no final e marque as lições concluídas para acompanhar seu avanço. As narrativas, diálogos e frases didáticas são conteúdo original gerado por IA.",
+      "Lee lecciones ordenadas de 15 minutos con historias, desde los silabarios y partículas básicas hasta la prosa formal JLPT N1. Usa los botones de reproducción para escuchar japonés y activa Furigana y Romaji al instante, oculta o revela las traducciones, responde las preguntas rápidas y marca las lecciones completadas. El programa incluye entradas sin número para estudiar y practicar después de cada grupo, y lecturas desde las lecciones 10–12. Usa el botón del ojo junto al audio de cada línea para mostrar u ocultar su traducción al inglés. El contenido del repaso y las traducciones están en inglés. Las historias, diálogos y ejemplos son contenido didáctico original generado con IA.",
+      "Leia lições ordenadas de 15 minutos com histórias, dos silabários e partículas básicas até a prosa formal JLPT N1. Use os botões de reprodução para ouvir japonês e alterne Furigana e Romaji em tempo real, oculte ou revele as traduções, responda às perguntas rápidas e marque as lições concluídas. O currículo inclui entradas sem número para estudo e questionários após cada grupo, além de leituras a partir das lições 10–12. Use o botão de olho ao lado do áudio de cada linha para mostrar ou ocultar sua tradução em inglês. O conteúdo da revisão e as traduções estão em inglês. As narrativas, diálogos e frases didáticas são conteúdo original gerado por IA.",
     ],
 };

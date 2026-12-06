@@ -12,3 +12,9 @@ export async function acceptStudyDialogs(page) {
 export function toolPage(page) {
   return page;
 }
+
+export async function toggleTheme(page) {
+  const picker = page.locator(".study-palette");
+  if (await picker.getAttribute("open") === null) await picker.locator("summary").click();
+  await page.locator("#themeButton, #themeCycleBtn").first().click();
+}

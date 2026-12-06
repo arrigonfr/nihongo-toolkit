@@ -89,7 +89,7 @@ export function renderPractice(kind) {
             </details>
             <div class="warning" id="apiWarning" role="status"></div>
             <section class="session-stats" id="sessionStats" aria-label="Session statistics">
-              <div class="stats-heading"><h2>Session stats</h2><label class="stats-toggle"><input id="showStatsToggle" type="checkbox" checked> Show stats</label></div>
+              <div class="stats-heading"><h2>Session stats</h2><label class="stats-toggle"><input id="showStatsToggle" type="checkbox" checked> Show stats</label>${kind === "kana" ? '<label class="stats-toggle" data-i18n-scope><input id="automaticAudio" type="checkbox"> Automatic audio</label>' : ""}</div>
               <div class="session-controls">
                 <label>Practice mode<select id="sessionMode">
                   <option value="free">Free</option><option value="questions">Question count</option><option value="timed">Timed</option><option value="sudden">Sudden Death</option>

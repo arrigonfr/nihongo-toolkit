@@ -46,13 +46,16 @@
             <input id="literalGlossToggle" type="checkbox" checked>
             <span>Show literal word-by-word glosses</span>
           </label>
-          <select id="fontChoice" aria-label="Japanese fonts">
-            <option value="Noto Sans JP" selected>Noto Sans JP</option>
-            <option value="Sawarabi Mincho">Sawarabi Mincho</option>
-            <option value="M PLUS Rounded 1c">M PLUS Rounded 1c</option>
-            <option value="Zen Kurenaido">Zen Kurenaido</option>
-            <option value="random">Rotate fonts</option>
-          </select>
+          <label for="fontChoice">
+            <span>Japanese fonts</span>
+            <select id="fontChoice">
+              <option value="Noto Sans JP" selected>Noto Sans JP</option>
+              <option value="Sawarabi Mincho">Sawarabi Mincho</option>
+              <option value="M PLUS Rounded 1c">M PLUS Rounded 1c</option>
+              <option value="Zen Kurenaido">Zen Kurenaido</option>
+              <option value="random">Rotate fonts</option>
+            </select>
+          </label>
         </div>
       </details>
 
@@ -143,7 +146,7 @@
             <section id="lessonVocabSection" class="koza-section koza-vocab-section" aria-labelledby="vocabHeading">
               <div class="koza-section-head" data-i18n-scope>
                 <h3 id="vocabHeading">Key vocabulary &amp; expressions</h3>
-                <p class="koza-muted">Use the top toolbar to toggle Furigana, Romaji, or Audio at any time.</p>
+                <p class="koza-muted">Use the reading bar to toggle Furigana and Romaji. Play buttons pronounce Japanese on request.</p>
               </div>
               <div id="lessonVocabGrid" class="koza-vocab-grid"></div>
             </section>
@@ -187,6 +190,7 @@
               <div id="lessonToolsGrid" class="koza-tools-grid"></div>
             </section>
           </article>
+          <article id="lessonCheckpoint" class="koza-reader koza-checkpoint" aria-label="Curriculum review" data-reading-size="relaxed" hidden></article>
         </div>
       </div>
     </main>

@@ -15,7 +15,6 @@ import { mountLevelControls } from "./jlpt-levels.js";
 import { cancelLocalSpeech, speakLocalJapanese } from "./local-speech.js";
 import { romanizeKana } from "./romanize.js";
 import { getSavedToolSettingsRecord, saveToolSettingsRecord, subscribeStudyStore } from "./study-store.js";
-import { createSupportButton } from "./support.js";
 import { mountToolHelp } from "./tool-help.js";
 
 const legacyKey = "nihon:study-controls-v1";
@@ -54,8 +53,8 @@ export function readingsHTML(readings = []) {
     })
     .join(" ");
 }
-export function speakJapanese(text) {
-  if (!study.audio || !text) return;
+export function speakJapanese(text, { manual = false } = {}) {
+  if ((!study.audio && !manual) || !text) return;
   const voice = japaneseVoice(window.speechSynthesis?.getVoices() || []);
   if (!voice || !window.SpeechSynthesisUtterance) {
     void speakLocalJapanese(text);
@@ -66,7 +65,11 @@ export function speakJapanese(text) {
   utterance.voice = voice;
   const generation = speechGeneration;
   utterance.onerror = (error) => {
-    if (study.audio && generation === speechGeneration && !["interrupted", "canceled"].includes(error.error)) {
+    if (
+      (study.audio || manual) &&
+      generation === speechGeneration &&
+      !["interrupted", "canceled"].includes(error.error)
+    ) {
       console.warn("Japanese device voice failed; trying Japanese synthesis.", error);
       void speakLocalJapanese(text);
     }
@@ -74,31 +77,32 @@ export function speakJapanese(text) {
   window.speechSynthesis.speak(utterance);
 }
 
+export function stopJapaneseSpeech() {
+  speechGeneration++;
+  window.speechSynthesis?.cancel();
+  cancelLocalSpeech();
+}
+
+export function bindAutomaticAudio(control) {
+  control.addEventListener("change", () => {
+    if (!control.checked) stopJapaneseSpeech();
+  });
+}
+
 export function mountSupport() {
   const intro = document.querySelector(".intro, .cw-intro");
-  if (!intro || document.querySelector(".study-support")) return;
+  if (!intro || intro.classList.contains("study-intro")) return;
   const content = document.createElement("div");
   content.className = "study-intro-content";
   content.append(...intro.childNodes);
   intro.append(content);
   intro.classList.add("study-intro", "tool-intro");
-  const header = document.querySelector("header");
-  let toolbar = header.querySelector(".study-toolbar");
-  if (!toolbar) {
-    toolbar = document.createElement("div");
-    toolbar.className = "study-toolbar";
-    toolbar.setAttribute("aria-label", "Study options");
-    header.classList.add("study-header");
-    header.append(toolbar);
-  }
-  toolbar.append(createSupportButton());
 }
 export function sentenceHTML(text, markup) {
   const reading = markup?.replace(/\{[^{}|]+\|([^{}]+)\}/g, "$1");
   return `<span class="study-japanese" lang="ja">${markup ? formatFurigana(markup) : escape(text)}</span>${reading ? `<span class="study-romaji">${escape(romanizeKana(reading))}</span>` : ""}${audioHTML(text)}`;
 }
 export function mountStudyControls({
-  audio = true,
   furigana = true,
   romaji = true,
   help = undefined,
@@ -116,12 +120,25 @@ export function mountStudyControls({
     "details#settingsPanel, details#settingsDrawer, details:has(> #settings)",
   ))
     panel.open = true;
-  const toolbar = header.querySelector(".study-toolbar");
-  for (const [name, visible] of Object.entries({ audio, furigana, romaji })) {
+  const toolbar = document.createElement("div");
+  toolbar.className = "study-toolbar";
+  toolbar.setAttribute("role", "group");
+  toolbar.setAttribute("aria-label", "Reading options");
+  toolbar.hidden = !furigana && !romaji;
+  const caption = document.createElement("span");
+  caption.className = "study-toolbar-label";
+  caption.textContent = "Reading";
+  toolbar.append(caption);
+  for (const [name, visible] of Object.entries({ furigana, romaji })) {
     const button = document.createElement("button");
     button.type = "button";
     button.id = `${name}QuickToggle`;
     button.hidden = !visible;
+    button.append(document.createTextNode(name === "furigana" ? "Furigana" : "Romaji"));
+    const state = document.createElement("span");
+    state.className = "study-toolbar-state";
+    state.setAttribute("aria-hidden", "true");
+    button.append(state);
     button.addEventListener("click", () => {
       study[name] = !study[name];
       refresh();
@@ -130,27 +147,18 @@ export function mountStudyControls({
         void saveToolSettingsRecord("shared", { ...getAppearance(), ...study });
       }
     });
-    toolbar.insertBefore(button, toolbar.querySelector(".study-support"));
+    toolbar.append(button);
   }
-  header.append(toolbar);
+  document.querySelector(".intro, .cw-intro").after(toolbar);
   mountAppearance(header, theme);
   mountToolHelp(help);
   function refresh() {
-    for (const name of Object.keys(study)) {
+    for (const name of ["furigana", "romaji"]) {
       document.documentElement.dataset[`study${name[0].toUpperCase()}${name.slice(1)}`] = String(study[name]);
       const button = toolbar.querySelector(`#${name}QuickToggle`);
-      button.textContent = {
-        audio: study.audio ? "🔊 Audio" : "🔇 Audio",
-        furigana: "あ Furigana",
-        romaji: "Aa Romaji",
-      }[name];
+      button.querySelector(".study-toolbar-state").textContent = study[name] ? "On" : "Off";
       button.title = `${study[name] ? "Disable" : "Enable"} ${name}`;
       button.setAttribute("aria-pressed", String(study[name]));
-    }
-    if (!study.audio) {
-      speechGeneration++;
-      window.speechSynthesis?.cancel();
-      cancelLocalSpeech();
     }
   }
   async function syncSavedSharedStudy() {
@@ -158,7 +166,7 @@ export function mountStudyControls({
     const saved = await getSavedToolSettingsRecord("shared");
     if (!saved) return;
     let changed = false;
-    for (const name of Object.keys(study)) {
+    for (const name of ["furigana", "romaji"]) {
       if (typeof saved[name] === "boolean" && study[name] !== saved[name]) {
         study[name] = saved[name];
         changed = true;
@@ -176,15 +184,13 @@ export function mountStudyControls({
   });
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-study-speak]");
-    if (!button || !study.audio) return;
-    speakJapanese(button.dataset.studySpeak);
+    if (!button) return;
+    speakJapanese(button.dataset.studySpeak, { manual: true });
   });
   refresh();
   void initializeCloudSync().then(() => syncSavedSharedStudy());
   window.addEventListener("pagehide", () => {
-    speechGeneration++;
-    window.speechSynthesis?.cancel();
-    cancelLocalSpeech();
+    stopJapaneseSpeech();
   });
   const controller = {
     setPreferences(update) {

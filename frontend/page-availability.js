@@ -15,7 +15,7 @@ export function unavailablePage(file) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Page unavailable | NihongoToolkit</title>
+<title>Page unavailable | Nihongo Toolkit</title>
 <link rel="icon" href="./favicon.png">
 <style>
 body{margin:0;background:#f5f4ef;color:#252b28;font-family:system-ui,sans-serif}

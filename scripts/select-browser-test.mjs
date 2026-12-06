@@ -79,7 +79,7 @@ try {
         assert.equal(await select.inputValue(), values[1], "Escape keeps the selected value");
         assert.equal(await select.evaluate((node) => node.matches(":open")), false, "Escape closes the picker");
         await select.tap();
-        await page.locator("#audioQuickToggle").tap();
+        await page.locator(".study-palette > summary").tap();
         assert.equal(await select.evaluate((node) => node.matches(":open")), false, "Tapping outside closes the picker");
         if (id === "sizeSelect") {
           await select.focus();
@@ -111,9 +111,9 @@ try {
   assert.deepEqual(await page.locator("#helperMenu .menu-group").evaluateAll((groups) => groups.map((group) => [
     group.getAttribute("aria-label"), [...group.querySelectorAll("[data-file]")].map((node) => node.dataset.file)
   ])), [
-    ["Practice", ["kana.html", "yomi.html", "imi.html", "goi.html", "katsuyo-renshuu.html"]],
-    ["Reference", ["koza.html", "kotoba.html", "kanji-chizucho.html", "kanji/", "kanji-of-the-day.html", "katsuyo.html", "fumitoki.html", "shiryo.html"]],
-    ["Games", ["kanji-kuizu.html", "eawase.html", "kotoba-sagashi.html", "pazuru.html", "shiritori.html"]],
+    ["Practice", ["kana.html", "yomi.html", "imi.html", "goi.html", "katsuyo-renshuu.html", "joshi-renshuu.html", "josushi-renshuu.html", "kanji-kaki.html"]],
+    ["Reference", ["koza.html", "kotoba.html", "kanji-chizucho.html", "kanji/", "kanji-of-the-day.html", "katsuyo.html", "fumitoki.html", "shiryo.html", "onomatope-jiten.html"]],
+    ["Games", ["kanji-kuizu.html", "eawase.html", "kotoba-sagashi.html", "pazuru.html", "shiritori.html", "kanji-anaume.html", "shuden.html", "kikitori-karuta.html"]],
     ["Support", ["faq.html", "contact.html"]]
   ]);
   for (const [file, name, title] of [
@@ -123,7 +123,7 @@ try {
   ]) {
     await page.goto(`${base}/${encodeURIComponent(file)}`);
     assert.equal(await page.locator(".brand-name").evaluate((node) => node.firstChild.textContent.trim()), name);
-    assert.equal(await page.title(), `${title} | NihongoToolkit`);
+    assert.equal(await page.title(), `${title} | Nihongo Toolkit`);
     assert.equal(new URL(raw.url()).pathname, `/${file}`);
     await page.click("#helpButton");
     assert.equal(await page.textContent("#studyHelpTitle"), `About ${name}`);

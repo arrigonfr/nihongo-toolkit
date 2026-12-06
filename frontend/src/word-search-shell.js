@@ -55,7 +55,7 @@ export function renderWordSearchShell(root, directions) {
   <header><div class="brand"><span class="brand-mark" aria-hidden="true"><img src="/tool-icons/kotoba-sagashi.webp" alt=""></span><span class="brand-name">Kotoba Sagashi<span class="brand-note">NihongoToolkit</span></span></div><button id="themeButton" aria-label="Toggle theme" type="button">◐</button></header>
   <section class="intro"><span class="eyebrow"><span lang="ja">言葉探し</span> · <span>Word search</span></span>
         <h1>Find a word. <br><span>Make it yours.</span></h1><p>A quiet corner for your Japanese. Follow the characters, uncover familiar words, and discover a few new ones.</p></section>
-  <details id="settingsPanel" class="card puzzle-settings" open><summary>Puzzle settings</summary><div class="settings-body"><p class="small">Settings apply to your next puzzle. Sign in with Google to save your preferred settings across visits. The top reading, audio and appearance controls stay live.</p><form id="settingsForm"></form></div></details>
+  <details id="settingsPanel" class="card puzzle-settings" open><summary>Puzzle settings</summary><div class="settings-body"><p class="small">Settings apply to your next puzzle. Sign in with Google to save your preferred settings across visits. Reading and appearance controls stay live.</p><form id="settingsForm"></form></div></details>
   <div class="toolbar" data-i18n-scope><div><span class="tag" id="modeBadge">Practice</span></div><div class="actions"><button id="reviewButton" type="button">Notebook <span id="reviewCount">0</span></button></div></div>
   <p id="toolbarError" class="start-error" role="alert"></p>
   <div id="notice" role="status" aria-live="polite" data-i18n-scope></div>
@@ -63,6 +63,7 @@ export function renderWordSearchShell(root, directions) {
     <section class="card"><div class="card-heading" data-i18n-scope><h2>Your discoveries</h2><span class="tag" id="wordCount">0 words</span></div><p class="small" id="listNote" data-i18n-scope>Find each word in the grid. Found words open your notebook.</p><ol id="wordList" class="word-list"></ol></section>
     <section class="card board-card" aria-label="Word search puzzle">
       <div class="board-heading" data-i18n-scope><div><span class="eyebrow">言葉探し · Word search</span><h2 id="puzzleTitle">Ready for a little discovery?</h2></div></div>
+      <label class="automatic-audio" data-i18n-scope><input id="automaticAudio" type="checkbox"> Automatic audio</label>
       <div class="board-scroll" tabindex="0" aria-label="Scrollable puzzle area"><div id="grid" role="grid" aria-label="Japanese word search" aria-describedby="selectionHelp"></div><div id="emptyBoard" data-i18n-scope><span lang="ja">見つけよう</span><p>Your next discovery starts here.</p><p id="startError" class="start-error"></p></div><button id="exportPuzzle" type="button" data-i18n-scope hidden>Export puzzle</button></div>
       <button id="startButton" class="primary" type="button">Create my puzzle →</button>
       <div class="selection-status" id="selectionStatus" aria-live="polite" data-i18n-scope>Choose your settings, then create a puzzle.</div>

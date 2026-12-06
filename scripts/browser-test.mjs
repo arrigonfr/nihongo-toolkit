@@ -746,10 +746,10 @@ try {
     await page.setViewportSize({ width, height: 812 });
     for (const file of tools) {
       await go(file);
-      await page.waitForSelector(".study-toolbar");
+      await page.waitForSelector(".study-toolbar", { state: "attached" });
       assert.equal(await page.locator('.study-support form[action="https://www.paypal.com/ncp/payment/BGUN4RBRVZKKJ"]').count(), 1);
-      await page.locator(".study-toolbar .study-support button").waitFor({ state: "visible" });
-      assert.equal(await page.locator("#audioQuickToggle").count(), 1);
+      await page.locator(".study-appearance .study-support button").waitFor({ state: "visible" });
+      assert.equal(await page.locator("#audioQuickToggle").count(), 0);
       for (const id of ["furiganaQuickToggle", "romajiQuickToggle"]) {
         assert.equal(await page.locator(`#${id}`).isVisible(), file !== "kana.html");
       }
@@ -758,18 +758,17 @@ try {
         [...document.querySelectorAll("body *")].filter((node) => node.getBoundingClientRect().right > innerWidth)
           .slice(0, 12).map((node) => `${node.tagName}.${node.className}: ${node.getBoundingClientRect().width}`));
       assert.deepEqual(overflow, [], `${file} fits ${width}px`);
-      const before = await page.locator("#audioQuickToggle").getAttribute("aria-pressed");
-      await page.click("#audioQuickToggle");
-      assert.equal(await page.locator("#audioQuickToggle").getAttribute("aria-pressed"), String(before !== "true"));
-      await page.click("#audioQuickToggle");
       const theme = page.locator("header .study-theme");
       const mode = await theme.getAttribute("data-mode");
       assert.ok(["light", "dark"].includes(mode));
+      await page.locator(".study-palette > summary").click();
       await theme.click();
       await page.waitForFunction((previous) => document.querySelector("header .study-theme").dataset.mode !== previous, mode);
       assert.equal(await theme.getAttribute("aria-pressed"), String(mode === "light"));
-      const bounds = await page.locator(".study-toolbar").boundingBox();
-      assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width);
+      if (file !== "kana.html") {
+        const bounds = await page.locator(".study-toolbar").boundingBox();
+        assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width);
+      }
     }
   }
   await go("kotoba.html");
@@ -787,11 +786,9 @@ try {
     window.spokenJapanese = [];
     speechSynthesis.speak = (utterance) => window.spokenJapanese.push([utterance.text, utterance.lang]);
   });
-  if (await page.locator("#audioQuickToggle").getAttribute("aria-pressed") !== "true") await page.click("#audioQuickToggle");
   await page.click("#sentenceSpeech button");
   assert.deepEqual(await page.evaluate(() => window.spokenJapanese), [["食べました。", "ja-JP"]]);
-  await page.click("#audioQuickToggle");
-  assert.equal(await page.locator("#sentenceSpeech button").isVisible(), false);
+  assert.equal(await page.locator("#sentenceSpeech button").isVisible(), true);
   await page.route("**/api/analyze?*", (route) => route.fulfill({
     status: 503, contentType: "application/json",
     headers: { "Access-Control-Allow-Origin": origin },
@@ -809,10 +806,10 @@ try {
       await page.click("#menuButton");
       await page.click(`#helperMenu [data-file="${file}"]`);
       const frame = page;
-      await frame.locator(".study-toolbar").waitFor();
+      await frame.locator(".study-toolbar").waitFor({ state: "attached" });
       await page.waitForTimeout(400);
       const menu = await page.locator("#menuButton").boundingBox();
-      for (const selector of [".study-toolbar", "header .study-theme", ".brand, .cw-brand"]) {
+      for (const selector of [".study-palette > summary", ".brand, .cw-brand"]) {
         const target = await frame.locator(selector).boundingBox();
         assert.ok(menu.x + menu.width <= target.x || target.x + target.width <= menu.x
           || menu.y + menu.height <= target.y || target.y + target.height <= menu.y,

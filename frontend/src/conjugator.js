@@ -241,7 +241,6 @@ function syncSettings() {
 mountStudyControls({
   onChange: () => {
     syncSettings();
-    renderResult();
   },
 });
 for (const id of ["setting-level", "setting-category", "setting-politeness", "setting-polarity", "setting-tense"])

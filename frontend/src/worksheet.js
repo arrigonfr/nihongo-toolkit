@@ -174,7 +174,7 @@ export function mountWorksheet({ picker, preview, panel, grayscale, button: exis
     notice = section.querySelector(".worksheet-notice");
   const opacity = section.querySelector('[data-field="opacity"]'),
     numbers = section.querySelector('[data-field="numbers"]');
-  let target = import.meta.env.EDITORIAL_PREVIEWS_ENABLED && new URLSearchParams(location.search).get("kanji");
+  let target = import.meta.env.KANJI_KAKI_ENABLED && new URLSearchParams(location.search).get("kanji");
   if (target && /^\p{Script=Han}$/u.test(target) && (ratedKanji.has(target) || unratedSet.has(target))) {
     const choice = document.createElement("label");
     const only = Object.assign(document.createElement("input"), { type: "checkbox", checked: true });

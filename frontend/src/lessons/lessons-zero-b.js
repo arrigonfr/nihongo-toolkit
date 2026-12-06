@@ -179,7 +179,7 @@ export const LESSONS = {
           {
             type: "prose",
             paragraphs: [
-              "Right at the top of this page—and across NihongoToolkit—sit three live buttons: **Audio**, **Furigana**, and **Romaji**. Think of them like training wheels on a bicycle. On Day One, Romaji is a lifesaver. By the end of Stage 1, try turning Romaji **off** and leaving Furigana **on**. Your eyes will wobble for about forty-eight hours, and then something magical happens: your brain stops translating through English letters and starts reading hiragana directly.",
+              "Right at the top of this page sit the live **Furigana** and **Romaji** controls. Play buttons beside Japanese text let you hear pronunciation whenever you need it. Think of these aids like training wheels on a bicycle. On Day One, Romaji is a lifesaver. By the end of Stage 1, try turning Romaji **off** and leaving Furigana **on**. Your eyes will wobble for about forty-eight hours, and then something magical happens: your brain stops translating through English letters and starts reading hiragana directly.",
               "Later, as you move through Stage 2 (N5), try clicking Furigana **off** during a dialogue scene, reading as much as you can, and clicking it back **on** to check yourself. Combine that with typing your own answers in kana rather than romaji, and you will build genuine reading and writing reflexes twice as fast.",
             ],
           },
@@ -722,7 +722,7 @@ export const LESSONS = {
             type: "prose",
             paragraphs: [
               "In English, word order is a strict traffic cop. Swap two nouns in 'The cat chased the mouse' and suddenly you have a horror movie: 'The mouse chased the cat.' Why? Because English relies on *position* to show who is doing the chasing and who is running for its life.",
-              "Japanese solves the same problem with **particles** (助詞, joshi)—tiny one- or two-kana nametags clipped onto the **back** of a noun (so they are technically *postpositions*, never prepositions). Each nametag announces that noun's exact job in the sentence: **は** says 'Here is our topic'; **が** says 'Spotlight on this actor'; **を** says 'This is the direct object being acted on'; **で** says 'Here is the stage where the action happens'; and **に** says 'Here is the time point or destination.'",
+              "Japanese solves the same problem with **particles** (助詞, joshi)—tiny one- or two-kana nametags clipped onto the **back** of a noun (so they are technically *postpositions*, never prepositions). Each nametag announces that noun's exact job in the sentence:\n• **は** says 'Here is our topic'.\n• **が** says 'Spotlight on this actor'.\n• **を** says 'This is the direct object being acted on'.\n• **で** says 'Here is the stage where the action happens'.\n• **に** says 'Here is the time point or destination'.",
               "Because every noun wears its own nametag, Japanese word order before the verb is remarkably flexible! Whether you say `昨日、カフェでコーヒーを飲みました` (Yesterday, at the café, coffee I drank) or `カフェで昨日コーヒーを飲みました` (At the café, yesterday, coffee I drank), the nametags keep the meaning 100% clear. You simply put whatever you want to emphasize earlier—and let the verb close the door at the end.",
             ],
           },

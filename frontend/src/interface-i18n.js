@@ -157,6 +157,25 @@ export function translateInterface(source, language = currentLanguage()) {
   const es = language === "es";
   const entry = interfaceMessages[source];
   if (entry) return entry[es ? 0 : 1];
+  const checkpointRange = source.match(/^Lessons (\d+)–(\d+)(\.)?$/);
+  if (checkpointRange)
+    return `${es ? "Lecciones" : "Lições"} ${checkpointRange[1]}–${checkpointRange[2]}${checkpointRange[3] || ""}`;
+  const checkpointLesson = source.match(/^(← )?Lesson (\d+)( →)?$/);
+  if (checkpointLesson)
+    return `${checkpointLesson[1] || ""}${es ? "Lección" : "Lição"} ${checkpointLesson[2]}${checkpointLesson[3] || ""}`;
+  const checkpointScore = source.match(
+    /^(Quiz completed\. )?(\d+) of (\d+) correct(?: in this attempt\.|\. You can retry any answer\.)$/,
+  );
+  if (checkpointScore) {
+    const score = `${checkpointScore[2]} de ${checkpointScore[3]}`;
+    if (checkpointScore[1])
+      return es
+        ? `Cuestionario completado. ${score} correctas en este intento.`
+        : `Questionário concluído. ${score} corretas nesta tentativa.`;
+    return es
+      ? `${score} correctas. Puedes volver a intentar cualquier respuesta.`
+      : `${score} corretas. Você pode tentar novamente qualquer resposta.`;
+  }
   const eligible = source.match(/^(\d+) eligible · (\d+) in this session$/);
   if (eligible)
     return es
@@ -164,10 +183,10 @@ export function translateInterface(source, language = currentLanguage()) {
       : `${eligible[1]} disponíveis · ${eligible[2]} nesta sessão`;
   const editorialRound = source.match(/^Round (\d+) of (\d+)$/);
   if (editorialRound) return `${es ? "Ronda" : "Rodada"} ${editorialRound[1]} de ${editorialRound[2]}`;
-  const pageTitle = source.match(/^(.+) \| NihongoToolkit$/);
+  const pageTitle = source.match(/^(.+) \| Nihongo Toolkit$/);
   if (pageTitle) {
     const title = translateInterface(pageTitle[1], language);
-    if (title !== pageTitle[1]) return `${title} | NihongoToolkit`;
+    if (title !== pageTitle[1]) return `${title} | Nihongo Toolkit`;
   }
   const parenthesized = source.match(/^\((.+)\)$/s);
   if (parenthesized && interfaceMessages[parenthesized[1]])

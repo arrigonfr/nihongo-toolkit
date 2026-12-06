@@ -14,9 +14,221 @@ import {
   searchCurriculum,
 } from "../src/lessons/curriculum.js";
 import { getKanaMnemonic, HIRAGANA_CHARS, KATAKANA_CHARS } from "../src/lessons/kana-mnemonics.js";
+import { renderLessonInline, renderLessonText } from "../src/lessons/inline-format.js";
+import { getSectionMedia } from "../src/lessons/lesson-media.js";
+import { lessonConjugationTables } from "../src/lessons/conjugation-tables.js";
+import { buildCheckpointMaterial, CHECKPOINT_GROUPS, PILOT_CHECKPOINT } from "../src/lessons/checkpoint-content.js";
+import { READING_PRACTICES } from "../src/lessons/reading-practice.js";
+import { alignFuriganaRuby } from "../src/furigana.js";
 
 const frontendRoot = fileURLToPath(new URL("..", import.meta.url));
 const stageOrder = LESSON_STAGES.map((stage) => stage.id);
+
+test("pointing lesson illustrations belong to their teaching sections", async () => {
+  const { content } = await loadLessonBySlug("pointing-olympics-kosoado");
+  for (const [id, index] of [
+    ["kosoado-radar", 0],
+    ["kono-sono-ano-dono", 0],
+    ["kono-sono-ano-dono", 1],
+    ["koko-soko-asoko-kochira", 0],
+    ["ordering-kudasai-ni-suru", 0],
+  ]) {
+    assert.ok(content.sections.find((section) => section.id === id)?.blocks[index]);
+    const media = getSectionMedia(content.slug, id, index);
+    assert.ok(media?.alt && media.caption);
+    assert.ok(existsSync(`${frontendRoot}/public${media.src}`), media.src);
+  }
+  assert.equal(getSectionMedia(content.slug, "missing", 0), null);
+  assert.equal(getSectionMedia(content.slug, "kono-sono-ano-dono", 2), null);
+});
+
+test("reading practices cover grammar groups with original, annotated dialogues and translations", () => {
+  const groups = CHECKPOINT_GROUPS.filter((group) => group.start >= 10);
+  assert.deepEqual(Object.keys(READING_PRACTICES), groups.map((group) => group.id));
+  const dialogues = new Set();
+  for (const group of groups) {
+    const passages = READING_PRACTICES[group.id];
+    assert.equal(passages.length, 2, group.id);
+    for (const passage of passages) {
+      assert.ok(passage.title && passage.lines.length >= 3, group.id);
+      const dialogue = passage.lines.map((line) => line.markup).join("");
+      assert.ok(!dialogues.has(dialogue), group.id);
+      dialogues.add(dialogue);
+      for (const line of passage.lines) {
+        assert.ok(line.en && /[ぁ-んァ-ン]/u.test(line.markup), group.id);
+        const plain = line.markup.replace(/\{([^{}|]+)\|([^{}]+)\}/g, (_, word, reading) => {
+          assert.match(alignFuriganaRuby(word, reading), /<ruby>/, `${group.id}: ${word}`);
+          return "";
+        });
+        assert.doesNotMatch(plain, /[{}|]|\p{Script=Han}/u, `${group.id}: ${line.markup}`);
+      }
+    }
+  }
+  for (const [id, pattern] of [
+    ["13-14", /ませんでした/],
+    ["50-52", /たら/],
+    ["113-115", /いたしかねます/],
+    ["157-158", /べからず/],
+  ]) {
+    assert.match(READING_PRACTICES[id].flatMap((passage) => passage.lines).map((line) => line.markup).join(""), pattern);
+  }
+});
+
+test("beginner checkpoint reviews the lesson vocabulary and provides answerable practice", async () => {
+  const lesson = await loadLessonBySlug(PILOT_CHECKPOINT.afterLesson);
+  assert.equal(lesson.meta.number, 14);
+  for (const word of PILOT_CHECKPOINT.words) {
+    assert.ok(lesson.content.vocabulary.some((item) => item.word === word.word));
+  }
+  assert.deepEqual(new Set(PILOT_CHECKPOINT.questions.map((question) => question.category)), new Set(["Grammar", "Vocabulary", "Kanji"]));
+  for (const question of PILOT_CHECKPOINT.questions) {
+    assert.ok(question.answerIndex >= 0 && question.answerIndex < question.choices.length);
+    assert.equal(new Set(question.choices).size, question.choices.length);
+    assert.ok(question.explanation);
+  }
+});
+
+test("topic reviews cover every lesson with coherent vocabulary and retryable questions", async () => {
+  let next = 1;
+  for (const group of CHECKPOINT_GROUPS) {
+    assert.equal(group.start, next, `no gap before ${group.id}`);
+    assert.equal(CURRICULUM[group.start - 1].stage, group.stage);
+    assert.equal(CURRICULUM[group.end - 1].stage, group.stage);
+    const lessons = await Promise.all(CURRICULUM.slice(group.start - 1, group.end).map((meta) => loadLessonBySlug(meta.slug)));
+    const material = buildCheckpointMaterial(group, lessons.map((lesson) => lesson.content));
+    assert.ok(material.vocabulary.some((item) => item.word === group.anchor), group.id);
+    assert.equal(material.questions.filter((question) => question.id.startsWith("lesson-")).length, lessons.length);
+    for (const question of material.questions) {
+      assert.ok(question.answerIndex >= 0 && question.answerIndex < question.choices.length, `${group.id}: ${question.id}`);
+      assert.equal(new Set(question.choices).size, question.choices.length, `${group.id}: ${question.id}`);
+      assert.ok(question.explanation, `${group.id}: ${question.id}`);
+    }
+    for (const [index, item] of material.kanji.entries()) {
+      const question = material.questions.find((entry) => entry.id === (index === 0 ? "kanji" : `kanji-${index}`));
+      const example = question.prompt.replace(/^Which character appears in /, "").replace(/\?$/, "");
+      assert.equal(question.choices[question.answerIndex], item.character, group.id);
+      assert.ok(example.includes(item.character), group.id);
+      assert.ok(question.choices.filter((_, choiceIndex) => choiceIndex !== question.answerIndex).every((choice) => !example.includes(choice)), group.id);
+      assert.ok(item.mnemonic && material.vocabulary.some((word) => word.word.includes(item.character)), group.id);
+    }
+    next = group.end + 1;
+  }
+  assert.equal(next, CURRICULUM.length + 1);
+});
+
+test("lesson conjugation tables show the taught paradigms and irregular forms", () => {
+  const [polite] = lessonConjugationTables("polite-verbs-refusing-karaoke", "four-masu-tenses");
+  assert.deepEqual(polite.rows[0].cells.map((cell) => cell.word), ["食べます", "食べません", "食べました", "食べませんでした"]);
+  const [ii] = lessonConjugationTables("two-adjectives-judgmental-cat", "impostors-and-ii");
+  assert.deepEqual(ii.rows[1].cells.map((cell) => cell.word), ["よかった", "よくなかった", "よかったです", "よくなかったです"]);
+  const [te] = lessonConjugationTables("swiss-army-knife-te-form", "building-te-form");
+  const forms = Object.fromEntries(te.rows.map((row) => [row.example.word, row.cells[0].word]));
+  assert.equal(forms.行く, "行って");
+  assert.equal(forms.書く, "書いて");
+  assert.equal(forms.来る, "来て");
+  const [, mixed] = lessonConjugationTables("casual-speech-without-dueling-boss", "four-plain-forms");
+  assert.deepEqual(mixed.rows.at(-1).cells.map((cell) => cell.word), ["雨だった", "雨ではなかった", "雨でした", "雨ではありませんでした"]);
+  assert.deepEqual(lessonConjugationTables("polite-verbs-refusing-karaoke", "three-verb-tribes"), []);
+});
+
+test("additional formation lessons show the relevant forms and irregular examples", async () => {
+  const cases = [
+    ["i-am-not-an-iced-coffee", "polite-negatives-janai-desu", "学生", "学生ではありません"],
+    ["adjectives-adverbs-becoming", "adjectives-to-adverbs", "いい", "よく"],
+    ["adjectives-adverbs-becoming", "chaining-adjectives", "静か", "静かで"],
+    ["cat-on-the-counter-iru-aru", "iru-vs-aru", "ある", "ない"],
+    ["requests-permission-and-rules", "requests-te-and-naide", "来る", "来ないでください"],
+    ["still-eating-or-already-married", "three-jobs-of-teiru", "行く", "行っていませんでした"],
+    ["prepared-states-and-without-doing", "without-doing-naide", "する", "しないで"],
+    ["wants-and-intentions", "want-to-do-tai", "飲む", "飲みたくなかったです"],
+    ["experiences-abilities-tari", "ta-form-and-experience", "行く", "行った"],
+    ["experiences-abilities-tari", "representative-actions-tari", "書く", "書いたり"],
+    ["casual-speech-without-dueling-boss", "past-continuous-te-ita", "食べる", "食べていた"],
+    ["potential-verbs-can-do", "potential-conjugation", "する", "できませんでした"],
+    ["conditionals-to-and-ba", "hypothetical-ba", "いい", "よくなければ"],
+    ["conditionals-tara-and-nara", "all-purpose-tara", "雨", "雨ではなかったら"],
+    ["volitional-and-plans", "volitional-conjugation", "来る", "来よう"],
+    ["passive-voice-n4", "passive-conjugation", "飲む", "飲まれなかった"],
+    ["causative-and-causative-passive-n4", "causative-conjugation", "する", "させる"],
+    ["causative-and-causative-passive-n4", "causative-passive-saserareru", "飲む", "飲まされる"],
+    ["adjectives-adverbs-becoming", "too-much-sugiru", "よすぎる", "よすぎませんでした"],
+    ["adjectives-adverbs-becoming", "becoming-naru", "よくなる", "よくなりました"],
+    ["polite-prefixes-and-how-to", "verb-stem-plus-kata", "来る", "来方"],
+    ["prepared-states-and-without-doing", "prepared-state-te-aru", "書いてある", "書いてなかった"],
+    ["wants-and-intentions", "want-a-thing-ga-hoshii", "食べたがる", "食べたがりました"],
+    ["must-do-and-friendly-advice", "obligation-must-do", "する", "しなくてもいいです"],
+    ["explaining-yourself-ndesu", "how-to-attach-ndesu", "雨", "雨なんです"],
+    ["explaining-yourself-ndesu", "how-to-attach-ndesu", "静か", "静かではなかったんです"],
+    ["noun-modifiers-relative-clauses", "adjective-to-noun-sa", "いい", "よさ"],
+    ["easy-hard-yasui-nikui-zurai", "yasui-easy-and-prone", "飲みやすい", "飲みやすくなかったです"],
+    ["easy-hard-yasui-nikui-zurai", "nikui-objective-difficulty", "行きにくい", "行きにくかった"],
+    ["easy-hard-yasui-nikui-zurai", "zurai-emotional-physical-friction", "食べづらい", "食べづらくない"],
+    ["asking-favors-te-hoshii", "wanting-others-te-hoshii", "来てほしい", "来てほしかった"],
+    ["conditionals-to-and-ba", "hypothetical-ba", "静か", "静かでなければ"],
+    ["conditionals-tara-and-nara", "contextual-nara", "静か", "静かなら"],
+    ["trying-prepping-regret", "try-and-see-te-miru", "飲んでみる", "飲んでみました"],
+    ["trying-prepping-regret", "prep-ahead-te-oku", "行っておく", "行っておかなかった"],
+    ["trying-prepping-regret", "regret-completion-te-shimau", "飲んでしまう", "飲んでしまいました"],
+    ["making-changes-and-mama", "making-changes-ku-suru-ni-suru", "静かにする", "静かにしませんでした"],
+    ["starting-continuing-finishing", "hajimeru-vs-dasu", "食べ始める", "食べ始めなかった"],
+    ["starting-continuing-finishing", "hajimeru-vs-dasu", "食べ出す", "食べ出しました"],
+    ["starting-continuing-finishing", "tsuzukeru-continuing", "勉強し続ける", "勉強し続けません"],
+    ["starting-continuing-finishing", "owaru-finishing-completely", "読み終わる", "読み終わった"],
+    ["purpose-and-necessity", "formal-obligation-nakereba", "来る", "来なければなりません"],
+    ["commands-nasai-and-na", "firm-guidance-nasai", "来る", "来なさい"],
+    ["commands-nasai-and-na", "firm-guidance-nasai", "来る", "来るな"],
+    ["two-faces-of-souda", "visual-appearance-souda", "よさそう", "よさそうでした"],
+    ["seems-like-youda-mitai-rashii", "external-hearsay-and-typicality-rashii", "春らしい", "春らしくない"],
+    ["senses-noticing-and-garu", "third-person-garu-and-gari", "寒がる", "寒がらなかった"],
+    ["first-steps-honorific-keigo", "golden-rule-of-keigo", "いらっしゃる", "いらっしゃいました"],
+    ["first-steps-honorific-keigo", "productive-o-ni-naru", "お読みになる", "お読みになりました"],
+    ["first-steps-humble-keigo", "humble-itashimasu", "いたす", "いたしました"],
+    ["without-doing-zuni-irarenai", "without-doing-zuni", "する", "せずに"],
+    ["tendencies-darake-gachi-ppoi", "ppoi-and-teki", "忘れっぽい", "忘れっぽかった"],
+    ["compound-verbs-part-1", "jumbo-ramen-and-proposal-scene", "食べ切る", "食べ切らなかった"],
+    ["compound-verbs-part-1", "kiru-and-kirenai", "食べ切る", "食べ切れなかった"],
+    ["compound-verbs-part-2", "mystery-novel-scene", "信じがたい", "信じがたかった"],
+    ["surviving-conference-room-keigo", "tamae-superior-command", "する", "したまえ"],
+    ["respectful-humble-baito-keigo", "productive-keigo-templates", "お持ちする", "お持ちしました"],
+    ["cushion-words-business-emails", "kanenai-risk-warning", "言いかねる", "言いかねない"],
+    ["classic-negatives-zaru-o-enai", "classical-nu-and-nebanaranai", "する", "せぬ"],
+    ["classic-negatives-zaru-o-enai", "zaru-o-enai-no-choice", "来る", "来ざるを得ない"],
+    ["will-not-and-cannot-afford-n2", "mai-and-youka-maika", "飲む", "飲むまい"],
+    ["possible-impossible-eru-kkonai", "eru-uru-and-enai", "あり得る", "あり得ませんでした"],
+    ["written-conjunctions-news", "renyoukei-chaining", "行く", "行き"],
+    ["classical-prohibitions-bekarazu", "bekarazu-bekarazaru", "する", "するべからざる"],
+    ["beku-and-ngatameni-n1", "beku-ngatameni", "する", "せんがために"],
+    ["cannot-leave-undone-okanai", "zuniha-okanai-temiseru", "する", "せずにはおかない"],
+    ["forced-by-fate-yoginaku", "hame-shimatsu-zujimai", "する", "せずじまい"],
+    ["not-even-dani-sura-taritomo", "zutomo-moshinaide", "する", "せずとも"],
+    ["no-matter-youga-youto", "paired-extremes-izureni", "する", "するまい"],
+    ["vivid-similes-nbakarini", "n1-197-nbakarini-tobakarini", "する", "せんばかりに"],
+  ];
+  for (const [slug, sectionId, example, expected] of cases) {
+    const lesson = await loadLessonBySlug(slug);
+    assert.ok(lesson.content.sections.some((section) => section.id === sectionId), `${slug}: section exists`);
+    const tables = lessonConjugationTables(slug, sectionId);
+    assert.ok(tables.some((table) => table.rows.some((row) =>
+      row.example.word === example && row.cells.some((cell) => cell.word === expected)
+    )), `${slug}: ${example} includes ${expected}`);
+  }
+});
+
+test("lesson emphasis is styled, nested, and escaped without swallowing unmatched markers", () => {
+  assert.equal(
+    renderLessonInline("Use **`は`** and *not* <script> & `を`."),
+    'Use <strong class="koza-inline-strong"><span class="koza-inline-term">は</span></strong> and <em class="koza-inline-emphasis">not</em> &lt;script&gt; &amp; <span class="koza-inline-term">を</span>.',
+  );
+  assert.equal(renderLessonInline("Unclosed **marker and `term"), "Unclosed **marker and `term");
+});
+
+test("lesson text renders authored lists and nested examples without splitting ordinary prose", () => {
+  assert.equal(
+    renderLessonText("Intro:\n1. **First**\n   • `例` <example>\n   • Another\n2. Second\nClosing sentence."),
+    '<p>Intro:</p><ol class="koza-text-list"><li value="1"><strong class="koza-inline-strong">First</strong><ul class="koza-text-list"><li><span class="koza-inline-term">例</span> &lt;example&gt;</li><li>Another</li></ul></li><li value="2">Second</li></ol><p>Closing sentence.</p>',
+  );
+  assert.equal(renderLessonText("A, B, and C are examples."), "<p>A, B, and C are examples.</p>");
+});
 
 function stripMarkup(markup) {
   return String(markup).replace(/\{([^{}|]+)\|[^{}]+\}/g, "$1");
