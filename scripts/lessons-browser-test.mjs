@@ -284,13 +284,12 @@ try {
   assert.equal(await page.locator("#nextLessonButton").isVisible(), false);
   assert.equal(await page.locator("#prevLessonButton").isVisible(), true);
   const finaleCallout = page.locator("#lessonSections .koza-callout").last();
-  assert.equal(await finaleCallout.locator(".koza-callout-title").textContent(), "Series Finale Milestone");
-  const finaleBody = finaleCallout.locator("p");
-  assert.equal(
-    await finaleBody.textContent(),
-    "Next step:\nPick up a real Japanese book, cue up a podcast, and live in the language!",
-  );
-  assert.equal(await finaleBody.evaluate((el) => getComputedStyle(el).whiteSpace), "pre-line");
+  assert.equal(await finaleCallout.locator(".koza-callout-title").textContent(), "Series Finale Milestone: 210 / 210 Complete!");
+  assert.deepEqual(await finaleCallout.locator("ul.koza-text-list > li").allTextContents(), [
+    "Stage 1 (Zero): 12 / 12 · Stage 2 (N5): 28 / 28 · Stage 3 (N4): 34 / 34",
+    "Stage 4 (N3): 38 / 38 · Stage 5 (N2): 44 / 44 · Stage 6 (N1): 54 / 54",
+    "Next step: Pick up a real Japanese book, cue up a podcast, and live in the language!",
+  ]);
 
   // Verify every N4 through N1 lesson banner.
   for (const lesson of [
