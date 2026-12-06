@@ -1,3 +1,4 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { toolPage, acceptStudyDialogs } from "./tool-page.mjs";
 import { createServer } from "node:http";
@@ -248,7 +249,7 @@ try {
   assert.equal(await page.getAttribute("html", "data-contrast"), "false", "Display settings wait for a new puzzle");
   await start();
   assert.equal(await page.locator("#setting-furigana, #setting-romaji, #setting-audio, #setting-appearance").count(), 0);
-  if (await page.getAttribute("html", "data-theme") !== "dark") await page.click("#themeButton");
+  if (await page.getAttribute("html", "data-theme") !== "dark") await toggleTheme(page);
   await page.click("#romajiQuickToggle");
   assert.equal(await page.getAttribute("html", "data-theme"), "dark");
   assert.equal(await page.getAttribute("html", "data-contrast"), "true");

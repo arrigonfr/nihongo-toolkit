@@ -10,6 +10,7 @@ import {
 } from "./cloud-sync.js";
 import { translateInterface } from "./interface-i18n.js";
 import { getSavedToolSettingsRecord, saveToolSettingsRecord, subscribeStudyStore } from "./study-store.js";
+import { createSupportButton } from "./support.js";
 
 const key = "nihon:appearance-v1";
 const languageKey = "nihon:language-v1";
@@ -405,16 +406,16 @@ export function mountAppearance(header, toggle) {
   label.className = "study-palette";
   setHTML(
     label,
-    `<summary aria-label="Color theme" title="Color theme"><span class="study-palette-dot" aria-hidden="true"></span></summary>
+    `<summary aria-label="Appearance" title="Appearance"><span class="study-palette-dot" aria-hidden="true"></span></summary>
     <select id="colorThemeSelect" aria-label="Color theme" hidden>${Object.entries(colorThemes)
       .map(([value, name]) => `<option value="${value}">${name}</option>`)
       .join("")}</select>
-    <div class="study-palette-options" role="group" aria-label="Color theme">${Object.entries(colorThemes)
+    <div class="study-palette-panel"><div class="study-palette-options" role="group" aria-label="Color theme">${Object.entries(colorThemes)
       .map(
         ([value, name]) =>
           `<button type="button" data-palette="${value}" aria-label="${name}" title="${name}" aria-pressed="false"><span class="study-palette-dot" aria-hidden="true"></span></button>`,
       )
-      .join("")}</div>`,
+      .join("")}</div></div>`,
   );
   label.querySelector("select").addEventListener("change", (event) => setAppearance({ palette: event.target.value }));
   bindPicker(label, "[data-palette]", (option) => setAppearance({ palette: option.dataset.palette }));
@@ -422,11 +423,14 @@ export function mountAppearance(header, toggle) {
   if (toggle) {
     toggle.classList.add("study-theme");
     setHTML(toggle, '<span class="theme-switch-knob" aria-hidden="true"></span>');
-    toggle.addEventListener("click", () =>
-      setAppearance({ mode: document.documentElement.dataset.theme === "dark" ? "light" : "dark" }),
-    );
-    controls.append(toggle);
+    toggle.addEventListener("click", () => {
+      setAppearance({ mode: document.documentElement.dataset.theme === "dark" ? "light" : "dark" });
+      label.open = false;
+      label.querySelector("summary").focus();
+    });
+    label.querySelector(".study-palette-panel").append(toggle);
   }
+  controls.append(createSupportButton());
   header.append(controls);
   render();
   renderLanguage();

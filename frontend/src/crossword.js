@@ -19,7 +19,7 @@ import {
 import { mountGameExport } from "./game-export.js";
 import { beginLoading } from "./request-loading.js";
 import { setSettingAvailability } from "./settings-panel.js";
-import { mountStudyControls, speakJapanese, study } from "./study-controls.js";
+import { bindAutomaticAudio, mountStudyControls, speakJapanese, study } from "./study-controls.js";
 import { recordToolMisses } from "./study-store.js";
 
 (() => {
@@ -372,7 +372,7 @@ import { recordToolMisses } from "./study-store.js";
       const firstKanji = [...entry.item.word].find((c) => hasKanji(c)) || null;
       state.inspectedKanjiChar = firstKanji;
       if (firstKanji) ensureKanjiDetail(firstKanji).then(() => renderStudyInspector());
-      speakJapanese(entry.item.furigana || entry.item.word);
+      if (document.getElementById("automaticAudio").checked) speakJapanese(entry.item.furigana || entry.item.word);
       checkPuzzleCompletion();
       return true;
     }
@@ -874,6 +874,7 @@ import { recordToolMisses } from "./study-store.js";
     };
   });
   Object.assign(state.settings, { audio: study.audio, furigana: study.furigana, romanization: study.romaji });
+  bindAutomaticAudio(document.getElementById("automaticAudio"));
   mountStudyControls({
     onChange: (options) => {
       const drafts = [...document.querySelectorAll("#popoverAnswerInput, .cw-clue-inline-input")].map((input) => ({

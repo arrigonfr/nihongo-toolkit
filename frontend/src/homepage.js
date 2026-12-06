@@ -170,7 +170,7 @@ export function mountHomepageShowcase() {
       const purpose = tool.dataset.purpose || purposes[tool.dataset.file];
       const details =
         introductions[tool.dataset.file] ||
-        (tool.dataset.description && [tool.dataset.description, purpose, tool.dataset.example, ["Editorial preview"]]);
+        (tool.dataset.description && [tool.dataset.description, purpose, tool.dataset.example, []]);
       if (!details) {
         console.warn(`No homepage introduction for ${tool.dataset.file}.`);
         continue;
@@ -190,11 +190,6 @@ export function mountHomepageShowcase() {
       indexLinks.append(indexItem);
       const copy = element("div", "home-tool-copy");
       const heading = element("h4", "", name);
-      const badge = tool.querySelector(".tool-preview-badge");
-      if (badge) {
-        indexLink.append(badge.cloneNode(true));
-        heading.append(badge.cloneNode(true));
-      }
       if (icon) heading.prepend(icon.cloneNode(true));
       const link = element("a", "", `Open ${name} →`);
       link.href = tool.href;

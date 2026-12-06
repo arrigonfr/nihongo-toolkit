@@ -50,7 +50,7 @@ try {
   assert.equal(await trigger.getAttribute("aria-label"), "Idioma de la interfaz: Español");
   assert.equal(await option("Español").isVisible(), false, "Flags are collapsed by default");
   await page.getByRole("heading", { name: /Cuéntanos qué funciona/ }).waitFor();
-  assert.equal(await page.title(), "Contacto | NihongoToolkit");
+  assert.equal(await page.title(), "Contacto | Nihongo Toolkit");
   await checkDescriptions("#helperMenu", "Práctica de hiragana y katakana");
   await page.locator('#contactForm select[name="subject"]').selectOption("Feature Request");
 
@@ -66,7 +66,7 @@ try {
   assert.equal(await option("Português").isVisible(), false, "Picking a flag closes the panel");
   assert.equal(await trigger.getAttribute("aria-label"), "Idioma da interface: Português");
   await page.getByRole("heading", { name: /Conte o que funciona/ }).waitFor();
-  assert.equal(await page.title(), "Contato | NihongoToolkit");
+  assert.equal(await page.title(), "Contato | Nihongo Toolkit");
   await checkDescriptions("#helperMenu", "Prática de hiragana e katakana");
   assert.equal(await page.locator('#contactForm select[name="subject"]').inputValue(), "Feature Request", "Translated labels do not change submitted values");
   assert.equal(await page.evaluate(() => localStorage.getItem("nihon:language-v1")), "pt", "Selection is saved");
@@ -88,10 +88,10 @@ try {
   await checkDescriptions("#helperMenu", "Hiragana and katakana practice");
   const otherTrigger = otherPage.locator('.study-language > summary[aria-label="Interface language: English"]');
   await otherTrigger.waitFor();
-  assert.equal(await otherPage.title(), "Contact | NihongoToolkit", "Tab titles synchronize and return to their source language");
+  assert.equal(await otherPage.title(), "Contact | Nihongo Toolkit", "Tab titles synchronize and return to their source language");
 
   await page.goto(`${base}/kana.html`);
-  assert.equal(await page.title(), "Hiragana and Katakana Practice | NihongoToolkit");
+  assert.equal(await page.title(), "Hiragana and Katakana Practice | Nihongo Toolkit");
   assert.equal(await page.locator(".study-header-description").count(), 0);
   await page.locator("#startSessionButton").click();
   await page.locator("#answerInput").fill("draft");
@@ -103,7 +103,7 @@ try {
     document.getElementById("questionSection").append(example);
   });
   await chooseLanguage("Español");
-  assert.equal(await page.title(), "Práctica de hiragana y katakana | NihongoToolkit");
+  assert.equal(await page.title(), "Práctica de hiragana y katakana | Nihongo Toolkit");
   assert.equal(await page.locator("#answerInput").inputValue(), "draft", "Switching language preserves an active answer");
   assert.equal(await page.locator("#glyph").textContent(), glyph, "Switching language preserves the active question");
   assert.equal(await page.locator("#dictionary-example").textContent(), "Practice", "Study data is not translated even when it matches UI copy");
@@ -114,7 +114,7 @@ try {
   assert.match(feedback, /^Respuesta: .+ · Pulsa Enter para continuar$/, "Dynamic answer feedback is localized");
   const answer = feedback.match(/^Respuesta: (.+) · Pulsa Enter para continuar$/)[1];
   await chooseLanguage("Português");
-  assert.equal(await page.title(), "Prática de hiragana e katakana | NihongoToolkit");
+  assert.equal(await page.title(), "Prática de hiragana e katakana | Nihongo Toolkit");
   assert.equal(await page.locator("#incorrectCaption").textContent(), `Resposta: ${answer} · Pressione Enter para continuar`, "Language switching preserves the displayed answer");
 
   await page.locator("#stopSessionButton").click();
@@ -139,6 +139,17 @@ try {
     }] } });
   });
   await page.goto(`${base}/kotoba.html`);
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByText("Lectura", { exact: true }).waitFor();
+  await page.getByRole("group", { name: "Opciones de lectura" }).waitFor();
+  await page.getByRole("button", { name: "Furigana", pressed: true }).waitFor();
+  await page.locator("#furiganaQuickToggle .study-toolbar-state").getByText("Activado", { exact: true }).waitFor();
+  await page.locator("#furiganaQuickToggle").click();
+  await page.locator("#furiganaQuickToggle .study-toolbar-state").getByText("Desactivado", { exact: true }).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Translated reading controls fit mobile");
+  assert.ok(await page.locator(".study-toolbar").evaluate((bar) => bar.getBoundingClientRect().height <= parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)), "Sticky reading bar fits the reserved scroll space");
+  await page.locator("#furiganaQuickToggle").click();
+  await page.setViewportSize({ width: 1280, height: 900 });
   assert.equal(await page.locator("#historyList .history-query").textContent(), "Practice", "Saved searches are not translated");
   await page.locator("#query").fill("練習");
   await page.locator("#searchButton").click();
@@ -154,6 +165,15 @@ try {
   assert.match(await page.locator(".sentence-translation-credit a.sentence-credit").getAttribute("href"), /\/9$/, "The shown translation is credited");
   await chooseLanguage("Português");
   await page.getByText("Frases de exemplo", { exact: true }).waitFor();
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByRole("group", { name: "Opções de leitura" }).waitFor();
+  await page.locator("#furiganaQuickToggle .study-toolbar-state").getByText("Ativado", { exact: true }).waitFor();
+  await page.locator("#furiganaQuickToggle").click();
+  await page.locator("#furiganaQuickToggle .study-toolbar-state").getByText("Desativado", { exact: true }).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Portuguese reading controls fit mobile");
+  assert.ok(await page.locator(".study-toolbar").evaluate((bar) => bar.getBoundingClientRect().height <= parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)), "Portuguese sticky bar fits the reserved scroll space");
+  await page.locator("#furiganaQuickToggle").click();
+  await page.setViewportSize({ width: 1280, height: 900 });
   assert.deepEqual(await definitions.locator("li").allTextContents(), ["Practice", "Search"], "Untranslated definitions fall back to English");
   assert.equal(await definitions.locator(".translation-note").textContent(), "Em inglês (sem tradução)");
   assert.equal(await sentenceTranslation.textContent(), "Practice");

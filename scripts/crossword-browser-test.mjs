@@ -44,6 +44,12 @@ try {
     await context.addInitScript(() => {
       Math.random = () => Number(localStorage.getItem("test:crossword-random") || 0.04);
       Date.now = () => 1760000000000;
+      window.__spoken = [];
+      window.SpeechSynthesisUtterance = class {
+        constructor(text) { this.text = text; }
+      };
+      speechSynthesis.getVoices = () => [{ lang: "ja-JP", name: "Japanese", localService: true }];
+      speechSynthesis.speak = (utterance) => window.__spoken.push(utterance.text);
       if (!localStorage.getItem("nihon:crossword-settings-v1")) {
         localStorage.setItem("nihon:crossword-settings-v1", JSON.stringify({
           answerMode: "kana", gameMode: "daily", themeCategory: "food", level: "5", size: "small", timerEnabled: false
@@ -152,6 +158,8 @@ try {
       }
     }
     await page.goto(`http://127.0.0.1:${vite.httpServer.address().port}/${encodeURIComponent("パズル")}.html`);
+    assert.equal(await page.locator("#audioQuickToggle").count(), 0);
+    assert.equal(await page.locator("#automaticAudio").isChecked(), false);
     await muteAudio();
     assert.equal(await page.evaluate(() => localStorage.getItem("nihon:crossword-settings-v1")), null, "Legacy crossword settings storage is cleared on load");
     assert.equal(await page.locator('#themeSelect, #gameModeSelect option[value="daily"]').count(), 0);
@@ -198,6 +206,17 @@ try {
     await page.selectOption("#answerModeSelect", "kanji", { force: true });
     assert.deepEqual(await snapshot(), initial, "Answer-mode changes wait for New puzzle");
     await newPuzzle();
+    await page.locator("#crosswordGrid .cw-cell:not(.block)").first().click();
+    await page.locator("#revealWordBtn").click();
+    const solvedPlay = page.locator(".cw-clue-item.completed [data-study-speak]").first();
+    assert.equal(await solvedPlay.count(), 1);
+    const spokenBefore = await page.evaluate(() => window.__spoken.length);
+    await solvedPlay.click();
+    assert.equal(await page.evaluate(() => window.__spoken.length), spokenBefore + 1, "Solved clues play with automatic audio off");
+    await page.locator(".cw-clue-item.completed").first().click();
+    assert.equal(await page.locator("#gridCluePopover [data-study-speak]").count(), 1);
+    await page.locator("#gridCluePopover [data-study-speak]").click();
+    assert.equal(await page.evaluate(() => window.__spoken.length), spokenBefore + 2, "Solved popover plays with automatic audio off");
     await revealAndCheck("kanji");
 
     await customize();

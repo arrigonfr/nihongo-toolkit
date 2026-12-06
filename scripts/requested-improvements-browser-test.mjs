@@ -45,8 +45,8 @@ try {
     assert.equal(await page.inputValue("#kanaDirection"), "hiragana-romaji");
     assert.equal(await page.locator(".direction-field .study-settings-note").isVisible(), false);
     assert.equal(await page.locator(".settings-body > :first-child").getAttribute("class"), "study-settings-note");
-    assert.ok(!/On|Off/.test(await page.locator("#audioQuickToggle").textContent()));
-    const theme = await page.locator("#themeButton").boundingBox();
+    assert.equal(await page.locator("#audioQuickToggle").count(), 0);
+    const theme = await page.locator(".study-palette > summary").boundingBox();
     assert.equal(theme.width, theme.height);
     await page.click(".study-palette > summary");
     await page.click('[data-palette="sakura"]');

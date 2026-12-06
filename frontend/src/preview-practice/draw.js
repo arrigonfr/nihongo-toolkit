@@ -324,7 +324,7 @@ function mount(c, item, finish, [paths, numbers, meta], signal) {
         return end(
           true,
           assisted ? "Assisted match" : "Unassisted match",
-          "The strokes match the shown model within the preview tolerances.",
+          "The strokes match the shown model within the current tolerances.",
         );
       inspected = true;
       assisted = true;

@@ -1,3 +1,4 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
@@ -206,7 +207,7 @@ try {
   assert.equal(await group.locator('input[value="4"]').isChecked(), false);
   await page.locator(".study-palette > summary").click();
   await page.locator('.study-palette [data-palette="sumi"]').click();
-  await page.click("#themeButton");
+  await toggleTheme(page);
   assert.equal(await page.getAttribute("html", "data-color-theme"), "sumi");
   await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--page").trim()), "#08090c");

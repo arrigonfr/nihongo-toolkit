@@ -336,6 +336,7 @@ export function bindCrosswordEvents({
 
   const cluesPanel = document.querySelector(".cw-clues-panel");
   cluesPanel.addEventListener("click", (e) => {
+    if (e.target.closest("[data-study-speak]")) return;
     const saveBtn = e.target.closest("[data-clue-check-id]");
     if (saveBtn && state.puzzle) {
       e.stopPropagation();
@@ -469,7 +470,7 @@ export function bindCrosswordEvents({
   inspector.addEventListener("click", (e) => {
     const speakBtn = e.target.closest("[data-speak-ja]");
     if (speakBtn) {
-      speakJapanese(speakBtn.dataset.speakJa);
+      speakJapanese(speakBtn.dataset.speakJa, { manual: true });
       return;
     }
     const kanjiChip = e.target.closest("[data-inspect-kanji]");

@@ -9,7 +9,7 @@ export function createSupportButton() {
   const message = messages[Math.floor(Math.random() * messages.length)];
   setHTML(
     support,
-    `<form action="https://www.paypal.com/ncp/payment/BGUN4RBRVZKKJ" method="post" target="_blank" rel="noopener noreferrer"><button class="pp-BGUN4RBRVZKKJ" type="submit">${message}<img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-mark-color.svg" alt="PayPal"></button></form>`,
+    `<form action="https://www.paypal.com/ncp/payment/BGUN4RBRVZKKJ" method="post" target="_blank" rel="noopener noreferrer"><button class="pp-BGUN4RBRVZKKJ" type="submit" aria-label="Support these tools with PayPal"><span class="study-support-message">${message}</span><img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-mark-color.svg" alt=""></button></form>`,
   );
   return support;
 }

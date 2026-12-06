@@ -30,7 +30,7 @@ try {
   await page.goto(base);
   assert.equal(await page.locator('.helper-link[href="/kanji/"]').count(), 1);
   assert.equal(await page.locator("#helperFrame").count(), 0);
-  assert.equal(await page.locator('.home-footer .study-support img[alt="PayPal"]').count(), 1);
+  assert.equal(await page.locator('header .study-support button[aria-label="Support these tools with PayPal"]').count(), 1);
   await page.setViewportSize({ width: 375, height: 812 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "Homepage fits a mobile viewport");
   await page.setViewportSize({ width: 1280, height: 900 });

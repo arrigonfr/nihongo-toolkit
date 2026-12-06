@@ -1,3 +1,4 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { toolPage, acceptStudyDialogs } from "./tool-page.mjs";
 import { createServer } from "node:http";
@@ -22,8 +23,9 @@ try {
   browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 1280, height: 1000 }, reducedMotion: "reduce" });
   await context.addInitScript(() => {
-    if (!localStorage.getItem("nihon:study-controls-v1")) localStorage.setItem("nihon:study-controls-v1", JSON.stringify({ audio: false, furigana: false, romaji: false }));
     window.__spoken = [];
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+    speechSynthesis.getVoices = () => [{ lang: "ja-JP", name: "Japanese", localService: true }];
     speechSynthesis.speak = (utterance) => window.__spoken.push(utterance.text);
     speechSynthesis.cancel = () => {};
   });
@@ -33,7 +35,7 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   await acceptStudyDialogs(page);
   const url = `${base}/eawase.html`;
-  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("nihon:memory-v1")));
+  const reviewCount = async () => Number(await page.locator("#reviewCount").textContent());
   const card = (id) => page.locator(`[data-card="${id}"]`);
   async function confirmedClick(selector) {
     await page.click(selector);
@@ -56,6 +58,8 @@ try {
     await setup();
     await page.click("#startButton");
     await page.locator(".study-confirm-dialog").waitFor({ state: "detached" });
+    await page.locator(".board-panel").waitFor({ state: "visible" });
+    await page.waitForFunction(() => document.getElementById("startButton").disabled);
     await page.waitForFunction(() => !document.getElementById("startButton").disabled);
     assert.equal(await page.getAttribute("#notice", "data-error"), "false", await page.textContent("#notice"));
   }
@@ -92,6 +96,8 @@ try {
     await page.locator("#results").waitFor({ state: "visible" });
   }
   await page.goto(url);
+  assert.equal(await page.locator("#audioQuickToggle").count(), 0);
+  assert.equal(await page.locator("#automaticAudio").isChecked(), false);
   assert.equal(await page.locator('#setting-display option[value="picture"]').count(), 0);
   assert.equal(await page.locator('#setting-display').evaluate((select) => select.chipsApi.group.querySelector('[data-value="picture"]')), null);
   assert.equal(await page.locator("[data-card]").count(), 0);
@@ -108,23 +114,12 @@ try {
     input.closest("label").nextElementSibling === document.getElementById("setting-disappear").closest(".setting")), true);
   for (const shuffle of ["match", "mismatch", "all", "never"]) {
     await configure({ shuffle });
-    await page.reload();
     assert.equal(await page.inputValue("#setting-shuffle"), shuffle);
-    assert.equal((await saved()).settings.shuffle, shuffle);
   }
-  for (const [legacy, expected] of [[true, "mismatch"], [false, "never"]]) {
-    const progress = (await saved()).progress;
-    await page.evaluate((shuffle) => {
-      const data = JSON.parse(localStorage.getItem("nihon:memory-v1"));
-      data.settings.shuffle = shuffle;
-      localStorage.setItem("nihon:memory-v1", JSON.stringify(data));
-    }, legacy);
-    await page.reload();
-    assert.equal(await page.inputValue("#setting-shuffle"), expected);
-    assert.deepEqual((await saved()).progress, progress, "Shuffle migration preserves progress");
-    await configure({ shuffle: expected });
-    assert.equal((await saved()).settings.shuffle, expected);
-  }
+  await configure({ shuffle: "all" });
+  await page.reload();
+  assert.equal(await page.inputValue("#setting-shuffle"), "never", "Guest settings reset on reload");
+  await configure({ examples: false, content: "kana", pairing: "ht", grid: "custom", count: 2, players: 2 });
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const [group, examples] of [
@@ -167,7 +162,6 @@ try {
   const pairs = await scan();
   assert.equal(pairs.length, 2);
   assert.ok(pairs.every((pair) => pair.length === 2));
-  const initialCompleted = (await saved()).progress.completed;
   await confirmedClick("#restartButton");
   assert.match(await page.textContent("#progressText"), /0 of 2/);
   await card(pairs[0][0]).focus();
@@ -179,10 +173,9 @@ try {
   assert.equal(await page.locator(".selected").count(), 2, "Third flip ignored during mismatch");
   await page.waitForFunction(() => !document.querySelector(".mismatch"));
   assert.match(await page.textContent("#turnText"), /Player 2/);
-  assert.equal((await saved()).progress.review.length >= 2, true);
+  assert.ok((await reviewCount()) >= 2);
   await solve(pairs);
   assert.match(await page.textContent("#results"), /Player 2 wins/);
-  assert.equal((await saved()).progress.completed, initialCompleted + 1);
   assert.equal(await page.locator("#matches button").count(), 2);
   await page.locator("#matches button").first().click();
   assert.match(await page.textContent("#details"), /Hiragana|Katakana|Romaji/);
@@ -229,18 +222,6 @@ try {
   assert.match(await page.textContent("#results"), /Round ended/);
 
   await configure({ disappear: false, shuffle: "all" });
-  await page.evaluate(() => {
-    const key = "nihon:memory-v1", saved = JSON.parse(localStorage.getItem(key));
-    saved.settings.mode = "daily";
-    saved.settings.category = "animals";
-    saved.progress.daily = { invalid: "obsolete snapshot" };
-    localStorage.setItem(key, JSON.stringify(saved));
-  });
-  await page.reload();
-  assert.equal((await saved()).settings.mode, "classic");
-  assert.equal((await saved()).settings.shuffle, "all");
-  assert.equal("category" in (await saved()).settings, false);
-  assert.equal("daily" in (await saved()).progress, false);
   assert.equal(await page.locator('#setting-mode option[value="daily"], #setting-category').count(), 0);
   assert.equal(await page.locator("#setting-shuffle").isDisabled(), false);
   await start();
@@ -271,12 +252,8 @@ try {
   await start();
   assert.equal(await page.locator("[data-card]").count(), 4);
   await configure({ mode: "listening", count: 3, correction: true, hints: "unlimited" });
-  await page.click("#startButton");
-  await page.locator(".study-confirm-dialog").waitFor({ state: "detached" });
-  await page.waitForFunction(() => !document.getElementById("startButton").disabled);
-  assert.match(await page.textContent("#startError"), /Audio On/);
-  await page.click("#audioQuickToggle");
   await start();
+  assert.equal(await page.locator("#automaticAudio").isChecked(), true, "Listening prompts to enable automatic audio");
   const audioPairs = new Map();
   const listeningIds = await order();
   // Leave one card down so discovering the pairs cannot end this round.
@@ -284,6 +261,7 @@ try {
     const before = await page.evaluate(() => window.__spoken.length);
     await card(id).click();
     const audio = await card(id).locator(".audio-face").count() > 0;
+    assert.ok(audio || await card(id).locator(".study-japanese").count(), `Card ${id} did not flip`);
     const spoken = await page.evaluate(() => window.__spoken);
     if (audio) assert.equal(spoken.length, before + 1, "Every newly flipped audio card plays exactly once");
     const text = audio ? spoken.at(-1) : await card(id).locator(".study-japanese").evaluate((node) => {
@@ -322,10 +300,11 @@ try {
   await hear(b); await card(b.written).click();
   expectedSpeech.push(b.text);
   assert.deepEqual(await page.evaluate(() => window.__spoken), expectedSpeech, "Written matches still pronounce the matched item");
-  await page.click("#audioQuickToggle");
+  await page.locator("#automaticAudio").uncheck();
   await card(a.audio).click();
-  assert.deepEqual(await page.evaluate(() => window.__spoken), expectedSpeech, "Replays respect Audio Off");
-  await page.click("#audioQuickToggle");
+  expectedSpeech.push(a.text);
+  assert.deepEqual(await page.evaluate(() => window.__spoken), expectedSpeech, "Manual replay works with automatic audio off");
+  await page.locator("#automaticAudio").check();
   await hear(a);
 
   await confirmedClick("#restartButton");
@@ -347,11 +326,11 @@ try {
   assert.match(await page.textContent("#details"), /In context/);
   assert.equal(await page.locator(".detail-word .study-japanese").count(), 1);
   await page.click("#furiganaQuickToggle");
-  assert.equal(await page.getAttribute("html", "data-study-furigana"), "true");
+  assert.equal(await page.getAttribute("html", "data-study-furigana"), "false");
   await page.click("#romajiQuickToggle");
   assert.equal(await page.getAttribute("html", "data-study-romaji"), "true");
   await configure({ contrast: true, fontSize: 40, grid: "6x6" });
-  if (await page.getAttribute("html", "data-theme") !== "light") await page.click("#themeButton");
+  if (await page.getAttribute("html", "data-theme") !== "light") await toggleTheme(page);
   assert.equal(await page.getAttribute("html", "data-contrast"), "false", "Display settings wait for a new puzzle");
   assert.equal(await page.getAttribute("html", "data-theme"), "light");
   await start();
@@ -362,10 +341,10 @@ try {
   assert.ok(await page.locator("#board").evaluate((board) => board.parentElement.scrollWidth > board.parentElement.clientWidth), "Board scrolls instead of shrinking Japanese characters");
   if (process.env.MEMORY_SCREENSHOT) await page.screenshot({ path: process.env.MEMORY_SCREENSHOT, fullPage: true });
   await page.click("#reviewButton");
-  const before = (await saved()).progress.review.length;
+  const before = await reviewCount();
   await page.locator("#reviewFile").setInputFiles({ name: "invalid.json", mimeType: "application/json", buffer: Buffer.from('{"tool":"bad"}') });
   await page.waitForFunction(() => document.getElementById("reviewNotice").textContent.includes("Memory review export"));
-  assert.equal((await saved()).progress.review.length, before);
+  assert.equal(await reviewCount(), before);
   const payload = { tool: "nihon-memory", version: 1, items: [{ kind: "word", word: "猫", reading: "ねこ", meaning: "<script>alert(1)</script>", partOfSpeech: "noun", level: 5 }] };
   await page.locator("#reviewFile").setInputFiles({ name: "review.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(payload)) });
   await page.waitForFunction(() => document.getElementById("reviewNotice").textContent.includes("merged"));
@@ -374,8 +353,7 @@ try {
   await page.click("#exportReview");
   assert.match((await download).suggestedFilename(), /nihon-memory-review/);
   await confirmedClick("#resetProgress");
-  assert.equal((await saved()).progress.review.length, 0);
-  assert.equal((await saved()).progress.completed, 0);
+  assert.equal(await reviewCount(), 0);
   assert.equal(await page.locator("[data-card]").count(), 0);
   await page.keyboard.press("Escape");
   await page.reload();
@@ -394,7 +372,7 @@ try {
     await confirmedClick("#restartButton");
     await solve(pairs);
     await page.reload();
-    assert.equal(await page.locator("#setting-pairing").inputValue(), pairing);
+    assert.equal(await page.locator("#setting-pairing").inputValue(), "same-kanji", "Guest pairing resets on reload");
   }
   await page.goto(`${base}/index.html`);
   await page.click("#menuButton");
@@ -403,15 +381,11 @@ try {
   await page.locator("#startButton").waitFor();
   assert.deepEqual(errors, []);
   await page.goto(`${base}/index.html`);
-  await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem("nihon:memory-v1"));
-    saved.settings.display = "picture";
-    localStorage.setItem("nihon:memory-v1", JSON.stringify(saved));
-  });
+  await page.evaluate(() => localStorage.setItem("nihon:memory-v1", JSON.stringify({ settings: { display: "picture" } })));
   await page.goto(url);
   assert.equal(await page.locator("#setting-display").inputValue(), "text");
-  assert.match(await page.textContent("#notice"), /Picture clues are unavailable/);
-  console.log("Memory browser checks passed: matching, keyboard, turn locking, assistance, legacy migration, challenges, audio, dictionary, mobile, notebook, shared controls, launcher.");
+  assert.equal(await page.evaluate(() => localStorage.getItem("nihon:memory-v1")), null);
+  console.log("Memory browser checks passed: matching, keyboard, turn locking, assistance, guest reset, challenges, audio, dictionary, mobile, notebook, shared controls, launcher.");
 } finally {
   await browser?.close();
   await vite?.close();

@@ -524,8 +524,8 @@ export const LESSONS = {
           {
             type: "callout",
             kind: "culture",
-            title: "Series Finale Milestone: 210 / 210 Complete!",
-            body: "• **Stage 1 (Zero)**: 12 / 12 · **Stage 2 (N5)**: 28 / 28 · **Stage 3 (N4)**: 34 / 34\n• **Stage 4 (N3)**: 38 / 38 · **Stage 5 (N2)**: 44 / 44 · **Stage 6 (N1)**: 54 / 54\n• **Next step**: Pick up a real Japanese book, cue up a podcast, and live in the language!",
+            title: "Series Finale Milestone",
+            body: "Next step:\nPick up a real Japanese book, cue up a podcast, and live in the language!",
           },
         ],
       },

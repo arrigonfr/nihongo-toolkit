@@ -38,7 +38,7 @@ import {
 import { beginLoading } from "./request-loading.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
-import { audioHTML, japaneseHTML, mountStudyControls, speakJapanese, study } from "./study-controls.js";
+import { audioHTML, bindAutomaticAudio, japaneseHTML, mountStudyControls, speakJapanese } from "./study-controls.js";
 import { bindToolBucket } from "./study-store.js";
 import { localDay } from "./word-search-engine.js";
 
@@ -90,7 +90,7 @@ setHTML(
   <header><div class="brand"><span class="brand-mark" aria-hidden="true"><img src="/tool-icons/eawase.webp" alt=""></span><span class="brand-name">Eawase<span class="brand-note">NihongoToolkit</span></span></div><button id="themeButton" type="button" aria-label="Toggle theme">◐</button></header>
   <section class="intro tool-intro"><span class="eyebrow">絵合わせ · Japanese Memory</span><h1>A little memory.<br><span>A lasting connection.</span></h1><p>Turn a card. Recognize a sound. Bring two pieces of Japanese together, one pair at a time.</p></section>
   <details id="settingsPanel" class="panel puzzle-settings" open><summary>Puzzle settings</summary><div class="settings-body">
-    <p class="small">Valid settings save automatically and apply to your next puzzle. The top reading, audio and appearance controls stay live. Script conversions are recognition exercises, not alternative standard spellings.</p>
+    <p class="small">Valid settings save automatically and apply to your next puzzle. Reading and appearance controls stay live. Script conversions are recognition exercises, not alternative standard spellings.</p>
     <form id="settingsForm"></form>
   </div></details>
   <div class="toolbar">
@@ -101,6 +101,7 @@ setHTML(
   <div class="layout"><main>
     <section class="panel board-panel" aria-label="Memory game">
       <div class="board-heading" data-i18n-scope><div><span class="eyebrow" id="modeBadge">Classic Memory</span><h2 id="boardTitle">Find your next connection</h2></div><div class="clock"><span id="timerLabel">Time</span><strong id="timer">—</strong></div></div>
+      <label class="automatic-audio" data-i18n-scope><input id="automaticAudio" type="checkbox"> Automatic audio</label>
       <div class="progress-row" data-i18n-scope><span id="progressText">Choose words or syllabaries to begin</span><span id="turnText">Solo practice</span></div>
       <progress id="progress" max="6" value="0" aria-label="Pairs found"></progress>
       <div class="board-scroll"><div id="board" role="group" aria-label="Memory cards" aria-describedby="keyboardHelp"></div><div id="emptyBoard" data-i18n-scope><span aria-hidden="true">あ <span>↔</span> ア</span><h3>Two cards. One connection.</h3><p>Start with six pairs, or make the game your own.</p><p id="startError" class="start-error"></p></div></div>
@@ -161,7 +162,7 @@ setHTML(
     ${plainCheck("learning", "Explain mismatches")}${plainCheck("correction", "Briefly show correct partners after mismatches")}
     ${plainCheck("details", "Open word details after a match")}${plainCheck("meanings", "English meanings in word details")}
     ${plainCheck("examples", "Example sentences in word details")}
-    </div><p class="small">Hints and reveals do not earn accuracy or player points. Missed, assisted, and unfinished pairs are saved to your notebook. Furigana and romaji hints can also be enabled using the shared top controls.</p></fieldset>
+    </div><p class="small">Hints and reveals do not earn accuracy or player points. Missed, assisted, and unfinished pairs are saved to your notebook. Furigana and romaji hints can also be enabled using the reading bar.</p></fieldset>
     <fieldset><legend>Display & accessibility</legend><div class="settings-grid">
     ${select("font", "Japanese font", JAPANESE_FONTS, null)}
     ${plainNumber("fontSize", "Japanese font size (px)", 22, 48)}${plainCheck("contrast", "High contrast")}
@@ -174,7 +175,7 @@ const MODE_HELP = {
   moves: "Finish within a limited number of card flips (two flips normally make one move).",
   sudden: "A set number of mismatches ends the round.",
   review: "Replay items saved in your notebook.",
-  listening: "Match audio clues to their written forms (needs Audio On).",
+  listening: "Match audio clues to their written forms (requires automatic audio).",
   meaning: "Match Japanese with English meanings or sound descriptions.",
   reverse: "Recall the Japanese from a prompt card first.",
   marathon: "Clear several boards in a row; each adds two pairs, up to 48.",
@@ -339,13 +340,8 @@ function displaySettings() {
   document.documentElement.style.setProperty("--memory-font", `${display.fontSize}px`);
   document.documentElement.dataset.contrast = String(display.contrast);
 }
-mountStudyControls({
-  onChange: () => {
-    renderBoard();
-    if (game?.rules.display === "audio" && !study.audio && !game.ended)
-      notify("Listening cards need Audio On. Enable the shared Audio control to hear them.", true);
-  },
-});
+bindAutomaticAudio($("automaticAudio"));
+mountStudyControls({ onChange: () => renderBoard() });
 // Chip titles are labels, which the shared help layer turns into tooltips: swap them for plain text.
 for (const id of ["setting-mode", "setting-grid", "setting-level", "setting-font"]) {
   const title = $(id).closest(".chips-field")?.querySelector(".chips-title");
@@ -425,6 +421,17 @@ async function startGame(nextRound = false) {
   if (busy) return;
   const choice = game && !game.ended ? await confirmAction("Leave this round?", { review: true }) : "save";
   if (!choice) return;
+  const next = nextRound ? round + 1 : 1;
+  const base = nextRound ? baseSettings : { ...settings, groups: [...settings.groups] };
+  const rules = effectiveSettings(base, next);
+  if (rules.display === "audio" && !$("automaticAudio").checked) {
+    const enable = await confirmAction("Listening cards need automatic audio. Enable it for this game?", {
+      confirmLabel: "Enable audio",
+    });
+    if (!enable) return;
+    $("automaticAudio").checked = true;
+    $("automaticAudio").dispatchEvent(new Event("change", { bubbles: true }));
+  }
   busy = true;
   sessionView.start();
   const doneLoading = beginLoading([$("startButton"), $("nextRound")], $("board").parentElement);
@@ -433,11 +440,6 @@ async function startGame(nextRound = false) {
   showStartError("");
   notify("Preparing your pairs…");
   try {
-    const next = nextRound ? round + 1 : 1;
-    const base = nextRound ? baseSettings : { ...settings, groups: [...settings.groups] };
-    const rules = effectiveSettings(base, next);
-    if (rules.display === "audio" && (!study.audio || !window.speechSynthesis))
-      throw new Error("Listening requires Audio On and a browser with Japanese speech playback.");
     let deck;
     {
       let pool = [];
@@ -609,7 +611,7 @@ $("board").onclick = (event) => {
   const id = Number(button.dataset.card),
     card = game.deck.cards.find((card) => card.id === id);
   if (card.type === "audio" && button.classList.contains("face-up")) {
-    speakJapanese(card.text);
+    speakJapanese(card.text, { manual: true });
     if (game.matched.includes(card.key)) showDetails(itemFor(card.key));
     return;
   }
@@ -620,7 +622,8 @@ $("board").onclick = (event) => {
   }
   const result = flipCard(game, id);
   focusedId = id;
-  if (card.type === "audio" && ["first", "match", "mismatch"].includes(result.type)) speakJapanese(card.text);
+  if (card.type === "audio" && $("automaticAudio").checked && ["first", "match", "mismatch"].includes(result.type))
+    speakJapanese(card.text);
   if (result.type === "order") $("feedback").textContent = "Start with a Recall card, then choose its Japanese match.";
   if (result.type === "first") {
     $("feedback").textContent = "Now find its partner.";
@@ -629,7 +632,7 @@ $("board").onclick = (event) => {
     const item = itemFor(card.key);
     $("feedback").textContent = `A connection made! ${item.word} · ${romajiOf(item)}`;
     if (game.rules.details) showDetails(item);
-    if (card.type !== "audio") speakJapanese(item.reading);
+    if (card.type !== "audio" && $("automaticAudio").checked) speakJapanese(item.reading);
     renderMatches();
   }
   if (result.type === "mismatch") {

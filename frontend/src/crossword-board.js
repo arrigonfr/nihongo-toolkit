@@ -1,3 +1,4 @@
+import { audioIcon } from "./audio-icon.js";
 import { html, raw, setHTML } from "./html.js";
 import { romanizeKana } from "./romanize.js";
 
@@ -74,6 +75,7 @@ export function createCrosswordBoardRenderer({
           ${entry.clue.hint ? raw(html`<span style="color:var(--muted)">${entry.clue.hint}</span>`) : ""}
         </div>
         <div class="cw-popover-top-btns" data-i18n-scope>
+          ${entry.completed ? raw(html`<button class="study-audio" type="button" data-study-speak="${entry.item.furigana || entry.item.word}" aria-label="Pronounce ${entry.item.word}">${audioIcon}</button>`) : ""}
           <button class="cw-popover-dir-btn" type="button" data-popover-action="flip" title="Switch Across / Down" ${raw(canFlipDirection() ? "" : "hidden")}>⇄</button>
           <button class="cw-popover-close" type="button" data-popover-action="close" aria-label="Close clue popup">×</button>
         </div>
@@ -313,6 +315,7 @@ export function createCrosswordBoardRenderer({
                 <span data-i18n>Length: ${entry.length}</span>
                 <span>N${entry.item.level}</span>
                 ${entry.clue.hint ? raw(html`<span>${entry.clue.hint}</span>`) : ""}
+                ${entry.completed ? raw(html`<button class="study-audio" type="button" data-study-speak="${entry.item.furigana || entry.item.word}" aria-label="Pronounce ${entry.item.word}">${audioIcon}</button>`) : ""}
               </div>
               ${
                 showClueBoxes && !entry.completed && !state.roundEnded

@@ -39,7 +39,7 @@ export function selectDailyKanji(visible) {
 }
 
 function document(shell, { title, description, canonical, body, site, noindex = false }) {
-  const fullTitle = `${title} | NihongoToolkit`;
+  const fullTitle = `${title} | Nihongo Toolkit`;
   const image = site ? new URL("og-image.png", site).href : "";
   const socialTags = noindex ? '<meta name="robots" content="noindex">' : [
     '<meta name="robots" content="max-image-preview:large">',

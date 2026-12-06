@@ -20,7 +20,7 @@ import { beginLoading } from "./request-loading.js";
 import { createSessionView } from "./session-view.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
-import { japaneseHTML, mountStudyControls, readingsHTML, speakJapanese } from "./study-controls.js";
+import { bindAutomaticAudio, japaneseHTML, mountStudyControls, readingsHTML, speakJapanese } from "./study-controls.js";
 import { recordToolMisses } from "./study-store.js";
 
 (() => {
@@ -71,6 +71,7 @@ import { recordToolMisses } from "./study-store.js";
     tooltips: { sudden: "Keep going until your first wrong answer. The session then shows your streak." },
   });
   mountStudyControls({ furigana: tool !== "kana", romaji: tool !== "kana" });
+  if (tool === "kana") bindAutomaticAudio($("#automaticAudio"));
   const batches = new BatchQueue(
     (key, limit, exclude) => {
       const [level, reading = "both"] = key.split("|");
@@ -749,7 +750,7 @@ import { recordToolMisses } from "./study-store.js";
     $("#answerInput").dataset.grade = revealOnly ? "" : correct ? "correct" : "incorrect";
     $("#answerInput").setAttribute("aria-invalid", String(!revealOnly && !correct));
     feedback.hidden = current.kind !== "kanji" || !$("#reviewKanjiToggle").checked;
-    if (current.kind !== "kanji") speakJapanese(current.character);
+    if (tool === "kana" && $("#automaticAudio").checked && current.kind !== "kanji") speakJapanese(current.character);
     if (current.kind !== "kanji") {
       feedback.textContent = !revealOnly && !correct ? `Answer: ${displayAnswers(current)} · Enter to continue` : "";
       if (revealOnly) $("#promptText").textContent = `Answer: ${displayAnswers(current)}`;

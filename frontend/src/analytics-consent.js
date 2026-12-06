@@ -62,13 +62,6 @@ function bannerCopy(choice) {
   return base;
 }
 
-/** @param {ConsentChoice | null} choice */
-function triggerLabel(choice) {
-  if (choice === "granted") return "Analytics: On · Manage";
-  if (choice === "denied") return "Analytics: Off · Manage";
-  return "Analytics preferences";
-}
-
 export function mountAnalyticsConsent() {
   const runtime = getAnalyticsRuntime();
   if (!runtime && !getGtag()) return;
@@ -76,9 +69,12 @@ export function mountAnalyticsConsent() {
   if (document.querySelector(".analytics-consent") || document.querySelector(".analytics-consent-trigger")) return;
 
   let currentChoice = readConsent();
+  let openedFromTrigger = false;
 
   const banner = document.createElement("aside");
   banner.className = "analytics-consent";
+  banner.id = "analyticsConsent";
+  banner.tabIndex = -1;
   banner.setAttribute("role", "region");
   banner.setAttribute("aria-label", "Analytics consent");
 
@@ -104,13 +100,14 @@ export function mountAnalyticsConsent() {
   const trigger = document.createElement("button");
   trigger.type = "button";
   trigger.className = "analytics-consent-trigger";
+  trigger.textContent = "Privacy settings";
+  trigger.setAttribute("aria-controls", banner.id);
   trigger.setAttribute("aria-expanded", "false");
 
   /** @param {boolean} open */
   const syncUi = (open) => {
     text.textContent = bannerCopy(currentChoice);
     banner.hidden = !open;
-    trigger.textContent = triggerLabel(currentChoice);
     trigger.hidden = open;
     trigger.setAttribute("aria-expanded", String(open));
     accept.setAttribute("aria-pressed", String(currentChoice === "granted"));
@@ -123,26 +120,30 @@ export function mountAnalyticsConsent() {
     saveConsent(value);
     applyConsent(value);
     syncUi(false);
+    if (openedFromTrigger) trigger.focus();
+    openedFromTrigger = false;
   };
 
   decline.addEventListener("click", () => choose("denied"));
   accept.addEventListener("click", () => choose("granted"));
   trigger.addEventListener("click", () => {
+    openedFromTrigger = true;
     syncUi(true);
-    (currentChoice === "granted" ? decline : accept).focus();
+    banner.focus();
   });
   banner.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && currentChoice !== null && !banner.hidden) {
       syncUi(false);
+      openedFromTrigger = false;
       trigger.focus();
     }
   });
 
-  const existingFooter = document.querySelector("footer");
+  const existingFooter = [...document.querySelectorAll("footer")].find((footer) => !footer.closest("main, article, section"));
   if (existingFooter) {
-    existingFooter.append(trigger);
+    (existingFooter.querySelector(".home-footer-layout") || existingFooter).append(trigger);
   } else {
-    const wrapper = document.createElement("div");
+    const wrapper = document.createElement("footer");
     wrapper.className = "analytics-consent-footer";
     wrapper.append(trigger);
     document.body.append(wrapper);

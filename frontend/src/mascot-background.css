@@ -12,8 +12,25 @@ body[data-mascot="kanji-kaki"] { --mascot-image: url("/tool-mascots/mascot-kanji
 body[data-mascot="katsuyo"] { --mascot-image: url("/tool-mascots/mascot-katsuyo.webp"); }
 body[data-mascot="kotoba"] { --mascot-image: url("/tool-mascots/mascot-kotoba.webp"); }
 body[data-mascot="koza"] { --mascot-image: url("/tool-mascots/mascot-koza.webp"); }
+body[data-mascot="eawase"] { --mascot-image: url("/tool-mascots/mascot-eawase.webp"); }
+body[data-mascot="kanji-anaume"] { --mascot-image: url("/tool-mascots/mascot-kanji-anaume.webp"); }
+body[data-mascot="kanji-kuizu"] { --mascot-image: url("/tool-mascots/mascot-kanji-kuizu.webp"); }
+body[data-mascot="kikitori-karuta"] { --mascot-image: url("/tool-mascots/mascot-kikitori-karuta.webp"); }
+body[data-mascot="kotoba-sagashi"] { --mascot-image: url("/tool-mascots/mascot-kotoba-sagashi.webp"); }
+body[data-mascot="onomatope-jiten"] { --mascot-image: url("/tool-mascots/mascot-onomatope-jiten.webp"); }
+body[data-mascot="pazuru"] { --mascot-image: url("/tool-mascots/mascot-pazuru.webp"); }
+body[data-mascot="shiritori"] { --mascot-image: url("/tool-mascots/mascot-shiritori.webp"); }
+body[data-mascot="shuden"] { --mascot-image: url("/tool-mascots/mascot-shuden.webp"); }
 body[data-mascot="kana"], body[data-mascot="goi"] {
   --mascot-aspect-ratio: 864 / 1232;
+}
+body[data-mascot="shiritori"], body[data-mascot="shuden"] {
+  --mascot-aspect-ratio: 1376 / 768;
+  --mascot-position: 30% bottom;
+  --mascot-mobile-position: 30% bottom;
+}
+html:has(body:is([data-mascot="shiritori"], [data-mascot="kanji-kuizu"])) {
+  background: transparent;
 }
 body[data-mascot]::before {
   content: "";
@@ -26,15 +43,16 @@ body[data-mascot]::before {
   aspect-ratio: var(--mascot-aspect-ratio, 864 / 1221);
   z-index: -1;
   pointer-events: none;
-  background: var(--mascot-image) right bottom / cover no-repeat;
+  background: var(--mascot-image) var(--mascot-position, right bottom) / cover no-repeat;
   opacity: var(--mascot-opacity, .2);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
   mask-image: linear-gradient(to right, transparent, #000 40%);
 }
+body[data-mascot] { --mascot-panel-opacity: 70%; }
 :root[data-theme="dark"] { --mascot-opacity: .14; }
 @media (max-width: 650px) {
   body[data-mascot]::before {
-    background-position: 55% bottom;
+    background-position: var(--mascot-mobile-position, 55% bottom);
     -webkit-mask-image: linear-gradient(to right, transparent, #000 15%);
     mask-image: linear-gradient(to right, transparent, #000 15%);
   }
@@ -42,39 +60,51 @@ body[data-mascot]::before {
 @supports (background: color-mix(in srgb, red 50%, transparent)) {
   body[data-mascot] :is(.quiz-card, .practice-layout .panel),
   body[data-mascot="goi"] :is(.session-setup, .session-stats) {
-    background: color-mix(in srgb, var(--card) 78%, transparent);
+    background: color-mix(in srgb, var(--card) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="goi"] .session-setup > .settings-panel {
     background: transparent;
   }
   body[data-mascot="katsuyo-renshuu"] .quiet-panel {
-    background: color-mix(in srgb, var(--soft) 78%, transparent);
+    background: color-mix(in srgb, var(--soft) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="goi"] .results-panel {
-    background: color-mix(in srgb, var(--soft) 78%, transparent);
+    background: color-mix(in srgb, var(--soft) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="katsuyo"] .panel,
   body[data-mascot="kanji-chizucho"] .panel,
   body[data-mascot="fumitoki"] :is(.input-panel, .card),
   body[data-mascot="kotoba"] :is(.result-card, .kanji-card, .empty-state),
   body[data-mascot="koza"] :is(#readerOptionsPanel, .koza-reader, .koza-state-card),
+  body[data-mascot="eawase"] :is(.session-setup, .layout .panel),
+  body[data-mascot="kotoba-sagashi"] :is(.session-setup, .layout .card),
+  body[data-mascot="shiritori"] :is(.session-setup, .layout .card),
+  body[data-mascot="kanji-kuizu"] :is(.session-setup, #game, #results),
+  body[data-mascot="pazuru"] :is(.session-setup, .cw-status-bar, .cw-board-panel, .cw-clues-panel, .cw-study-panel),
+  body[data-mascot="onomatope-jiten"] :is(.preview-guide form, .pg-index),
   body[data-mascot] #workspace .session-setup {
-    background: color-mix(in srgb, var(--card) 78%, transparent);
+    background: color-mix(in srgb, var(--card) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="katsuyo"] .search-panel,
   body[data-mascot="kanji-chizucho"] .search-panel,
   body[data-mascot="kotoba"] .search-panel {
-    background: color-mix(in srgb, var(--lookup-surface, var(--card)) 78%, transparent);
+    background: color-mix(in srgb, var(--lookup-surface, var(--card)) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="kanji-chizucho"] .panel.detail,
+  body[data-mascot="onomatope-jiten"] .pg-card,
   body[data-mascot] #workspace #roundBody {
-    background: color-mix(in srgb, var(--study-surface, var(--card)) 78%, transparent);
+    background: color-mix(in srgb, var(--study-surface, var(--card)) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="kanji-chizucho"] .side-panel,
   body[data-mascot="fumitoki"] .history-panel,
   body[data-mascot="kotoba"] .history-panel,
+  body[data-mascot="eawase"] .notebook,
+  body[data-mascot="kotoba-sagashi"] .notebook,
   body[data-mascot="koza"] :is(.koza-overview, .koza-sidebar) {
-    background: color-mix(in srgb, var(--context-surface, var(--card)) 78%, transparent);
+    background: color-mix(in srgb, var(--context-surface, var(--card)) var(--mascot-panel-opacity), transparent);
+  }
+  body[data-mascot="shiritori"] .rule-note {
+    background: color-mix(in srgb, var(--tint) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="fumitoki"] .side-panel {
     background: transparent;

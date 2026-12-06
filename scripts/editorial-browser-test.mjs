@@ -1,31 +1,40 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import { editorialIdentity, editorialTools } from "../frontend/editorial-tools.js";
+import { DatabaseSync } from "node:sqlite";
+import { loadDeck } from "../frontend/test/support/study-decks.js";
+import { catalog } from "../frontend/src/preview-guide/model.js";
+import { provision as provisionGuide } from "../backend/scripts/provision-study-guide.mjs";
+import { provision as provisionDrawing } from "../backend/scripts/provision-study-drawing.mjs";
+import { studyGuide } from "../backend/src/study-guide.js";
+import { studyDrawing } from "../backend/src/study-drawing.js";
 
 const root = fileURLToPath(new URL("../frontend", import.meta.url));
 const server = { host: "127.0.0.1", port: 0, strictPort: false, watch: null };
 let vite, browser;
+const guideDb = new DatabaseSync(":memory:");
+const drawingDb = new DatabaseSync(":memory:");
 try {
+  provisionGuide(guideDb, catalog);
+  drawingDb.exec("CREATE TABLE kanjis(character TEXT, grade INTEGER, meanings TEXT, on_readings TEXT, kun_readings TEXT); INSERT INTO kanjis VALUES('日', 1, '[\"day\"]', '[\"ニチ\"]', '[\"ひ\"]')");
+  provisionDrawing(drawingDb);
+  const decks = Object.fromEntries(await Promise.all(
+    ["particle", "counter", "crossroads", "train", "karuta"].map(async key => [key, await loadDeck(key)])
+  ));
   process.env.DISABLED_PAGES = "";
-  process.env.EDITORIAL_PREVIEWS = "";
-  vite = await createServer({ root, server, logLevel: "error" });
-  await vite.listen();
-  const closed = `http://127.0.0.1:${vite.httpServer.address().port}`;
-  for (const slug of Object.keys(editorialTools)) {
-    const html = await (await fetch(`${closed}/${slug}`)).text();
-    assert.match(html, /This page is currently unavailable/);
-    assert.doesNotMatch(html, /src\/editorial-session/);
-  }
-  await vite.close();
-  process.env.EDITORIAL_PREVIEWS = "1";
+  process.env.EDITORIAL_PREVIEWS = "0";
   vite = await createServer({ root, server, logLevel: "error" });
   await vite.listen();
   const origin = `http://127.0.0.1:${vite.httpServer.address().port}`;
   browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 360, height: 840 }, hasTouch: true, reducedMotion: "reduce" });
   await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  await context.route("**/api/study/deck/*", route => route.fulfill({ json: { items: decks[new URL(route.request().url()).pathname.split("/").pop()] } }));
+  await context.route("**/api/study/drawing*", async route => route.fulfill({ json: await studyDrawing(drawingDb, new URL(route.request().url())) }));
+  await context.route("**/api/study/guide*", async route => route.fulfill({ json: await studyGuide(guideDb, new URL(route.request().url())) }));
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
@@ -34,6 +43,7 @@ try {
   for (const [slug, [name, group]] of Object.entries(editorialTools)) {
     assert.equal(await page.locator(`.home-tool-group article[data-file="${slug}.html"] h4`).innerText(), name);
     assert.equal(await page.locator(`.menu-group[aria-label="${group}"] [data-file="${slug}.html"]`).count(), 1);
+    assert.equal(await page.locator(`.helper-link[data-file="${slug}.html"] .tool-preview-badge, .home-tool[data-file="${slug}.html"] .tool-preview-badge`).count(), 0);
   }
   await page.locator(".home-tool-index-links").getByRole("link", { name: "Joshi Renshū", exact: true }).click();
   await page.waitForURL("**/joshi-renshuu");
@@ -85,6 +95,7 @@ try {
     assert.ok(!(await intro.locator("h1").innerText()).includes(name));
     assert.equal(await intro.locator("p").count(), 1);
     assert.ok(await page.locator("main > .editorial-notice").isVisible());
+    assert.equal(await page.locator(".tool-preview-badge").count(), 0, `${slug} has no preview badge`);
     const header = page.locator(".shell > header.study-header");
     assert.equal(await header.locator(".brand-name").textContent(), `${name}NihongoToolkit`);
     assert.equal(await header.locator(".brand-mark img").getAttribute("src"), await header.locator(`[data-file="${slug}.html"] .helper-icon img`).getAttribute("src"));
@@ -105,7 +116,6 @@ try {
       assert.ok(await page.locator("#workspace input").count() > 0);
     } else {
       await page.locator('#editorialLength + .chips [data-value="extended"]').click();
-      await page.reload();
       assert.equal(await page.locator("#editorialLength").inputValue(), "extended");
       await page.getByRole("button", { name: "Start session" }).tap();
       assert.ok(await page.locator("#roundBody").isVisible());
@@ -123,8 +133,9 @@ try {
       assert.equal(Math.round((await header.boundingBox()).width), expected, `${slug}: shared header width`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Overflow: ${slug}, ${width}px`);
     }
-    await page.locator("#themeButton").click();
     const theme = await page.locator("html").getAttribute("data-theme");
+    await toggleTheme(page);
+    assert.notEqual(await page.locator("html").getAttribute("data-theme"), theme);
     await page.reload();
     await page.locator("#helpButton").waitFor();
     assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
@@ -133,9 +144,15 @@ try {
   await page.goto(`${origin}/shiryo?kanji=語#worksheet`);
   await page.getByRole("link", { name: "Draw 語 on screen" }).waitFor();
   assert.equal(await page.locator("#sheetPreview svg[aria-label='Handwriting worksheet'] > g").count(), 1);
+  await page.route("**/api/study/deck/crossroads", route => route.fulfill({ status: 503, json: { error: "Unavailable" } }));
+  await page.goto(`${origin}/kanji-anaume`);
+  await page.getByRole("alert").getByText("This tool could not load. Reload to try again.").waitFor();
+  assert.equal(await page.getByRole("button", { name: "Reload tool" }).isVisible(), true);
   assert.deepEqual(errors, []);
-  console.log("Seven local-only routes, menu, history, session controls, help, responsive layouts and theme persistence passed.");
+  console.log("Seven released routes, menu, history, session controls, help, responsive layouts and signed-out theme reset passed.");
 } finally {
   await browser?.close();
   await vite?.close();
+  guideDb.close();
+  drawingDb.close();
 }

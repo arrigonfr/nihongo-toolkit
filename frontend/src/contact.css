@@ -8,7 +8,7 @@
 #messageHint, #contactPrivacy { font-size: 13px; line-height: 1.6; color: var(--muted); }
 #messageHint { margin: -8px 0 0; }
 #contactVerification { margin: 16px 0; }
-#contactSend { padding: 12px 20px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--button-ink, #fff); font: inherit; font-weight: 700; }
+#contactSend { display: block; margin-inline-start: auto; padding: 12px 20px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--button-ink, #fff); font: inherit; font-weight: 700; }
 #contactSend:disabled { opacity: .55; cursor: not-allowed; }
 #contactStatus { overflow-wrap: anywhere; line-height: 1.6; }
 #contactStatus:empty { display: none; }

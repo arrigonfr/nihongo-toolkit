@@ -57,7 +57,7 @@ try {
     };
   });
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/kana.html`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#audioQuickToggle");
+  await page.waitForSelector("#automaticAudio");
   await page.evaluate(() => {
     speechSynthesis.speak = () => { throw new Error("Chinese voices must not read Japanese."); };
     const button = document.createElement("button");
@@ -69,8 +69,8 @@ try {
   await page.click("#testSpeech");
   await page.locator('[data-local-speech-optin="accept"]').waitFor();
   await page.click('[data-local-speech-optin="accept"]');
-  await page.click("#audioQuickToggle");
-  await page.click("#audioQuickToggle");
+  await page.check("#automaticAudio");
+  await page.uncheck("#automaticAudio");
   await page.click("#testSpeech");
   await page.waitForFunction(() => window.speechBuffers.length > 0 || document.querySelector(".study-speech-status")?.textContent.includes("could not"), null, { timeout: 180000 }).catch(async (error) => {
     const resources = await Promise.all(page.workers().map((worker) => worker.evaluate(() => performance.getEntriesByType("resource").map((entry) => entry.name))));
@@ -101,11 +101,8 @@ try {
   for (let index = 1; index < starts.length; index++) {
     assert.ok(starts[index].time >= starts[index - 1].time + starts[index - 1].duration, "successive words must not overlap");
   }
-  await page.click("#audioQuickToggle");
   await page.click("#testSpeech");
-  await page.waitForTimeout(500);
-  assert.equal(await page.evaluate(() => window.speechBuffers.length), 4);
-  await page.click("#audioQuickToggle");
+  await page.waitForFunction(() => window.speechBuffers.length === 5);
   let repeatedDownloads = 0;
   const assetPattern = /\/Kokoro-82M-v1\.0-ONNX\//;
   await page.route(assetPattern, (route) => {
@@ -113,7 +110,7 @@ try {
     return route.abort();
   });
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/imi.html`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#audioQuickToggle");
+  await page.waitForSelector(".study-toolbar");
   await page.evaluate(() => {
     const button = document.createElement("button");
     button.id = "testSpeech";
@@ -132,7 +129,7 @@ try {
   await failurePage.route(/googletagmanager\.com/, (route) => route.fulfill({ body: "" }));
   await failurePage.route(assetPattern, (route) => route.abort());
   await failurePage.goto(`http://127.0.0.1:${server.httpServer.address().port}/kana.html`, { waitUntil: "domcontentloaded" });
-  await failurePage.waitForSelector("#audioQuickToggle");
+  await failurePage.waitForSelector(".study-toolbar", { state: "attached" });
   await failurePage.evaluate(() => {
     const button = document.createElement("button");
     button.id = "testSpeech";
@@ -150,13 +147,13 @@ try {
     if (request.url().includes("/Kokoro-82M-v1.0-ONNX/")) offRequests++;
   });
   await offPage.goto(`http://127.0.0.1:${server.httpServer.address().port}/kana.html`, { waitUntil: "domcontentloaded" });
-  await offPage.waitForSelector("#audioQuickToggle");
+  await offPage.waitForSelector("#automaticAudio");
   await offPage.waitForTimeout(1000);
-  assert.equal(offRequests, 0, "Audio Off must not preload the voice");
-  await offPage.click("#audioQuickToggle");
+  assert.equal(offRequests, 0, "Automatic audio off must not preload the voice");
+  await offPage.check("#automaticAudio");
   await offPage.waitForTimeout(500);
-  assert.equal(offRequests, 0, "Audio On must not download a model before playback");
-  console.log("Japanese fallback, caching, scheduling and Audio toggle checks passed.");
+  assert.equal(offRequests, 0, "Enabling automatic audio must not download a model before playback");
+  console.log("Japanese fallback, caching, scheduling and automatic audio checks passed.");
 } finally {
   await browser?.close();
   if (dev) await server.close();

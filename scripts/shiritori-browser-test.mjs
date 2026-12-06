@@ -1,3 +1,4 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { toolPage, acceptStudyDialogs } from "./tool-page.mjs";
 import { createServer as httpServer } from "node:http";
@@ -6,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { createServer as viteServer } from "vite";
 import { chromium } from "playwright";
 import { createHandler } from "../backend/src/app.js";
-import { DEFAULT_RULES, READING_ENDING_RULE, kana, kanjiChain, parseRules, validateWord } from "../backend/src/shiritori-rules.js";
+import { READING_ENDING_RULE, kana, kanjiChain, parseRules, validateWord } from "../backend/src/shiritori-rules.js";
 
 const api = httpServer(createHandler({ origins: ["http://127.0.0.1:5181"], sentenceFallback: async () => [], wordFallback: async () => [] }));
 api.listen(0, "127.0.0.1"); await once(api, "listening");
@@ -21,10 +22,6 @@ try {
   page.on("pageerror", (error) => errors.push(error.stack || error.message));
   await acceptStudyDialogs(page);
   await page.route("**/*", (route) => ["127.0.0.1", "localhost"].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
-  await page.addInitScript(() => localStorage.setItem("nihon:study-controls-v1", JSON.stringify({ audio: false, furigana: true, romaji: false })));
-  await page.addInitScript(() => {
-    if (!localStorage.getItem("nihon:shiritori-settings-v1")) localStorage.setItem("nihon:shiritori-settings-v1", JSON.stringify({ level: "N5" }));
-  });
   const go = () => page.goto("http://127.0.0.1:5181/shiritori.html");
   await go();
   assert.deepEqual(errors, [], "Shiritori initializes without runtime errors");
@@ -35,21 +32,29 @@ try {
   assert.equal(await page.locator("#helpDialog").isVisible(), false);
   assert.equal(await page.locator("#settingsDialog, #settingsButton").count(), 0);
   assert.equal(await page.locator("#setting-furigana, #setting-romaji, #setting-audio, #setting-appearance").count(), 0);
-  assert.equal(await page.locator("header #furiganaQuickToggle, header #romajiQuickToggle, header #audioQuickToggle, header #themeButton, header #colorThemeSelect").count(), 5);
+  assert.equal(await page.locator("header #furiganaQuickToggle, header #romajiQuickToggle, header #audioQuickToggle").count(), 0);
+  assert.equal(await page.locator(".study-toolbar #furiganaQuickToggle, .study-toolbar #romajiQuickToggle").count(), 2);
+  assert.equal(await page.locator("#automaticAudio").isChecked(), false);
   assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), true);
   assert.equal(await page.locator(".session-setup #settingsPanel").count(), 1);
-  await page.selectOption("#setting-hints", "disabled");
+  await page.click('[data-mode="classic"]');
+  await page.uncheck("#setting-hints");
   await page.uncheck("#setting-reveal");
   await page.click('[data-mode="relaxed"]');
   for (const id of ["hints", "hintLimit", "reveal", "revealLimit"]) {
     assert.equal(await page.locator(`#setting-${id}`).isDisabled(), true);
     assert.equal(await page.locator(`#setting-${id}-availability`).isVisible(), true);
   }
+  await page.click('[data-mode="classic"]');
+  assert.equal(await page.locator("#setting-hints").isChecked(), false, "Relaxed mode preserves the in-memory hint preference");
+  assert.equal(await page.locator("#setting-reveal").isChecked(), false, "Relaxed mode preserves the in-memory reveal preference");
+  await page.check("#setting-hints");
+  await page.check("#setting-reveal");
   await page.reload();
   await page.click('[data-mode="classic"]');
-  assert.equal(await page.locator("#setting-hints").inputValue(), "disabled", "Relaxed mode preserves the saved hint preference");
-  assert.equal(await page.locator("#setting-reveal").isChecked(), false, "Relaxed mode preserves the saved reveal preference");
-  await page.selectOption("#setting-hints", "limited");
+  assert.equal(await page.locator("#setting-hints").isChecked(), false, "Guest hint settings reset on reload");
+  assert.equal(await page.locator("#setting-reveal").isChecked(), false, "Guest reveal settings reset on reload");
+  await page.check("#setting-hints");
   await page.check("#setting-reveal");
   assert.equal(await page.locator("#modeNote").count(), 0);
   for (const width of [375, 768, 1280]) {
@@ -77,7 +82,7 @@ try {
   assert.equal(await wordRules.count(), 0);
   for (const setting of ["category", "entry", "wordType", "proper"]) assert.equal(await page.locator(`[data-setting="${setting}"]`).count(), 0);
   assert.equal(await page.locator('[data-mode="daily"], [data-mode="category"]').count(), 0);
-  assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem("nihon:shiritori-settings-v1"))).level, "all");
+  assert.equal(await page.evaluate(() => localStorage.getItem("nihon:shiritori-settings-v1")), null);
   const openingRequest = page.waitForRequest((request) => new URL(request.url()).pathname === "/api/shiritori/words");
   await page.click("#newGame");
   assert.equal(JSON.parse(new URL((await openingRequest).url()).searchParams.get("rules")).level, "all");
@@ -136,11 +141,18 @@ try {
     return route.fulfill({ json: { items } });
   });
   async function reset(overrides = {}) {
-    await page.evaluate((value) => localStorage.setItem("nihon:shiritori-settings-v1", JSON.stringify(value)), {
-      ...DEFAULT_RULES, opponent: "local", players: 3, appearance: "light", fontSize: "normal", contrast: false,
-      ...overrides
-    });
     await go();
+    const values = { mode: "relaxed", opponent: "local", players: 3, ...overrides };
+    await page.click(`[data-mode="${values.mode}"]`);
+    for (const [key, value] of Object.entries(values)) {
+      if (key === "mode") continue;
+      const input = page.locator(`#setting-${key}`);
+      if (!await input.count() || await input.isDisabled()) continue;
+      const type = await input.getAttribute("type");
+      if (type === "checkbox") await input.setChecked(Boolean(value));
+      else if (await input.evaluate((node) => node.tagName === "SELECT")) await input.selectOption(String(value));
+      else await input.fill(String(value));
+    }
     await page.click("#newGame");
     await page.waitForFunction(() => !document.querySelector("#wordInput").disabled || !document.querySelector("#results").hidden);
   }
@@ -150,8 +162,7 @@ try {
     await page.waitForFunction(() => !document.querySelector("#wordInput").disabled || !document.querySelector("#results").hidden);
   }
   await reset({ entry: "kana", category: "animals", wordType: "nouns", proper: "none" });
-  const migrated = await page.evaluate(() => JSON.parse(localStorage.getItem("nihon:shiritori-settings-v1")));
-  for (const key of ["entry", "category", "wordType", "proper"]) assert.equal(Object.hasOwn(migrated, key), false);
+  assert.equal(await page.evaluate(() => localStorage.getItem("nihon:shiritori-settings-v1")), null);
   assert.ok(!(await page.locator("#entryNote").textContent()).includes(READING_ENDING_RULE));
   await play("ごーる"); await play("るびー");
   assert.equal(await page.locator("#chainCount").textContent(), "3 words", "Removed word rules cannot restrict ordinary play");
@@ -188,7 +199,7 @@ try {
   assert.equal((await cardPreview()).viewBox, "0 0 1123 794");
   await exportDialog.locator('button[aria-label="Close"]').click();
 
-  for (const settings of [{ mode: "kanji", entry: "kana" }, { mode: "kanji" }]) {
+  for (const settings of [{ mode: "kanji", entry: "kana", reveal: true }, { mode: "kanji", reveal: true }]) {
     await reset(settings);
     assert.ok((await page.locator("#ruleSummary").textContent()).includes(READING_ENDING_RULE));
     assert.ok((await page.locator("#entryNote").textContent()).includes(READING_ENDING_RULE));
@@ -251,12 +262,8 @@ try {
   await page.waitForFunction(() => document.querySelector("#settingsError").textContent.startsWith("Imported"));
   await page.click("#romajiQuickToggle");
   await page.click("#furiganaQuickToggle");
-  await page.click("#audioQuickToggle");
-  assert.equal(await page.locator("html").getAttribute("data-study-audio"), "true");
-  await page.click("#audioQuickToggle");
   assert.equal(await page.locator("html").getAttribute("data-study-romaji"), "true");
   assert.equal(await page.locator("html").getAttribute("data-study-furigana"), "false");
-  assert.equal(await page.locator("html").getAttribute("data-study-audio"), "false");
 
   await reset({ mode: "sudden" });
   await play("ねこ");
@@ -295,7 +302,7 @@ try {
   await page.locator('#results [data-option="answers"]').check();
   assert.match(decodeURIComponent(await page.locator("#results .game-export-preview").getAttribute("src")), /御社/);
   await page.locator('#results .game-export-dialog button[aria-label="Close"]').click();
-  await reset({ mode: "relaxed", hints: "disabled", reveal: false, revealLimit: 0 });
+  await reset({ mode: "relaxed", hints: false, reveal: false });
   for (let i = 0; i < 2; i++) {
     await page.click("#revealButton");
     await page.waitForFunction(() => !document.querySelector("#hintPanel").hidden && !document.querySelector("#revealButton").disabled);
@@ -307,13 +314,13 @@ try {
   await play("ねこ");
   assert.match(await page.locator("#results").textContent(), /invalid connection/);
 
-  await reset({ hints: "unlimited" });
+  await reset();
   for (const prefix of ["First kana:", "A possible word has", "Hidden reading:", "First kana:"]) {
     await page.click("#hintButton");
     await page.waitForFunction((expected) => document.querySelector("#hintPanel").textContent.startsWith(expected) && !document.querySelector("#hintButton").disabled, prefix);
     assert.doesNotMatch(await page.locator("#hintPanel").textContent(), /category/i);
   }
-  await reset({ hints: "limited", hintLimit: 1, reveal: false });
+  await reset({ mode: "classic", hints: true, hintLimit: 1, reveal: false });
   await page.click("#hintButton");
   await page.waitForFunction(() => !document.querySelector("#hintPanel").hidden);
   assert.equal(await page.locator("#hintButton").isDisabled(), true);
@@ -352,16 +359,16 @@ try {
   assert.match(await page.locator("#hintPanel").textContent(), /Beginner hint/);
   await page.evaluate(() => localStorage.setItem("nihon:shiritori-progress-v1", JSON.stringify({ known: ["kept"], review: [], daily: { streak: 7 } })));
   for (const mode of ["daily", "category"]) {
-    await reset({ mode, entry: "kanji", category: "animals", wordType: "nouns", proper: "none" });
+    await page.evaluate((value) => localStorage.setItem("nihon:shiritori-settings-v1", JSON.stringify({ mode: value })), mode);
+    await reset();
     await page.waitForFunction(() => !document.querySelector("#hintButton").disabled);
     assert.equal(await page.locator("#hintButton").isDisabled(), false);
     assert.equal(await page.locator("#revealButton").isDisabled(), false);
     assert.equal(await page.locator("#passButton").isDisabled(), false);
-    assert.match(await page.locator("#modeBadge").textContent(), /Classic.*3 local players/);
+    assert.match(await page.locator("#modeBadge").textContent(), /Relaxed.*3 local players/);
     assert.doesNotMatch(await page.locator("#turnLabel").textContent(), /\/10/);
-    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("nihon:shiritori-settings-v1")).mode), "classic");
-    const savedProgress = await page.evaluate(() => JSON.parse(localStorage.getItem("nihon:shiritori-progress-v1")));
-    assert.deepEqual(savedProgress, { known: ["kept"], review: [] });
+    assert.equal(await page.evaluate(() => localStorage.getItem("nihon:shiritori-settings-v1")), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem("nihon:shiritori-progress-v1")), null);
   }
 
   await page.click("#stopGame");
@@ -369,7 +376,7 @@ try {
   assert.equal(await page.locator("#gameSettings").evaluate((node) => node.disabled), false);
   await page.selectOption("#setting-fontSize", "larger");
   await page.check("#setting-contrast");
-  if (await page.locator("html").getAttribute("data-theme") !== "dark") await page.click("#themeButton");
+  if (await page.locator("html").getAttribute("data-theme") !== "dark") await toggleTheme(page);
   await page.click(".study-palette > summary");
   await page.click('[data-palette="ocean"]');
   assert.equal(await page.locator("html").getAttribute("data-contrast"), "false", "Accessibility edits wait for the next game");
@@ -383,7 +390,7 @@ try {
   assert.equal(await page.locator("html").getAttribute("data-color-theme"), "ocean", "Saving game settings preserves top-bar appearance");
   assert.equal(await page.locator("html").getAttribute("data-contrast"), "true");
   assert.deepEqual(errors, []);
-  console.log("Shiritori browser checks passed: live dictionary, conversion, local/computer turns, terminal rules, assistance, learning, progress, timers, legacy settings migration and responsive layouts.");
+  console.log("Shiritori browser checks passed: live dictionary, conversion, local/computer turns, terminal rules, assistance, learning, guest reset, timers and responsive layouts.");
 } finally {
   await browser?.close();
   await vite?.close();

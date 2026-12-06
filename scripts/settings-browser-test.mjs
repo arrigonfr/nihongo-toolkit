@@ -1,3 +1,4 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
@@ -76,8 +77,7 @@ try {
     await go(file);
     await page.locator(".study-palette > summary").click();
     await page.locator('[data-palette="wisteria"]').click();
-    if (await page.getAttribute("html", "data-theme") !== "dark") await page.click("#themeButton");
-    if (await page.getAttribute("html", "data-study-audio") !== "false") await page.click("#audioQuickToggle");
+    if (await page.getAttribute("html", "data-theme") !== "dark") await toggleTheme(page);
     for (const [id, pressed] of [["furiganaQuickToggle", "false"], ["romajiQuickToggle", "true"]]) {
       const toggle = page.locator(`#${id}`);
       if (await toggle.isVisible() && await toggle.getAttribute("aria-pressed") !== pressed) await toggle.click();
@@ -194,7 +194,7 @@ try {
   }, value);
   async function toggleStudy(snapshot) {
     const before = await snapshot();
-    for (const id of ["furiganaQuickToggle", "romajiQuickToggle", "audioQuickToggle"]) {
+    for (const id of ["furiganaQuickToggle", "romajiQuickToggle"]) {
       const control = sessionPage.locator(`#${id}`);
       if (!await control.isVisible()) continue;
       const pressed = await control.getAttribute("aria-pressed");

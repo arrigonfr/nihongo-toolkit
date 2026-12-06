@@ -15,7 +15,12 @@ import {
   searchCurriculum,
 } from "./lessons/curriculum.js";
 import { getKanaMnemonic } from "./lessons/kana-mnemonics.js";
-import { getLessonHeroMedia, getSceneMedia } from "./lessons/lesson-media.js";
+import { lessonConjugationTables } from "./lessons/conjugation-tables.js";
+import { CHECKPOINT_GROUPS } from "./lessons/checkpoint-content.js";
+import { mountLessonCheckpoint } from "./lessons/checkpoint.js";
+import { readingPracticeFor } from "./lessons/reading-practice.js";
+import { renderLessonInline, renderLessonText } from "./lessons/inline-format.js";
+import { getLessonHeroMedia, getSceneMedia, getSectionMedia } from "./lessons/lesson-media.js";
 import { publicPath } from "./routes.js";
 import { groupSettings, setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
@@ -83,6 +88,7 @@ import { bindToolBucket } from "./study-store.js";
   const checksStatus = byId("checksStatus");
   const lessonChecksList = byId("lessonChecksList");
   const lessonTakeawayText = byId("lessonTakeawayText");
+  const checkpointArticle = byId("lessonCheckpoint");
 
   const markCompleteButton = /** @type {HTMLButtonElement} */ (byId("markCompleteButton"));
   const completionNote = byId("completionNote");
@@ -93,12 +99,11 @@ import { bindToolBucket } from "./study-store.js";
   const lessonToolsGrid = byId("lessonToolsGrid");
 
   groupSettings(byId("readerSettingsBody"), [
-    ["Reading layout", ["readingSizeSelect"]],
-    ["Translations & Japanese display", ["showTranslationsToggle", "literalGlossToggle", "fontChoice"]],
+    ["Reading layout", ["readingSizeSelect", "fontChoice"]],
+    ["Translations", ["showTranslationsToggle", "literalGlossToggle"]],
   ]);
 
   mountStudyControls({
-    audio: true,
     furigana: true,
     romaji: true,
   });
@@ -120,6 +125,8 @@ import { bindToolBucket } from "./study-store.js";
   /** @type {{ save: (entries: Array<{ itemKey: string, term?: string, data?: Record<string, unknown> }>) => Promise<void> } | null} */
   let knownStudyBucket = null;
   let activeSlug = CURRICULUM[0].slug;
+  /** @type {string | null} */
+  let activeCheckpoint = null;
   /** @type {import("./lessons/curriculum.js").StageId} */
   let selectedStage = CURRICULUM[0].stage;
   let searchQuery = "";
@@ -128,6 +135,13 @@ import { bindToolBucket } from "./study-store.js";
   let currentContent = null;
   /** @type {Map<string, number>} */
   let currentCheckAnswers = new Map();
+  const checkpoint = mountLessonCheckpoint(checkpointArticle, {
+    onNavigate: (target) => {
+      if (target.lesson) void openLesson(target.lesson, { focusHeading: true });
+      else if (target.checkpoint) void openCheckpoint(target.checkpoint, { focusHeading: true });
+    },
+    onProgress: () => renderCurriculumNav(),
+  });
 
   function validCompletedSlug(slug) {
     return typeof slug === "string" && PUBLISHED_LESSONS.some((item) => item.slug === slug);
@@ -257,7 +271,7 @@ import { bindToolBucket } from "./study-store.js";
 
   /** @param {import("./lessons/curriculum.js").LessonMeta} lesson @param {boolean} showStageBadge */
   function renderLessonListItem(lesson, showStageBadge) {
-    const isCurrent = lesson.slug === activeSlug;
+    const isCurrent = !activeCheckpoint && lesson.slug === activeSlug;
     const isDone = completedSlugs.has(lesson.slug);
     const numberLabel = isDone ? "✓" : String(lesson.number).padStart(2, "0");
     const ariaStatus = !lesson.available ? " (roadmap preview)" : isDone ? " (completed)" : "";
@@ -287,6 +301,30 @@ import { bindToolBucket } from "./study-store.js";
     </li>`;
   }
 
+  /** @param {typeof CHECKPOINT_GROUPS[number]} group @param {"study" | "quiz" | "reading"} type */
+  function renderCheckpointListItem(group, type) {
+    const id = `${group.id}-${type}`;
+    const title = type === "study" ? "Vocabulary & kanji" : type === "quiz" ? "Practice quiz" : "Reading practice";
+    const completed = type === "quiz" && checkpoint.isCompleted(group);
+    return `<li><button type="button" class="koza-checkpoint-item" data-checkpoint-entry="${escapeHTML(id)}"
+      data-kind="${type}" aria-current="${String(activeCheckpoint === id)}">
+      <span class="koza-checkpoint-icon" aria-hidden="true">${type === "study" ? "文" : type === "quiz" ? "✓" : "読"}</span>
+      <span class="koza-lesson-item-body"><span class="koza-lesson-item-title" data-i18n-scope>${escapeHTML(title)}</span>
+      <span class="koza-lesson-item-meta"><span data-i18n-scope>Lessons ${group.start}–${group.end}</span>${completed ? '<span aria-hidden="true">·</span><span data-i18n-scope>Completed</span>' : ""}</span></span>
+    </button></li>`;
+  }
+
+  /** @param {import("./lessons/curriculum.js").LessonMeta[]} items @param {boolean} showStageBadge */
+  function renderCurriculumItems(items, showStageBadge) {
+    return items.map((lesson) => {
+      const group = CHECKPOINT_GROUPS.find((item) => item.end === lesson.number);
+      return renderLessonListItem(lesson, showStageBadge) + (group
+        ? renderCheckpointListItem(group, "study") + renderCheckpointListItem(group, "quiz") +
+          (readingPracticeFor(group.id) ? renderCheckpointListItem(group, "reading") : "")
+        : "");
+    }).join("");
+  }
+
   function renderCurriculumNav() {
     renderStageControls();
     const trimmed = searchQuery.trim();
@@ -294,24 +332,35 @@ import { bindToolBucket } from "./study-store.js";
 
     if (trimmed) {
       const matches = searchCurriculum(trimmed);
+      const query = trimmed.toLocaleLowerCase();
+      const matchingGroups = CHECKPOINT_GROUPS.filter((group) =>
+        matches.some((lesson) => lesson.number >= group.start && lesson.number <= group.end) ||
+        `vocabulary kanji study practice quiz ${readingPracticeFor(group.id) ? "reading stories dialogue" : ""} ${group.start}-${group.end} ${group.anchor}`.toLocaleLowerCase().includes(query),
+      );
+      const resultCount = matches.length + matchingGroups.reduce((count, group) => count + 2 + (readingPracticeFor(group.id) ? 1 : 0), 0);
       curriculumDrawerTitle.textContent = "Search results";
-      curriculumCountLabel.textContent = `${matches.length} ${matches.length === 1 ? "match" : "matches"}`;
+      curriculumCountLabel.textContent = `${resultCount} ${resultCount === 1 ? "match" : "matches"}`;
       activeStageDescription.textContent = "";
       activeStageDescription.hidden = true;
       stagePagerRow.hidden = true;
 
-      if (!matches.length) {
+      if (!resultCount) {
         setHTML(
           curriculumNav,
-          `<p class="koza-search-empty" data-i18n-scope>No lessons match “${escapeHTML(trimmed)}”. Try a topic like particle, keigo, て, or a lesson number (1–${CURRICULUM.length}).</p>`,
+          `<p class="koza-search-empty" data-i18n-scope>No lessons or reviews match “${escapeHTML(trimmed)}”. Try a topic like particle, keigo, て, or a lesson number (1–${CURRICULUM.length}).</p>`,
         );
         return;
       }
 
-      setHTML(
-        curriculumNav,
-        `<ol class="koza-lesson-list">${matches.map((lesson) => renderLessonListItem(lesson, true)).join("")}</ol>`,
-      );
+      const results = [
+        ...matches.map((lesson) => ({ order: lesson.number, html: renderLessonListItem(lesson, true) })),
+        ...matchingGroups.map((group) => ({
+          order: group.end + 0.5,
+          html: renderCheckpointListItem(group, "study") + renderCheckpointListItem(group, "quiz") +
+            (readingPracticeFor(group.id) ? renderCheckpointListItem(group, "reading") : ""),
+        })),
+      ].sort((a, b) => a.order - b.order);
+      setHTML(curriculumNav, `<ul class="koza-lesson-list">${results.map((result) => result.html).join("")}</ul>`);
       return;
     }
 
@@ -328,7 +377,7 @@ import { bindToolBucket } from "./study-store.js";
 
     setHTML(
       curriculumNav,
-      `<ol class="koza-lesson-list">${items.map((lesson) => renderLessonListItem(lesson, false)).join("")}</ol>`,
+      `<ul class="koza-lesson-list">${renderCurriculumItems(items, false)}</ul>`,
     );
 
     const prevStage = LESSON_STAGES[stageIdx - 1] || null;
@@ -364,6 +413,7 @@ import { bindToolBucket } from "./study-store.js";
       ? readingSizeSelect.value
       : "relaxed";
     lessonArticle.dataset.readingSize = readingSize;
+    checkpointArticle.dataset.readingSize = readingSize;
 
     const showTranslations = Boolean(showTranslationsToggle.checked);
     setSettingAvailability(
@@ -382,41 +432,41 @@ import { bindToolBucket } from "./study-store.js";
   /** @param {import("./lessons/curriculum.js").LessonBlock} block @param {string} key */
   function renderBlock(block, key) {
     if (block.type === "prose") {
-      return `<div class="koza-prose">${block.paragraphs.map((para) => `<p>${escapeHTML(para)}</p>`).join("")}</div>`;
+      return `<div class="koza-prose">${block.paragraphs.map(renderLessonText).join("")}</div>`;
     }
     if (block.type === "callout") {
       return `<aside class="koza-callout" data-kind="${escapeHTML(block.kind)}">
-        <h4 class="koza-callout-title">${escapeHTML(block.title)}</h4>
-        <p>${escapeHTML(block.body)}</p>
+        <h4 class="koza-callout-title">${renderLessonInline(block.title)}</h4>
+        ${renderLessonText(block.body)}
       </aside>`;
     }
     if (block.type === "pitfall") {
       return `<div class="koza-pitfall">
-        <h4 class="koza-pitfall-title">${escapeHTML(block.title)}</h4>
+        <h4 class="koza-pitfall-title">${renderLessonInline(block.title)}</h4>
         <div class="koza-pitfall-grid">
           <div class="koza-pitfall-box koza-pitfall-wrong">
             <span class="koza-pitfall-label" data-i18n-scope>Tempting mistake</span>
             <div class="koza-jp-row">${sentenceHTML(block.wrong.jp, block.wrong.markup)}</div>
-            <p class="koza-en">${escapeHTML(block.wrong.literal)}</p>
+            <p class="koza-en">${renderLessonInline(block.wrong.literal)}</p>
           </div>
           <div class="koza-pitfall-box koza-pitfall-right">
             <span class="koza-pitfall-label" data-i18n-scope>Natural Japanese</span>
             <div class="koza-jp-row">${sentenceHTML(block.right.jp, block.right.markup)}</div>
-            <p class="koza-en">${escapeHTML(block.right.en)}</p>
+            <p class="koza-en">${renderLessonInline(block.right.en)}</p>
           </div>
         </div>
-        <p class="koza-pitfall-explanation">${escapeHTML(block.explanation)}</p>
+        <p class="koza-pitfall-explanation">${renderLessonInline(block.explanation)}</p>
       </div>`;
     }
     if (block.type === "examples") {
-      const heading = block.title ? `<h4 class="koza-examples-title">${escapeHTML(block.title)}</h4>` : "";
+      const heading = block.title ? `<h4 class="koza-examples-title">${renderLessonInline(block.title)}</h4>` : "";
       const cards = block.items
         .map(
           (item) => `<div class="koza-example-card">
             <div class="koza-jp-row">${sentenceHTML(item.jp, item.markup)}</div>
-            ${item.literal ? `<p class="koza-literal">Literal: ${escapeHTML(item.literal)}</p>` : ""}
-            <p class="koza-en">${escapeHTML(item.en)}</p>
-            ${item.note ? `<p class="koza-example-note">${escapeHTML(item.note)}</p>` : ""}
+            ${item.literal ? `<p class="koza-literal">Literal: ${renderLessonInline(item.literal)}</p>` : ""}
+            <p class="koza-en">${renderLessonInline(item.en)}</p>
+            ${item.note ? `<p class="koza-example-note">${renderLessonInline(item.note)}</p>` : ""}
           </div>`,
         )
         .join("");
@@ -444,22 +494,22 @@ import { bindToolBucket } from "./study-store.js";
               ${line.role ? `<span class="koza-speaker-role">· ${escapeHTML(line.role)}</span>` : ""}
             </div>
             <div class="koza-jp-row">${sentenceHTML(line.jp, line.markup)}</div>
-            ${line.literal ? `<p class="koza-literal">Literal: ${escapeHTML(line.literal)}</p>` : ""}
-            <p class="koza-en">${escapeHTML(line.en)}</p>
+            ${line.literal ? `<p class="koza-literal">Literal: ${renderLessonInline(line.literal)}</p>` : ""}
+            <p class="koza-en">${renderLessonInline(line.en)}</p>
           </div>`,
         )
         .join("");
       return `<div class="koza-scene" data-block-key="${escapeHTML(key)}">
         <div class="koza-block-top">
           <div>
-            <h4 class="koza-scene-title">${escapeHTML(block.title)}</h4>
-            <span class="koza-scene-location">${escapeHTML(block.location)}</span>
+            <h4 class="koza-scene-title">${renderLessonInline(block.title)}</h4>
+            <span class="koza-scene-location">${renderLessonInline(block.location)}</span>
           </div>
           <button type="button" class="koza-btn koza-btn-small koza-reveal-translations" data-toggle-reveal="${escapeHTML(key)}" aria-pressed="false" data-i18n-scope>Show translations</button>
         </div>
         ${sceneBannerMarkup}
         <div class="koza-scene-lines">${lines}</div>
-        ${block.punchline ? `<p class="koza-punchline">${escapeHTML(block.punchline)}</p>` : ""}
+        ${block.punchline ? `<p class="koza-punchline">${renderLessonInline(block.punchline)}</p>` : ""}
       </div>`;
     }
     if (block.type === "kanaGrid") {
@@ -520,7 +570,7 @@ import { bindToolBucket } from "./study-store.js";
     const cardsMarkup = content.miniChecks
       .map(
         (check, idx) => `<div class="koza-check-card" data-check-id="${escapeHTML(check.id)}">
-          <p class="koza-check-prompt">${escapeHTML(`${idx + 1}. ${check.prompt}`)}</p>
+          <p class="koza-check-prompt">${idx + 1}. ${renderLessonInline(check.prompt)}</p>
           ${
             check.contextJp
               ? `<div class="koza-check-context">${sentenceHTML(check.contextJp, check.contextMarkup || check.contextJp)}</div>`
@@ -534,7 +584,7 @@ import { bindToolBucket } from "./study-store.js";
                   class="koza-choice-btn"
                   data-check-choice="${escapeHTML(check.id)}"
                   data-choice-index="${choiceIdx}"
-                >${escapeHTML(choice)}</button>`,
+                >${renderLessonInline(choice)}</button>`,
               )
               .join("")}
           </div>
@@ -576,7 +626,7 @@ import { bindToolBucket } from "./study-store.js";
       `<span class="koza-toc-label" data-i18n-scope>In this lesson:</span>${content.sections
         .map(
           (section) =>
-            `<a href="#section-${escapeHTML(section.id)}" data-section-jump="section-${escapeHTML(section.id)}">${escapeHTML(section.heading)}</a>`,
+            `<a href="#section-${escapeHTML(section.id)}" data-section-jump="section-${escapeHTML(section.id)}">${renderLessonInline(section.heading)}</a>`,
         )
         .join(
           "",
@@ -592,7 +642,7 @@ import { bindToolBucket } from "./study-store.js";
       : "";
     setHTML(
       lessonHook,
-      `${heroBannerMarkup}<span class="koza-hook-setting">${escapeHTML(content.hook.setting)}</span><p>${escapeHTML(content.hook.text)}</p>`,
+      `${heroBannerMarkup}<span class="koza-hook-setting">${renderLessonInline(content.hook.setting)}</span><p>${renderLessonInline(content.hook.text)}</p>`,
     );
 
     setHTML(
@@ -602,10 +652,37 @@ import { bindToolBucket } from "./study-store.js";
           (
             section,
             sIdx,
-          ) => `<section class="koza-section" id="section-${escapeHTML(section.id)}" aria-labelledby="heading-${escapeHTML(section.id)}">
-            <h3 id="heading-${escapeHTML(section.id)}">${escapeHTML(section.heading)}</h3>
-            ${section.blocks.map((block, bIdx) => renderBlock(block, `${sIdx}-${bIdx}`)).join("")}
-          </section>`,
+          ) => {
+            return `<section class="koza-section" id="section-${escapeHTML(section.id)}" aria-labelledby="heading-${escapeHTML(section.id)}">
+            <h3 id="heading-${escapeHTML(section.id)}">${renderLessonInline(section.heading)}</h3>
+            ${section.blocks.map((block, bIdx) => {
+              const media = getSectionMedia(meta.slug, section.id, bIdx);
+              const banner = media
+                ? `<figure class="koza-scene-banner koza-section-banner">
+                    <img src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt)}" loading="lazy" decoding="async" width="864" height="576" />
+                    ${media.caption ? `<figcaption>${escapeHTML(media.caption)}</figcaption>` : ""}
+                  </figure>`
+                : "";
+              return renderBlock(block, `${sIdx}-${bIdx}`) + banner;
+            }).join("")}
+            ${lessonConjugationTables(meta.slug, section.id).map((table) => `
+              <div class="koza-conjugation">
+                <h4>${escapeHTML(table.title)}</h4>
+                <p>${escapeHTML(table.note)}</p>
+                ${table.columns.length > 1 ? '<p class="koza-conjugation-hint">Scroll horizontally to see all forms.</p>' : ""}
+                <div class="koza-conjugation-scroll" role="region" aria-label="${escapeHTML(table.title)}" tabindex="0">
+                  <table${table.columns.length === 1 ? ' class="koza-conjugation-compact"' : ""}>
+                    <caption class="koza-sr-only">${escapeHTML(table.title)}</caption>
+                    <thead><tr><th scope="col">Type and example</th>${table.columns.map((column) => `<th scope="col">${escapeHTML(column)}</th>`).join("")}</tr></thead>
+                    <tbody>${table.rows.map((row) => `<tr>
+                      <th scope="row"><span>${escapeHTML(row.label)}</span>${japaneseHTML(row.example.word, row.example.reading)}</th>
+                      ${row.cells.map((cell) => `<td><span class="koza-conjugation-form">${japaneseHTML(cell.word, cell.reading)}${audioHTML(cell.word)}</span></td>`).join("")}
+                    </tr>`).join("")}</tbody>
+                  </table>
+                </div>
+              </div>`).join("")}
+          </section>`;
+          },
         )
         .join(""),
     );
@@ -619,15 +696,15 @@ import { bindToolBucket } from "./study-store.js";
               <span>${japaneseHTML(item.word, item.reading)}</span>
               ${audioHTML(item.reading || item.word)}
             </div>
-            <span class="koza-vocab-meaning">${escapeHTML(item.meaning)}</span>
-            ${item.note ? `<p class="koza-vocab-note">${escapeHTML(item.note)}</p>` : ""}
+            <span class="koza-vocab-meaning">${renderLessonInline(item.meaning)}</span>
+            ${item.note ? `<p class="koza-vocab-note">${renderLessonInline(item.note)}</p>` : ""}
           </div>`,
         )
         .join(""),
     );
 
     renderChecks(content);
-    lessonTakeawayText.textContent = content.takeaway;
+    setHTML(lessonTakeawayText, renderLessonInline(content.takeaway));
     completionNote.textContent = "";
     syncActiveCompletionUI();
 
@@ -656,7 +733,7 @@ import { bindToolBucket } from "./study-store.js";
               <strong>${escapeHTML(tool.name)}</strong>
             </span>
             <span class="koza-tool-action">${escapeHTML(tool.action)} →</span>
-            <p class="koza-tool-reason">${escapeHTML(tool.reason)}</p>
+            <p class="koza-tool-reason">${renderLessonInline(tool.reason)}</p>
           </a>`;
         })
         .join(""),
@@ -669,6 +746,8 @@ import { bindToolBucket } from "./study-store.js";
    */
   async function openLesson(requestedSlug, { updateHistory = "push", focusHeading = false } = {}) {
     const requestId = ++activeRequestId;
+    checkpoint.hide();
+    activeCheckpoint = null;
     const meta = findLessonMeta(requestedSlug);
 
     if (!meta) {
@@ -687,6 +766,7 @@ import { bindToolBucket } from "./study-store.js";
 
     if (updateHistory !== "none") {
       const url = new URL(location.href);
+      url.searchParams.delete("checkpoint");
       if (meta.number === 1 && !url.searchParams.has("lesson") && updateHistory === "replace") {
         // Keep clean /koza URL on initial default entry unless explicitly requested.
       } else {
@@ -756,6 +836,46 @@ import { bindToolBucket } from "./study-store.js";
     }
   }
 
+  /**
+   * @param {string} id
+   * @param {{updateHistory?: "push" | "replace" | "none", focusHeading?: boolean}} [options]
+   */
+  async function openCheckpoint(id, { updateHistory = "push", focusHeading = false } = {}) {
+    const type = id.endsWith("-study") ? "study" : id.endsWith("-quiz") ? "quiz" : id.endsWith("-reading") ? "reading" : null;
+    const group = type ? CHECKPOINT_GROUPS.find((item) => `${item.id}-${type}` === id) : null;
+    ++activeRequestId;
+    checkpoint.hide();
+    activeCheckpoint = null;
+    lessonLoadingState.hidden = true;
+    lessonArticle.hidden = true;
+    lessonPlannedState.hidden = true;
+    if (!group || !type || (type === "reading" && !readingPracticeFor(group.id))) {
+      lessonErrorState.hidden = false;
+      retryLessonButton.hidden = true;
+      lessonErrorMessage.textContent = "This review could not be found. Choose a lesson or review from the curriculum.";
+      return;
+    }
+    activeCheckpoint = id;
+    activeSlug = CURRICULUM[group.end - 1].slug;
+    selectedStage = group.stage;
+    lessonErrorState.hidden = true;
+    if (updateHistory !== "none") {
+      const url = new URL(location.href);
+      url.searchParams.delete("lesson");
+      url.searchParams.set("checkpoint", id);
+      if (updateHistory === "push") history.pushState({ checkpoint: id }, "", url);
+      else history.replaceState({ checkpoint: id }, "", url);
+    }
+    renderCurriculumNav();
+    const showing = checkpoint.show(group, type);
+    if (window.matchMedia("(max-width: 960px)").matches && focusHeading) curriculumDrawer.open = false;
+    if (focusHeading) {
+      checkpointArticle.scrollIntoView({ behavior: "smooth", block: "start" });
+      checkpointArticle.querySelector("h2")?.focus({ preventScroll: true });
+    }
+    await showing;
+  }
+
   // Event listeners
   for (const control of [readingSizeSelect, showTranslationsToggle, literalGlossToggle, fontChoice]) {
     control.addEventListener("change", applyReaderSettings);
@@ -800,6 +920,11 @@ import { bindToolBucket } from "./study-store.js";
 
   curriculumNav.addEventListener("click", (event) => {
     const target = /** @type {HTMLElement | null} */ (event.target);
+    const checkpointButton = /** @type {HTMLElement | null} */ (target?.closest("[data-checkpoint-entry]"));
+    if (checkpointButton?.dataset.checkpointEntry) {
+      void openCheckpoint(checkpointButton.dataset.checkpointEntry, { focusHeading: true });
+      return;
+    }
     const btn = target?.closest("[data-lesson-slug]");
     if (!btn) return;
     const slug = btn.getAttribute("data-lesson-slug");
@@ -916,7 +1041,7 @@ import { bindToolBucket } from "./study-store.js";
       const isCorrect = choiceIndex === check.answerIndex;
       feedback.hidden = false;
       feedback.dataset.correct = String(isCorrect);
-      setHTML(feedback, `<strong>${isCorrect ? "Spot on!" : "Not quite —"}</strong> ${escapeHTML(check.explanation)}`);
+      setHTML(feedback, `<strong>${isCorrect ? "Spot on!" : "Not quite —"}</strong> ${renderLessonInline(check.explanation)}`);
     }
     updateChecksStatus();
   });
@@ -926,8 +1051,10 @@ import { bindToolBucket } from "./study-store.js";
   });
 
   window.addEventListener("popstate", () => {
-    const requested = new URLSearchParams(location.search).get("lesson") || CURRICULUM[0].slug;
-    void openLesson(requested, { updateHistory: "none", focusHeading: false });
+    const params = new URLSearchParams(location.search);
+    const requestedCheckpoint = params.get("checkpoint");
+    if (requestedCheckpoint) void openCheckpoint(requestedCheckpoint, { updateHistory: "none" });
+    else void openLesson(params.get("lesson") || CURRICULUM[0].slug, { updateHistory: "none", focusHeading: false });
   });
 
   // Keep curriculum drawer collapsed on mobile and expanded on desktop across resizes
@@ -950,6 +1077,8 @@ import { bindToolBucket } from "./study-store.js";
   renderCast();
   renderOverview();
   applyReaderSettings();
-  const initialSlug = new URLSearchParams(location.search).get("lesson") || CURRICULUM[0].slug;
-  void openLesson(initialSlug, { updateHistory: "replace", focusHeading: false });
+  const initialParams = new URLSearchParams(location.search);
+  const initialCheckpoint = initialParams.get("checkpoint");
+  if (initialCheckpoint) void openCheckpoint(initialCheckpoint, { updateHistory: "replace" });
+  else void openLesson(initialParams.get("lesson") || CURRICULUM[0].slug, { updateHistory: "replace", focusHeading: false });
 })();
