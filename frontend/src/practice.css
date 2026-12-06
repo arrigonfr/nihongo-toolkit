@@ -107,7 +107,7 @@ body[data-practice-tool="kana"] .glyph { height: clamp(104px, 20.4vw, 166px); di
 .warning { display: none; margin-bottom: 12px; padding: 10px 12px; border: 1px solid #d8a959; border-radius: 9px; background: color-mix(in srgb, #e9b64f 13%, var(--card)); color: var(--ink); font-size: 12px; line-height: 1.5; }
 .warning.show { display: block; }
 .session-stats { margin: 0 0 13px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
-.stats-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.stats-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .stats-heading h2 { margin: 0; font-size: 13px; }
 .stats-toggle { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; cursor: pointer; }
 .session-status { color: var(--muted); font-size: 13px; font-weight: 500; text-align: right; }

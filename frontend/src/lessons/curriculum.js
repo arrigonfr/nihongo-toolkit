@@ -3890,6 +3890,7 @@ const RAW_CURRICULUM = [
   },
 ];
 
+// Source numbers are legacy IDs; published lesson numbers follow array order.
 /** @type {LessonMeta[]} */
 export const CURRICULUM = RAW_CURRICULUM.map((lesson, index) => ({ ...lesson, number: index + 1 }));
 

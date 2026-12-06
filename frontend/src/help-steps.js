@@ -12,9 +12,9 @@ export const helpSteps = {
       "Clique em Start matching e vire duas cartas para encontrar um par da mesma palavra ou kana. Você também pode navegar com as setas e pressionar Enter ou Espaço.",
     ],
     [
-      "When cards match, they stay paired and open in the side panel with reading, meaning and example sentences. On a mismatch, remember their positions before they turn back.",
-      "Cuando las cartas coinciden, quedan emparejadas y muestran lectura, significado y ejemplos en el panel lateral. Si no coinciden, memoriza su posición antes de que se giren.",
-      "Quando as cartas combinam, permanecem emparelhadas e exibem leitura, significado e exemplos no painel lateral. Se não combinarem, memorize suas posições antes de virarem.",
+      "Enable Automatic audio in the game to hear matches; listening mode asks you to enable it. Tap a face-up audio card to replay it.",
+      "Activa Automatic audio en el juego para escuchar parejas; el modo de escucha te pide activarlo. Toca una carta de audio descubierta para repetirla.",
+      "Ative Automatic audio no jogo para ouvir pares; o modo de escuta pede para ativá-lo. Toque em uma carta de áudio virada para ouvi-la novamente.",
     ],
     [
       "Use Hint or Reveal pair if you get stuck, and open the Notebook after a round to review missed or saved items in Mistake Review mode.",
@@ -39,9 +39,9 @@ export const helpSteps = {
       "Arraste do primeiro ao último caractere ou toque nas duas pontas. No teclado, mova com as setas, pressione Enter ou Espaço em cada ponta e Escape para cancelar.",
     ],
     [
-      "Found words cross off the list and show their reading and meaning. Use Hints or Reveal when stuck; missed or revealed words are saved for review.",
-      "Las palabras encontradas se tachan y muestran su lectura y significado. Usa pistas o revelar si lo necesitas; las palabras falladas o reveladas se guardan para repasar.",
-      "As palavras encontradas são riscadas e mostram leitura e significado. Use dicas ou revelar quando precisar; palavras erradas ou reveladas ficam salvas para revisão.",
+      "Found words show their reading and meaning. Enable Automatic audio in the game to hear them; use play buttons whenever you want. Use hints or reveal when stuck.",
+      "Las palabras encontradas muestran lectura y significado. Activa Automatic audio para escucharlas; usa los botones de reproducción cuando quieras. Usa pistas o revelar si te atascas.",
+      "As palavras encontradas mostram leitura e significado. Ative Automatic audio para ouvi-las; use os botões de reprodução quando quiser. Use dicas ou revelar se precisar.",
     ],
   ],
   "katsuyo-renshuu.html": [
@@ -83,9 +83,9 @@ export const helpSteps = {
       "Explore a tabela de conjugação para comparar formas simples e polidas, filtre por categoria e abra as regras de uso para ver como cada terminação é formada.",
     ],
     [
-      "Click any form’s examples to see real sentences using that form, and toggle Furigana, Romaji or Audio in the top bar at any time.",
-      "Abre los ejemplos de cualquier forma para ver oraciones reales y activa Furigana, Romaji o Audio en la barra superior cuando lo necesites.",
-      "Clique nos exemplos de qualquer forma para ver frases reais e alterne Furigana, Romaji ou Áudio na barra superior quando quiser.",
+      "Open a form’s examples to see real sentences. Use their play buttons for pronunciation and the reading bar for Furigana and Romaji.",
+      "Abre los ejemplos de una forma y usa sus botones de reproducción para escucharla; ajusta Furigana y Romaji en la barra de lectura.",
+      "Abra os exemplos de uma forma e use os botões de reprodução para ouvir; ajuste Furigana e Romaji na barra de leitura.",
     ],
   ],
   "kana.html": [
@@ -100,9 +100,9 @@ export const helpSteps = {
       "Escolha a direção do exercício (por exemplo Kana → Romaji para reconhecimento ou Romaji → Kana para recordação) e inicie a sessão.",
     ],
     [
-      "Read or listen to the prompt, type your answer and press Enter to check it. Incorrect answers display the right kana or romaji before you move on.",
-      "Lee o escucha la pregunta, escribe tu respuesta y pulsa Intro para comprobarla. Las respuestas incorrectas muestran la solución correcta antes de continuar.",
-      "Leia ou ouça a pergunta, digite sua resposta e pressione Enter para conferir. Respostas incorretas exibem a forma certa antes de avançar.",
+      "Read the prompt, type your answer and press Enter to check it. Enable Automatic audio beside Show stats to hear the answer after checking.",
+      "Lee la pregunta, escribe tu respuesta y pulsa Intro. Activa Automatic audio junto a Show stats para escuchar la respuesta al comprobarla.",
+      "Leia a pergunta, digite sua resposta e pressione Enter. Ative Automatic audio ao lado de Show stats para ouvir a resposta ao conferir.",
     ],
     [
       "Review your accuracy and missed characters at the end of the session, then start a fresh round targeting the groups you missed.",
@@ -127,9 +127,9 @@ export const helpSteps = {
       "Ative a opção de revisão para conferir leituras, significados relacionados e palavras de exemplo após cada pergunta antes de avançar.",
     ],
     [
-      "Turn on Audio, Furigana or Romaji in the top bar at any time to support your study without restarting the session.",
-      "Activa Audio, Furigana o Romaji en la barra superior en cualquier momento sin tener que reiniciar la sesión.",
-      "Ative Áudio, Furigana ou Romaji na barra superior a qualquer momento sem reiniciar a sessão.",
+      "Use the Furigana and Romaji controls in the reading bar, and play buttons to hear readings.",
+      "Usa Furigana y Romaji en la barra de lectura y los botones de reproducción para escuchar las lecturas.",
+      "Use Furigana e Romaji na barra de leitura e os botões de reprodução para ouvir as leituras.",
     ],
   ],
   "yomi.html": [
@@ -149,9 +149,9 @@ export const helpSteps = {
       "Pressione Enter para conferir. Ative a pausa para ver todas as leituras on’yomi e kun’yomi, significados e compostos de exemplo antes de seguir.",
     ],
     [
-      "Use the Audio toggle in the header to hear pronunciations of example readings as you review.",
-      "Usa el botón de Audio en el encabezado para escuchar la pronunciación de las lecturas mientras repasas.",
-      "Use o botão de Áudio no cabeçalho para ouvir a pronúncia das leituras durante a revisão.",
+      "Use the play buttons to hear example readings as you review.",
+      "Usa los botones de reproducción para escuchar las lecturas mientras repasas.",
+      "Use os botões de reprodução para ouvir as leituras durante a revisão.",
     ],
   ],
   "goi.html": [
@@ -171,9 +171,9 @@ export const helpSteps = {
       "Ative mostrar exemplos para pausar após cada resposta, ler definições completas e estudar frases de exemplo com tradução antes de avançar.",
     ],
     [
-      "Use the top bar’s Furigana, Romaji and Audio toggles live during any round to adjust reading support on the fly.",
-      "Usa los controles superiores de Furigana, Romaji y Audio en directo durante cualquier ronda para ajustar las ayudas de lectura.",
-      "Use os controles de Furigana, Romaji e Áudio na barra superior ao vivo durante qualquer rodada para ajustar o apoio de leitura.",
+      "Use the reading bar’s Furigana and Romaji controls during a round, and play buttons to hear examples.",
+      "Usa Furigana y Romaji en la barra de lectura y los botones de reproducción para escuchar ejemplos.",
+      "Use Furigana e Romaji na barra de leitura e os botões de reprodução para ouvir exemplos.",
     ],
   ],
   "kotoba.html": [
@@ -320,9 +320,9 @@ export const helpSteps = {
       "Digite a palavra em japonês usando o estilo de entrada escolhido (janela da pista, direto nas casas ou caixas ao lado das pistas). Aceita kana, kanji ou romaji conforme o modo.",
     ],
     [
-      "Use Check, Hint or Reveal according to your settings, and inspect completed words for full definitions, example sentences and kanji details.",
-      "Usa Comprobar, Pista o Revelar según tus ajustes, e inspecciona las palabras completadas para ver definiciones, ejemplos y detalles de los kanji.",
-      "Use Conferir, Dica ou Revelar conforme suas configurações e inspecione palavras completas para ver definições, exemplos e detalhes dos kanjis.",
+      "Use Check, Hint or Reveal, then inspect completed words. Enable Automatic audio to hear answers automatically, or use their play buttons.",
+      "Usa Comprobar, Pista o Revelar y examina las palabras completadas. Activa Automatic audio para escucharlas automáticamente o usa sus botones de reproducción.",
+      "Use Conferir, Dica ou Revelar e examine as palavras completas. Ative Automatic audio para ouvi-las automaticamente ou use os botões de reprodução.",
     ],
   ],
   "shiritori.html": [
@@ -342,9 +342,9 @@ export const helpSteps = {
       "Digite uma palavra japonesa real ainda não usada e pressione Play. Evite palavras terminadas em ん, pois nenhuma começa com ん e isso encerra a rodada.",
     ],
     [
-      "Click any word in the chain to inspect its readings, meanings and example sentences, and save words to your review list.",
-      "Haz clic en cualquier palabra de la cadena para ver sus lecturas, significados y ejemplos, y guárdalas en tu lista de repaso.",
-      "Clique em qualquer palavra da cadeia para ver leituras, significados e frases de exemplo e salvá-las na sua lista de revisão.",
+      "Click a word in the chain to inspect it. Enable Automatic audio to hear played words automatically, or use the play buttons.",
+      "Haz clic en una palabra de la cadena para examinarla. Activa Automatic audio para escuchar las palabras automáticamente o usa los botones de reproducción.",
+      "Clique em uma palavra da cadeia para examiná-la. Ative Automatic audio para ouvir as palavras automaticamente ou use os botões de reprodução.",
     ],
   ],
   "kanji/": [
@@ -542,14 +542,14 @@ export const helpSteps = {
       "Comece pela Lição 1 ou alterne entre os seis estágios (do Zero ao JLPT N1) pela barra de estágios ou abas laterais, ou pesquise entre todas as lições por tema ou gramática. Abra Reader options para ajustar o tamanho do texto ou a fonte japonesa.",
     ],
     [
-      "Read through the story scenes, grammar explanations and pitfall cards. Use Audio, Furigana and Romaji in the top bar at any time, or turn off Show English translations to test your reading before revealing translations.",
-      "Lee las escenas, explicaciones gramaticales y tarjetas de errores comunes. Usa Audio, Furigana y Romaji en la barra superior cuando quieras, o desactiva las traducciones al inglés para poner a prueba tu lectura antes de revelarlas.",
-      "Leia as cenas da história, explicações gramaticais e cartões de armadilhas comuns. Use Áudio, Furigana e Romaji na barra superior quando quiser, ou desative as traduções em inglês para testar sua leitura antes de revelá-las.",
+      "Read through the story scenes, grammar explanations and pitfall cards. Use play buttons to hear Japanese and Furigana and Romaji in the reading bar for support, or turn off Show English translations to test your reading before revealing translations.",
+      "Lee las escenas, explicaciones gramaticales y tarjetas de errores comunes. Usa los botones de reproducción para escuchar japonés y Furigana y Romaji en la barra de lectura como ayuda, o desactiva las traducciones al inglés para poner a prueba tu lectura antes de revelarlas.",
+      "Leia as cenas da história, explicações gramaticais e cartões de armadilhas comuns. Use os botões de reprodução para ouvir japonês e Furigana e Romaji na barra de leitura como ajuda, ou desative as traduções em inglês para testar sua leitura antes de revelá-las.",
     ],
     [
-      "Review the lesson’s key vocabulary list and answer the four quick story & grammar checks at the end to verify that the main concepts clicked.",
-      "Repasa el vocabulario clave de la lección y responde las cuatro preguntas rápidas al final para comprobar que has comprendido los puntos principales.",
-      "Revise o vocabulário principal da lição e responda às quatro perguntas rápidas no final para confirmar que os conceitos principais ficaram claros.",
+      "Review the lesson’s vocabulary and quick checks. Open the colored study, quiz and reading entries in the curriculum; retry quiz answers or use the eye button beside the audio to show or hide each reading line’s English translation.",
+      "Repasa el vocabulario y las preguntas rápidas. Abre las entradas de estudio, cuestionario y lectura del programa; vuelve a intentar las respuestas o usa el botón del ojo junto al audio para mostrar u ocultar la traducción al inglés de cada línea.",
+      "Revise o vocabulário e as perguntas rápidas. Abra as entradas de estudo, questionário e leitura no currículo; tente novamente as respostas ou use o botão de olho ao lado do áudio para mostrar ou ocultar a tradução em inglês de cada linha.",
     ],
     [
       "Press Mark lesson complete to save your place, continue to the next ordered lesson, or follow the tool links below the lesson to practice what you just read.",

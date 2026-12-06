@@ -7,7 +7,6 @@ import { pageFile, publicPath } from "../src/routes.js";
 import { runInNewContext } from "node:vm";
 import config from "../vite.config.js";
 import { selectDailyKanji } from "../kanji/pages.js";
-import { editorialPage } from "../editorial-tools.js";
 
 test("public URLs and tool identifiers round-trip across clean and HTML routes", () => {
   assert.equal(pageFile("/favicon.png"), "favicon.png");
@@ -90,7 +89,7 @@ test("deployment metadata and sitemap use final clean URLs and explicit site ide
     assert.ok(!files.includes("氵.html"));
     const page = readFileSync(join(directory, "kanji", "食.html"), "utf8");
     assert.match(page, /rel="canonical" href="https:\/\/nihongotoolkit\.pages\.dev\/kanji\/%E9%A3%9F"/);
-    assert.match(page, /<meta property="og:title" content="食 Kanji — eat \| NihongoToolkit">/);
+    assert.match(page, /<meta property="og:title" content="食 Kanji — eat \| Nihongo Toolkit">/);
     assert.match(page, /<meta property="og:site_name" content="Nihongo Toolkit">/);
     assert.match(page, /<meta property="og:locale" content="en_US">/);
     assert.match(page, /<meta name="twitter:card" content="summary_large_image">/);
@@ -248,7 +247,7 @@ test("analytics tags are env-gated, omitted in dev, and defer Google script load
       });
       return { window, injected };
     };
-    for (const file of readdirSync(root).filter((name) => name.endsWith(".html") && !editorialPage(name))) {
+    for (const file of readdirSync(root).filter((name) => name.endsWith(".html"))) {
       const result = navigation.transformIndexHtml.handler(
         readFileSync(new URL(file, root), "utf8"),
         { filename: new URL(file, root).pathname }

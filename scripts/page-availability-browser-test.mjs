@@ -1,3 +1,4 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile, access } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -5,16 +6,19 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, preview, resolveConfig } from "vite";
 import { chromium } from "playwright";
+import { editorialTools } from "../frontend/editorial-tools.js";
 
 const root = fileURLToPath(new URL("../frontend", import.meta.url));
 const outDir = await mkdtemp(join(tmpdir(), "nihon-availability-"));
 const previous = process.env.DISABLED_PAGES;
 const prevGa = process.env.VITE_GA_ID;
 const prevGtm = process.env.VITE_GTM_ID;
+const prevSite = process.env.VITE_SITE_URL;
 let server, browser;
 try {
   process.env.VITE_GA_ID = "G-LL2V1JZBER";
   process.env.VITE_GTM_ID = "GTM-T7N85X93";
+  process.env.VITE_SITE_URL = "https://example.test";
   process.env.DISABLED_PAGES = "";
   const enabled = await build({ root, logLevel: "error", build: { outDir } });
   const fullChunk = enabled.output.find((output) => output.type === "chunk" && Object.keys(output.modules).some((id) => id.endsWith("/src/resources.js")));
@@ -23,8 +27,16 @@ try {
   assert.match(normalHtml, /id="sheetPreview"/);
   assert.ok(!enabled.output.some((output) => output.fileName.includes("shiryo-preview")));
   assert.ok(!enabled.output.some((output) => /assets\/(?:worksheet|adjective)-.*\.png$/.test(output.fileName)));
+  const sitemap = await readFile(join(outDir, "sitemap.xml"), "utf8");
+  for (const slug of Object.keys(editorialTools)) {
+    const html = await readFile(join(outDir, `${slug}.html`), "utf8");
+    assert.doesNotMatch(html, /noindex|nofollow/);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://example\\.test/${slug}"`));
+    assert.match(sitemap, new RegExp(`<loc>https://example\\.test/${slug}</loc>`));
+    assert.match(html, /window\.__nihonAnalytics/);
+  }
   await writeFile(join(outDir, "stale-secret.txt"), "previous deployment");
-  process.env.DISABLED_PAGES = " shiryo.html, kana ";
+  process.env.DISABLED_PAGES = " shiryo.html, kana, kanji-kaki ";
   await assert.rejects(resolveConfig({ root }, "serve"), /requires a production build/);
   const restricted = await build({ root, logLevel: "error", build: { outDir } });
   const restrictedHtml = await readFile(join(outDir, "shiryo.html"), "utf8");
@@ -85,7 +97,7 @@ try {
   assert.equal(await page.locator("#menuButton").getAttribute("aria-expanded"), "true");
   await page.locator("#menuButton").click();
   const oldTheme = await page.locator("html").getAttribute("data-theme");
-  await page.locator("#themeButton").click();
+  await toggleTheme(page);
   assert.notEqual(await page.locator("html").getAttribute("data-theme"), oldTheme);
   await page.locator(".study-palette summary").click();
   await page.locator('[data-palette="sakura"]').click();
@@ -121,6 +133,8 @@ try {
     assert.match(await page.locator("h1").textContent(), /unavailable/);
     assert.equal(await page.locator("body").getAttribute("data-mascot"), null);
   }
+  await page.goto(`${origin}/kanji-kaki`);
+  assert.match(await page.locator("h1").textContent(), /unavailable/);
   for (const path of ["/src/resources.js", "/src/worksheet.js", "/src/worksheet-kanji.json", "/src/worksheet-strokes.json", "/src/worksheet-strokes/kana.json", "/src/cheatsheet-data.js", "/shiryo.html.map", `/${fullChunk.fileName}`]) {
     const response = await fetch(`${origin}${path}`);
     const text = await response.text();
@@ -137,6 +151,8 @@ try {
   else process.env.VITE_GA_ID = prevGa;
   if (prevGtm === undefined) delete process.env.VITE_GTM_ID;
   else process.env.VITE_GTM_ID = prevGtm;
+  if (prevSite === undefined) delete process.env.VITE_SITE_URL;
+  else process.env.VITE_SITE_URL = prevSite;
   await browser?.close();
   if (server) await new Promise((resolve, reject) => server.httpServer.close((error) => error ? reject(error) : resolve()));
   await rm(outDir, { recursive: true, force: true });

@@ -1,3 +1,4 @@
+import { toggleTheme } from "./tool-page.mjs";
 import assert from "node:assert/strict";
 import { toolPage } from "./tool-page.mjs";
 import { fileURLToPath } from "node:url";
@@ -388,7 +389,7 @@ try {
   await page.evaluate(([sel, value]) => { const el = document.querySelector(sel); el.value = value; el.dispatchEvent(new Event("change", { bubbles: true })); }, ["#setting-politeness", "polite"]);
   await page.evaluate(([sel, value]) => { const el = document.querySelector(sel); el.value = value; el.dispatchEvent(new Event("change", { bubbles: true })); }, ["#setting-polarity", "negative"]);
   await page.evaluate(([sel, value]) => { const el = document.querySelector(sel); el.value = value; el.dispatchEvent(new Event("change", { bubbles: true })); }, ["#setting-tense", "past"]);
-  if (await page.getAttribute("html", "data-theme") !== "dark") await page.click("#themeButton");
+  if (await page.getAttribute("html", "data-theme") !== "dark") await toggleTheme(page);
   await page.selectOption("#setting-fontSize", "64");
   if (await page.getAttribute("#romajiQuickToggle", "aria-pressed") !== "true") await page.click("#romajiQuickToggle");
   await page.reload();

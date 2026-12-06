@@ -4,20 +4,20 @@ import { fileURLToPath } from "node:url";
 import { legacyRoutes, publicPath } from "./src/routes.js";
 import { disabledPages, pageAvailability } from "./page-availability.js";
 import { kanjiCatalogue } from "./kanji/pages.js";
-import { editorialIdentity, editorialPage, editorialTools } from "./editorial-tools.js";
+import { editorialIdentity, editorialTools } from "./editorial-tools.js";
 import { findNavigationName, renderNavigationMenu } from "./navigation-menu.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const toolFiles = readdirSync(root).filter((file) => file.endsWith(".html") && !["index.html", "data-sources.html", "文字.html"].includes(file));
 const seoPages = {
   ...Object.fromEntries(Object.entries(editorialTools).map(([slug, [name,,, description]]) =>
-    [`${slug}.html`, { title: `${name} | NihongoToolkit`, description }])),
+    [`${slug}.html`, { title: `${name} | Nihongo Toolkit`, description }])),
   "faq.html": {
-    title: "Frequently Asked Questions | NihongoToolkit",
+    title: "Frequently Asked Questions | Nihongo Toolkit",
     description: "Find help typing Japanese kana, using study controls, and navigating NihongoToolkit."
   },
   "contact.html": {
-    title: "Contact | NihongoToolkit",
+    title: "Contact | Nihongo Toolkit",
     description: "Send feedback, feature requests, data corrections and bug reports to NihongoToolkit."
   },
   "index.html": {
@@ -26,71 +26,71 @@ const seoPages = {
     image: { path: "og-image.png", type: "image/png", width: "1200", height: "630", alt: "NihongoToolkit homepage with Japanese learning tools and its student mascot." }
   },
   "kana.html": {
-    title: "Hiragana and Katakana Practice | NihongoToolkit",
+    title: "Hiragana and Katakana Practice | Nihongo Toolkit",
     description: "Practice reading and recognizing Japanese hiragana and katakana with interactive kana exercises."
   },
   "yomi.html": {
-    title: "Kanji Reading Practice | NihongoToolkit",
+    title: "Kanji Reading Practice | Nihongo Toolkit",
     description: "Practice Japanese kanji readings with interactive exercises for reading characters in context."
   },
   "imi.html": {
-    title: "Kanji Meaning Practice | NihongoToolkit",
+    title: "Kanji Meaning Practice | Nihongo Toolkit",
     description: "Build your understanding of Japanese kanji with focused meaning practice and review."
   },
   "goi.html": {
-    title: "Japanese Vocabulary Practice | NihongoToolkit",
+    title: "Japanese Vocabulary Practice | Nihongo Toolkit",
     description: "Build Japanese vocabulary with interactive JLPT-focused practice, review, and study sessions."
   },
   "katsuyo-renshuu.html": {
-    title: "Japanese Conjugation Practice | NihongoToolkit",
+    title: "Japanese Conjugation Practice | Nihongo Toolkit",
     description: "Practice Japanese verb and adjective conjugations with focused interactive exercises."
   },
   "koza.html": {
-    title: "Story-Driven Japanese Lessons | NihongoToolkit",
+    title: "Story-Driven Japanese Lessons | Nihongo Toolkit",
     description: "Read fun, story-driven Japanese lessons in order from beginner kana and particles to advanced keigo and N1 nuance, with audio, furigana, and quick checks."
   },
   "kotoba.html": {
-    title: "Japanese Dictionary | NihongoToolkit",
+    title: "Japanese Dictionary | Nihongo Toolkit",
     description: "Look up Japanese words, readings, meanings, and example information in an interactive dictionary."
   },
   "kanji-chizucho.html": {
-    title: "Explore Kanji and Compounds | NihongoToolkit",
+    title: "Explore Kanji and Compounds | Nihongo Toolkit",
     description: "Explore Japanese kanji, their components, and related compounds in an interactive character atlas."
   },
   "katsuyo.html": {
-    title: "Japanese Verb and Adjective Conjugator | NihongoToolkit",
+    title: "Japanese Verb and Adjective Conjugator | Nihongo Toolkit",
     description: "Look up Japanese verb and adjective conjugations across common forms with an interactive conjugator."
   },
   "shiryo.html": {
-    title: "Printable Japanese Study Sheets | NihongoToolkit",
+    title: "Printable Japanese Study Sheets | Nihongo Toolkit",
     description: "Browse and print Japanese learning reference sheets and study cheatsheets."
   },
   "fumitoki.html": {
-    title: "Japanese Sentence Breakdown | NihongoToolkit",
+    title: "Japanese Sentence Breakdown | Nihongo Toolkit",
     description: "Break down Japanese sentences to explore words, readings, and grammatical structure."
   },
   "eawase.html": {
-    title: "Japanese Vocabulary Matching Game | NihongoToolkit",
+    title: "Japanese Vocabulary Matching Game | Nihongo Toolkit",
     description: "Play a Japanese memory-matching game pairing vocabulary words with their kana readings."
   },
   "kotoba-sagashi.html": {
-    title: "Japanese Vocabulary Word Search | NihongoToolkit",
+    title: "Japanese Vocabulary Word Search | Nihongo Toolkit",
     description: "Find Japanese vocabulary in an interactive word-search puzzle and practice as you play."
   },
   "pazuru.html": {
-    title: "Japanese Vocabulary Crossword | NihongoToolkit",
+    title: "Japanese Vocabulary Crossword | Nihongo Toolkit",
     description: "Solve a Japanese vocabulary crossword puzzle to practice words and their meanings."
   },
   "shiritori.html": {
-    title: "Japanese Shiritori Word Game | NihongoToolkit",
+    title: "Japanese Shiritori Word Game | Nihongo Toolkit",
     description: "Play shiritori, the Japanese word-chain game, and keep the chain going with Japanese words."
   },
   "kanji-kuizu.html": {
-    title: "Kanji Quiz Game | NihongoToolkit",
+    title: "Kanji Quiz Game | Nihongo Toolkit",
     description: "Play a Japanese kanji quiz and spot the matching character in an interactive game."
   },
   "data-sources.html": {
-    title: "Data Sources and Licenses | NihongoToolkit",
+    title: "Data Sources and Licenses | Nihongo Toolkit",
     description: "Review the data sources, attributions, and licenses used by NihongoToolkit's Japanese learning tools."
   }
 };
@@ -218,8 +218,7 @@ function toolNavigation(site, disabled = new Set(), editorial = false, { gaId = 
             );
           }
         }
-        return { html: editorialPage(file) ? html : addTagManager(html), tags: editorialPage(file)
-          ? tags.filter(tag => tag.attrs?.src !== "./src/page-views.js") : tags };
+        return { html: addTagManager(html), tags };
       }
     }
   };
@@ -244,7 +243,6 @@ export default defineConfig(({ mode, command, isPreview }) => {
   const sanitizeAnalyticsId = (value) => (/^[A-Za-z0-9_-]+$/.test(value || "") ? value : "");
   const gaId = analyticsAllowed ? sanitizeAnalyticsId((env.VITE_GA_ID || "").trim()) : "";
   const gtmId = analyticsAllowed ? sanitizeAnalyticsId((env.VITE_GTM_ID || "").trim()) : "";
-  const editorial = env.EDITORIAL_PREVIEWS !== "0" && env.EDITORIAL_PREVIEWS !== "false";
   const multilingual = env.VITE_LANGUAGE_SELECTION === "true";
   const site = env.VITE_SITE_URL ? new URL("/", env.VITE_SITE_URL).href : undefined;
   if (site && !site.startsWith("https://")) {
@@ -260,22 +258,20 @@ export default defineConfig(({ mode, command, isPreview }) => {
   return {
   define: {
     "process.env.TRACK_VISITS": JSON.stringify(env.TRACK_VISITS || ""),
-    "import.meta.env.EDITORIAL_PREVIEWS_ENABLED": JSON.stringify(editorial)
+    "import.meta.env.KANJI_KAKI_ENABLED": JSON.stringify(!disabled.has("kanji-kaki.html"))
   },
   worker: { format: "es" },
-  plugins: [pageAvailability(disabled), toolNavigation(site, disabled, editorial, { gaId, gtmId, isDev, multilingual }), catalogue.plugin, {
+  plugins: [pageAvailability(disabled), toolNavigation(site, disabled, true, { gaId, gtmId, isDev, multilingual }), catalogue.plugin, {
     name: "deployment-seo",
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
         const path = request.url?.split("?")[0];
         let legacy;
-        if (editorial) {
-          const alias = path?.slice(1).replace(/\.html$/, "");
-          const match = Object.entries(editorialIdentity).find(([, [, old]]) => old === alias);
-          if (match) {
-            response.writeHead(302, { Location: `/${match[0]}${request.url.slice(path.length)}` });
-            return response.end();
-          }
+        const alias = path?.slice(1).replace(/\.html$/, "");
+        const match = Object.entries(editorialIdentity).find(([, [, old]]) => old === alias);
+        if (match) {
+          response.writeHead(302, { Location: `/${match[0]}${request.url.slice(path.length)}` });
+          return response.end();
         }
         try { legacy = legacyRoutes[decodeURIComponent(path?.slice(1) || "")]; } catch { return next(); }
         if (legacy) {

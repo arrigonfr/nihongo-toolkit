@@ -11,7 +11,14 @@ import { applyJapaneseFont } from "./japanese-fonts.js";
 import { beginLoading } from "./request-loading.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
-import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML, speakJapanese } from "./study-controls.js";
+import {
+  audioHTML,
+  bindAutomaticAudio,
+  japaneseHTML,
+  mountStudyControls,
+  readingsHTML,
+  speakJapanese,
+} from "./study-controls.js";
 import { bindToolBucket } from "./study-store.js";
 import {
   DEFAULTS,
@@ -63,6 +70,7 @@ const pools = new Map(),
   kanjiCache = new Map();
 
 renderWordSearchShell($("wordSearchRoot"), settings.directions);
+bindAutomaticAudio($("automaticAudio"));
 
 function showStartError(text) {
   $("toolbarError").textContent = $("startError").textContent = text;
@@ -574,7 +582,7 @@ function markFound(entry, path, reveal = false) {
   paintGrid();
   updateStats();
   inspectWord(entry);
-  if (!reveal) speakJapanese(readingOf(entry));
+  if (!reveal && $("automaticAudio").checked) speakJapanese(readingOf(entry));
   if (game.found.length === game.puzzle.entries.length) finish(true, "Every word, discovered.");
   persist();
   updateLifetime();

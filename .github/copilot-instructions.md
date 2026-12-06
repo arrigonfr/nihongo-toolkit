@@ -44,6 +44,10 @@ exceptions instead of silently omitting them.
 - Preserve existing URLs, local-storage keys, data, and intended behavior unless
   the task explicitly changes them. Handle migrations and legacy links when
   changes make them necessary.
+- The seven tools in `frontend/editorial-tools.js` are included in normal builds
+  and navigation. Their API-backed study content remains pending review, and
+  Kanji Kaki's stroke-feedback tolerances remain uncalibrated; retain those
+  disclosures unless their status is independently verified.
 
 ## New page integration checklist
 
@@ -73,23 +77,32 @@ exceptions instead of silently omitting them.
    integrates appearance, support, tool help, and applicable shared controls.
    For pages without study controls, use the appropriate existing
    `mountAppearance`/site-header pattern instead (`mountAppearance` also mounts
-   the shared Google Drive progress-sync button in `.study-appearance`). Avoid
-   mounting either twice.
+   the shared Google Drive progress-sync button and PayPal support in
+   `.study-appearance`). The shared appearance menu contains both palette and
+   light/dark controls. Keep the “Privacy settings” analytics consent control
+   discreet and at the page footer, independently of sign-in; opening it must
+   not change consent. Avoid mounting either module twice.
    Respect the shared palette and light/dark/system preference across pages and
    tabs; use existing CSS variables and components rather than hardcoded colors.
    Tools with dedicated mascot backgrounds use `data-mascot` and
    `frontend/src/mascot-background.css` with optimized images in
-   `frontend/public/tool-mascots/`. Let the mascot show through primary
-   workspace cards using Kana's 78% surface treatment, retaining contextual
+   `frontend/public/tool-mascots/`. Landscape artwork uses the shared aspect-ratio
+   and positioning variables to keep its subject visible on desktop and mobile.
+   Let the mascot show through primary
+   workspace cards using the shared 70% surface treatment, retaining contextual
    palette colors and opaque input and feedback controls. Apply the shared
    treatment only to the matching tool; the generated kanji catalogue index is set in
    `frontend/kanji/pages.js`, not its shared shell.
-4. **Study controls and content:** Include shared Audio, Furigana, and Romaji
-   controls when meaningful; use the existing options to hide irrelevant
-   controls, as Kana does. Render Japanese and speech through the helpers in
-   `study-controls.js` and shared sentence/example helpers where applicable.
-   Quick controls and appearance apply live, including to already rendered
-   content; do not create competing per-page versions of shared preferences.
+4. **Study controls and content:** Include shared Furigana and Romaji controls
+   in the sticky workspace reading bar, outside the site header, when meaningful;
+   use the existing options to hide irrelevant controls. Keep the bar accessible
+   during active sessions and long lessons.
+   Pronunciation buttons are always available and play on request. Kana,
+   Eawase, Kotoba Sagashi, Shiritori and Pazuru use live per-tool automatic
+   audio controls, off by default; listening mode prompts for permission.
+   Render Japanese and speech through the helpers in `study-controls.js` and
+   shared sentence/example helpers where applicable. Reading controls and
+   appearance apply live, including to already rendered content.
 5. **Help and settings:** Register specific tool help in
    `frontend/src/tool-help.js`. Every tool's `#helpDialog` must open with its
    description visible. Put ordered instructions under a collapsed “How to use
@@ -126,7 +139,7 @@ exceptions instead of silently omitting them.
    Keep the start action accessible in the settings footer where the existing
    flow calls for it. Snapshot session-specific settings at start; changes
    apply to the next session unless a control is explicitly live. Shared
-   reading, audio, and appearance controls remain live. Preserve relevant
+   reading, game audio, and appearance controls remain live. Preserve relevant
    results, sidebars, timers, and review behavior for the page's actual flow.
 7. **Language and accessibility:** Follow
    `frontend/src/interface-i18n.js`, `interface-messages.js`, and
@@ -159,6 +172,33 @@ exceptions instead of silently omitting them.
    settings; keep item-specific attribution with its example. Escape untrusted content when
    constructing HTML. External calls and storage failures must not appear
    successful when they fail.
+
+Kōza lesson prose and callouts use `frontend/src/lessons/inline-format.js` to
+render their authored inline emphasis and line-based lists as escaped, styled
+HTML. Write actual lists on separate bullet or numbered lines, including
+indented nested items; do not rely on literal Markdown markers appearing in the
+reader or split narrative sentences heuristically.
+Kōza's lesson hero, scene, and teaching-section illustrations are mapped in
+`frontend/src/lessons/lesson-media.js`. Section images follow their mapped block;
+keep instructional labels in accessible captions rather than in the artwork.
+Kōza quick-check choices are stacked vertically at all screen widths in
+`frontend/src/koza.css`.
+Kōza pronunciation buttons play only on request.
+Kōza's lesson-specific conjugation tables are selected by lesson and teaching
+section in `frontend/src/lessons/conjugation-tables.js`; reuse the shared
+conjugator and show only appropriate forms, with non-finite forms labeled as such.
+Kōza's unnumbered curriculum entries group related lessons into separate
+vocabulary/kanji study and quiz views. Groups and original kanji cues live in
+`frontend/src/lessons/checkpoint-content.js`; `frontend/src/lessons/checkpoint.js`
+reuses lesson vocabulary/checks and dictionary kanji data. Keep quiz completion
+separate from lesson-completion records, preserve the original Lesson 14 pilot
+completion, and keep active answers ephemeral.
+Kōza's reading-practice entries begin after lessons 10–12 and use two authored
+Japanese dialogues per topic group, with independently revealed English
+translations. Content and furigana markup live in
+`frontend/src/lessons/reading-practice.js`; render through shared sentence and
+audio controls, with an eye button beside each line's audio to toggle its
+translation. Keep reveals ephemeral and maintain separate navigation colors.
 
 Translation sync writes are disabled pending a reviewed repair plan and preflight
 protection for conflicting machine updates. Preserve remote human translations,

@@ -59,6 +59,18 @@ button, select, input { font: inherit; color: inherit; }
 }
 .koza-btn-small { min-height: 34px; padding: 4px 11px; font-size: 12.5px; }
 
+#readerSettingsBody .settings-section:first-of-type .settings-section-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+#readerSettingsBody label:has(> #readingSizeSelect) { max-width: 320px; }
+#readerSettingsBody .font-picker { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 520px) {
+  #readerSettingsBody .font-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  #readerSettingsBody .font-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 /* Course overview & cast drawer */
 .koza-overview {
   margin: 18px 0 22px;
@@ -389,7 +401,8 @@ body .koza-stage-card {
   display: grid;
   gap: 6px;
 }
-body .koza-lesson-item-btn {
+body .koza-lesson-item-btn,
+body .koza-checkpoint-item {
   width: 100%;
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr);
@@ -407,6 +420,71 @@ body .koza-lesson-item-btn {
   transition: border-color 0.15s, background 0.15s;
 }
 .koza-lesson-item-btn:hover { border-color: var(--accent); }
+.koza-checkpoint-item[data-kind="study"] {
+  border-color: var(--text-blue);
+  background: color-mix(in srgb, var(--text-blue) 10%, var(--card));
+}
+.koza-checkpoint-item[data-kind="quiz"] {
+  border-color: var(--text-warm);
+  background: color-mix(in srgb, var(--text-warm) 10%, var(--card));
+}
+.koza-checkpoint-item[data-kind="reading"] {
+  border-color: var(--text-plum);
+  background: color-mix(in srgb, var(--text-plum) 12%, var(--card));
+}
+.koza-checkpoint-item[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+.koza-checkpoint-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 750;
+}
+.koza-checkpoint-item[data-kind="study"] .koza-checkpoint-icon { color: var(--text-blue); }
+.koza-checkpoint-item[data-kind="quiz"] .koza-checkpoint-icon { color: var(--text-warm); }
+.koza-checkpoint-item[data-kind="reading"] .koza-checkpoint-icon { color: var(--text-plum); }
+.koza-reading-passage {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.koza-reading-passage h3 { margin: 0; }
+.koza-reading-line { display: grid; gap: 6px; min-width: 0; }
+.koza-reading-line .koza-jp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 6px;
+}
+.koza-reading-line .study-japanese { grid-column: 1; grid-row: 1; min-width: 0; }
+.koza-reading-line .study-romaji { grid-column: 1; grid-row: 2; }
+.koza-reading-line .study-audio { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.koza-reading-reveal {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+.koza-reading-reveal:hover { border-color: var(--accent); }
+.koza-reading-reveal[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.koza-reading-reveal[aria-expanded="false"] .koza-reveal-hide,
+.koza-reading-reveal[aria-expanded="true"] .koza-reveal-show { display: none; }
+.koza-reading-translation { margin: 0; color: var(--muted); line-height: 1.55; }
 .koza-lesson-item-btn[aria-current="true"] {
   border-color: var(--accent);
   background: var(--accent-soft);
@@ -653,7 +731,65 @@ body .koza-lesson-item-btn {
   font-size: var(--prose-size);
   line-height: 1.82;
   color: var(--ink);
+  white-space: pre-line;
 }
+.koza-inline-strong { color: var(--text-blue); font-weight: 750; }
+.koza-inline-term {
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0.04em 0.24em;
+  font-weight: 650;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.koza-inline-emphasis { color: var(--text-plum); }
+.koza-text-list {
+  margin: 0;
+  padding-left: 1.6em;
+  display: grid;
+  gap: 0.45em;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.koza-prose > .koza-text-list { font-size: var(--prose-size); }
+.koza-callout > .koza-text-list { font-size: 14.5px; }
+.koza-text-list ::marker { color: var(--accent-strong); font-weight: 700; }
+.koza-text-list .koza-text-list {
+  margin-top: 0.4em;
+  gap: 0.25em;
+}
+.koza-conjugation {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--study-surface, var(--soft));
+}
+.koza-conjugation h4 {
+  margin: 0 0 6px;
+  color: var(--text-blue);
+  font-size: 15px;
+}
+.koza-conjugation p { margin: 0 0 12px; color: var(--ink); font-size: 13px; line-height: 1.5; }
+.koza-conjugation p.koza-conjugation-hint { display: none; color: var(--muted); }
+@media (max-width: 700px) { .koza-conjugation p.koza-conjugation-hint { display: block; } }
+.koza-conjugation-scroll { max-width: 100%; overflow-x: auto; }
+.koza-conjugation-scroll:focus-visible { outline: var(--ui-focus-ring); outline-offset: 2px; }
+.koza-conjugation table { width: 100%; min-width: 650px; border-collapse: collapse; background: var(--card); }
+.koza-conjugation table.koza-conjugation-compact { min-width: 260px; }
+.koza-conjugation caption { text-align: left; padding: 8px; color: var(--text-blue); font-weight: 700; }
+.koza-conjugation th, .koza-conjugation td {
+  padding: 9px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.koza-conjugation th { background: var(--soft); color: var(--ink); }
+.koza-conjugation tbody th > span:first-child { display: block; font-size: 12px; }
+.koza-conjugation-form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
 
 /* Dialogue scene block */
 .koza-scene {
@@ -974,6 +1110,7 @@ body .koza-lesson-item-btn {
   font-size: 14.5px;
   line-height: 1.68;
   color: var(--ink);
+  white-space: pre-line;
 }
 
 /* Vocabulary section */
@@ -1059,7 +1196,7 @@ body .koza-lesson-item-btn {
 }
 .koza-check-choices {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 body .koza-choice-btn {
@@ -1074,6 +1211,7 @@ body .koza-choice-btn {
   font-size: 13.5px;
   font-weight: 550;
   line-height: 1.4;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
@@ -1100,6 +1238,11 @@ body .koza-choice-btn {
 .koza-check-feedback[hidden] { display: none; }
 .koza-check-feedback strong { color: var(--accent-strong); }
 .koza-check-feedback[data-correct="false"] strong { color: var(--text-warm); }
+.koza-checkpoint { display: grid; gap: 14px; }
+.koza-checkpoint[hidden] { display: none; }
+.koza-checkpoint [data-checkpoint-body]:not(:empty) { display: grid; gap: 14px; }
+.koza-checkpoint h4, .koza-checkpoint p { margin: 0; }
+.koza-checkpoint .koza-vocab-card p { line-height: 1.5; }
 
 /* Takeaway & Footer navigation */
 .koza-takeaway {

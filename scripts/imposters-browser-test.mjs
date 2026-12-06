@@ -186,7 +186,6 @@ try {
   await stopSession();
   await page.locator("#variants").evaluate((select) => { select.value = "reading-kanji"; select.dispatchEvent(new Event("change", { bubbles: true })); });
   await page.locator("#readingPrompt").selectOption("audio");
-  if (await page.locator("#audioQuickToggle").getAttribute("aria-pressed") !== "true") await page.locator("#audioQuickToggle").click();
   await page.evaluate(() => { window.spokenQuestions = []; });
   await page.locator("#start").click();
   await page.locator('#game:not([aria-busy="true"]) #choices button').first().waitFor();

@@ -160,6 +160,7 @@ export function renderCrosswordShell(root, { gameMode, storageWarning }) {
 
           <div class="cw-workspace" id="cwWorkspace" data-layout="ltr" hidden>
             <section class="cw-board-panel" aria-label="Crossword grid">
+              <label class="automatic-audio" data-i18n-scope><input id="automaticAudio" type="checkbox"> Automatic audio</label>
               <div class="cw-active-clue-bar" id="activeClueBar">
                 <div class="cw-active-clue-main">
                   <div>

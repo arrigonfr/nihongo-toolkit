@@ -23,7 +23,7 @@ import { mountPracticeMode, showSuddenCountdown } from "./practice-mode.js";
 import { meaningChoices } from "./quiz-choices.js";
 import { romanizeKana } from "./romanize.js";
 import { rememberControls } from "./settings-storage.js";
-import { japaneseHTML, mountStudyControls, speakJapanese } from "./study-controls.js";
+import { japaneseHTML, mountStudyControls } from "./study-controls.js";
 import { recordToolMisses } from "./study-store.js";
 
 (() => {
@@ -501,7 +501,6 @@ import { recordToolMisses } from "./study-store.js";
     }
     $("#answerInput").readOnly = !state.wrongAnswerPending;
     if (mode === "multiple") setHTML($("#word"), japaneseHTML(state.current.word, state.current.furigana));
-    speakJapanese(state.current.furigana || state.current.word);
     $("#example").hidden = true;
     $("#options")
       .querySelectorAll(".option")

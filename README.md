@@ -7,6 +7,26 @@ and sentence breakdowns; and learn through memory, word-search, crossword and
 shiritori games.
 The project lives at [arrigonfr/nihongo-toolkit](https://github.com/arrigonfr/nihongo-toolkit).
 
+Kōza's conjugation and formation lessons include tables alongside their
+explanations, from beginner verb and adjective forms to honorific, compound,
+conditional and classical forms. They use shared pronunciation and reading helpers;
+wider tables scroll horizontally on narrow screens.
+The pointing-words lesson illustrates demonstrative words, places, and the
+difference between choosing an item and requesting it.
+The Kōza curriculum includes unnumbered, differently colored study and quiz
+entries after groups of lessons across all six stages. Study entries collect
+core lesson vocabulary and, where applicable, KANJIDIC meanings and readings
+with original kanji memory cues. Quizzes combine reading and character exercises
+with lesson review questions; answers can be retried. Kanji study requires
+dictionary data. Quiz completion follows the existing guest and Google Drive
+study-progress behavior, separately from lessons; answers are not saved.
+From lessons 10–12 onward, separate reading entries offer two original Japanese
+dialogues per topic group, with optional English translations for individual
+lines, revealed with the eye button beside each line's audio. Kōza plays audio
+only when a pronunciation button is pressed, regardless of other games'
+setting; furigana and romaji follow the shared live controls. Translations start
+hidden and are not saved.
+
 Node.js 24 backend (`backend/`) and Vite multi-page frontend (`frontend/`).
 Local development uses SQLite; production uses a Cloudflare Worker API with Turso
 and a separately hosted frontend such as Cloudflare Pages. The existing helper pages, filenames,
@@ -22,8 +42,10 @@ Homepage category links and FAQ topic links scroll to their headings without cha
 The homepage links directly to the shared menu and offers a shortcut to the most
 recently visited learning tool. Appearance preferences carry across the homepage
 and tool pages.
-Selected tools display a subtle, theme-aware mascot background that stays behind
-the workspace as you scroll and shows through translucent workspace cards.
+Selected practice tools, references, and games display a subtle,
+theme-aware mascot background that stays behind the workspace as you scroll and
+shows through translucent workspace cards. The sticky reading bar is translucent
+and blurs content behind it where supported, with an opaque fallback.
 
 ## Getting started
 
@@ -32,7 +54,7 @@ palette-colored ring. Keep `outline-offset` local: an inset summary and a
 standalone button need different clearance. Selection and answer feedback are
 separate states and should not use the keyboard-focus token.
 
-### Seven-tool editorial preview
+### Additional practice, games, and reference tools
 
 In Joshi Renshuu, select all correct particles and check your answer. On
 desktop, number keys select choices and C checks them. In Josūshi Renshuu,
@@ -47,15 +69,13 @@ reading is shown instead of guessing at the alignment.
 All study intros use Eawase’s layout: a Japanese and English tool label,
 a two-line headline with an accented second line, and a short introduction.
 
-Run `npm run dev:editorial` from the repository root to start both the local API
-and the editorial frontend, then open
+Run `npm run dev` from the repository root to start both the local API
+and frontend, then open
 <http://127.0.0.1:5173/>. Use the Practice, Games and Reference sections, or
 open a [direct route](docs/SEVEN-TOOL-DEVELOPMENT-SPEC.md#completion-record).
-Normal development and production builds also include all seven tools. A small
-Preview badge identifies them in the homepage index, navigation and tool pages.
-They are included in the sitemap even though their content is still under review.
+Development and production builds include all seven tools.
 
-The seven previews load learning content from the toolkit API, not bundled
+The seven tools load learning content from the toolkit API, not bundled
 frontend decks. After importing the dictionary, provision local SQLite:
 
 ```sh
@@ -77,7 +97,8 @@ local rows by primary key; remote-only rows are not deleted. Writes commit in
 batches, so rerun after an interruption. This command is separate from dictionary
 enrichment sync. Deploy the backend serving `/api/study/` before the frontend.
 
-The previews are for editorial evaluation, not an approved Japanese curriculum.
+The Japanese content and English glosses remain pending review; Kanji Kaki's
+stroke-feedback tolerances also await calibration.
 See the [coverage and release gates](docs/SEVEN-TOOL-DEVELOPMENT-SPEC.md#completion-record)
 and [icon generation prompts](docs/SEVEN-TOOL-ICON-PROMPTS.md).
 
@@ -261,21 +282,24 @@ tags and any required consent settings in the container. Analytics defaults to
 host-only cookies (`cookie_domain: 'none'`) before either Google tag loads, avoiding
 invalid parent-domain cookies on shared hosts such as `pages.dev`. Keep any
 container-level cookie-domain overrides aligned with this setting.
+When analytics is configured, visitors can change their consent using the
+discreet “Privacy settings” page-footer control, independently of Google sign-in.
 `npm run test:tool-fixes` checks direct pages, navigation, canonical URLs and
 crawler files in development and the production build.
 
 ### Shared appearance and help
 
 Every tool uses the same header, brand sizing, centered button content and study
-controls. Alongside the palette selector and light/dark toggle, a cloud-sync
-button lets learners sign in with Google to back up saved words and per-tool
+controls. The appearance button opens the palette selector and light/dark
+toggle together; the same header row includes PayPal and a cloud-sync
+button that lets learners sign in with Google to back up saved words and per-tool
 missed study items automatically to their own Google Drive (`drive.appdata`
 scope, stored as `nihon-study-sync-v1.json.gz`). Without signing in, `IndexedDB`
 still stores study lists locally. The Worker (`backend/src/google-sync-auth.js`)
 handles PKCE login and silent refresh statelessly using `GOOGLE_SYNC_CLIENT_ID`,
 `GOOGLE_SYNC_CLIENT_SECRET`, and `SYNC_COOKIE_SECRET` (no user database or
 table); run `npm run test:cloud-sync` to verify OAuth, `IndexedDB` merging, and
-automatic Drive sync. The palette selector beside the light/dark toggle offers Matcha, Sakura,
+automatic Drive sync. The appearance menu offers Matcha, Sakura,
 Ocean, Wisteria, Amber and Sumi, each with light and dark styles. Sumi combines a
 nearly-black dark palette with a paper-like light palette; Sakura has pinker accents.
 Within tools, blue identifies lookup and configuration, plum highlights study
@@ -305,7 +329,7 @@ dictionary Kanji mode, sentence translation, game rules and hint type.
 Kanji Kuizu also retains its session limits, variants, reading prompt, font size,
 assistance budgets and live details toggle. Restored chip selections reflect the
 saved values immediately.
-Kana, Imi and Yomi keep independent preferences; Audio, Furigana, Romaji and
+Kana, Imi and Yomi keep independent preferences; Furigana, Romaji and
 appearance remain shared. Atlas has only these shared settings.
 JLPT filters use checkboxes with All/Clear actions, accepting disjoint selections
 as well as individual levels. APIs accept comma-separated levels (for example
@@ -338,8 +362,11 @@ There are no redundant **Save settings** buttons. Games snapshot their settings
 when you start a session or puzzle; edits are saved for the next one without
 changing questions, rules, timers, display settings or progress mid-session.
 Marathon boards keep the session's original rules. Dictionary and reference
-settings apply live. The shared top-bar Audio, Furigana, Romaji and appearance
-controls always apply live without restarting games.
+settings apply live. Shared Furigana and Romaji controls sit in a sticky reading
+bar inside the workspace; they and the header appearance controls apply live
+without restarting games. Kana, Eawase, Kotoba Sagashi,
+Shiritori and Pazuru have their own live automatic-audio control, off by default.
+Pronunciation buttons remain available independently of automatic audio.
 Restoration updates controls and their dependent display without starting a quiz.
 Answers, search drafts and ordinary active rounds are not restored as preferences;
 Existing history and review progress are retained; removed modes and category
@@ -355,7 +382,7 @@ Tooltips use a dark speech bubble and never open from the input itself. Tapping 
 title shows help without toggling its checkbox or opening its select. Clicking
 elsewhere (including the input), moving off a hovered title, leaving title focus,
 scrolling or pressing Escape dismisses the bubble.
-The color theme selector and Audio, Furigana and Romaji quick toggles have no tooltips.
+The color theme selector and Furigana and Romaji quick toggles have no tooltips.
 At widths up to 850px, browsers supporting `appearance: base-select` render
 select menus in the page, anchored beside their controls with scrollable options
 and viewport-aware placement. This avoids relying on macOS-native popup placement
@@ -426,8 +453,8 @@ Same-sound kana within the selected script are accepted.
 Standalone small kana and IME shortcuts (`xa`, `xtsu`, etc.) are not quiz terms.
 Romaji answers match taught syllables strictly, ignoring only case and surrounding
 whitespace; punctuation, extra text, and mixed-script answers are not accepted.
-Kana and Goi play the correct pronunciation after an answer or reveal, respecting
-the shared Audio toggle, without a separate prompt playback button.
+Kana can play the correct pronunciation after an answer or reveal when Automatic
+audio beside Show stats is enabled; it is off by default.
 Kana reserves the same glyph height for kana and romaji prompts at each viewport
 size. Imi and Yomi playback buttons appear only in review details, not below the glyph.
 
@@ -486,12 +513,12 @@ saved picture settings migrate to text with an explanation. Review questions rel
 dictionary metadata by word and reading rather than trusting imported clues.
 Kana English clues describe sounds/usage, not invented
 word meanings; small kana have no standalone pronunciation and are excluded
-from listening cards. Audio uses the shared Japanese voice and requires the
-shared Audio toggle. Every newly flipped audio card plays its clue, including
+from listening cards. Listening mode prompts the learner to enable automatic
+audio. When enabled, every newly flipped audio card plays its clue, including
 the second card of a mismatch. Face-up audio cards can be tapped to replay,
 including matched cards and hint/correction previews, without adding a flip.
 Selecting furigana/romaji display enables the corresponding
-shared top control; those controls can still be switched off during play.
+shared reading control; those controls can still be switched off during play.
 
 Hints briefly show a pair, its meaning, or reading; reveals match a pair.
 Each has independent limited/unlimited/disabled availability. Assistance and
@@ -504,8 +531,8 @@ Puzzle settings appear in an expandable panel directly below the intro, open
 initially. Valid settings save automatically for your next board; clicking Save
 settings or successfully starting a
 board collapses the panel. Reopen it with **Puzzle settings**.
-The shared Audio, Furigana, Romaji, palette, and light/dark controls remain in
-the top bar, without a duplicate appearance selector in settings. Adjustable Japanese font size,
+Shared Furigana and Romaji controls stay in the workspace reading bar, while
+palette and light/dark controls stay in the header. Adjustable Japanese font size,
 high contrast, reduced-motion support, tap targets, and arrow/Enter/Space
 keyboard controls are included. Large boards scroll within their panel rather
 than shrinking the characters.
@@ -568,9 +595,10 @@ and other question fields are never used as the lexical source.
 Category icons and category-based clue fallbacks are removed; saved icon-only
 lists migrate to Japanese words.
 Explicit furigana-list style always shows the reading;
-other Japanese text follows the shared Furigana toggle. Furigana, romaji, audio,
-and appearance use the shared top bar, without duplicate controls in puzzle
-settings. System appearance preferences from the shared tools are respected. Font size, contrast, and
+other Japanese text follows the shared Furigana toggle. Furigana and romaji use
+the workspace reading bar; appearance remains in the header and automatic audio
+is controlled in the game.
+System appearance preferences from the shared tools are respected. Font size, contrast, and
 confirmation animation are configurable, and reduced-motion preferences are
 respected.
 
@@ -677,8 +705,8 @@ worksheet layout, unique character selection and exports are checked by
 
 ## Katsuyō Japanese conjugator
 
-Open **Katsuyō · 活用** in the launcher. Audio, Furigana and Romaji use only
-the shared top-bar controls, not duplicate display-setting checkboxes. Romaji input
+Open **Katsuyō · 活用** in the launcher. Furigana and Romaji use the shared
+top-bar controls; pronunciation buttons play on request. Romaji input
 converts to kana as you type. `/api/conjugator?q=...` resolves modern verb and
 adjective classes from the local JMdict data, preserving spelling/reading and
 sense restrictions. Ambiguous entries require a selection. Unrecognized words
@@ -697,7 +725,7 @@ register and sense can limit use; archaic classes and arbitrary grammar phrases
 are not treated as regular modern verbs. Connectives with no independent tense
 or politeness remain visible with either filter.
 
-Display settings support kana/kanji/both, shared romaji/furigana/audio,
+Display settings support kana/kanji/both, shared romaji/furigana,
 plain/polite, polarity, tense, form groups, compact mode, examples, kanji details,
 Japanese font size, high contrast, and shared light/dark/system appearance.
 Usage notes explain the exact ending change for the selected word and form,
@@ -812,8 +840,9 @@ an in-progress session but retains recorded answers. Reset affects only this
 trainer's progress and requires confirmation. A persistent missed-word log supports
 Weak Form Focus. Ending an unanswered question can save it for review without
 counting an attempt, or discard that pending addition; Cancel/backdrop returns to practice.
-Appearance, furigana, romaji and
-audio use only the shared header controls. Accessibility in setup holds Japanese font
+Furigana and romaji use the shared workspace reading bar; appearance remains in
+the header and pronunciation
+buttons play on request. Accessibility in setup holds Japanese font
 and size settings side by side on desktop for the next session. Base-word readings follow the shared
 Furigana toggle rather than a duplicate display setting. JLPT choices disable
 conjugation families above the selected proficiency range.
@@ -831,9 +860,9 @@ labeled separately, not incorrectly converted using the Kangxi numbering system.
 Source-provided radical names are also shown when present.
 
 Compound examples preserve every applicable spelling/reading pair returned by
-JMdict, rather than only the first reading. Shared header buttons control Audio,
-Furigana (on by default), and Romaji across tools, with preferences saved locally.
-Kana practice only shows Audio because revealing romaji would give away answers.
+JMdict, rather than only the first reading. Shared header buttons control
+Furigana (on by default) and Romaji across tools. Kana does not show reading
+toggles because revealing romaji would give away answers.
 The toolbar is defined once in `frontend/src/study-controls.js` and mounted in each
 tool at its standalone URL. Theme icons
 are consistent, and controls wrap onto a second header row on narrow screens.
@@ -853,18 +882,17 @@ readings are not invented for unannotated sentences. Their translations remain v
 when compound meanings are hidden. Empty results and provider failures have
 distinct messages. Kotoba no longer offers JSON export.
 
-Audio buttons respect Audio On/Off. Firefox uses a browser-local Japanese voice;
+Audio buttons play on request. Firefox uses a browser-local Japanese voice;
 other browsers use the browser's speech synthesis.
 Playback uses play icons. Outside Firefox it prefers enhanced/natural Japanese
-voices when exposed by the device. With Audio On, Firefox loads Kokoro's synthetic
-`jf_alpha` voice and Japanese phonemizer in the background when a page opens or Audio
-is enabled. The model comes from Hugging Face and the Japanese dictionary and runtime
+voices when exposed by the device. When needed, the local fallback loads Kokoro's synthetic
+`jf_alpha` voice and Japanese phonemizer. The model comes from Hugging Face and the Japanese dictionary and runtime
 assets from jsDelivr; the initial download is over 110 MB, and synthesis runs locally.
 Loading and synthesis run in a Web Worker so they do not block game rendering or
 input. Preloading synthesizes a warm-up greeting so the Japanese dictionary, voice,
 and inference runtime initialize before the first click when possible. The worker
 reuses up to 32 synthesized clips per page, including that greeting; uncached words
-still require inference. Audio Off stops playback and skips cancelled words that
+still require inference. Disabling automatic audio stops playback and skips cancelled words that
 have not begun synthesis, rather than leaving them ahead of new requests.
 The model uses browser storage and the dictionary uses the browser's HTTP cache across
 pages; browsers can clear or evict cached data, and storage restrictions can prevent
@@ -963,11 +991,10 @@ dashed outline marks the selected clue independently of its solved status.
 Run `npm run test:crossword` for connectivity and answer-script regressions,
 plus desktop/mobile label, reveal and error-recovery checks using fixture data.
 
-Every tool's intro includes the supplied PayPal support form. Payment submission
+The shared page header includes the supplied PayPal support form. Payment submission
 opens PayPal in a new tab; the app does not process payment details.
-On screens up to 600px wide, support appears as a compact gray-and-yellow
-PayPal / Buy me a coffee badge with a 44px touch target. Card logos and the
-powered-by line are hidden on mobile; the desktop support layout is unchanged.
+On screens up to 600px wide, support appears as a compact PayPal icon with an
+accessible label and a touch-friendly target.
 
 The kanji-words endpoint considers all linked candidates before selecting its
 bounded result set, prioritizing variety across on/kun readings. Matching uses
@@ -1010,8 +1037,8 @@ open initially. Saving settings or successfully starting a new game collapses
 the panel; select its heading to reopen it at any time.
 Modes appear as labeled buttons that wrap on small screens.
 Each option has a focusable/tappable explanation. Rules are fixed during a
-round. Audio, furigana, romaji and appearance are controlled only from the shared
-top bar, without duplicate settings in the panel. Font size and high contrast
+round. Furigana and romaji are controlled from the workspace reading bar;
+appearance remains in the header and automatic audio is controlled in the game. Font size and high contrast
 remain in the panel; these display controls can change while playing. Roman-letter input
 uses WanaKana's IME conversion without interfering with Japanese composition.
 Kanji Shiritori allows a typed reading to be converted by confirming a dictionary

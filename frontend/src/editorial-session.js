@@ -40,8 +40,8 @@ setHTML(
   root,
   `<header><a class="brand" href="./" target="_top"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">${name}<span class="brand-note">NihongoToolkit</span></span></a><button id="themeButton" type="button" aria-label="Toggle theme"></button></header>
   <main><section class="intro tool-intro"><span class="eyebrow"><span lang="ja">${japanese}</span> · <span>${label}</span></span><h1>${firstLine}<br><span>${secondLine}</span></h1><p>${lead}</p></section>
-  <p class="editorial-notice" data-i18n-scope><small class="tool-preview-badge">Preview</small> ${key === "draw" ? "KanjiVG stroke models · stroke feedback tolerances await calibration." : "Japanese content and English glosses await review."}</p>
-  <section id="workspace" aria-busy="true" data-i18n-scope><p role="status">Loading preview…</p></section></main>`,
+  <p class="editorial-notice" data-i18n-scope>${key === "draw" ? "KanjiVG stroke models · stroke feedback tolerances await calibration." : "Japanese content and English glosses await review."}</p>
+  <section id="workspace" aria-busy="true" data-i18n-scope><p role="status">Loading tool…</p></section></main>`,
 );
 root
   .querySelector(".brand-mark")
@@ -388,15 +388,15 @@ async function load() {
       mountActivity(definition);
     }
   } catch (error) {
-    console.error("Could not initialize editorial preview.", error);
-    const message = text("p", "This preview could not load. Reload to try again.");
+    console.error("Could not initialize tool.", error);
+    const message = text("p", "This tool could not load. Reload to try again.");
     message.setAttribute("role", "alert");
-    const retry = text("button", "Reload preview");
+    const retry = text("button", "Reload tool");
     retry.onclick = () => location.reload();
     workspace.replaceChildren(message, retry);
   } finally {
     workspace.setAttribute("aria-busy", "false");
   }
 }
-mountStudyControls({ audio: true, romaji: true, furigana: key !== "draw", help: [name, `${purpose}. ${description}`] });
+mountStudyControls({ romaji: true, furigana: key !== "draw", help: [name, `${purpose}. ${description}`] });
 void load();

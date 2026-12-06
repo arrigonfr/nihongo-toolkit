@@ -40,7 +40,7 @@ function checkboxSetting(key, label, description, noHelp = false) {
 }
 
 function settingsMarkup() {
-  return `<p class="small">Settings apply to your next game. Sign in with Google to save your preferred settings across visits. The top reading, audio and appearance controls stay live.</p>
+  return `<p class="small">Settings apply to your next game. Sign in with Google to save your preferred settings across visits. Reading and appearance controls stay live.</p>
   <form id="settingsForm">
   <div class="mode-pills" id="modePills" role="group" aria-label="Game mode">${Object.entries(modes)
     .map(
@@ -97,6 +97,7 @@ export function renderShiritoriShell(root) {
   <p id="startError" class="feedback start-error" role="alert" hidden></p>
   <div class="layout"><main class="main-column">
     <section class="card" aria-label="Current turn">
+      <label class="automatic-audio" data-i18n-scope><input id="automaticAudio" type="checkbox"> Automatic audio</label>
       <div class="turn-strip" data-i18n-scope><span id="turnLabel"><span class="turn-dot"></span>Ready when you are</span><span id="timer" class="timer" aria-label="Time remaining">No timer</span></div>
       <div class="prompt"><div><span class="eyebrow" data-i18n-scope>Previous word</span><div id="previousWord" class="previous-word" lang="ja">しりとり</div><span id="previousReading" class="small" data-i18n-scope>Start a new chain</span></div><span class="connection-arrow" aria-hidden="true">→</span><div class="required-wrap"><span class="eyebrow" data-i18n-scope>Your word can start with:</span><ul id="startOptions" class="start-options" lang="ja"></ul></div></div>
       <form id="wordForm" data-i18n-scope><label class="entry-label" for="wordInput">Keep the chain going</label><div class="entry-row"><input id="wordInput" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Type a Japanese word…" disabled aria-describedby="entryNote feedback"><button id="playWord" class="primary" type="submit" disabled>Play ↵</button></div><p class="entry-note small" id="entryNote">Romaji converts to kana as you type. You can also use a Japanese keyboard.</p></form>

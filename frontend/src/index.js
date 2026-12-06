@@ -1,11 +1,9 @@
 import { initializeAppearance, mountAppearance } from "./appearance.js";
 import "./study-controls.css";
-import { editorialPage } from "../editorial-tools.js";
 import { mountAnalyticsConsent } from "./analytics-consent.js";
 import { mountHomepageShowcase } from "./homepage.js";
 import { initializeInterfaceLocalization } from "./interface-i18n.js";
 import { legacyRoutes, navigationPage, pageFile } from "./routes.js";
-import { createSupportButton } from "./support.js";
 
 initializeAppearance();
 initializeInterfaceLocalization();
@@ -19,15 +17,8 @@ for (const link of document.querySelectorAll(".helper-link, .dashboard-link")) {
   const title = name.firstChild.textContent.replace(/\s*·\s*$/, "").trim();
   link.prepend(icon);
   name.textContent = title;
-  if (editorialPage(link.dataset.file || "")) {
-    const badge = document.createElement("small");
-    badge.className = "tool-preview-badge";
-    badge.textContent = "Preview";
-    name.after(badge);
-  }
 }
 mountHomepageShowcase();
-document.querySelector("[data-site-support], .dashboard")?.prepend(createSupportButton());
 const menuButton = document.getElementById("menuButton");
 const helperMenu = document.getElementById("helperMenu");
 const helperFrame = document.getElementById("helperFrame");

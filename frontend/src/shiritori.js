@@ -26,7 +26,15 @@ import { mountGameExport } from "./game-export.js";
 import { applyJapaneseFont, isFontSetting } from "./japanese-fonts.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { modes, renderShiritoriShell } from "./shiritori-shell.js";
-import { audioHTML, japaneseHTML, mountStudyControls, readingsHTML, speakJapanese, study } from "./study-controls.js";
+import {
+  audioHTML,
+  bindAutomaticAudio,
+  japaneseHTML,
+  mountStudyControls,
+  readingsHTML,
+  speakJapanese,
+  study,
+} from "./study-controls.js";
 import { bindToolBucket } from "./study-store.js";
 
 const startOptionList = (word, rules) => {
@@ -107,6 +115,7 @@ function persist(key, value) {
   return true;
 }
 renderShiritoriShell($("shiritoriRoot"));
+bindAutomaticAudio($("automaticAudio"));
 void bindToolBucket({
   tool: "shiritori",
   bucket: "saved",
@@ -507,7 +516,7 @@ async function startGame() {
     $("settingsPanel").open = false;
     renderChain();
     showWord(starter);
-    speakJapanese(starter.reading);
+    if ($("automaticAudio").checked) speakJapanese(starter.reading);
     beginTurn(following);
     info(`Your opening word is ${starter.word} (${starter.reading}). Continue with ${requiredStart(starter, rules)}.`);
   } catch (error) {
@@ -723,7 +732,7 @@ function accept(word, result = validateWord(word, game.chain.at(-1), game.chain,
   }
   renderChain();
   showWord(played);
-  speakJapanese(word.reading);
+  if ($("automaticAudio").checked) speakJapanese(word.reading);
   info(
     `${word.word} · ${word.reading} — ${word.meaning.split(";")[0]}. +${points.total} points (base ${points.base}${points.overlapBonus ? ` + overlap ${points.overlapBonus}` : ""}${points.kanaBonus ? " + bonus kana 15" : ""}${points.marathonBonus ? " + Marathon 5" : ""}).`,
   );
