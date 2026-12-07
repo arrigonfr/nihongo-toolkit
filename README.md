@@ -9,7 +9,8 @@ The project lives at [arrigonfr/nihongo-toolkit](https://github.com/arrigonfr/ni
 
 Kōza lessons include a brief, story-free wrap-up before the vocabulary. The
 separate story takeaway remains after the quick checks.
-Every teaching section in Level Zero and JLPT N5 also has its own illustration.
+Every teaching section in Level Zero, JLPT N5 and JLPT N4 also has its own
+illustration.
 Kōza's conjugation and formation lessons include tables alongside their
 explanations, from beginner verb and adjective forms to honorific, compound,
 conditional and classical forms. They use shared pronunciation and reading helpers;
@@ -1490,6 +1491,13 @@ is the **Worker** configuration. A Pages warning about its missing
 dashboard build command/output settings (`npm run build`, `frontend/dist`);
 do not turn the Worker configuration into a Pages configuration to suppress
 that warning.
+
+The production frontend is the `nihongotoolkit` Pages project (without a
+hyphen). In its dashboard under **Settings > Build > Build watch paths**, include
+`*` and leave exclusions empty so every push to `main` can trigger a production
+build, including changes to shared code and build configuration. Production
+branch deployments must also remain enabled. The separate `nihongo-toolkit`
+Pages project is not the canonical frontend.
 
 ### JSON versus a database on Workers Free
 

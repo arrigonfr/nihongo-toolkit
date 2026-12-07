@@ -820,7 +820,8 @@ try {
     }
   }
 
-  for (const meta of CURRICULUM.filter((lesson) => lesson.stage === "zero" || lesson.stage === "n5")) {
+  for (const meta of CURRICULUM.filter((lesson) =>
+    lesson.stage === "zero" || lesson.stage === "n5" || lesson.stage === "n4")) {
     await page.goto(`${origin}/koza.html?lesson=${meta.slug}`);
     await page.locator("#lessonTitle").waitFor();
     const { content } = await loadLessonBySlug(meta.slug);

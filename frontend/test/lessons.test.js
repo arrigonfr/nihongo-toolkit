@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { formatFurigana } from "../src/furigana.js";
@@ -15,7 +16,7 @@ import {
 } from "../src/lessons/curriculum.js";
 import { getKanaMnemonic, HIRAGANA_CHARS, KATAKANA_CHARS } from "../src/lessons/kana-mnemonics.js";
 import { renderLessonInline, renderLessonText } from "../src/lessons/inline-format.js";
-import { getSectionMedia } from "../src/lessons/lesson-media.js";
+import { getSectionMedia, LESSON_MEDIA } from "../src/lessons/lesson-media.js";
 import { lessonConjugationTables } from "../src/lessons/conjugation-tables.js";
 import { buildCheckpointMaterial, CHECKPOINT_GROUPS, PILOT_CHECKPOINT } from "../src/lessons/checkpoint-content.js";
 import { READING_PRACTICES } from "../src/lessons/reading-practice.js";
@@ -58,10 +59,12 @@ test("pointing lesson illustrations belong to their teaching sections", async ()
   assert.equal(getSectionMedia(content.slug, "kono-sono-ano-dono", 2), null);
 });
 
-test("every Level Zero and JLPT N5 teaching section has its own illustration", async () => {
-  const lessons = CURRICULUM.filter((meta) => meta.stage === "zero" || meta.stage === "n5");
+test("illustrated Level Zero, JLPT N5 and N4 teaching sections have unique artwork", async () => {
+  const lessons = CURRICULUM.filter((meta) =>
+    meta.stage === "zero" || meta.stage === "n5" || meta.stage === "n4");
   assert.equal(lessons.filter((meta) => meta.stage === "zero").length, 12);
   assert.equal(lessons.filter((meta) => meta.stage === "n5").length, 28);
+  assert.equal(lessons.filter((meta) => meta.stage === "n4").length, 34);
   const sources = new Set();
   for (const meta of lessons) {
     const { content } = await loadLessonBySlug(meta.slug);
@@ -74,6 +77,29 @@ test("every Level Zero and JLPT N5 teaching section has its own illustration", a
       sources.add(media.src);
     }
   }
+});
+
+test("lesson illustrations are referenced once and have distinct file contents", () => {
+  const directory = `${frontendRoot}/public/koza-scenes`;
+  const sources = new Set();
+  const digests = new Map();
+  for (const [slug, entry] of Object.entries(LESSON_MEDIA)) {
+    const illustrations = [
+      entry.hero,
+      ...Object.values(entry.scenes ?? {}),
+      ...Object.values(entry.sections ?? {}).flatMap((blocks) => Object.values(blocks)),
+    ].filter(Boolean);
+    for (const illustration of illustrations) {
+      assert.ok(illustration.src.startsWith("/koza-scenes/"), `${slug}: invalid illustration path`);
+      const name = illustration.src.slice("/koza-scenes/".length);
+      assert.ok(!sources.has(name), `${slug}: ${name} is referenced more than once`);
+      sources.add(name);
+      const digest = createHash("sha256").update(readFileSync(`${directory}/${name}`)).digest("hex");
+      assert.ok(!digests.has(digest), `${name} duplicates ${digests.get(digest)}`);
+      digests.set(digest, name);
+    }
+  }
+  assert.deepEqual(readdirSync(directory).sort(), [...sources].sort(), "all Kōza scene assets must be referenced");
 });
 
 test("reading practices cover grammar groups with original, annotated dialogues and translations", () => {
