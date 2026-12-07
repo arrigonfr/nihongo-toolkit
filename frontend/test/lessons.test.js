@@ -19,10 +19,26 @@ import { getSectionMedia } from "../src/lessons/lesson-media.js";
 import { lessonConjugationTables } from "../src/lessons/conjugation-tables.js";
 import { buildCheckpointMaterial, CHECKPOINT_GROUPS, PILOT_CHECKPOINT } from "../src/lessons/checkpoint-content.js";
 import { READING_PRACTICES } from "../src/lessons/reading-practice.js";
+import { LESSON_WRAP_UPS } from "../src/lessons/wrap-ups.js";
 import { alignFuriganaRuby } from "../src/furigana.js";
 
 const frontendRoot = fileURLToPath(new URL("..", import.meta.url));
 const stageOrder = LESSON_STAGES.map((stage) => stage.id);
+
+test("authored wrap-ups summarize every lesson without its story", () => {
+  for (const meta of PUBLISHED_LESSONS) {
+    const text = LESSON_WRAP_UPS[meta.slug];
+    assert.ok(text?.trim(), meta.slug);
+    assert.doesNotMatch(text, /\b(?:Leo|Mika|Mochi|Kohaku|next lesson)\b/i, meta.slug);
+  }
+  assert.match(LESSON_WRAP_UPS["hiragana-part-1"], /し.*ち.*つ/);
+  assert.match(LESSON_WRAP_UPS["polite-verbs-refusing-karaoke"], /ませんでした/);
+  assert.match(LESSON_WRAP_UPS["swiss-army-knife-te-form"], /行って/);
+  assert.match(LESSON_WRAP_UPS["last-pour-kissaten-kohaku"], /register/i);
+  for (const slug of Object.keys(LESSON_WRAP_UPS)) {
+    assert.ok(findLessonMeta(slug), slug);
+  }
+});
 
 test("pointing lesson illustrations belong to their teaching sections", async () => {
   const { content } = await loadLessonBySlug("pointing-olympics-kosoado");
@@ -40,6 +56,24 @@ test("pointing lesson illustrations belong to their teaching sections", async ()
   }
   assert.equal(getSectionMedia(content.slug, "missing", 0), null);
   assert.equal(getSectionMedia(content.slug, "kono-sono-ano-dono", 2), null);
+});
+
+test("every Level Zero and JLPT N5 teaching section has its own illustration", async () => {
+  const lessons = CURRICULUM.filter((meta) => meta.stage === "zero" || meta.stage === "n5");
+  assert.equal(lessons.filter((meta) => meta.stage === "zero").length, 12);
+  assert.equal(lessons.filter((meta) => meta.stage === "n5").length, 28);
+  const sources = new Set();
+  for (const meta of lessons) {
+    const { content } = await loadLessonBySlug(meta.slug);
+    for (const section of content.sections) {
+      assert.ok(section.blocks[0], `${meta.slug}: ${section.id} has an opening block`);
+      const media = getSectionMedia(meta.slug, section.id, 0);
+      assert.ok(media?.alt?.trim() && media.caption?.trim(), `${meta.slug}: ${section.id} has accessible media text`);
+      assert.ok(existsSync(`${frontendRoot}/public${media.src}`), media.src);
+      assert.ok(!sources.has(media.src), `${meta.slug}: ${section.id} has a unique illustration`);
+      sources.add(media.src);
+    }
+  }
 });
 
 test("reading practices cover grammar groups with original, annotated dialogues and translations", () => {

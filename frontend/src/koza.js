@@ -21,6 +21,7 @@ import { renderLessonInline, renderLessonText } from "./lessons/inline-format.js
 import { getKanaMnemonic } from "./lessons/kana-mnemonics.js";
 import { getLessonHeroMedia, getSceneMedia, getSectionMedia } from "./lessons/lesson-media.js";
 import { readingPracticeFor } from "./lessons/reading-practice.js";
+import { LESSON_WRAP_UPS } from "./lessons/wrap-ups.js";
 import { publicPath } from "./routes.js";
 import { groupSettings, setSettingAvailability } from "./settings-panel.js";
 import { rememberControls } from "./settings-storage.js";
@@ -83,6 +84,9 @@ import { bindToolBucket } from "./study-store.js";
   const lessonToc = byId("lessonToc");
   const lessonHook = byId("lessonHook");
   const lessonSections = byId("lessonSections");
+  const lessonWrapUpSection = byId("lessonWrapUpSection");
+  const wrapUpLanguageNote = byId("wrapUpLanguageNote");
+  const lessonWrapUpText = byId("lessonWrapUpText");
   const lessonVocabGrid = byId("lessonVocabGrid");
   const resetChecksButton = /** @type {HTMLButtonElement} */ (byId("resetChecksButton"));
   const checksStatus = byId("checksStatus");
@@ -107,6 +111,12 @@ import { bindToolBucket } from "./study-store.js";
     furigana: true,
     romaji: true,
   });
+
+  function updateWrapUpLanguageNote() {
+    wrapUpLanguageNote.hidden = (document.documentElement.dataset.interfaceLanguage || "en") === "en";
+  }
+  document.addEventListener("nihon:language-change", updateWrapUpLanguageNote);
+  updateWrapUpLanguageNote();
 
   /** @param {string} message */
   function showStorageError(message) {
@@ -618,6 +628,8 @@ import { bindToolBucket } from "./study-store.js";
    * @param {import("./lessons/curriculum.js").LessonContent} content
    */
   function renderLesson(meta, content) {
+    const wrapUp = LESSON_WRAP_UPS[meta.slug];
+    if (!wrapUp) throw new Error(`Missing wrap-up for lesson: ${meta.slug}`);
     currentContent = content;
     const estimate = estimateLessonLength(content);
     const readMinutes = meta.readingMinutes || estimate.minutes;
@@ -639,7 +651,7 @@ import { bindToolBucket } from "./study-store.js";
         )
         .join(
           "",
-        )}<a href="#lessonVocabSection" data-section-jump="lessonVocabSection" data-i18n-scope>Vocabulary</a><a href="#lessonChecksSection" data-section-jump="lessonChecksSection" data-i18n-scope>Quick check</a>`,
+        )}<a href="#lessonWrapUpSection" data-section-jump="lessonWrapUpSection" data-i18n-scope>Wrapping it up</a><a href="#lessonVocabSection" data-section-jump="lessonVocabSection" data-i18n-scope>Vocabulary</a><a href="#lessonChecksSection" data-section-jump="lessonChecksSection" data-i18n-scope>Quick check</a>`,
     );
 
     const heroMedia = getLessonHeroMedia(meta.slug);
@@ -700,6 +712,9 @@ import { bindToolBucket } from "./study-store.js";
         })
         .join(""),
     );
+
+    lessonWrapUpSection.hidden = false;
+    setHTML(lessonWrapUpText, renderLessonText(wrapUp));
 
     setHTML(
       lessonVocabGrid,

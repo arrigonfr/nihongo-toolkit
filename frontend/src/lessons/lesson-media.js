@@ -27,6 +27,36 @@ export const LESSON_MEDIA = {
       alt: "Leo standing wide-eyed at a bright Tokyo convenience store counter holding an onigiri while a smiling clerk gestures toward a microwave",
       caption: "Day one in Tokyo: the moment a single polite question at the konbini register freezes time.",
     },
+    sections: {
+      "why-three-scripts": {
+        0: {
+          src: "/koza-scenes/l001-grammar-01.webp",
+          alt: "Leo and Mika study the distinct writing styles on a rice-ball wrapper at a convenience store",
+          caption: "Kanji, hiragana, and katakana each have a different role in a Japanese sentence.",
+        },
+      },
+      "mora-beats-and-rhythm": {
+        0: {
+          src: "/koza-scenes/l001-grammar-02.webp",
+          alt: "Mika taps a steady rhythm on stepping stones as Leo claps along in a park",
+          caption: "Japanese morae keep an even beat, including the pause marked by small っ.",
+        },
+      },
+      "long-vowels-aunts-and-beer": {
+        0: {
+          src: "/koza-scenes/l001-grammar-03.webp",
+          alt: "Leo compares family snapshots of an aunt and grandmother while Mika points them out",
+          caption: "One extra vowel beat can change a word from aunt to grandmother.",
+        },
+      },
+      "first-survival-phrases": {
+        0: {
+          src: "/koza-scenes/l001-grammar-04.webp",
+          alt: "Leo politely asks a convenience-store clerk for a warm rice ball while Mika encourages him",
+          caption: "A few polite phrases help Leo navigate his first convenience-store order.",
+        },
+      },
+    },
     scenes: {
       "The 7:08 a.m. Register Speed-Run": {
         src: "/koza-scenes/l001-konbini-scene.webp",
@@ -41,12 +71,72 @@ export const LESSON_MEDIA = {
       alt: "Leo sketching hiragana rows in a notebook over thick morning toast and coffee at Kissaten Kohaku while Mika points playfully at the chart",
       caption: "Morning toast, siphon coffee, and the first 25 hiragana clicking into place.",
     },
+    sections: {
+      "vowels-a-to-o": {
+        0: {
+          src: "/koza-scenes/l002-grammar-01.webp",
+          alt: "Mika points out five mouth-position sketches in Leo's notebook as they practice Japanese vowels",
+          caption: "Five steady vowel sounds anchor every hiragana row.",
+        },
+      },
+      "k-and-s-rows": {
+        0: {
+          src: "/koza-scenes/l002-grammar-02.webp",
+          alt: "A key, koi fish, and fishing hook sit beside Leo's kana notebook as Mika explains a memory trick",
+          caption: "Memorable objects make the K and S rows easier to recognize.",
+        },
+      },
+      "t-and-n-rows": {
+        0: {
+          src: "/koza-scenes/l002-grammar-03.webp",
+          alt: "Leo and Mika review a taco, curling wave, and cat illustration in a notebook",
+          caption: "Visual cues help connect the T and N rows with their kana shapes.",
+        },
+      },
+      "handwriting-vs-fonts": {
+        0: {
+          src: "/koza-scenes/l002-grammar-04.webp",
+          alt: "Mika shows Leo handwritten and printed versions of a hiragana character",
+          caption: "A familiar kana can look different in handwriting and typefaces.",
+        },
+      },
+    },
   },
   "hiragana-part-2": {
     hero: {
       src: "/koza-scenes/l003-hiragana-2.webp",
       alt: "Leo holding up his open notebook in triumph on a park bench beside Inokashira Pond at sunset while Mika smiles with a taiyaki pastry",
       caption: "Sunset graduation at Inokashira Pond — all 46 hiragana unlocked.",
+    },
+    sections: {
+      "h-and-m-rows": {
+        0: {
+          src: "/koza-scenes/l003-grammar-01.webp",
+          alt: "Leo and Mika study a notebook with harbor, mountain, and cow mnemonics beside the pond",
+          caption: "Simple visual cues help learners remember the H and M rows.",
+        },
+      },
+      "y-r-w-n-rows": {
+        0: {
+          src: "/koza-scenes/l003-grammar-02.webp",
+          alt: "Leo examines small animal and plant objects used as kana memory cues at a cafe table",
+          caption: "Everyday images make the remaining kana rows easier to recall.",
+        },
+      },
+      "lookalike-lineup": {
+        0: {
+          src: "/koza-scenes/l003-grammar-03.webp",
+          alt: "Leo compares pairs of similar-looking kana flashcards while Mika points to their distinguishing strokes",
+          caption: "Check each character's stroke details to separate lookalikes.",
+        },
+      },
+      "reading-full-hiragana": {
+        0: {
+          src: "/koza-scenes/l003-grammar-04.webp",
+          alt: "Leo proudly reads a page of hiragana aloud to Mika in a park",
+          caption: "The full set of hiragana opens the door to reading real Japanese words.",
+        },
+      },
     },
   },
   "katakana-part-1": {
@@ -55,12 +145,72 @@ export const LESSON_MEDIA = {
       alt: "Leo excitedly pointing up at sharp angular shop signs in Kichijōji's Sunroad shopping arcade while walking with Mika",
       caption: "Once you spot the hiragana twins, Sunroad's signs suddenly start talking to you.",
     },
+    sections: {
+      "katakana-vowels-a-to-o": {
+        0: {
+          src: "/koza-scenes/l004-grammar-01.webp",
+          alt: "Mika demonstrates the five katakana vowel forms to Leo at a cafe table",
+          caption: "Katakana has the same five steady vowel sounds as hiragana.",
+        },
+      },
+      "katakana-k-and-s-rows": {
+        0: {
+          src: "/koza-scenes/l004-grammar-02.webp",
+          alt: "Leo and Mika compare curved hiragana forms with their sharper katakana counterparts",
+          caption: "Many katakana forms become familiar when compared with hiragana twins.",
+        },
+      },
+      "katakana-t-and-n-rows": {
+        0: {
+          src: "/koza-scenes/l004-grammar-03.webp",
+          alt: "Mika points out geometric kana shapes on a display in the Sunroad shopping arcade",
+          caption: "Practice spotting the T and N rows among busy shop displays.",
+        },
+      },
+      "katakana-reading-warmup": {
+        0: {
+          src: "/koza-scenes/l004-grammar-04.webp",
+          alt: "Leo and Mika walk through a shopping arcade as Leo recognizes items in the storefronts",
+          caption: "A short street-sign reading warmup puts the new katakana rows to use.",
+        },
+      },
+    },
   },
   "katakana-part-2": {
     hero: {
       src: "/koza-scenes/l005-katakana-2.webp",
       alt: "Leo squinting in concentration at patterned coasters arranged between two iced coffees at Kissaten Kohaku while Mika smirks across the table",
       caption: "The Coaster Showdown: separating シ from ツ and ソ from ン for good.",
+    },
+    sections: {
+      "katakana-h-and-m-rows": {
+        0: {
+          src: "/koza-scenes/l005-grammar-01.webp",
+          alt: "Leo and Mika use a house model, high heels, and a figurine to remember katakana shapes",
+          caption: "Concrete visual mnemonics help make the H and M rows stick.",
+        },
+      },
+      "katakana-y-r-w-n-rows": {
+        0: {
+          src: "/koza-scenes/l005-grammar-02.webp",
+          alt: "Leo and Mika review katakana memory cues at a ramen shop",
+          caption: "A few visual associations help complete the remaining katakana rows.",
+        },
+      },
+      "shi-tsu-so-n-showdown": {
+        0: {
+          src: "/koza-scenes/l005-grammar-03.webp",
+          alt: "Leo compares pairs of angular brushstroke cards to notice their stroke direction",
+          caption: "Stroke direction is the key to telling シ from ツ and ソ from ン.",
+        },
+      },
+      "full-katakana-reading": {
+        0: {
+          src: "/koza-scenes/l005-grammar-04.webp",
+          alt: "Leo and Mika celebrate as he reads colorful packages in a shopping arcade",
+          caption: "Recognizing katakana makes everyday loanwords easier to read.",
+        },
+      },
     },
   },
   "kana-mechanics-and-loanwords": {
@@ -69,12 +219,72 @@ export const LESSON_MEDIA = {
       alt: "Leo crouching with his notebook to decode the chalkboard menu outside Kissaten Kohaku while Mika holds a coffee and Mochi watches from the doorstep",
       caption: "Two tiny dots on a chalkboard menu turn guesswork into readable Japanese.",
     },
+    sections: {
+      "dakuten-and-handakuten": {
+        0: {
+          src: "/koza-scenes/l006-grammar-01.webp",
+          alt: "Mika shows Leo sound blocks with paired marks and a small circle token",
+          caption: "Dakuten and handakuten marks change the sounds of familiar kana.",
+        },
+      },
+      "yoon-glides": {
+        0: {
+          src: "/koza-scenes/l006-grammar-02.webp",
+          alt: "Two colored ribbons glide together into one path as Mika demonstrates the motion to Leo",
+          caption: "A small ゃ, ゅ, or ょ joins a kana into one smooth sound.",
+        },
+      },
+      "three-particle-rebels": {
+        0: {
+          src: "/koza-scenes/l006-grammar-03.webp",
+          alt: "Leo and Mika discuss directions while looking at signs in a Japanese station",
+          caption: "The particles は, へ, and を have readings that differ from their usual kana sounds.",
+        },
+      },
+      "katakana-loanword-logic": {
+        0: {
+          src: "/koza-scenes/l006-grammar-04.webp",
+          alt: "Leo and Mika compare a coffee cup and an apron while discussing Japanese loanwords",
+          caption: "Katakana brings borrowed words from languages including English and German into Japanese.",
+        },
+      },
+    },
   },
   "pitch-accent-and-devoicing": {
     hero: {
       src: "/koza-scenes/l006-pitch-hashi.webp",
       alt: "Leo holding chopsticks and pointing at a sketch of a bridge in his notebook while laughing with Mika at Kissaten Kohaku, with Kenji-san pouring coffee and Mochi napping in the background",
       caption: "Hashi (chopsticks) vs. hashi (bridge): same two syllables, completely different melody.",
+    },
+    sections: {
+      "pitch-vs-stress": {
+        0: {
+          src: "/koza-scenes/l007-grammar-01.webp",
+          alt: "Kenji taps stepping stones at different heights as Leo listens and Mika traces the pitch with her hand",
+          caption: "Japanese pitch rises and falls; it is not the same as stressing a syllable.",
+        },
+      },
+      "vowel-devoicing": {
+        0: {
+          src: "/koza-scenes/l007-grammar-02.webp",
+          alt: "Leo quietly practices a phrase while Mika demonstrates a soft whisper at the cafe",
+          caption: "Some vowels become lightly devoiced in natural Japanese speech.",
+        },
+      },
+      "the-japanese-r-and-n": {
+        0: {
+          src: "/koza-scenes/l007-grammar-03.webp",
+          alt: "Leo and Mika practice a light tongue tap while listening to a train pass through the park",
+          caption: "The Japanese R is a light tap, and ん adapts to the sounds around it.",
+        },
+      },
+      "shadowing-habit": {
+        0: {
+          src: "/koza-scenes/l007-grammar-04.webp",
+          alt: "Leo and Mika listen to a short recording through headphones and repeat it together",
+          caption: "A few minutes of listening and repeating builds a useful pronunciation habit.",
+        },
+      },
     },
   },
   "how-kanji-actually-work": {
@@ -83,12 +293,72 @@ export const LESSON_MEDIA = {
       alt: "Leo and Mika assembling colorful wooden blocks on a back table at Kissaten Kohaku while Mochi the calico cat watches from a chair",
       caption: "Kanji aren't 2,000 random drawings — they're reusable meaning and sound blocks.",
     },
+    sections: {
+      "radicals-and-components": {
+        0: {
+          src: "/koza-scenes/l008-grammar-01.webp",
+          alt: "Leo and Mika assemble wooden puzzle pieces representing meaning components into larger kanji",
+          caption: "Kanji components offer reusable clues to meaning and sound.",
+        },
+      },
+      "onyomi-vs-kunyomi": {
+        0: {
+          src: "/koza-scenes/l008-grammar-02.webp",
+          alt: "Leo compares a character on a station sign with the same character used in a compound on a map",
+          caption: "A kanji can have different readings in compounds and standalone words.",
+        },
+      },
+      "okurigana-and-furigana": {
+        0: {
+          src: "/koza-scenes/l008-grammar-03.webp",
+          alt: "Leo uses a magnifying glass to inspect a blurred kanji reading guide",
+          caption: "Okurigana marks word endings, while furigana helps readers with pronunciation.",
+        },
+      },
+      "stroke-order-and-lookup": {
+        0: {
+          src: "/koza-scenes/l008-grammar-04.webp",
+          alt: "Leo practices brush strokes in a notebook and checks an unfamiliar character on his phone",
+          caption: "Stroke order and a dictionary lookup make unfamiliar kanji more manageable.",
+        },
+      },
+    },
   },
   "typing-japanese-ime-survival": {
     hero: {
       src: "/koza-scenes/l009-ime-station.webp",
       alt: "Leo standing under a streetlamp outside Kichijōji Station at twilight staring in comical dismay at his smartphone keyboard",
       caption: "One missing 'n' at Kichijōji Station and autocomplete invents a brand-new word.",
+    },
+    sections: {
+      "how-an-ime-works": {
+        0: {
+          src: "/koza-scenes/l009-grammar-01.webp",
+          alt: "Leo types on a laptop as abstract text on screen changes from phonetic input to Japanese scripts",
+          caption: "A Japanese IME converts romaji input into kana and kanji candidates.",
+        },
+      },
+      "the-six-ime-tricks": {
+        0: {
+          src: "/koza-scenes/l009-grammar-02.webp",
+          alt: "Leo practices useful Japanese typing shortcuts on a laptop keyboard",
+          caption: "A few keyboard tricks make sounds like ん and small っ easier to type.",
+        },
+      },
+      "choosing-kanji-and-punctuation": {
+        0: {
+          src: "/koza-scenes/l009-grammar-03.webp",
+          alt: "Leo chooses the intended word from blurred Japanese IME conversion candidates on his phone",
+          caption: "Check conversion candidates and punctuation before confirming what you typed.",
+        },
+      },
+      "using-reading-aids-wisely": {
+        0: {
+          src: "/koza-scenes/l009-grammar-04.webp",
+          alt: "Leo checks an unfamiliar word with a dictionary and reading guide before returning to his text",
+          caption: "Use reading aids to check a word, then return to the original text to practice.",
+        },
+      },
     },
   },
   "greetings-introductions-suffixes": {
@@ -97,12 +367,72 @@ export const LESSON_MEDIA = {
       alt: "Leo bowing too enthusiastically and nearly bumping foreheads with a startled Japanese coworker in a Shibuya office lobby while Mika watches with an amused smile",
       caption: "First morning at the Shibuya office: learning the art of bowing without headbutting.",
     },
+    sections: {
+      "self-introductions": {
+        0: {
+          src: "/koza-scenes/l010-grammar-01.webp",
+          alt: "Leo bows and introduces himself to Mika and a new neighbor at a cafe",
+          caption: "A short introduction and よろしくお願いします make a friendly first meeting.",
+        },
+      },
+      "name-suffixes": {
+        0: {
+          src: "/koza-scenes/l010-grammar-02.webp",
+          alt: "Mika introduces Leo to several acquaintances in a friendly cafe",
+          caption: "Name suffixes help signal familiarity and respectful distance.",
+        },
+      },
+      "daily-greetings": {
+        0: {
+          src: "/koza-scenes/l010-grammar-03.webp",
+          alt: "Leo exchanges morning and evening greetings with neighbors on a sunny street",
+          caption: "Choose a greeting that fits the time and situation.",
+        },
+      },
+      "home-and-meal-rituals": {
+        0: {
+          src: "/koza-scenes/l010-grammar-04.webp",
+          alt: "Leo greets Mika at a doorway and joins a family meal at the table",
+          caption: "Everyday phrases mark familiar moments at home and before a meal.",
+        },
+      },
+    },
   },
   "i-am-not-an-iced-coffee": {
     hero: {
       src: "/koza-scenes/l011-iced-coffee.webp",
       alt: "Leo gesturing earnestly between himself and a tall glass of iced coffee at the Kissaten Kohaku counter while Kenji-san raises an eyebrow and Mika hides a laugh",
       caption: "Why は marks the topic of conversation — not a strict equals sign.",
+    },
+    sections: {
+      "wa-desu-and-the-eel-sentence": {
+        0: {
+          src: "/koza-scenes/l011-grammar-01.webp",
+          alt: "Leo points between himself and a glass of iced coffee as Mika gently redirects the conversation topic",
+          caption: "は sets the topic; it does not always equate two things.",
+        },
+      },
+      "polite-negatives-janai-desu": {
+        0: {
+          src: "/koza-scenes/l011-grammar-02.webp",
+          alt: "Leo politely declines a coffee refill while Kenji and Mika listen",
+          caption: "Use polite negative forms to say what something is not.",
+        },
+      },
+      "questions-with-ka-and-mo": {
+        0: {
+          src: "/koza-scenes/l011-grammar-03.webp",
+          alt: "Leo asks Mika a question at the cafe and she responds without changing the word order",
+          caption: "か marks a question without moving the sentence into English-style word order.",
+        },
+      },
+      "noun-linker-no-and-pronoun-drop": {
+        0: {
+          src: "/koza-scenes/l011-grammar-04.webp",
+          alt: "Leo connects two objects in conversation while Mika gestures toward a person understood from context",
+          caption: "の links nouns, and Japanese often leaves an obvious pronoun unsaid.",
+        },
+      },
     },
   },
   "japanese-sentence-architecture": {
@@ -111,6 +441,36 @@ export const LESSON_MEDIA = {
       alt: "Mika using two colored pens to draw connected tag diagrams on a placemat at Kissaten Kohaku while Leo leans in with a lightbulb smile",
       caption: "Particles as movable nametags: once the verb lands last, word order clicks.",
     },
+    sections: {
+      "verb-at-the-end": {
+        0: {
+          src: "/koza-scenes/l012-grammar-01.webp",
+          alt: "Leo and Mika arrange sentence idea cards along a path with the action placed at the end",
+          caption: "Japanese sentences commonly place the verb at the end.",
+        },
+      },
+      "particles-as-nametags": {
+        0: {
+          src: "/koza-scenes/l012-grammar-02.webp",
+          alt: "Mika clips colored tags onto people, places, and objects in a cafe scene",
+          caption: "Particles label the role each word plays in a sentence.",
+        },
+      },
+      "modifiers-come-before": {
+        0: {
+          src: "/koza-scenes/l012-grammar-03.webp",
+          alt: "Leo places a descriptive picture card before the object it describes",
+          caption: "Descriptions come before the nouns they modify.",
+        },
+      },
+      "ready-for-n5": {
+        0: {
+          src: "/koza-scenes/l012-grammar-04.webp",
+          alt: "Leo, Mika, and Kenji celebrate finishing beginner Japanese at Kissaten Kohaku",
+          caption: "The first twelve lessons bring the core sentence patterns together.",
+        },
+      },
+    },
   },
   "great-wa-vs-ga-muffin-trial": {
     hero: {
@@ -118,12 +478,72 @@ export const LESSON_MEDIA = {
       alt: "Leo inspecting green matcha muffin crumbs on an empty plate at Kissaten Kohaku while Mika points toward Mochi the calico cat licking a paw",
       caption: "Spotlight が vs. stage-setting は: solving the case of the vanished matcha muffin.",
     },
+    sections: {
+      "spotlight-ga-vs-stage-wa": {
+        0: {
+          src: "/koza-scenes/l013-grammar-01.webp",
+          alt: "Leo investigates an empty plate under a lamp while Mika stands in the cafe background",
+          caption: "は sets the topic; が can bring a new or important detail into focus.",
+        },
+      },
+      "question-words-demand-ga": {
+        0: {
+          src: "/koza-scenes/l013-grammar-02.webp",
+          alt: "Leo identifies one guest in the cafe as the person who took the last muffin",
+          caption: "が marks the person or thing identified by a question word.",
+        },
+      },
+      "direct-object-wo-and-motion-ni-e": {
+        0: {
+          src: "/koza-scenes/l013-grammar-03.webp",
+          alt: "Leo carries a coffee cup along a path and sets it on the table for Mika",
+          caption: "を marks an action's object; に and へ can mark a destination.",
+        },
+      },
+      "location-showdown-de-vs-ni": {
+        0: {
+          src: "/koza-scenes/l013-grammar-04.webp",
+          alt: "Leo studies at a cafe table while Mochi rests in a basket nearby",
+          caption: "で marks where an action happens; に marks where something exists.",
+        },
+      },
+    },
   },
   "polite-verbs-refusing-karaoke": {
     hero: {
       src: "/koza-scenes/l014-refuse-karaoke.webp",
       alt: "Leo smiling nervously and scratching his head outside a Tokyo office building at dusk as two cheerful coworkers invite him toward a glowing karaoke sign",
       caption: "Polite -ます endings and the gentle art of saying 'maybe next time' before midnight.",
+    },
+    sections: {
+      "three-verb-tribes": {
+        0: {
+          src: "/koza-scenes/l014-grammar-01.webp",
+          alt: "Mika sorts Leo's verb cards into three groups and sets two unusual cards aside",
+          caption: "Japanese verbs fall into three conjugation groups, with two irregular verbs to learn.",
+        },
+      },
+      "four-masu-tenses": {
+        0: {
+          src: "/koza-scenes/l014-grammar-02.webp",
+          alt: "Leo acts out four different moments beneath the branches of one tree",
+          caption: "One verb stem combines with four polite endings for present and past, positive and negative.",
+        },
+      },
+      "time-expressions-ni-or-nothing": {
+        0: {
+          src: "/koza-scenes/l014-grammar-03.webp",
+          alt: "Leo marks an exact appointment on a blank calendar beside broader parts of the day",
+          caption: "Specific clock times take に; many relative time expressions do not.",
+        },
+      },
+      "invitations-and-refusing-karaoke": {
+        0: {
+          src: "/koza-scenes/l014-grammar-04.webp",
+          alt: "Leo politely responds to coworkers inviting him to karaoke while Mika encourages him",
+          caption: "Polite invitations and a gentle refusal help Leo handle a social plan.",
+        },
+      },
     },
   },
   "pointing-olympics-kosoado": {
@@ -179,12 +599,72 @@ export const LESSON_MEDIA = {
       alt: "Leo holding a small map between two exits at Kichijōji Station while Mika calmly points him toward the sunny exit",
       caption: "Knowing whether to ask どう, どんな, どうして, or どうやって saves you an extra loop.",
     },
+    sections: {
+      "core-question-words": {
+        0: {
+          src: "/koza-scenes/l016-grammar-01.webp",
+          alt: "Leo and Mika sort questions about a person, place, time, price, and object",
+          caption: "何, だれ, どこ, いつ, and いくら each ask for a different kind of information.",
+        },
+      },
+      "dou-donna-doushite-douyatte": {
+        0: {
+          src: "/koza-scenes/l016-grammar-02.webp",
+          alt: "Leo compares a route, a collection of items, a cause, and a step-by-step plan with Mika",
+          caption: "どう, どんな, どうして, and どうやって ask about different kinds of details.",
+        },
+      },
+      "wa-dou-desu-ka": {
+        0: {
+          src: "/koza-scenes/l016-grammar-03.webp",
+          alt: "Leo asks Mika what she thinks of a dessert at a cafe counter",
+          caption: "〜はどうですか offers a friendly suggestion or asks for an opinion.",
+        },
+      },
+      "putting-questions-together": {
+        0: {
+          src: "/koza-scenes/l016-grammar-04.webp",
+          alt: "Leo and Mika ask and answer questions while choosing a table in a jazz cafe",
+          caption: "Put familiar question words together to make natural conversation.",
+        },
+      },
+    },
   },
   "anyone-anything-nowhere": {
     hero: {
       src: "/koza-scenes/l017-lost-glove.webp",
       alt: "Leo crouching with his phone flashlight under a bench in a twilight Tokyo arcade while Mika points to the lost knit glove resting on top of a vending machine",
       caption: "Question word + か or も unlocks someone, something, nobody, and nowhere in one stroke.",
+    },
+    sections: {
+      "question-plus-ka": {
+        0: {
+          src: "/koza-scenes/l017-grammar-01.webp",
+          alt: "Leo looks among possible people and places for an unknown person and a lost object",
+          caption: "Question word + か means someone, something, somewhere, or sometime.",
+        },
+      },
+      "question-plus-mo-negative": {
+        0: {
+          src: "/koza-scenes/l017-grammar-02.webp",
+          alt: "Leo and Mika search a quiet, empty arcade but find nobody and nothing",
+          caption: "Question word + も with a negative verb means nobody, nothing, or nowhere.",
+        },
+      },
+      "particle-sandwich-rule": {
+        0: {
+          src: "/koza-scenes/l017-grammar-03.webp",
+          alt: "Leo traces possible routes on a map while Mika compares a destination and an empty route",
+          caption: "When another particle follows か or も, it attaches after that word.",
+        },
+      },
+      "great-glove-rescue": {
+        0: {
+          src: "/koza-scenes/l017-grammar-04.webp",
+          alt: "Leo finds a lost knit glove on a vending machine and returns it to its owner",
+          caption: "A neighborhood glove search puts indefinite words into a real situation.",
+        },
+      },
     },
   },
   "clocks-calendars-time": {
@@ -193,12 +673,72 @@ export const LESSON_MEDIA = {
       alt: "Leo checking his wristwatch at a cozy Tokyo ramen counter under a clock reading 4:00 while Mika calmly eats steaming ramen beside him",
       caption: "Why 4 o'clock is よじ (not よんじ) and how から〜まで frames every ramen meetup.",
     },
+    sections: {
+      "telling-time-ji-fun": {
+        0: {
+          src: "/koza-scenes/l018-grammar-01.webp",
+          alt: "Leo and Mika compare several clocks while practicing how to tell the time",
+          caption: "Learn the hour and minute counters, including the three irregular hours.",
+        },
+      },
+      "days-months-dates": {
+        0: {
+          src: "/koza-scenes/l018-grammar-02.webp",
+          alt: "Leo and Mika arrange a blank calendar with weekday and date cards",
+          caption: "Days, months, and the first ten dates each have patterns to practice.",
+        },
+      },
+      "kara-and-made": {
+        0: {
+          src: "/koza-scenes/l018-grammar-03.webp",
+          alt: "Leo and Mika share ramen across a timeline marked from the start to the end of their meal",
+          caption: "から marks a starting point and まで marks an endpoint.",
+        },
+      },
+      "reading-real-shop-signs": {
+        0: {
+          src: "/koza-scenes/l018-grammar-04.webp",
+          alt: "Mika points out a clock in a Tokyo shop window as Leo reads the display",
+          caption: "Use time vocabulary to make sense of information in everyday shops.",
+        },
+      },
+    },
   },
   "always-sometimes-frequency": {
     hero: {
       src: "/koza-scenes/l019-frequency-chips.webp",
       alt: "Leo lounging on his couch in gym clothes eating potato chips beside a dusty dumbbell and crossed-out calendar while Mochi judges him from the windowsill",
       caption: "Gym resolutions vs. reality: いつも, ときどき, and negative-paired あまり・ぜんぜん.",
+    },
+    sections: {
+      "positive-frequency-ladder": {
+        0: {
+          src: "/koza-scenes/l019-grammar-01.webp",
+          alt: "Leo and Mika arrange routine tokens from everyday habits to occasional activities",
+          caption: "Frequency words place habits along a scale from always to sometimes.",
+        },
+      },
+      "amari-zenzen-negative": {
+        0: {
+          src: "/koza-scenes/l019-grammar-02.webp",
+          alt: "Leo declines his gym bag most days, with one rare workout shown in the distance",
+          caption: "あまり and ぜんぜん pair with a negative verb to describe low frequency.",
+        },
+      },
+      "goro-vs-gurai-and-per-period": {
+        0: {
+          src: "/koza-scenes/l019-grammar-03.webp",
+          alt: "Leo compares an approximate time with a long activity and a repeating weekly routine",
+          caption: "ごろ gives an approximate time; ぐらい measures duration, and に can count a rate.",
+        },
+      },
+      "realistic-routine-scene": {
+        0: {
+          src: "/koza-scenes/l019-grammar-04.webp",
+          alt: "Leo and Mika plan a realistic weekly routine together at a cafe",
+          caption: "Talk about frequency and duration while making a routine you can keep.",
+        },
+      },
     },
   },
   "two-adjectives-judgmental-cat": {
@@ -207,12 +747,72 @@ export const LESSON_MEDIA = {
       alt: "Mochi the calico cat sitting regally with judgmental eyes on a sunlit garden wall outside Kissaten Kohaku while Leo sketches him and Mika laughs",
       caption: "One judgmental calico cat exposes every い-adjective and な-adjective trap at once.",
     },
+    sections: {
+      "i-adjectives": {
+        0: {
+          src: "/koza-scenes/l020-grammar-01.webp",
+          alt: "Leo watches a drink change from cold to warm as Mika explains its qualities",
+          caption: "い-adjectives change their endings to form negative and past descriptions.",
+        },
+      },
+      "na-adjectives": {
+        0: {
+          src: "/koza-scenes/l020-grammar-02.webp",
+          alt: "Leo and Mika describe a beautiful garden and cafe using a picture card",
+          caption: "な-adjectives connect to nouns with な and use です for polite statements.",
+        },
+      },
+      "impostors-and-ii": {
+        0: {
+          src: "/koza-scenes/l020-grammar-03.webp",
+          alt: "Leo and Mika compare adjective picture cards and spot misleading forms",
+          caption: "Watch for common adjective impostors and the irregular forms of いい.",
+        },
+      },
+      "mochi-review-scene": {
+        0: {
+          src: "/koza-scenes/l020-grammar-04.webp",
+          alt: "Mochi sits proudly on a garden wall as Leo tries to win the cat's approval",
+          caption: "Use both adjective families to describe Mochi and the world around him.",
+        },
+      },
+    },
   },
   "adjectives-adverbs-becoming": {
     hero: {
       src: "/koza-scenes/l021-spicy-curry.webp",
       alt: "Leo fanning his mouth over a steaming plate of extra-spicy curry while Mika laughs and slides him a glass of ice water as autumn leaves glow outside",
       caption: "From cool autumn evenings (寒くなる) to curry that is way too spicy (辛すぎる).",
+    },
+    sections: {
+      "adjectives-to-adverbs": {
+        0: {
+          src: "/koza-scenes/l021-grammar-01.webp",
+          alt: "Leo walks carefully through a cafe as Mika shows how a description can modify an action",
+          caption: "い-adjectives change to く and な-adjectives to に to modify verbs.",
+        },
+      },
+      "chaining-adjectives": {
+        0: {
+          src: "/koza-scenes/l021-grammar-02.webp",
+          alt: "Leo and Mika combine two qualities to describe a bowl of curry",
+          caption: "Join multiple adjective descriptions with 〜くて or 〜で.",
+        },
+      },
+      "becoming-naru": {
+        0: {
+          src: "/koza-scenes/l021-grammar-03.webp",
+          alt: "Leo and Mika walk through the park as a cool evening grows warmer and brighter",
+          caption: "Use なる to describe a change into a new state or quality.",
+        },
+      },
+      "too-much-sugiru": {
+        0: {
+          src: "/koza-scenes/l021-grammar-04.webp",
+          alt: "Leo reacts to very spicy curry while Mika laughs and offers water",
+          caption: "すぎる marks an action or quality as excessive.",
+        },
+      },
     },
   },
   "cat-on-the-counter-iru-aru": {
@@ -221,12 +821,72 @@ export const LESSON_MEDIA = {
       alt: "Leo patting his pockets looking for lost keys inside Kissaten Kohaku while Mochi sits smugly on the counter directly on top of the brass keys",
       caption: "Keys take あります, cats take います — especially when the cat is sitting on the keys.",
     },
+    sections: {
+      "iru-vs-aru": {
+        0: {
+          src: "/koza-scenes/l022-grammar-01.webp",
+          alt: "Mochi sits beside Leo's keys as Mika contrasts the living cat with the inanimate object",
+          caption: "います describes living things; あります describes objects and events.",
+        },
+      },
+      "two-word-orders": {
+        0: {
+          src: "/koza-scenes/l022-grammar-02.webp",
+          alt: "Leo enters a room with Mochi present, then asks Mika where the cat is",
+          caption: "Japanese can introduce what exists or ask where a known thing is.",
+        },
+      },
+      "spatial-position-nouns": {
+        0: {
+          src: "/koza-scenes/l022-grammar-03.webp",
+          alt: "Leo and Mika inspect a small house model to locate objects in different positions",
+          caption: "Position words describe where something is relative to another object.",
+        },
+      },
+      "giving-directions-landmark": {
+        0: {
+          src: "/koza-scenes/l022-grammar-04.webp",
+          alt: "Mika points out a neighborhood landmark on a map to guide Leo",
+          caption: "Landmarks and location words make neighborhood directions clearer.",
+        },
+      },
+    },
   },
   "lists-choices-and-limits": {
     hero: {
       src: "/koza-scenes/l023-picnic-lists.webp",
       alt: "Leo and Mika unpacking onigiri, strawberries, tamagoyaki, and green tea on a checkered picnic blanket in Inokashira Park",
       caption: "Packing a park picnic: complete lists with と, sample lists with や, and limits with だけ.",
+    },
+    sections: {
+      "exhaustive-to": {
+        0: {
+          src: "/koza-scenes/l023-grammar-01.webp",
+          alt: "Leo and Mika lay out every food and drink they brought for a picnic",
+          caption: "と joins an exhaustive list and can also mean 'with'.",
+        },
+      },
+      "open-ended-ya-nado": {
+        0: {
+          src: "/koza-scenes/l023-grammar-02.webp",
+          alt: "Leo and Mika set out a few sample picnic snacks while other foods remain in the basket",
+          caption: "や gives examples from a larger, open-ended list.",
+        },
+      },
+      "choices-ka-and-limits-dake": {
+        0: {
+          src: "/koza-scenes/l023-grammar-03.webp",
+          alt: "Leo chooses between two drinks and sets exactly one pastry aside",
+          caption: "か presents alternatives; だけ marks a clear limit.",
+        },
+      },
+      "picnic-basket-scene": {
+        0: {
+          src: "/koza-scenes/l023-grammar-04.webp",
+          alt: "Leo and Mika unpack their picnic basket at Inokashira Park",
+          caption: "A picnic makes a natural setting for lists, choices, and limits.",
+        },
+      },
     },
   },
   "counters-without-tears": {
@@ -235,12 +895,72 @@ export const LESSON_MEDIA = {
       alt: "Leo cradling a large muskmelon and two coffees outside a Kichijōji fruit stand while counting on his fingers",
       caption: "Two coffees, one muskmelon, and why Japanese counters shift sounds to roll off the tongue.",
     },
+    sections: {
+      "universal-native-counters": {
+        0: {
+          src: "/koza-scenes/l024-grammar-01.webp",
+          alt: "Leo counts a variety of familiar small objects on his fingers",
+          caption: "The native ひとつ〜とお series is a flexible fallback for counting objects.",
+        },
+      },
+      "essential-ten-counters": {
+        0: {
+          src: "/koza-scenes/l024-grammar-02.webp",
+          alt: "Shopkeepers and Leo count pastries, flat items, people, fruit, and long objects",
+          caption: "Japanese counters depend on the kind and shape of what you count.",
+        },
+      },
+      "counter-placement-rule": {
+        0: {
+          src: "/koza-scenes/l024-grammar-03.webp",
+          alt: "Leo arranges colored blocks to show where a counter fits in a sentence",
+          caption: "A counter usually follows its number and comes before the noun.",
+        },
+      },
+      "department-store-floors": {
+        0: {
+          src: "/koza-scenes/l024-grammar-04.webp",
+          alt: "Leo and Mika tour a department store and count floors and items",
+          caption: "A department store gives plenty of real things to count.",
+        },
+      },
+    },
   },
   "polite-prefixes-and-how-to": {
     hero: {
       src: "/koza-scenes/l025-teacup-how-to.webp",
       alt: "Kenji-san showing Leo how to hold a traditional ceramic teacup at Kissaten Kohaku while Leo studies a menu card",
       caption: "Polite お and ご prefixes, plus turning any verb into 'how to do X' with 〜方.",
+    },
+    sections: {
+      "o-and-go-prefixes": {
+        0: {
+          src: "/koza-scenes/l025-grammar-01.webp",
+          alt: "Kenji serves tea and explains polite treatment of different kinds of words to Leo",
+          caption: "お and ご add politeness to many native and Sino-Japanese words.",
+        },
+      },
+      "verb-stem-plus-kata": {
+        0: {
+          src: "/koza-scenes/l025-grammar-02.webp",
+          alt: "Mika demonstrates how to prepare tea while Leo follows each step",
+          caption: "Attach 方 to a verb stem to describe how to do something.",
+        },
+      },
+      "when-to-use-kata-vs-douyatte": {
+        0: {
+          src: "/koza-scenes/l025-grammar-03.webp",
+          alt: "Leo compares an instruction booklet with Mika's live demonstration",
+          caption: "Use 〜方 for a way or method and どうやって to ask how to do it.",
+        },
+      },
+      "putting-prefixes-in-context": {
+        0: {
+          src: "/koza-scenes/l025-grammar-04.webp",
+          alt: "Leo orders politely at a bakery counter while Mika models cafe etiquette",
+          caption: "Polite prefixes and requests fit naturally into shopping and cafe visits.",
+        },
+      },
     },
   },
   "swiss-army-knife-te-form": {
@@ -249,12 +969,72 @@ export const LESSON_MEDIA = {
       alt: "Leo striding cheerfully down a sunlit Kichijōji street carrying dry cleaning, a bakery bag, and a post-office parcel",
       caption: "One Saturday errand run unlocks the て-form and smooth action chaining.",
     },
+    sections: {
+      "building-te-form": {
+        0: {
+          src: "/koza-scenes/l026-grammar-01.webp",
+          alt: "Leo and Mika sort verbs into three groups and connect their action cards",
+          caption: "The て-form changes shape depending on a verb's group and ending.",
+        },
+      },
+      "chaining-actions-te": {
+        0: {
+          src: "/koza-scenes/l026-grammar-02.webp",
+          alt: "Leo picks up dry cleaning, buys bread, and mails a parcel in sequence",
+          caption: "Connect actions with て to describe a sequence before the final verb.",
+        },
+      },
+      "te-kara-sorekara-soshite": {
+        0: {
+          src: "/koza-scenes/l026-grammar-03.webp",
+          alt: "A route shows Leo completing one errand before continuing to the next",
+          caption: "てから, それから, and そして make the order of events clear.",
+        },
+      },
+      "saturday-errand-story": {
+        0: {
+          src: "/koza-scenes/l026-grammar-04.webp",
+          alt: "Leo walks down a sunny street carrying dry cleaning, bread, and a parcel",
+          caption: "One smooth errand run brings the て-form sequence to life.",
+        },
+      },
+    },
   },
   "requests-permission-and-rules": {
     hero: {
       src: "/koza-scenes/l027-museum-rules.webp",
       alt: "Leo hovering his hand near a museum velvet rope while Mika tugs his sleeve and a polite attendant watches nearby",
       caption: "Please do (〜てください), may I (〜てもいい), and do not touch (〜てはいけません).",
+    },
+    sections: {
+      "requests-te-and-naide": {
+        0: {
+          src: "/koza-scenes/l027-grammar-01.webp",
+          alt: "Mika asks Leo to hand over a camera, then gently reminds him not to touch an exhibit",
+          caption: "てください makes a polite request; ないでください asks someone not to do something.",
+        },
+      },
+      "permission-temo-ii": {
+        0: {
+          src: "/koza-scenes/l027-grammar-02.webp",
+          alt: "Leo asks a museum attendant for permission to photograph an exhibit",
+          caption: "てもいいですか asks permission, and てもいいですよ can grant it.",
+        },
+      },
+      "prohibition-te-wa-ikenai": {
+        0: {
+          src: "/koza-scenes/l027-grammar-03.webp",
+          alt: "Leo steps back from a roped-off artifact after Mika and an attendant signal him to stop",
+          caption: "てはいけません states a rule; ちゃいけない is a common spoken contraction.",
+        },
+      },
+      "museum-and-shrine-visit": {
+        0: {
+          src: "/koza-scenes/l027-grammar-04.webp",
+          alt: "Leo and Mika admire museum crafts and shrine objects from behind a rope",
+          caption: "A museum visit is easier when you can ask, receive permission, and follow rules.",
+        },
+      },
     },
   },
   "still-eating-or-already-married": {
@@ -263,12 +1043,72 @@ export const LESSON_MEDIA = {
       alt: "Mika showing a wedding photo on her phone over pasta at a Tokyo café while Leo holds his fork mid-air in surprise",
       caption: "Ongoing actions vs. lasting states with 〜ている, plus もう and まだ〜ていません.",
     },
+    sections: {
+      "three-jobs-of-teiru": {
+        0: {
+          src: "/koza-scenes/l028-grammar-01.webp",
+          alt: "Leo eats, jogs regularly, opens a door, and wears glasses in four everyday moments",
+          caption: "ている can describe an action in progress, a habit, or a resulting state.",
+        },
+      },
+      "vip-state-verbs": {
+        0: {
+          src: "/koza-scenes/l028-grammar-02.webp",
+          alt: "Leo recognizes a neighbor and knows where his glasses are",
+          caption: "Some state verbs describe knowledge, possession, and position rather than ongoing action.",
+        },
+      },
+      "mou-and-mada": {
+        0: {
+          src: "/koza-scenes/l028-grammar-03.webp",
+          alt: "At dinner, one plate is already served while another meal is still being prepared",
+          caption: "もう means already; まだ〜ていません means not yet.",
+        },
+      },
+      "evening-checkin-scene": {
+        0: {
+          src: "/koza-scenes/l028-grammar-04.webp",
+          alt: "Leo checks in with Mika at dusk before dinner, with one task finished and another still pending",
+          caption: "Use もう and まだ naturally when checking in about plans and progress.",
+        },
+      },
+    },
   },
   "prepared-states-and-without-doing": {
     hero: {
       src: "/koza-scenes/l029-birthday-tearu.webp",
       alt: "Leo stepping into Kissaten Kohaku to find a surprise birthday table already set with cake, flowers, and fairy lights while Kenji-san and Mika smile",
       caption: "When the table has already been set on purpose, Japanese reaches for 〜てある.",
+    },
+    sections: {
+      "prepared-state-te-aru": {
+        0: {
+          src: "/koza-scenes/l029-grammar-01.webp",
+          alt: "Mika sets the cafe table before guests arrive while Leo notices the finished arrangement",
+          caption: "てある describes a result someone deliberately prepared.",
+        },
+      },
+      "te-aru-vs-te-iru": {
+        0: {
+          src: "/koza-scenes/l029-grammar-02.webp",
+          alt: "A lamp someone left on contrasts with another person switching on a lamp",
+          caption: "てある highlights a prepared result; ている can describe an ongoing action or state.",
+        },
+      },
+      "without-doing-naide": {
+        0: {
+          src: "/koza-scenes/l029-grammar-03.webp",
+          alt: "Leo quietly leaves the bedroom without waking Mochi or Mika",
+          caption: "ないで connects an action with something not done alongside it.",
+        },
+      },
+      "surprise-party-scene": {
+        0: {
+          src: "/koza-scenes/l029-grammar-04.webp",
+          alt: "Leo discovers the birthday party Mika and Kenji prepared at Kissaten Kohaku",
+          caption: "The surprise party is already arranged before Leo arrives.",
+        },
+      },
     },
   },
   "likes-skills-and-nominalizing": {
@@ -277,12 +1117,72 @@ export const LESSON_MEDIA = {
       alt: "Leo holding up a lopsided cat doodle on a napkin at an izakaya welcome dinner while Mika and Buchō Takahashi laugh warmly",
       caption: "Wrapping verbs in の lets you talk about what you love, excel at, or hilariously botch.",
     },
+    sections: {
+      "ga-family-predicates": {
+        0: {
+          src: "/koza-scenes/l030-grammar-01.webp",
+          alt: "Leo talks about liking coffee and cooking at a welcome dinner",
+          caption: "Likes, skills, and understanding often mark their focus with が.",
+        },
+      },
+      "nominalizer-no": {
+        0: {
+          src: "/koza-scenes/l030-grammar-02.webp",
+          alt: "Leo shows Mika a photo he enjoys taking with his camera",
+          caption: "の turns an action into a noun-like phrase for likes and skills.",
+        },
+      },
+      "no-vs-koto": {
+        0: {
+          src: "/koza-scenes/l030-grammar-03.webp",
+          alt: "Mika and Leo compare a specific hobby with the broader idea of an activity",
+          caption: "の and こと can both nominalize actions, with different typical uses.",
+        },
+      },
+      "office-welcome-dinner": {
+        0: {
+          src: "/koza-scenes/l030-grammar-04.webp",
+          alt: "Leo chats about his hobbies and strengths with new coworkers over dinner",
+          caption: "Welcome-dinner icebreakers are a natural place to talk about what you like.",
+        },
+      },
+    },
   },
   "wants-and-intentions": {
     hero: {
       src: "/koza-scenes/l031-camera-window.webp",
       alt: "Leo leaning toward a camera shop display window in Kichijōji's Sunroad while Mika holds a travel guidebook",
       caption: "Wanting to own (がほしい), wanting to do (たい), and planning ahead (つもり).",
+    },
+    sections: {
+      "want-to-do-tai": {
+        0: {
+          src: "/koza-scenes/l031-grammar-01.webp",
+          alt: "Leo imagines going out to eat ramen while looking at a steaming bowl",
+          caption: "たい attaches to a verb stem to express what you want to do.",
+        },
+      },
+      "want-a-thing-ga-hoshii": {
+        0: {
+          src: "/koza-scenes/l031-grammar-02.webp",
+          alt: "Leo admires a camera in a shop window while a friend eyes a pastry",
+          caption: "がほしい expresses wanting an object; たがる can describe another person's desire.",
+        },
+      },
+      "plans-and-intentions-tsumori": {
+        0: {
+          src: "/koza-scenes/l031-grammar-03.webp",
+          alt: "Leo turns a weekend daydream into a concrete plan with a map and packed bag",
+          caption: "つもり describes an intention or plan to do or not do something.",
+        },
+      },
+      "sunroad-window-shopping": {
+        0: {
+          src: "/koza-scenes/l031-grammar-04.webp",
+          alt: "Leo and Mika compare shop displays and plan their weekend on Sunroad",
+          caption: "Window-shopping brings wants and plans into an everyday conversation.",
+        },
+      },
     },
   },
   "going-out-purpose-nagara": {
@@ -291,12 +1191,72 @@ export const LESSON_MEDIA = {
       alt: "Leo sipping iced tea while walking and chatting with Mika toward a retro cinema marquee in Kichijōji",
       caption: "Going out to see a movie (見に行く) and sipping while talking (飲みながら話す).",
     },
+    sections: {
+      "purpose-ni-iku": {
+        0: {
+          src: "/koza-scenes/l032-grammar-01.webp",
+          alt: "Leo heads toward a cinema with a ticket to watch a movie",
+          caption: "A verb stem + に行く, 来る, or 帰る states the purpose of movement.",
+        },
+      },
+      "simultaneous-nagara": {
+        0: {
+          src: "/koza-scenes/l032-grammar-02.webp",
+          alt: "Leo and Mika walk together while talking and sipping their drinks",
+          caption: "ながら connects two simultaneous actions; the main verb comes last.",
+        },
+      },
+      "movement-wo": {
+        0: {
+          src: "/koza-scenes/l032-grammar-03.webp",
+          alt: "Leo walks through a park and steps off a train along his route",
+          caption: "を can mark a path traveled through or a place or vehicle left.",
+        },
+      },
+      "movie-afternoon-scene": {
+        0: {
+          src: "/koza-scenes/l032-grammar-04.webp",
+          alt: "Leo and Mika stroll across Inokashira Park toward an indie cinema",
+          caption: "A movie afternoon combines purpose, movement, and actions done together.",
+        },
+      },
+    },
   },
   "comparing-everything-kichijoji": {
     hero: {
       src: "/koza-scenes/l033-soba-vs-udon.webp",
       alt: "Leo pointing at soba and udon sketches in a notebook at Kissaten Kohaku while debating with Mika over coffee",
       caption: "Comparing everything with より, どちら, and crowning champions with 一番.",
+    },
+    sections: {
+      "comparing-two-yori-houga": {
+        0: {
+          src: "/koza-scenes/l033-grammar-01.webp",
+          alt: "Leo and Mika compare two bowls of soba, considering their differences",
+          caption: "より and のほうが compare two things from opposite perspectives.",
+        },
+      },
+      "asking-two-way-dochira": {
+        0: {
+          src: "/koza-scenes/l033-grammar-02.webp",
+          alt: "Leo asks Mika to choose between two lunch dishes at the counter",
+          caption: "どちら asks which of two choices someone prefers or considers better.",
+        },
+      },
+      "crowning-champions-ichiban": {
+        0: {
+          src: "/koza-scenes/l033-grammar-03.webp",
+          alt: "A group of desserts surrounds one clear champion on a small pedestal",
+          caption: "一番 identifies the top choice within a group or category.",
+        },
+      },
+      "kichijoji-lunch-debate": {
+        0: {
+          src: "/koza-scenes/l033-grammar-04.webp",
+          alt: "Leo and Mika debate soba versus udon while Kenji serves lunch",
+          caption: "Compare local favorites and ask which one someone likes best.",
+        },
+      },
     },
   },
   "experiences-abilities-tari": {
@@ -305,12 +1265,72 @@ export const LESSON_MEDIA = {
       alt: "Leo telling travel stories at Kissaten Kohaku with snowy mountain postcards spread on the counter as Mika and Kenji-san listen",
       caption: "Sharing past experiences (〜たことがある), abilities (ことができる), and weekend lists (〜たり〜たり).",
     },
+    sections: {
+      "ta-form-and-experience": {
+        0: {
+          src: "/koza-scenes/l034-grammar-01.webp",
+          alt: "Leo shares a memory of visiting a snowy mountain with Mika",
+          caption: "たことがある asks whether someone has had a past experience.",
+        },
+      },
+      "representative-actions-tari": {
+        0: {
+          src: "/koza-scenes/l034-grammar-02.webp",
+          alt: "Leo describes hiking, cooking, and visiting a museum as weekend activities",
+          caption: "たり〜たりする gives representative examples of several actions.",
+        },
+      },
+      "ability-koto-ga-dekiru": {
+        0: {
+          src: "/koza-scenes/l034-grammar-03.webp",
+          alt: "Leo plays guitar for Mika to show what he can do",
+          caption: "ことができる expresses ability or possibility.",
+        },
+      },
+      "rainy-evening-stories": {
+        0: {
+          src: "/koza-scenes/l034-grammar-04.webp",
+          alt: "Leo and Mika share travel memories over Hokkaido cookies at a cafe",
+          caption: "Travel stories are an easy way to share experiences and abilities.",
+        },
+      },
+    },
   },
   "before-after-when-toki": {
     hero: {
       src: "/koza-scenes/l035-shinkansen-gift.webp",
       alt: "Leo picking up a boxed matcha sweet gift at a station shop while a sleek white Shinkansen waits outside on the platform",
       caption: "Why 行くとき vs. 行ったとき shifts where you stand on the timeline.",
+    },
+    sections: {
+      "before-mae-ni": {
+        0: {
+          src: "/koza-scenes/l035-grammar-01.webp",
+          alt: "Leo packs a bag before heading to the station for a trip",
+          caption: "前に places an action or event before another point in time.",
+        },
+      },
+      "after-ato-de": {
+        0: {
+          src: "/koza-scenes/l035-grammar-02.webp",
+          alt: "Leo and Mika arrive in Kyoto and visit a temple after the train ride",
+          caption: "あとで places an action after another event has happened.",
+        },
+      },
+      "when-toki-tense-magic": {
+        0: {
+          src: "/koza-scenes/l035-grammar-03.webp",
+          alt: "Leo compares photos taken before and after the same train journey",
+          caption: "Verb tense before とき changes whether an action is before or after the event.",
+        },
+      },
+      "kyoto-shinkansen-trip": {
+        0: {
+          src: "/koza-scenes/l035-grammar-04.webp",
+          alt: "Leo and Mika board the Shinkansen to Kyoto with their travel bags",
+          caption: "A train trip brings before, after, and when expressions together.",
+        },
+      },
     },
   },
   "because-but-and-however": {
@@ -319,12 +1339,72 @@ export const LESSON_MEDIA = {
       alt: "Leo jogging up breathlessly with a paper bakery bag to a picnic blanket in Inokashira Park while Mika taps her wristwatch with a teasing grin",
       caption: "Explaining why you're seven minutes late: direct から, softer ので, and けど vs. しかし.",
     },
+    sections: {
+      "kara-vs-node": {
+        0: {
+          src: "/koza-scenes/l036-grammar-01.webp",
+          alt: "Leo explains his reason for choosing an umbrella while Mika points out the weather",
+          caption: "から sounds direct and personal; ので often presents a softer, more objective reason.",
+        },
+      },
+      "clause-contrast-kedo-ga": {
+        0: {
+          src: "/koza-scenes/l036-grammar-02.webp",
+          alt: "Leo and Mika compare a sunny picnic plan with the sudden arrival of rain",
+          caption: "けど, けれども, and が connect contrasting ideas within a sentence.",
+        },
+      },
+      "sentence-starting-demo-shikashi": {
+        0: {
+          src: "/koza-scenes/l036-grammar-03.webp",
+          alt: "Leo starts a new thought after a setback while Mika offers an alternative",
+          caption: "でも and しかし can introduce a contrast at the start of a new sentence.",
+        },
+      },
+      "seven-minutes-late-picnic": {
+        0: {
+          src: "/koza-scenes/l036-grammar-04.webp",
+          alt: "Leo arrives late with bakery scones as Mika waits at a picnic by the pond",
+          caption: "Give a reason and soften a contrast when apologizing for being late.",
+        },
+      },
+    },
   },
   "must-do-and-friendly-advice": {
     hero: {
       src: "/koza-scenes/l037-cold-ginger-tea.webp",
       alt: "Leo wrapped in a scarf hugging a tissue box and reaching for his work bag while Mika insists he take a steaming mug of ginger tea",
       caption: "You must rest (休まなくちゃ), you don't have to work (働かなくてもいい), and friendly ほうがいい.",
+    },
+    sections: {
+      "obligation-must-do": {
+        0: {
+          src: "/koza-scenes/l037-grammar-01.webp",
+          alt: "Leo rolls up his sleeves and starts an important task before a deadline",
+          caption: "Several negative-form patterns express that something must be done.",
+        },
+      },
+      "no-obligation-nakutemo-ii": {
+        0: {
+          src: "/koza-scenes/l037-grammar-02.webp",
+          alt: "Mika offers to share Leo's shopping bags so he can set some down",
+          caption: "なくてもいい means there is no need or obligation to do something.",
+        },
+      },
+      "friendly-advice-hou-ga-ii": {
+        0: {
+          src: "/koza-scenes/l037-grammar-03.webp",
+          alt: "Mika recommends that Leo rest and keep warm on a cold day",
+          caption: "たほうがいい and ないほうがいい give friendly advice.",
+        },
+      },
+      "great-cold-intervention": {
+        0: {
+          src: "/koza-scenes/l037-grammar-04.webp",
+          alt: "Friends bring soup and a blanket to help Leo recover from a cold",
+          caption: "Friends step in with practical advice and care when Leo catches a cold.",
+        },
+      },
     },
   },
   "sentence-endings-and-guesses": {
@@ -333,6 +1413,36 @@ export const LESSON_MEDIA = {
       alt: "Leo and Mika sitting under a wooden pavilion by Inokashira Pond with warm canned drinks as dark rain clouds gather",
       caption: "Warming up flat sentences with ね, よ, なあ, and soft guesses with でしょう・だろう.",
     },
+    sections: {
+      "ne-yo-naa-particles": {
+        0: {
+          src: "/koza-scenes/l038-grammar-01.webp",
+          alt: "Leo and Mika trade friendly opinions while watching the pond",
+          caption: "ね seeks agreement, よ adds information, and なあ conveys a reflective thought.",
+        },
+      },
+      "polite-deshou": {
+        0: {
+          src: "/koza-scenes/l038-grammar-02.webp",
+          alt: "Mika looks at darkening clouds as Leo makes a cautious guess about rain",
+          caption: "でしょう makes a polite guess or invites gentle confirmation.",
+        },
+      },
+      "plain-darou": {
+        0: {
+          src: "/koza-scenes/l038-grammar-03.webp",
+          alt: "Leo wonders whether a train will arrive on time while waiting at the platform",
+          caption: "だろう expresses a plain supposition or a thought spoken aloud.",
+        },
+      },
+      "rain-clouds-over-inokashira": {
+        0: {
+          src: "/koza-scenes/l038-grammar-04.webp",
+          alt: "Leo and Mika watch storm clouds gather over Inokashira Pond beneath their umbrellas",
+          caption: "Talk about what the clouds suggest and share a guess about the weather.",
+        },
+      },
+    },
   },
   "explaining-yourself-ndesu": {
     hero: {
@@ -340,12 +1450,72 @@ export const LESSON_MEDIA = {
       alt: "Leo stepping into Kissaten Kohaku on a sunny afternoon carrying three umbrellas at once while Kenji-san and Mika stare in amusement",
       caption: "Walking in with three umbrellas invites one instant question: どうしたんですか.",
     },
+    sections: {
+      "what-ndesu-actually-does": {
+        0: {
+          src: "/koza-scenes/l039-grammar-01.webp",
+          alt: "Leo explains why he is carrying several umbrellas as Mika notices the rainy street",
+          caption: "んです and のです connect an explanation to shared context.",
+        },
+      },
+      "how-to-attach-ndesu": {
+        0: {
+          src: "/koza-scenes/l039-grammar-02.webp",
+          alt: "Leo and Mika practice attaching a short explanation to noun and action picture cards",
+          caption: "The form before んです changes for verbs, adjectives, and nouns.",
+        },
+      },
+      "softening-requests-ndesu-ga": {
+        0: {
+          src: "/koza-scenes/l039-grammar-03.webp",
+          alt: "Leo begins a polite request with a hesitant gesture while Mika listens",
+          caption: "〜んですが opens a request gently by first giving context.",
+        },
+      },
+      "mystery-of-three-umbrellas": {
+        0: {
+          src: "/koza-scenes/l039-grammar-04.webp",
+          alt: "Leo and Mika investigate three umbrellas gathered by the cafe entrance",
+          caption: "A small umbrella mystery gives Leo a reason to explain what happened.",
+        },
+      },
+    },
   },
   "souvenirs-gifts-n5": {
     hero: {
       src: "/koza-scenes/l040-matcha-omiyage.webp",
       alt: "Leo cheerfully presenting a wrapped box of Kyoto matcha cookies to Mika and Buchō Takahashi in a sunlit Tokyo office",
       caption: "Closing Stage 2 with omiyage etiquette and the three directional verbs あげる・もらう・くれる.",
+    },
+    sections: {
+      "ageru-giving-outward": {
+        0: {
+          src: "/koza-scenes/l040-grammar-01.webp",
+          alt: "Leo gives a small souvenir to a coworker across the table",
+          caption: "あげる describes giving something outward from the giver.",
+        },
+      },
+      "kureru-giving-to-you": {
+        0: {
+          src: "/koza-scenes/l040-grammar-02.webp",
+          alt: "Mika gives Leo a warm scarf and he accepts it with a smile",
+          caption: "くれる describes someone giving something to the speaker or their in-group.",
+        },
+      },
+      "morau-receiving-from": {
+        0: {
+          src: "/koza-scenes/l040-grammar-03.webp",
+          alt: "Leo receives a gift from Kenji and returns a gift to a friend",
+          caption: "もらう describes receiving something from a giver.",
+        },
+      },
+      "n5-graduation-party": {
+        0: {
+          src: "/koza-scenes/l040-grammar-04.webp",
+          alt: "Leo shares Kyoto souvenirs with Mika, Kenji, and friends at a graduation party",
+          caption: "Giving, receiving, and sharing gifts bring the N5 lessons to a close.",
+        },
+      },
     },
   },
   "casual-speech-without-dueling-boss": {
