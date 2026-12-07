@@ -547,9 +547,9 @@ export const helpSteps = {
       "Leia as cenas da história, explicações gramaticais e cartões de armadilhas comuns. Use os botões de reprodução para ouvir japonês e Furigana e Romaji na barra de leitura como ajuda, ou desative as traduções em inglês para testar sua leitura antes de revelá-las.",
     ],
     [
-      "Review the lesson’s vocabulary and quick checks. Open the colored study, quiz and reading entries in the curriculum; retry quiz answers or use the eye button beside the audio to show or hide each reading line’s English translation.",
-      "Repasa el vocabulario y las preguntas rápidas. Abre las entradas de estudio, cuestionario y lectura del programa; vuelve a intentar las respuestas o usa el botón del ojo junto al audio para mostrar u ocultar la traducción al inglés de cada línea.",
-      "Revise o vocabulário e as perguntas rápidas. Abra as entradas de estudo, questionário e leitura no currículo; tente novamente as respostas ou use o botão de olho ao lado do áudio para mostrar ou ocultar a tradução em inglês de cada linha.",
+      "Review the wrap-up, vocabulary and quick checks. Open the colored study, quiz and reading entries in the curriculum; retry quiz answers or use the eye button beside the audio to show or hide each reading line’s English translation.",
+      "Repasa la conclusión, el vocabulario y las preguntas rápidas. Abre las entradas de estudio, cuestionario y lectura del programa; vuelve a intentar las respuestas o usa el botón del ojo junto al audio para mostrar u ocultar la traducción al inglés de cada línea.",
+      "Revise a conclusão, o vocabulário e as perguntas rápidas. Abra as entradas de estudo, questionário e leitura no currículo; tente novamente as respostas ou use o botão de olho ao lado do áudio para mostrar ou ocultar a tradução em inglês de cada linha.",
     ],
     [
       "Press Mark lesson complete to save your place, continue to the next ordered lesson, or follow the tool links below the lesson to practice what you just read.",

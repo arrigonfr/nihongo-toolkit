@@ -173,6 +173,11 @@ exceptions instead of silently omitting them.
    constructing HTML. External calls and storage failures must not appear
    successful when they fail.
 
+Kōza lessons need a brief, story-free instructional wrap-up before key vocabulary,
+separate from the existing story takeaway. Authored wrap-ups are keyed by lesson
+slug in `frontend/src/lessons/wrap-ups.js` and must cover every published lesson.
+Summarize the lesson's actual subject, including scripts and pronunciation where
+appropriate, rather than deriving explanations mechanically from story prose.
 Kōza lesson prose and callouts use `frontend/src/lessons/inline-format.js` to
 render their authored inline emphasis and line-based lists as escaped, styled
 HTML. Write actual lists on separate bullet or numbered lines, including
@@ -181,6 +186,9 @@ reader or split narrative sentences heuristically.
 Kōza's lesson hero, scene, and teaching-section illustrations are mapped in
 `frontend/src/lessons/lesson-media.js`. Section images follow their mapped block;
 keep instructional labels in accessible captions rather than in the artwork.
+Each teaching section in the 12 Stage 1 · Zero lessons and 28 JLPT N5 lessons
+has its own illustration mapped to the opening block; keep the assets and lesson
+tests in sync.
 Kōza quick-check choices are stacked vertically at all screen widths in
 `frontend/src/koza.css`.
 Kōza pronunciation buttons play only on request.
