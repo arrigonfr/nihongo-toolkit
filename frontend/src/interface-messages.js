@@ -3145,6 +3145,7 @@ export const interfaceMessages = {
   ],
   "Completed ✓": ["Completada ✓", "Concluída ✓"],
   "In this lesson:": ["En esta lección:", "Nesta lição:"],
+  "Wrapping it up": ["Para concluir", "Para concluir"],
   "Show translations": ["Mostrar traducciones", "Mostrar traduções"],
   "Hide translations": ["Ocultar traducciones", "Ocultar traduções"],
   "Tempting mistake": ["Error tentador", "Erro tentador"],

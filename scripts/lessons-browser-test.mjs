@@ -60,6 +60,14 @@ try {
   assert.equal(await page.locator("#furiganaQuickToggle").isVisible(), true);
   assert.equal(await page.locator("#romajiQuickToggle").isVisible(), true);
   assert.equal(await page.locator("header .study-toolbar").count(), 0);
+  assert.equal(await page.locator("#lessonWrapUpSection").isVisible(), true);
+  assert.equal(await page.locator("#wrapUpLanguageNote").isVisible(), false);
+  assert.match(await page.locator("#lessonWrapUpText").textContent(), /hiragana.*katakana.*kanji/i);
+  assert.equal(await page.locator("#lessonWrapUpSection").evaluate((section) => section.nextElementSibling.id), "lessonVocabSection");
+  assert.equal(await page.locator('#lessonToc [href="#lessonWrapUpSection"]').count(), 1);
+  assert.equal(await page.locator("#lessonTakeawaySection").isVisible(), true);
+  await page.locator('#lessonToc [href="#lessonWrapUpSection"]').click();
+  assert.equal(await page.locator("#wrapUpHeading").evaluate((heading) => document.activeElement === heading), true);
   await page.locator("#lessonChecksSection").scrollIntoViewIfNeeded();
   const readingBar = await page.locator(".study-toolbar").boundingBox();
   assert.ok(readingBar.y >= 0 && readingBar.y + readingBar.height <= 900, "Reading controls remain visible in a long lesson");
@@ -109,6 +117,7 @@ try {
   assert.equal(await page.locator("#readerSettingsBody .font-field #literalGlossToggle").count(), 0);
   for (const [width, columns] of [[1280, 4], [768, 2], [320, 1]]) {
     await page.setViewportSize({ width, height: 900 });
+    assert.equal(await page.locator("#lessonWrapUpSection").evaluate((section) => section.scrollWidth <= section.clientWidth + 1), true);
     const layout = await page.locator("#readerSettingsBody .font-picker").evaluate((grid) => {
       const rect = grid.getBoundingClientRect();
       const cards = [...grid.querySelectorAll(".font-chip")].map((card) => card.getBoundingClientRect());
@@ -200,6 +209,18 @@ try {
   await page.click("#nextLessonButton");
   await page.waitForFunction(() => document.getElementById("lessonTitle")?.textContent?.startsWith("2."));
   assert.match(page.url(), /lesson=hiragana-part-1/);
+  assert.match(await page.locator("#lessonWrapUpText").textContent(), /し.*ち.*つ/);
+
+  const kanaCheck = page.locator('[data-check-id="hk1-q1"]');
+  assert.match(await kanaCheck.locator(".koza-check-prompt").textContent(), /Which three syllables/);
+  const kanaChoices = await kanaCheck.locator(".koza-choice-btn").allTextContents();
+  assert.equal(kanaChoices.length, 4);
+  for (const choice of kanaChoices) assert.equal((choice.match(/[ぁ-ん]/g) || []).length, 3);
+  await kanaCheck.locator('[data-choice-index="0"]').click();
+  assert.match(await kanaCheck.locator(".koza-check-feedback").textContent(), /Not quite/);
+  await kanaCheck.locator('[data-choice-index="1"]').click();
+  assert.match(await kanaCheck.locator(".koza-check-feedback").textContent(), /Spot on!/);
+  await page.click("#resetChecksButton");
 
   // Verify interactive Kana SVG visual mnemonic grid & Side-by-side / Overlapped toggle
   const firstKanaGrid = page.locator(".koza-kana-grid-block").first();
@@ -218,6 +239,7 @@ try {
   assert.equal(await page.locator("#curriculumNav .koza-lesson-item-btn").count(), 28);
   await page.click('[data-lesson-slug="polite-verbs-refusing-karaoke"]');
   await page.waitForFunction(() => document.getElementById("lessonTitle")?.textContent?.startsWith("14."));
+  assert.match(await page.locator("#lessonWrapUpText").textContent(), /ませんでした/);
   assert.equal(await page.locator("#nextLessonButton").isVisible(), true);
   assert.equal(await page.locator("#prevLessonButton").isVisible(), true);
   const politeTable = page.locator("#section-four-masu-tenses .koza-conjugation");
@@ -229,6 +251,30 @@ try {
   assert.equal(await politeTable.locator("rt").first().isVisible(), false);
   await page.click("#furiganaQuickToggle");
   assert.equal(await politeTable.locator(".study-audio").first().isVisible(), true);
+  const formAudio = politeTable.locator(".study-audio").first();
+  const spokenBeforeForm = await page.evaluate(() => [...window.__spoken]);
+  await formAudio.focus();
+  await page.keyboard.press("Enter");
+  assert.deepEqual(await page.evaluate(() => window.__spoken), [...spokenBeforeForm, await formAudio.getAttribute("data-study-speak")]);
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const showRomaji of [true, false]) {
+      if ((await page.getAttribute("html", "data-study-romaji")) !== String(showRomaji)) await page.click("#romajiQuickToggle");
+      const forms = await politeTable.locator(".koza-conjugation-form").evaluateAll((elements) => elements.map((element) => {
+        const cell = element.closest("td").getBoundingClientRect();
+        const text = element.querySelector(".study-japanese").getBoundingClientRect().toJSON();
+        const button = element.querySelector(".study-audio").getBoundingClientRect().toJSON();
+        return { cellLeft: cell.left, cellRight: cell.right, text, button };
+      }));
+      for (const { cellLeft, cellRight, text, button } of forms) {
+        assert.ok(text.left >= cellLeft && button.right <= cellRight, `${width}px conjugation fits its cell`);
+        assert.ok(button.left >= text.right && button.top < text.bottom && button.bottom > text.top, `${width}px conjugation audio stays beside its text`);
+        assert.ok(button.width >= 44 && button.height >= 44, "Conjugation audio remains touch-friendly");
+      }
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.click("#romajiQuickToggle");
   for (const palette of ["sakura", "sumi"]) {
     if (!(await page.locator(".study-palette").evaluate((el) => el.open))) await page.click(".study-palette > summary");
     await page.click(`[data-palette="${palette}"]`);
@@ -264,6 +310,7 @@ try {
   await page.waitForFunction(() => document.getElementById("lessonTitle")?.textContent?.startsWith("113."));
   assert.equal(await page.locator("#lessonArticle").isVisible(), true);
   assert.match(await page.locator("#lessonTitle").textContent(), /^113\. Surviving the Conference Room/);
+  assert.match(await page.locator("#lessonWrapUpText").textContent(), /丁寧語.*尊敬語.*謙譲語/);
   await page.click("#clearSearchButton");
   assert.equal(
     await page.locator("#curriculumNav .koza-lesson-item-btn").count(),
@@ -281,6 +328,9 @@ try {
   await page.click('[data-lesson-slug="last-pour-kissaten-kohaku"]');
   await page.waitForFunction(() => document.getElementById("lessonTitle")?.textContent?.startsWith("210."));
   assert.equal(await page.locator("#lessonArticle").isVisible(), true);
+  assert.equal(await page.locator("#lessonWrapUpSection").isVisible(), true);
+  assert.match(await page.locator("#lessonWrapUpText").textContent(), /register/i);
+  assert.equal(await page.locator('#lessonToc [href="#lessonWrapUpSection"]').count(), 1);
   assert.equal(await page.locator("#nextLessonButton").isVisible(), false);
   assert.equal(await page.locator("#prevLessonButton").isVisible(), true);
   const finaleCallout = page.locator("#lessonSections .koza-callout").last();
@@ -493,9 +543,9 @@ try {
     }
     const characters = new URL(route.request().url()).searchParams.getAll("character");
     const known = {
-      "食": { meanings: ["eat"], on_readings: ["ショク"], kun_readings: ["た.べる"] },
-      "飲": { meanings: ["drink"], on_readings: ["イン"], kun_readings: ["の.む"] },
-      "行": { meanings: ["go"], on_readings: ["コウ"], kun_readings: ["い.く"] },
+      "食": { meanings: ["eat", "food"], on_readings: ["ショク", "ジキ"], kun_readings: ["く.う", "く.らう", "た.べる", "は.む"] },
+      "飲": { meanings: ["drink"], on_readings: ["イン", "オン"], kun_readings: ["の.む", "-の.み"] },
+      "行": { meanings: ["go"], on_readings: ["コウ", "ギョウ", "アン"], kun_readings: ["い.く", "ゆ.く", "-ゆ.き", "-ゆき", "-い.き", "-いき", "おこな.う"] },
     };
     await route.fulfill({ json: { items: emptyCheckpoint ? [] : characters.map((kanji) => ({
       kanji, ...(known[kanji] || { meanings: ["test meaning"], on_readings: ["オン"], kun_readings: ["よ.む"] }),
@@ -536,6 +586,39 @@ try {
   assert.match(await page.locator("#lessonCheckpoint").textContent(), /to eat/);
   assert.match(await page.locator("#lessonCheckpoint").textContent(), /not character histories/);
   assert.ok(await page.locator("#lessonCheckpoint [data-study-speak]").count() > 0);
+  const memoryCards = page.locator("#lessonCheckpoint .koza-section").filter({ has: page.getByRole("heading", { name: "Kanji memory cues" }) });
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const showRomaji of [true, false]) {
+      if ((await page.getAttribute("html", "data-study-romaji")) !== String(showRomaji)) await page.click("#romajiQuickToggle");
+      const layout = await memoryCards.locator(".koza-vocab-card").evaluateAll((cards) => cards.map((card) => ({
+        paragraphs: [...card.querySelectorAll("p")].map((p) => getComputedStyle(p).textAlign),
+        readings: [...card.querySelectorAll(".study-reading")].map((reading) => {
+          const bounds = reading.getBoundingClientRect().toJSON();
+          const cardBounds = card.getBoundingClientRect().toJSON();
+          const text = reading.querySelector('[lang="ja"]').getBoundingClientRect().toJSON();
+          const button = reading.querySelector(".study-audio").getBoundingClientRect().toJSON();
+          return { bounds, cardBounds, text, button };
+        }),
+      })));
+      for (const card of layout) {
+        assert.ok(card.paragraphs.every((alignment) => alignment === "start" || alignment === "left"));
+        for (const { bounds, cardBounds, text, button } of card.readings) {
+          assert.ok(bounds.left >= cardBounds.left && bounds.right <= cardBounds.right, `${width}px kanji reading fits its card`);
+          assert.ok(button.left >= text.right && button.top < text.bottom && button.bottom > text.top, `${width}px reading audio stays beside its text`);
+          assert.ok(button.width >= 44 && button.height >= 44, "Kanji audio remains touch-friendly");
+        }
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.click("#romajiQuickToggle");
+  const kanjiAudio = memoryCards.locator(".study-reading .study-audio").first();
+  await kanjiAudio.focus();
+  await page.keyboard.press("Enter");
+  assert.deepEqual(await page.evaluate(() => window.__spoken), [await kanjiAudio.getAttribute("data-study-speak")]);
+  await page.evaluate(() => { window.__spoken = []; });
   const checkpointAudio = page.locator("#lessonCheckpoint [data-study-speak]").first();
   const spokenCheckpoint = await checkpointAudio.getAttribute("data-study-speak");
   await checkpointAudio.click();
@@ -737,6 +820,24 @@ try {
     }
   }
 
+  for (const meta of CURRICULUM.filter((lesson) => lesson.stage === "zero" || lesson.stage === "n5")) {
+    await page.goto(`${origin}/koza.html?lesson=${meta.slug}`);
+    await page.locator("#lessonTitle").waitFor();
+    const { content } = await loadLessonBySlug(meta.slug);
+    for (const section of content.sections) {
+      const figures = page.locator(`#section-${section.id} .koza-section-banner`);
+      assert.ok(await figures.count() > 0, `${meta.slug}/${section.id}: teaching section renders an illustration`);
+      for (const figure of await figures.all()) {
+        const image = figure.locator("img");
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((img) => img.decode());
+        assert.ok(await image.getAttribute("alt"), `${meta.slug}/${section.id}: illustration has alt text`);
+        assert.ok(await image.evaluate((img) => img.naturalWidth > 0), `${meta.slug}/${section.id}: illustration loads`);
+        assert.ok(await figure.locator("figcaption").innerText(), `${meta.slug}/${section.id}: illustration has a caption`);
+      }
+    }
+  }
+
   await page.goto(`${origin}/koza.html?lesson=volitional-and-plans`);
   await page.locator("#section-volitional-conjugation").waitFor();
   const switches = page.locator("#section-volitional-conjugation .koza-prose > ol");
@@ -774,6 +875,11 @@ try {
   await page.locator(".study-language").getByRole("button", { name: "Español", exact: true }).click();
   assert.equal(await page.title(), "Lecciones de japonés con historias | Nihongo Toolkit");
   assert.match(await page.locator("#vocabHeading").textContent(), /Vocabulario/);
+  assert.equal(await page.locator("#wrapUpHeading").textContent(), "Para concluir");
+  assert.equal(await page.locator('#lessonToc [href="#lessonWrapUpSection"]').textContent(), "Para concluir");
+  assert.equal(await page.locator("#wrapUpLanguageNote").isVisible(), true);
+  assert.match(await page.locator("#wrapUpLanguageNote").textContent(), /En inglés/);
+  assert.match(await page.locator("#lessonWrapUpText").textContent(), /hiragana.*katakana.*kanji/i);
   assert.match(await page.locator("#lessonTitle").textContent(), /^1\. Three Scripts/, "Story prose remains intact");
   await page.goto(`${origin}/koza.html?checkpoint=1-3-study`);
   await page.locator("#lessonCheckpoint [data-checkpoint-title]").waitFor();

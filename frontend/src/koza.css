@@ -789,7 +789,15 @@ body .koza-checkpoint-item {
 }
 .koza-conjugation th { background: var(--soft); color: var(--ink); }
 .koza-conjugation tbody th > span:first-child { display: block; font-size: 12px; }
-.koza-conjugation-form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.koza-conjugation-form {
+  display: inline-grid;
+  grid-template-columns: max-content auto;
+  align-items: center;
+  column-gap: 6px;
+}
+.koza-conjugation-form .study-japanese { grid-column: 1; grid-row: 1; white-space: nowrap; }
+.koza-conjugation-form .study-romaji { grid-column: 1; grid-row: 2; white-space: nowrap; }
+.koza-conjugation-form .study-audio { grid-column: 2; grid-row: 1 / span 2; margin: 0; min-width: 44px; min-height: 44px; }
 
 /* Dialogue scene block */
 .koza-scene {
@@ -1114,11 +1122,13 @@ body .koza-checkpoint-item {
 }
 
 /* Vocabulary section */
-.koza-vocab-section, .koza-checks-section {
+.koza-wrap-up, .koza-vocab-section, .koza-checks-section {
   margin-top: 34px;
   padding-top: 26px;
   border-top: 1px solid var(--line);
 }
+.koza-wrap-up[hidden] { display: none; }
+.koza-wrap-up .translation-note[hidden] { display: none; }
 .koza-section-head { display: grid; gap: 5px; }
 .koza-vocab-grid {
   display: grid;
@@ -1242,7 +1252,18 @@ body .koza-choice-btn {
 .koza-checkpoint[hidden] { display: none; }
 .koza-checkpoint [data-checkpoint-body]:not(:empty) { display: grid; gap: 14px; }
 .koza-checkpoint h4, .koza-checkpoint p { margin: 0; }
-.koza-checkpoint .koza-vocab-card p { line-height: 1.5; }
+.koza-checkpoint .koza-vocab-card p { line-height: 1.5; text-align: start; hyphens: manual; }
+.koza-checkpoint .koza-vocab-card .study-reading {
+  display: inline-grid;
+  grid-template-columns: max-content auto;
+  align-items: center;
+  column-gap: 6px;
+  margin: 4px 8px 4px 0;
+  vertical-align: middle;
+}
+.koza-checkpoint .study-reading > [lang="ja"] { grid-column: 1; grid-row: 1; white-space: nowrap; }
+.koza-checkpoint .study-reading > .study-romaji { grid-column: 1; grid-row: 2; white-space: nowrap; }
+.koza-checkpoint .study-reading > .study-audio { grid-column: 2; grid-row: 1 / span 2; margin: 0; min-width: 44px; min-height: 44px; }
 
 /* Takeaway & Footer navigation */
 .koza-takeaway {

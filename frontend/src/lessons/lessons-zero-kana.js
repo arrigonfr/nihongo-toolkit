@@ -247,11 +247,17 @@ export const LESSONS = {
     miniChecks: [
       {
         id: "hk1-q1",
-        prompt: "Which two sounds shift away from the simple consonant + vowel pattern in the S-row and T-row?",
-        choices: ["se and te", "shi (し), chi (ち), and tsu (つ)", "ka and na", "su and to"],
+        prompt:
+          "Which three syllables in the S-row and T-row do not follow the expected s/t + vowel spelling in this lesson?",
+        choices: [
+          "shi (し), chi (ち), and te (て)",
+          "shi (し), chi (ち), and tsu (つ)",
+          "sa (さ), chi (ち), and tsu (つ)",
+          "shi (し), ta (た), and tsu (つ)",
+        ],
         answerIndex: 1,
         explanation:
-          "Japanese has no 'si,' 'ti,' or 'tu'—those three slots are always し (shi), ち (chi), and つ (tsu).",
+          "In the romanization used here, し, ち, and つ are written shi, chi, and tsu rather than si, ti, and tu.",
       },
       {
         id: "hk1-q2",
