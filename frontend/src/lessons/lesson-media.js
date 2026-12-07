@@ -422,7 +422,7 @@ export const LESSON_MEDIA = {
       "questions-with-ka-and-mo": {
         0: {
           src: "/koza-scenes/l011-grammar-03.webp",
-          alt: "Leo asks Mika a question at the cafe and she responds without changing the word order",
+          alt: "Leo speaks to a barista over an iced coffee at a cafe counter",
           caption: "か marks a question without moving the sentence into English-style word order.",
         },
       },
@@ -876,7 +876,7 @@ export const LESSON_MEDIA = {
       "choices-ka-and-limits-dake": {
         0: {
           src: "/koza-scenes/l023-grammar-03.webp",
-          alt: "Leo chooses between two drinks and sets exactly one pastry aside",
+          alt: "Two drinks and a single pastry sit on a picnic table",
           caption: "か presents alternatives; だけ marks a clear limit.",
         },
       },
@@ -1519,6 +1519,36 @@ export const LESSON_MEDIA = {
     },
   },
   "casual-speech-without-dueling-boss": {
+    sections: {
+      "four-plain-forms": {
+        0: {
+          src: "/koza-scenes/l041-grammar-01.webp",
+          alt: "A pair of friends talk in formal office clothes and casual clothes",
+          caption: "Building All Four Plain Forms (Verbs, Adjectives & Nouns)",
+        },
+      },
+      "past-continuous-te-ita": {
+        0: {
+          src: "/koza-scenes/l041-grammar-02.webp",
+          alt: "A young man recalls cooking dinner in his apartment",
+          caption: "Narrating Past Ongoing Actions & States: 〜ていた (Spoken 〜てた)",
+        },
+      },
+      "uchi-vs-soto-register": {
+        0: {
+          src: "/koza-scenes/l041-grammar-03.webp",
+          alt: "Office conversation and a relaxed gathering of friends",
+          caption: "Social Radar: うち (In-Group) vs. そと (Out-Group)",
+        },
+      },
+      "breakroom-recovery-scene": {
+        0: {
+          src: "/koza-scenes/l041-grammar-04.webp",
+          alt: "A young employee speaks with his manager in the office breakroom",
+          caption: "Surviving the Breakroom & Switching Gears Smoothly",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l041-casual-breakroom.webp",
       alt: "Leo striking a dramatic anime pose in the office breakroom while Buchō Takahashi freezes mid-sip and Mika covers her face",
@@ -1526,6 +1556,36 @@ export const LESSON_MEDIA = {
     },
   },
   "casual-questions-and-wondering": {
+    sections: {
+      "janai-ka-confirmation": {
+        0: {
+          src: "/koza-scenes/l042-grammar-01.webp",
+          alt: "Two friends excitedly walk beneath lanterns",
+          caption: "Seeking Agreement & 'Hey, Let's!': じゃないか / ではないか",
+        },
+      },
+      "wondering-kana-kashira": {
+        0: {
+          src: "/koza-scenes/l042-grammar-02.webp",
+          alt: "A young woman looks thoughtfully up at a cloudy sky",
+          caption: "Thinking Out Loud: かな & Feminine かしら ('I Wonder…')",
+        },
+      },
+      "soft-casual-kai": {
+        0: {
+          src: "/koza-scenes/l042-grammar-03.webp",
+          alt: "An older yakitori chef chats with a customer",
+          caption: "The Gentle Casual Question Marker: かい",
+        },
+      },
+      "yakitori-counter-evening": {
+        0: {
+          src: "/koza-scenes/l042-grammar-04.webp",
+          alt: "Two friends talk at a lantern-lit yakitori counter",
+          caption: "Evening Banter at Harmonica Yokocho",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l042-yakitori-wondering.webp",
       alt: "Leo and Mika sitting at a lantern-lit yakitori counter at night as Leo wonders out loud over grilled skewers",
@@ -1533,6 +1593,36 @@ export const LESSON_MEDIA = {
     },
   },
   "sentences-inside-sentences": {
+    sections: {
+      "quoting-to-omou-and-to-kiita": {
+        0: {
+          src: "/koza-scenes/l043-grammar-01.webp",
+          alt: "A woman talks to a thoughtful friend at a cafe",
+          caption: "Quoting Thoughts & Hearsay: 〜と思う & 〜と聞いた",
+        },
+      },
+      "embedded-questions-ka-dou-ka": {
+        0: {
+          src: "/koza-scenes/l043-grammar-02.webp",
+          alt: "Two friends look through the window of a ramen shop",
+          caption: "Embedded Yes/No Doubts: 〜かどうか ('Whether or Not')",
+        },
+      },
+      "cleft-emphasis-no-wa-da": {
+        0: {
+          src: "/koza-scenes/l043-grammar-03.webp",
+          alt: "Two friends look at a ramen bowl lit from above",
+          caption: "Dramatic Spotlight Emphasis: 〜のは〜だ ('The One Who / Reason Is...')",
+        },
+      },
+      "tuesday-ramen-quest": {
+        0: {
+          src: "/koza-scenes/l043-grammar-04.webp",
+          alt: "Two friends search for ramen shops under an umbrella at night",
+          caption: "The Great Tuesday Night Ramen Verification",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l043-ramen-closed.webp",
       alt: "Leo and Mika peeking through the steamed-up glass door of a tiny Tokyo ramen shop under a closed sign in the rain",
@@ -1540,6 +1630,36 @@ export const LESSON_MEDIA = {
     },
   },
   "called-named-to-iu": {
+    sections: {
+      "naming-to-iu-and-tte": {
+        0: {
+          src: "/koza-scenes/l044-grammar-01.webp",
+          alt: "A woman shows a festival mask to her friend",
+          caption: "Naming & Introducing Things: 〜という & Spoken 〜って",
+        },
+      },
+      "to-iu-koto-fact-meaning": {
+        0: {
+          src: "/koza-scenes/l044-grammar-02.webp",
+          alt: "A woman sits beside an illustrated festival program",
+          caption: "Packaging a Whole Clause as a Fact or Meaning: 〜ということ",
+        },
+      },
+      "to-iwarete-iru-and-to-ittemo-ii": {
+        0: {
+          src: "/koza-scenes/l044-grammar-03.webp",
+          alt: "Neighbors talk beneath autumn trees at a festival",
+          caption: "General Sayings (と言われている) & Smart Hedging (と言ってもいい)",
+        },
+      },
+      "autumn-festival-tour": {
+        0: {
+          src: "/koza-scenes/l044-grammar-04.webp",
+          alt: "Three friends stroll under lanterns at an autumn festival",
+          caption: "Guiding Sam Through the Kichijōji Autumn Festival",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l044-festival-takoyaki.webp",
       alt: "Leo explaining a paper boat of sizzling takoyaki to a visiting friend under glowing summer festival lanterns",
@@ -1547,6 +1667,36 @@ export const LESSON_MEDIA = {
     },
   },
   "noun-modifiers-relative-clauses": {
+    sections: {
+      "relative-clauses-before-noun": {
+        0: {
+          src: "/koza-scenes/l045-grammar-01.webp",
+          alt: "A red umbrella with a wooden handle stands among others at a station",
+          caption: "Stacking Whole Sentences Before a Noun (Relative Clauses)",
+        },
+      },
+      "materials-kara-vs-de": {
+        0: {
+          src: "/koza-scenes/l045-grammar-02.webp",
+          alt: "A glass cup rests on a wooden table beside sand",
+          caption: "What Things Are Made Of: 〜で作る vs. 〜から作る",
+        },
+      },
+      "adjective-to-noun-sa": {
+        0: {
+          src: "/koza-scenes/l045-grammar-03.webp",
+          alt: "Two people look across a garden toward a tall tower",
+          caption: "Turning Adjectives Into Nouns: 〜さ (高さ・楽しさ・難しさ)",
+        },
+      },
+      "lost-umbrella-rescue": {
+        0: {
+          src: "/koza-scenes/l045-grammar-04.webp",
+          alt: "A man speaks to a station clerk beside a red umbrella",
+          caption: "Rescuing Leo's Very Specific Umbrella",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l045-umbrella-lostfound.webp",
       alt: "Leo miming a description of his lost umbrella at a Tokyo station lost-and-found counter while the attendant holds up three umbrellas",
@@ -1554,6 +1704,36 @@ export const LESSON_MEDIA = {
     },
   },
   "potential-verbs-can-do": {
+    sections: {
+      "potential-conjugation": {
+        0: {
+          src: "/koza-scenes/l046-grammar-01.webp",
+          alt: "A young man cycles comfortably along a riverside path",
+          caption: "Building Potential Verbs: Godan -える, Ichidan -られる & Irregulars",
+        },
+      },
+      "potential-particle-ga": {
+        0: {
+          src: "/koza-scenes/l046-grammar-02.webp",
+          alt: "A young man prepares to cook in a community kitchen",
+          caption: "Particle Shift: Why Potential Verbs Love が (Instead of を)",
+        },
+      },
+      "mieru-kikoeru-vs-potential": {
+        0: {
+          src: "/koza-scenes/l046-grammar-03.webp",
+          alt: "Mount Fuji and a bell tower are visible through an open window",
+          caption: "Spontaneous Perception: 見える & 聞こえる vs. 見られる & 聞ける",
+        },
+      },
+      "saturday-cooking-class": {
+        0: {
+          src: "/koza-scenes/l046-grammar-04.webp",
+          alt: "Two friends cook in a kitchen with Mount Fuji outside",
+          caption: "Cooking Class & Clearing Up 見える vs. 見られる",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l046-cooking-tamagoyaki.webp",
       alt: "Leo proudly flipping a golden tamagoyaki omelette in a cooking class kitchen with Mika cheering and Mount Fuji outside the window",
@@ -1561,6 +1741,36 @@ export const LESSON_MEDIA = {
     },
   },
   "easy-hard-yasui-nikui-zurai": {
+    sections: {
+      "yasui-easy-and-prone": {
+        0: {
+          src: "/koza-scenes/l047-grammar-01.webp",
+          alt: "A fountain pen draws smooth lines on paper",
+          caption: "Easy to Do — Or Prone to Happening: V(ます-stem) + やすい",
+        },
+      },
+      "nikui-objective-difficulty": {
+        0: {
+          src: "/koza-scenes/l047-grammar-02.webp",
+          alt: "A bulky pen leaves blotchy ink on paper",
+          caption: "Hard to Do — Or Unlikely to Happen: V(ます-stem) + にくい",
+        },
+      },
+      "zurai-emotional-physical-friction": {
+        0: {
+          src: "/koza-scenes/l047-grammar-03.webp",
+          alt: "Two friends face each other in a hesitant conversation",
+          caption: "Painful or Emotionally Awkward to Do: V(ます-stem) + づらい",
+        },
+      },
+      "stationery-shop-test-drive": {
+        0: {
+          src: "/koza-scenes/l047-grammar-04.webp",
+          alt: "Two friends browse pens and mugs at a stationery shop",
+          caption: "Fountain Pens, Awkward Refusals & Durable Mugs",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l047-fountain-pens.webp",
       alt: "Leo testing three fountain pens at a Kichijōji stationery counter next to a heavy overstuffed suitcase while Mika smiles",
@@ -1568,6 +1778,36 @@ export const LESSON_MEDIA = {
     },
   },
   "umbrellas-favors-social-gravity": {
+    sections: {
+      "te-kureru-receiving-kindness": {
+        0: {
+          src: "/koza-scenes/l048-grammar-01.webp",
+          alt: "A woman shares her umbrella with a rain-soaked friend",
+          caption: "Someone Kindly Does a Favor for YOU: 〜てくれる",
+        },
+      },
+      "te-morau-having-someone-do": {
+        0: {
+          src: "/koza-scenes/l048-grammar-02.webp",
+          alt: "A young man shelters with an older neighbor under an umbrella",
+          caption: "Receiving a Favor / Having Someone Do X: 〜てもらう",
+        },
+      },
+      "te-ageru-social-gravity": {
+        0: {
+          src: "/koza-scenes/l048-grammar-03.webp",
+          alt: "A man holds a door for a friend carrying shopping",
+          caption: "Doing a Favor Outward: 〜てあげる & Why It Needs Care!",
+        },
+      },
+      "sudden-downpour-scene": {
+        0: {
+          src: "/koza-scenes/l048-grammar-04.webp",
+          alt: "Three people walk in a downpour with umbrellas",
+          caption: "Three People, Two Umbrellas, One Sudden Downpour",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l048-rain-umbrellas.webp",
       alt: "Leo holding a clear vinyl umbrella over Mika outside Kichijōji Station in the rain as Kenji-san walks beside them under a dark umbrella",
@@ -1575,6 +1815,36 @@ export const LESSON_MEDIA = {
     },
   },
   "asking-favors-te-hoshii": {
+    sections: {
+      "polite-favor-requests": {
+        0: {
+          src: "/koza-scenes/l049-grammar-01.webp",
+          alt: "A young man and his friend carry a cardboard box",
+          caption: "Asking Favors Along the Politeness Ladder: てくれる？ → ていただけませんか",
+        },
+      },
+      "wanting-others-te-hoshii": {
+        0: {
+          src: "/koza-scenes/l049-grammar-02.webp",
+          alt: "Two friends look at a window as rain falls outside",
+          caption: "Wanting Someone Else to Act: 〜てほしい & 〜ないでほしい",
+        },
+      },
+      "emotional-te-clauses": {
+        0: {
+          src: "/koza-scenes/l049-grammar-03.webp",
+          alt: "A young man apologizes after a spill and then smiles",
+          caption: "Emotional Cause Clauses: 〜てすみません & 〜てよかった",
+        },
+      },
+      "apartment-moving-day": {
+        0: {
+          src: "/koza-scenes/l049-grammar-04.webp",
+          alt: "Three friends carry moving boxes into an apartment",
+          caption: "Operation: Moving Leo Three Blocks Closer to the Park",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l049-moving-day-favors.webp",
       alt: "Leo carries a box while Mika holds the elevator and their building manager unlocks the service entrance during moving day",
@@ -1583,6 +1853,36 @@ export const LESSON_MEDIA = {
     },
   },
   "conditionals-to-and-ba": {
+    sections: {
+      "automatic-to": {
+        0: {
+          src: "/koza-scenes/l050-grammar-01.webp",
+          alt: "A vending machine dispenses a cup of soup",
+          caption: "Lens 1: Automatic Cause & Effect, Nature & Directions — 〜と",
+        },
+      },
+      "hypothetical-ba": {
+        0: {
+          src: "/koza-scenes/l050-grammar-02.webp",
+          alt: "A student studies at a cafe while thinking of the future",
+          caption: "Lens 2: General Hypotheticals & 'If Only' — 〜ば",
+        },
+      },
+      "formal-baai-wa": {
+        0: {
+          src: "/koza-scenes/l050-grammar-03.webp",
+          alt: "Workers conduct a safety drill on a station platform",
+          caption: "Lens 3: Official & Specific Scenarios — 〜場合は ('In the Event That')",
+        },
+      },
+      "vending-machine-and-office-manual": {
+        0: {
+          src: "/koza-scenes/l050-grammar-04.webp",
+          alt: "A man enjoys hot soup beside safety equipment at a station",
+          caption: "Hot Corn Soup & Reading Station Signs Like a Pro",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l050-corn-soup-conditionals.webp",
       alt: "Leo presses a vending-machine button as hot corn soup dispenses while Mika points to the station card reader",
@@ -1591,6 +1891,36 @@ export const LESSON_MEDIA = {
     },
   },
   "conditionals-tara-and-nara": {
+    sections: {
+      "all-purpose-tara": {
+        0: {
+          src: "/koza-scenes/l051-grammar-01.webp",
+          alt: "A young man walks outside after the rain",
+          caption: "The All-Purpose Champion: 〜たら ('If / When / Once')",
+        },
+      },
+      "contextual-nara": {
+        0: {
+          src: "/koza-scenes/l051-grammar-02.webp",
+          alt: "Two friends discuss a mountain hot spring",
+          caption: "Reacting to Context: 〜なら ('If That's the Case / Speaking of...')",
+        },
+      },
+      "advice-tara-dou-and-tara-ii": {
+        0: {
+          src: "/koza-scenes/l051-grammar-03.webp",
+          alt: "Two friends talk over coffee at a cafe",
+          caption: "Giving Suggestions (〜たらどう) & Asking Advice (〜たらいいですか)",
+        },
+      },
+      "weekend-trip-planning-scene": {
+        0: {
+          src: "/koza-scenes/l051-grammar-04.webp",
+          alt: "Friends study a map while planning a trip",
+          caption: "Planning Dinner & a Hakone Day Trip With Mika",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l051-tara-nara-platform.webp",
       alt: "Leo and Mika leaning over a train route map on a Tokyo station platform at dusk as an express train arrives",
@@ -1598,6 +1928,36 @@ export const LESSON_MEDIA = {
     },
   },
   "even-if-temo-noni": {
+    sections: {
+      "concession-temo": {
+        0: {
+          src: "/koza-scenes/l052-grammar-01.webp",
+          alt: "A young man walks in the rain under an umbrella",
+          caption: "Even If / Even Though (Cool Concession): 〜ても (〜でも)",
+        },
+      },
+      "frustrated-contrast-noni": {
+        0: {
+          src: "/koza-scenes/l052-grammar-02.webp",
+          alt: "A disappointed customer looks at an empty pastry display",
+          caption: "Even Though! (Surprise, Regret & Frustration): 〜のに",
+        },
+      },
+      "soredemo-and-parallel-wa-ga": {
+        0: {
+          src: "/koza-scenes/l052-grammar-03.webp",
+          alt: "Two friends walk cheerfully under an umbrella",
+          caption: "Resilient 'Even So' (それでも) & Parallel Contrast (〜は〜が、〜は〜)",
+        },
+      },
+      "sold-out-chestnut-tart": {
+        0: {
+          src: "/koza-scenes/l052-grammar-04.webp",
+          alt: "Two friends admire a chestnut tart in a patisserie",
+          caption: "The Great Chestnut Tart Heartbreak (And Comeback)",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l052-soldout-tart.webp",
       alt: "Leo holding a clear umbrella in the rain looking heartbroken at an empty tart stand in a patisserie window while Mika smiles sympathetically",
@@ -1605,6 +1965,36 @@ export const LESSON_MEDIA = {
     },
   },
   "volitional-and-plans": {
+    sections: {
+      "volitional-conjugation": {
+        0: {
+          src: "/koza-scenes/l053-grammar-01.webp",
+          alt: "Two friends walk together near the mountains",
+          caption: "Building the Volitional Form (意向形): Casual 'Let's!' & 'I Shall!'",
+        },
+      },
+      "volitional-to-omou": {
+        0: {
+          src: "/koza-scenes/l053-grammar-02.webp",
+          alt: "A man thinks about a mountain hike over coffee",
+          caption: "Voicing Your Intentions: 〜ようと思う vs. 〜ようと思っている",
+        },
+      },
+      "firm-schedules-yotei-da": {
+        0: {
+          src: "/koza-scenes/l053-grammar-03.webp",
+          alt: "A blank calendar and hiking shoes beside a train ticket",
+          caption: "Firm Itineraries & Official Schedules: 〜予定だ / 〜予定です",
+        },
+      },
+      "mount-takao-hiking-plan": {
+        0: {
+          src: "/koza-scenes/l053-grammar-04.webp",
+          alt: "Friends look at a trail map in a coffee shop",
+          caption: "Mapping Out the Mount Takao Weekend Hike",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l053-takao-map.webp",
       alt: "Leo and Mika spreading out a Mount Takao hiking trail map over coffee at Kissaten Kohaku",
@@ -1612,6 +2002,36 @@ export const LESSON_MEDIA = {
     },
   },
   "trying-prepping-regret": {
+    sections: {
+      "try-and-see-te-miru": {
+        0: {
+          src: "/koza-scenes/l054-grammar-01.webp",
+          alt: "A young man tastes pasta in a kitchen",
+          caption: "Try It and See What Happens: V(て-form) + みる",
+        },
+      },
+      "prep-ahead-te-oku": {
+        0: {
+          src: "/koza-scenes/l054-grammar-02.webp",
+          alt: "Ingredients and a laid table are ready for a dinner",
+          caption: "Do It in Advance (Or Leave It As-Is): V(て-form) + おく (Spoken 〜とく)",
+        },
+      },
+      "regret-completion-te-shimau": {
+        0: {
+          src: "/koza-scenes/l054-grammar-03.webp",
+          alt: "A man looks at spilled sauce on a kitchen counter",
+          caption: "Oops Moments & Clean Completion: V(て-form) + しまう (Spoken 〜ちゃう / 〜じゃう)",
+        },
+      },
+      "first-apartment-dinner-party": {
+        0: {
+          src: "/koza-scenes/l054-grammar-04.webp",
+          alt: "Friends enjoy a home-cooked dinner together",
+          caption: "Leo's First Home-Cooked Dinner Party",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l054-charred-bread.webp",
       alt: "Leo holding a baking tray of comically charred garlic bread in his tiny kitchen while Mika laughs with chilled ramune bottles",
@@ -1619,6 +2039,36 @@ export const LESSON_MEDIA = {
     },
   },
   "transitive-intransitive-teapot": {
+    sections: {
+      "agency-wo-vs-ga": {
+        0: {
+          src: "/koza-scenes/l055-grammar-01.webp",
+          alt: "A man slides a door shut beside a closed door",
+          caption: "Blame vs. Innocent Observation: Transitive (を) vs. Intransitive (が)",
+        },
+      },
+      "core-n4-pairs": {
+        0: {
+          src: "/koza-scenes/l055-grammar-02.webp",
+          alt: "Open and closed windows and a lamp in a Japanese room",
+          caption: "The Essential N4 Transitive / Intransitive Pairs (Plus Sound Clues!)",
+        },
+      },
+      "intransitive-plus-te-iru": {
+        0: {
+          src: "/koza-scenes/l055-grammar-03.webp",
+          alt: "A closed front door of a house",
+          caption: "Describing Resulting States: Intransitive Verb + 〜ている",
+        },
+      },
+      "teapot-mystery-at-kohaku": {
+        0: {
+          src: "/koza-scenes/l055-grammar-04.webp",
+          alt: "Two people look at a broken teapot",
+          caption: "Who Broke Kenji-san's Favorite Teapot?",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l055-broken-teapot.webp",
       alt: "Leo and Kenji-san staring in detective mode at a cracked ceramic teapot on the Kissaten Kohaku counter while Mochi sits innocently facing away",
@@ -1626,6 +2076,36 @@ export const LESSON_MEDIA = {
     },
   },
   "making-changes-and-mama": {
+    sections: {
+      "making-changes-ku-suru-ni-suru": {
+        0: {
+          src: "/koza-scenes/l056-grammar-01.webp",
+          alt: "A bright room with open curtains",
+          caption: "Deliberately Changing Something: い-Adj くする & な-Adj / N にする",
+        },
+      },
+      "leaving-unchanged-mama": {
+        0: {
+          src: "/koza-scenes/l056-grammar-02.webp",
+          alt: "A person sleeps on a sofa with the lights still on",
+          caption: "Leaving a State Untouched: 〜まま ('While Still / Without Changing')",
+        },
+      },
+      "soft-cause-te-de": {
+        0: {
+          src: "/koza-scenes/l056-grammar-03.webp",
+          alt: "A young man smiles while talking with a friend",
+          caption: "Soft Cause & Natural Reaction: 〜て / 〜で ('Because of / Upon Hearing')",
+        },
+      },
+      "sofa-nap-morning-scene": {
+        0: {
+          src: "/koza-scenes/l056-grammar-04.webp",
+          alt: "A young man wakes on a sofa with the lights still on",
+          caption: "Waking Up With All the Lights On",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l056-lamp-left-on.webp",
       alt: "Leo waking up sleepily at his desk in morning sunlight with his desk lamp still switched on beside open textbooks",
@@ -1633,6 +2113,36 @@ export const LESSON_MEDIA = {
     },
   },
   "gradual-shifts-te-kuru-iku": {
+    sections: {
+      "you-ni-naru-gradual-change": {
+        0: {
+          src: "/koza-scenes/l057-grammar-01.webp",
+          alt: "A young man jogs beside a river",
+          caption: "Gradual Shifts & New Abilities: 〜ようになる",
+        },
+      },
+      "you-ni-suru-conscious-effort": {
+        0: {
+          src: "/koza-scenes/l057-grammar-02.webp",
+          alt: "Running shoes sit by an apartment door at sunrise",
+          caption: "Conscious Effort & Good Habits: 〜ようにする / 〜ようにしている",
+        },
+      },
+      "directional-time-te-kuru-te-iku": {
+        0: {
+          src: "/koza-scenes/l057-grammar-03.webp",
+          alt: "Two trains travel near a station",
+          caption: "Moving Through Space & Time: 〜てくる & 〜ていく",
+        },
+      },
+      "inokashira-jogging-triumph": {
+        0: {
+          src: "/koza-scenes/l057-grammar-04.webp",
+          alt: "Two friends jog together under cherry blossoms",
+          caption: "One Month Later: Leo's Morning Jogging Triumph",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l057-morning-jog.webp",
       alt: "Leo jogging steadily along the sunlit tree-lined path around Inokashira Pond as morning mist lifts off the water",
@@ -1640,6 +2150,36 @@ export const LESSON_MEDIA = {
     },
   },
   "decisions-koto-ni-suru-naru-n4": {
+    sections: {
+      "koto-ni-suru-personal-decision": {
+        0: {
+          src: "/koza-scenes/l058-grammar-01.webp",
+          alt: "A young man looks at apartment listings on a screen",
+          caption: "Decisions YOU Make: V(dictionary / ない) + ことにする",
+        },
+      },
+      "koto-ni-naru-external-decision": {
+        0: {
+          src: "/koza-scenes/l058-grammar-02.webp",
+          alt: "A tenant discusses a lease with a landlord",
+          caption: "Decisions Made by Others, Rules & Fate: 〜ことになる / 〜ことになっている",
+        },
+      },
+      "koto-ga-aru-occasionally": {
+        0: {
+          src: "/koza-scenes/l058-grammar-03.webp",
+          alt: "A young man watches a train depart from a rainy station platform",
+          caption: "Don't Blink! V(dictionary / ない) + ことがある ('There Are Times When...')",
+        },
+      },
+      "lease-renewal-and-cafe-chat": {
+        0: {
+          src: "/koza-scenes/l058-grammar-04.webp",
+          alt: "Two friends celebrate over tea beside a lease folder",
+          caption: "Renewing the Lease & Celebrating Good News",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l058-lease-hanko.webp",
       alt: "Leo signing an apartment lease renewal at a Kichijōji real estate desk while an agent prepares a red hanko stamp and Mika smiles",
@@ -1647,6 +2187,36 @@ export const LESSON_MEDIA = {
     },
   },
   "starting-continuing-finishing": {
+    sections: {
+      "hajimeru-vs-dasu": {
+        0: {
+          src: "/koza-scenes/l059-grammar-01.webp",
+          alt: "Two friends walk beneath cherry blossoms as rain begins in the distance",
+          caption: "Blossoms begin to open gradually, while rain can start suddenly.",
+        },
+      },
+      "tsuzukeru-continuing": {
+        0: {
+          src: "/koza-scenes/l059-grammar-02.webp",
+          alt: "Two friends walk under umbrellas through steady rain",
+          caption: "Rain keeps falling as the friends continue walking.",
+        },
+      },
+      "owaru-finishing-completely": {
+        0: {
+          src: "/koza-scenes/l059-grammar-03.webp",
+          alt: "A young man relaxes beside a closed book and a coffee cup in a rainy cafe",
+          caption: "A closed book marks the end of a reading session.",
+        },
+      },
+      "sudden-storm-on-nakamichi": {
+        0: {
+          src: "/koza-scenes/l059-grammar-04.webp",
+          alt: "Two friends read together in a coffee shop as rain falls outside",
+          caption: "Inside Kohaku, Leo and Mika read while the rain continues.",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l059-rain-burst.webp",
       alt: "Leo hurrying under the Kissaten Kohaku awning as sudden rain starts, with his workbook tucked under his arm",
@@ -1655,6 +2225,36 @@ export const LESSON_MEDIA = {
     },
   },
   "timing-tokoro-bakari-madeni": {
+    sections: {
+      "precision-tokoro": {
+        0: {
+          src: "/koza-scenes/l060-grammar-01.webp",
+          alt: "A young man prepares to open a parcel",
+          caption: "Split-Second Timing: 〜ところだ, 〜ているところだ & 〜たところだ",
+        },
+      },
+      "feels-recent-ta-bakari": {
+        0: {
+          src: "/koza-scenes/l060-grammar-02.webp",
+          alt: "New shoes beside an open shipping box",
+          caption: "Feels Brand-New & Recent: 〜たばかり (vs. 〜たところ)",
+        },
+      },
+      "deadlines-madeni-vs-made": {
+        0: {
+          src: "/koza-scenes/l060-grammar-03.webp",
+          alt: "A clock and parcel beside a post office",
+          caption: "Hard Deadlines (までに 'By') vs. Continuous Duration (まで 'Until')",
+        },
+      },
+      "post-office-sprint-scene": {
+        0: {
+          src: "/koza-scenes/l060-grammar-04.webp",
+          alt: "A man arrives at a post office with a parcel",
+          caption: "Beating the 5:00 p.m. Post-Office Cutoff",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l060-post-office-deadline.webp",
       alt: "Leo reaching for his buzzing phone in the entryway, one shoelace half tied and a wrapped parcel ready by the door",
@@ -1663,6 +2263,36 @@ export const LESSON_MEDIA = {
     },
   },
   "while-during-aida-okini": {
+    sections: {
+      "continuous-aida": {
+        0: {
+          src: "/koza-scenes/l061-grammar-01.webp",
+          alt: "Countryside passes outside a train window",
+          caption: "Throughout the Entire Span: 〜間 (あいだ)",
+        },
+      },
+      "punctuated-aida-ni": {
+        0: {
+          src: "/koza-scenes/l061-grammar-02.webp",
+          alt: "Passengers notice the sea through a train window",
+          caption: "A One-Time Event Inside a Window: 〜間に (あいだに)",
+        },
+      },
+      "intervals-oki-ni": {
+        0: {
+          src: "/koza-scenes/l061-grammar-03.webp",
+          alt: "Evenly spaced lamps line a railway platform",
+          caption: "Repeating at Regular Intervals: [Number + Counter] + おきに",
+        },
+      },
+      "kamakura-train-ride-scene": {
+        0: {
+          src: "/koza-scenes/l061-grammar-04.webp",
+          alt: "Two friends admire the sea during a train ride",
+          caption: "Sunday Train Ride to Kamakura",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l061-train-intervals.webp",
       alt: "Leo dozes beside a train window while Mika reads, and his phone buzzes as the Kamakura-bound train passes the coast",
@@ -1671,6 +2301,36 @@ export const LESSON_MEDIA = {
     },
   },
   "purpose-and-necessity": {
+    sections: {
+      "purpose-usefulness-noni": {
+        0: {
+          src: "/koza-scenes/l062-grammar-01.webp",
+          alt: "A library card rests beside stacks of books",
+          caption: "The Second Face of のに: Purpose & Usefulness (V辞書形 + のに)",
+        },
+      },
+      "necessity-hitsuyou": {
+        0: {
+          src: "/koza-scenes/l062-grammar-02.webp",
+          alt: "Identification and documents on a library counter",
+          caption: "Saying What You Need: [Noun] が必要 & V(dictionary) + 必要がある",
+        },
+      },
+      "formal-obligation-nakereba": {
+        0: {
+          src: "/koza-scenes/l062-grammar-03.webp",
+          alt: "A young man studies documents at a library table",
+          caption: "Formal & Standard Obligation: 〜なければいけない / 〜なければならない",
+        },
+      },
+      "library-card-application-scene": {
+        0: {
+          src: "/koza-scenes/l062-grammar-04.webp",
+          alt: "A visitor speaks with a librarian",
+          caption: "Applying for Leo's First Japanese Library Card",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l062-library-necessity.webp",
       alt: "Leo presents his ID to a librarian at the bright Musashino library desk beside books and a travel-budget notebook",
@@ -1679,6 +2339,36 @@ export const LESSON_MEDIA = {
     },
   },
   "commands-nasai-and-na": {
+    sections: {
+      "firm-guidance-nasai": {
+        0: {
+          src: "/koza-scenes/l063-grammar-01.webp",
+          alt: "A mentor guides a student at a desk",
+          caption: "Firm, Caring Instruction: V(ます-stem) + なさい",
+        },
+      },
+      "prohibitive-na": {
+        0: {
+          src: "/koza-scenes/l063-grammar-02.webp",
+          alt: "A construction worker warns pedestrians near a barrier",
+          caption: "Blunt 'DON'T!' & Urgent Danger Signs: V(dictionary) + な",
+        },
+      },
+      "command-register-map": {
+        0: {
+          src: "/koza-scenes/l063-grammar-03.webp",
+          alt: "A student talks with two people in a classroom",
+          caption: "The Complete Japanese Request & Command Register Map",
+        },
+      },
+      "practice-exam-and-walk-scene": {
+        0: {
+          src: "/koza-scenes/l063-grammar-04.webp",
+          alt: "A young man walks past a fenced construction site",
+          caption: "Practice Exam Morning & Construction-Zone Signs",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l063-exam-commands.webp",
       alt: "Leo works through a practice exam at a study meetup with a yellow construction warning visible outside",
@@ -1686,6 +2376,36 @@ export const LESSON_MEDIA = {
     },
   },
   "possibility-certainty-hazu": {
+    sections: {
+      "maybe-kamoshirenai": {
+        0: {
+          src: "/koza-scenes/l064-grammar-01.webp",
+          alt: "A young man watches dark rain clouds",
+          caption: "Cautious 'Maybe / Might': 〜かもしれない (Spoken 〜かも)",
+        },
+      },
+      "logical-expectation-hazu-da": {
+        0: {
+          src: "/koza-scenes/l064-grammar-02.webp",
+          alt: "Office colleagues look at a completed report",
+          caption: "Logical Certainty ('It Should Be / Must Be'): 〜はずだ",
+        },
+      },
+      "impossibility-hazu-ga-nai": {
+        0: {
+          src: "/koza-scenes/l064-grammar-03.webp",
+          alt: "A surprised man looks at an empty office desk",
+          caption: "Logical Impossibility ('There's No Way!'): 〜はずがない",
+        },
+      },
+      "waiting-for-buchos-email": {
+        0: {
+          src: "/koza-scenes/l064-grammar-04.webp",
+          alt: "An employee waits for a manager reviewing a presentation",
+          caption: "Waiting for Buchō Takahashi's Slide Feedback",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l064-office-inbox.webp",
       alt: "Leo anxiously checks his laptop inbox while a coworker reassures him and his manager meets in the background",
@@ -1693,6 +2413,36 @@ export const LESSON_MEDIA = {
     },
   },
   "two-faces-of-souda": {
+    sections: {
+      "visual-appearance-souda": {
+        0: {
+          src: "/koza-scenes/l065-grammar-01.webp",
+          alt: "A young man holds an umbrella under storm clouds",
+          caption: "Face 1: Visual Appearance & About to Happen — Stem + そうだ",
+        },
+      },
+      "yosasou-and-nasasou": {
+        0: {
+          src: "/koza-scenes/l065-grammar-02.webp",
+          alt: "Fresh bread and a nearly empty basket in a bakery",
+          caption: "The Two Famous Visual Traps: いい → よさそう & ない → なさそう",
+        },
+      },
+      "hearsay-souda": {
+        0: {
+          src: "/koza-scenes/l065-grammar-03.webp",
+          alt: "Two friends talk over coffee",
+          caption: "Face 2: Hearsay ('I Heard That...') — Plain Form + そうだ",
+        },
+      },
+      "new-bakery-morning-scene": {
+        0: {
+          src: "/koza-scenes/l065-grammar-04.webp",
+          alt: "Two friends choose pastries at a bakery",
+          caption: "Testing Both Faces of そうだ at the New Kichijōji Bakery",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l065-melon-pan-soudah.webp",
       alt: "Leo points at a golden melon-pan in a bakery display while Mika shares a friendly recommendation",
@@ -1700,6 +2450,36 @@ export const LESSON_MEDIA = {
     },
   },
   "seems-like-youda-mitai-rashii": {
+    sections: {
+      "deduction-youda-and-mitai": {
+        0: {
+          src: "/koza-scenes/l066-grammar-01.webp",
+          alt: "A woman notices wet umbrellas by a cafe entrance",
+          caption: "Direct-Evidence Deduction & Similes: ようだ vs. Spoken みたいだ",
+        },
+      },
+      "external-hearsay-and-typicality-rashii": {
+        0: {
+          src: "/koza-scenes/l066-grammar-02.webp",
+          alt: "A woman listens to a friend while clouds gather outside",
+          caption: "External Info ('Apparently') & Typicality ('So Like X'): らしい",
+        },
+      },
+      "grand-comparison-sou-you-rashii": {
+        0: {
+          src: "/koza-scenes/l066-grammar-03.webp",
+          alt: "A woman looks out at a rain-soaked street",
+          caption: "The Grand Showdown: そうだ vs. ようだ / みたいだ vs. らしい",
+        },
+      },
+      "typhoon-alert-at-kohaku": {
+        0: {
+          src: "/koza-scenes/l066-grammar-04.webp",
+          alt: "Two friends talk beside wet umbrellas in a cafe",
+          caption: "Wet Umbrellas & Typhoon Alerts at Kissaten Kohaku",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l066-rain-report-evidence.webp",
       alt: "Leo watches pedestrians fold wet umbrellas while Kenji-san points to a typhoon map on the cafe television",
@@ -1707,6 +2487,36 @@ export const LESSON_MEDIA = {
     },
   },
   "senses-noticing-and-garu": {
+    sections: {
+      "sensory-ga-suru": {
+        0: {
+          src: "/koza-scenes/l067-grammar-01.webp",
+          alt: "Fresh coffee and roasted beans in a cafe",
+          caption: "Reporting Smells, Sounds, Tastes & Feelings: [Sense Noun] + がする",
+        },
+      },
+      "looks-like-ni-mieru-and-notice": {
+        0: {
+          src: "/koza-scenes/l067-grammar-02.webp",
+          alt: "A young man notices a clock on a cafe wall",
+          caption: "Visual Impressions (〜に見える) & Realizations (〜に気がつく)",
+        },
+      },
+      "third-person-garu-and-gari": {
+        0: {
+          src: "/koza-scenes/l067-grammar-03.webp",
+          alt: "A woman bundled in a scarf stands among friends",
+          caption: "Reading Others' Feelings (〜がる) & Personality Traits (〜がり)",
+        },
+      },
+      "coffee-aroma-and-chilly-morning": {
+        0: {
+          src: "/koza-scenes/l067-grammar-04.webp",
+          alt: "A cafe owner serves coffee to two visitors",
+          caption: "Freshly Roasted Beans & One Very Cold-Sensitive Visitor",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l067-sensory-coffee.webp",
       alt: "Leo notices his untied shoelace outside Kissaten Kohaku while Sam shivers nearby and Mochi watches from the cafe window",
@@ -1715,6 +2525,36 @@ export const LESSON_MEDIA = {
     },
   },
   "stacking-reasons-shi-toka": {
+    sections: {
+      "stacking-reasons-shi-and-soreni": {
+        0: {
+          src: "/koza-scenes/l068-grammar-01.webp",
+          alt: "A cozy cafe filled with books and pastries",
+          caption: "Stacking Multiple Reasons Smoothly: 〜し & それに ('And Besides!')",
+        },
+      },
+      "casual-examples-toka-nado-matawa": {
+        0: {
+          src: "/koza-scenes/l068-grammar-02.webp",
+          alt: "A bookshop display of illustrated books and gifts",
+          caption: "Casual Examples (〜とか〜とか / 〜など) & Formal 'Or' (または)",
+        },
+      },
+      "casual-suggestion-demo": {
+        0: {
+          src: "/koza-scenes/l068-grammar-03.webp",
+          alt: "Two friends talk over coffee",
+          caption: "Tokyo's Friendliest Invitation Word: [Noun] + でも ('...Or Something?')",
+        },
+      },
+      "persuading-mika-bookshop": {
+        0: {
+          src: "/koza-scenes/l068-grammar-04.webp",
+          alt: "Two friends browse books in a cafe bookshop",
+          caption: "Convincing Mika to Visit the New Bookshop-Café",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l068-bookshop-cafe.webp",
       alt: "Leo enthusiastically inviting Mika to a new second-hand bookshop cafe on a Kichijōji shopping street",
@@ -1722,6 +2562,36 @@ export const LESSON_MEDIA = {
     },
   },
   "limits-and-nuanced-adverbs": {
+    sections: {
+      "nothing-but-bakari-and-dakede": {
+        0: {
+          src: "/koza-scenes/l069-grammar-01.webp",
+          alt: "Many bowls of ramen on a table",
+          caption: "Nothing But (ばかり) vs. Just By Doing (だけで)",
+        },
+      },
+      "surprising-quantity-mo": {
+        0: {
+          src: "/koza-scenes/l069-grammar-02.webp",
+          alt: "A surprised customer sees a large basket of oranges",
+          caption: "Wow, That Many?! Emphatic [Number + Counter] + も",
+        },
+      },
+      "nakanaka-and-sonnani": {
+        0: {
+          src: "/koza-scenes/l069-grammar-03.webp",
+          alt: "A young man waits at a rainy bus stop",
+          caption: "Just Won't Happen (なかなか〜ない) & Not THAT Much (そんなに〜ない)",
+        },
+      },
+      "bus-stop-confession-scene": {
+        0: {
+          src: "/koza-scenes/l069-grammar-04.webp",
+          alt: "Two friends talk while waiting at a bus stop",
+          caption: "Waiting for the Bus & Confessing an All-Ramen Week",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l069-ramen-bus-stop.webp",
       alt: "Leo checking his watch at a Kichijōji bus stop with an empty ramen bowl and takeaway bag beside him",
@@ -1729,6 +2599,36 @@ export const LESSON_MEDIA = {
     },
   },
   "expressive-adverbs-yatto-sasuga": {
+    sections: {
+      "relief-yatto-and-sudden-kyuuni": {
+        0: {
+          src: "/koza-scenes/l070-grammar-01.webp",
+          alt: "A student relaxes after studying while rain falls outside",
+          caption: "Relief After Effort (やっと) & Sudden Shifts (急に)",
+        },
+      },
+      "praise-sasuga-and-enthusiasm-zehi": {
+        0: {
+          src: "/koza-scenes/l070-grammar-02.webp",
+          alt: "Two friends share an enthusiastic conversation over coffee",
+          caption: "Genuine Praise (さすが!) & Warm Enthusiasm (ぜひ!)",
+        },
+      },
+      "four-adverbs-nuance-check": {
+        0: {
+          src: "/koza-scenes/l070-grammar-03.webp",
+          alt: "Friends laugh together in a cafe",
+          caption: "Why These Four Adverbs Transform Your Japanese Instantly",
+        },
+      },
+      "celebrating-mock-exam-scene": {
+        0: {
+          src: "/koza-scenes/l070-grammar-04.webp",
+          alt: "Two friends celebrate with a cake",
+          caption: "Celebrating Leo's N4 Mock Exam Pass at Kohaku",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l070-passed-exam.webp",
       alt: "Leo and Mika celebrate his passed practice exam inside Kissaten Kohaku as sunshine breaks through the window",
@@ -1736,6 +2636,36 @@ export const LESSON_MEDIA = {
     },
   },
   "passive-voice-n4": {
+    sections: {
+      "passive-conjugation": {
+        0: {
+          src: "/koza-scenes/l071-grammar-01.webp",
+          alt: "A bicycle beside a repaired fence and workshop",
+          caption: "Building the Passive Form (受身形) Across All Three Verb Groups",
+        },
+      },
+      "suffering-passive": {
+        0: {
+          src: "/koza-scenes/l071-grammar-02.webp",
+          alt: "A young man is caught in a rainstorm on a crowded street",
+          caption: "Japan's Famous 'Suffering Passive': 雨に降られた & 足を踏まれた",
+        },
+      },
+      "passive-for-created-works": {
+        0: {
+          src: "/koza-scenes/l071-grammar-03.webp",
+          alt: "A stately building beside an architect's portrait",
+          caption: "Bonus N4 Detail: Using によって for Famous Creators & Inventors",
+        },
+      },
+      "chuo-line-rain-story": {
+        0: {
+          src: "/koza-scenes/l071-grammar-04.webp",
+          alt: "A young man rides a crowded commuter train",
+          caption: "Surviving the Rush-Hour Chūō Line & Cloudburst",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l071-rain-passive.webp",
       alt: "Leo steps off a crowded train into a sudden downpour and checks his soaked sneaker on the station platform",
@@ -1744,6 +2674,36 @@ export const LESSON_MEDIA = {
     },
   },
   "causative-and-causative-passive-n4": {
+    sections: {
+      "causative-conjugation": {
+        0: {
+          src: "/koza-scenes/l072-grammar-01.webp",
+          alt: "A supervisor speaks to a colleague preparing vegetables",
+          caption: "Make vs. Let: Building the Causative Form (させる / せる)",
+        },
+      },
+      "polite-permission-sasete-kudasai": {
+        0: {
+          src: "/koza-scenes/l072-grammar-02.webp",
+          alt: "A young man offers to help colleagues outdoors",
+          caption: "Polite & Proactive Permission: 〜させてください / 〜させていただけませんか",
+        },
+      },
+      "causative-passive-saserareru": {
+        0: {
+          src: "/koza-scenes/l072-grammar-03.webp",
+          alt: "A young man tends a barbecue under a supervisor's watch",
+          caption: "Being Made to Do Something: Causative-Passive (させられる / される)",
+        },
+      },
+      "office-summer-bbq-scene": {
+        0: {
+          src: "/koza-scenes/l072-grammar-04.webp",
+          alt: "Colleagues share an outdoor barbecue",
+          caption: "Surviving the Office Summer Barbecue",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l072-bbq-causative.webp",
       alt: "Leo hauls a heavy charcoal bag up a grassy slope while coworkers set up a riverside summer barbecue",
@@ -1751,6 +2711,36 @@ export const LESSON_MEDIA = {
     },
   },
   "first-steps-honorific-keigo": {
+    sections: {
+      "golden-rule-of-keigo": {
+        0: {
+          src: "/koza-scenes/l073-grammar-01.webp",
+          alt: "An employee respectfully welcomes an older visitor",
+          caption: "The Golden Rule of Honorific Keigo: Elevate OTHERS, Never Yourself!",
+        },
+      },
+      "productive-o-ni-naru": {
+        0: {
+          src: "/koza-scenes/l073-grammar-02.webp",
+          alt: "A receptionist welcomes a visitor into a meeting room",
+          caption: "The Universal Honorific Formula: お + V(ます-stem) + になる",
+        },
+      },
+      "honorific-request-o-kudasai": {
+        0: {
+          src: "/koza-scenes/l073-grammar-03.webp",
+          alt: "A receptionist invites a guest to sit",
+          caption: "Polite Invitations & Announcements: お + V(ます-stem) + ください",
+        },
+      },
+      "welcoming-kyoto-client-scene": {
+        0: {
+          src: "/koza-scenes/l073-grammar-04.webp",
+          alt: "Office colleagues welcome an important guest",
+          caption: "Welcoming an Important Guest From Kyoto",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l073-honorific-client.webp",
       alt: "Leo and his silver-haired manager bow as they welcome an important client into a bright office lobby",
@@ -1758,6 +2748,36 @@ export const LESSON_MEDIA = {
     },
   },
   "first-steps-humble-keigo": {
+    sections: {
+      "gozaimasu-and-de-gozaimasu": {
+        0: {
+          src: "/koza-scenes/l074-grammar-01.webp",
+          alt: "Tea and sweets are arranged at a traditional inn",
+          caption: "Ultra-Polite Existence & Copula: ございます & でございます",
+        },
+      },
+      "humble-itashimasu": {
+        0: {
+          src: "/koza-scenes/l074-grammar-02.webp",
+          alt: "An inn employee bows to an arriving guest",
+          caption: "Humble 'To Do' (謙譲語): いたします (Lowering Your Own Actions)",
+        },
+      },
+      "n4-keigo-mirror-table": {
+        0: {
+          src: "/koza-scenes/l074-grammar-03.webp",
+          alt: "Inn staff speak with a guest in a traditional lobby",
+          caption: "Your Complete N4 Keigo Mirror (Honorific vs. Humble vs. Polite)",
+        },
+      },
+      "kyoto-ryokan-n4-finale": {
+        0: {
+          src: "/koza-scenes/l074-grammar-04.webp",
+          alt: "Two friends arrive at a Kyoto inn",
+          caption: "Checking Into a Kyoto Ryokan — And Graduating JLPT N4!",
+        },
+      },
+    },
     hero: {
       src: "/koza-scenes/l074-ryokan-humble-keigo.webp",
       alt: "Leo bows to a welcoming innkeeper at a wooden Kyoto ryokan desk while Mika smiles nearby",

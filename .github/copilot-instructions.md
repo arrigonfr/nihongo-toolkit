@@ -34,6 +34,8 @@ exceptions instead of silently omitting them.
 - Vite proxies local `/api` requests to the Node backend on 127.0.0.1:3000.
   Cloudflare Pages builds require `VITE_API_BASE_URL` to be the deployed
   Worker's HTTPS origin; the Worker is hosted separately from Pages.
+  The canonical `nihongotoolkit` Pages project watches `*` with no exclusions
+  so pushes to `main` trigger frontend deployments regardless of changed paths.
 - `README.md` documents the current user-visible behavior and development
   commands. Check the relevant section before changing a flow, and update it
   when behavior or setup changes.
@@ -186,9 +188,11 @@ reader or split narrative sentences heuristically.
 Kōza's lesson hero, scene, and teaching-section illustrations are mapped in
 `frontend/src/lessons/lesson-media.js`. Section images follow their mapped block;
 keep instructional labels in accessible captions rather than in the artwork.
-Each teaching section in the 12 Stage 1 · Zero lessons and 28 JLPT N5 lessons
-has its own illustration mapped to the opening block; keep the assets and lesson
-tests in sync.
+Each teaching section in the 12 Stage 1 · Zero lessons, 28 JLPT N5 lessons, and
+34 JLPT N4 lessons has its own illustration mapped to the opening block; keep
+the assets and lesson tests in sync. Illustrations must not be repeated across
+lesson media; check for visually similar as well as identical files, and remove
+assets only after confirming they have no remaining references.
 Kōza quick-check choices are stacked vertically at all screen widths in
 `frontend/src/koza.css`.
 Kōza pronunciation buttons play only on request.
