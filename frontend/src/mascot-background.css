@@ -21,6 +21,10 @@ body[data-mascot="onomatope-jiten"] { --mascot-image: url("/tool-mascots/mascot-
 body[data-mascot="pazuru"] { --mascot-image: url("/tool-mascots/mascot-pazuru.webp"); }
 body[data-mascot="shiritori"] { --mascot-image: url("/tool-mascots/mascot-shiritori.webp"); }
 body[data-mascot="shuden"] { --mascot-image: url("/tool-mascots/mascot-shuden.webp"); }
+body[data-mascot="contact"] { --mascot-image: url("/tool-mascots/mascot-contact.webp"); }
+body[data-mascot="faq"] { --mascot-image: url("/tool-mascots/mascot-faq.webp"); }
+body[data-mascot="shiryo"] { --mascot-image: url("/tool-mascots/mascot-shiryo.webp"); }
+body[data-mascot="kanji-of-the-day"] { --mascot-image: url("/tool-mascots/mascot-kanji-of-the-day.webp"); }
 body[data-mascot="kana"], body[data-mascot="goi"] {
   --mascot-aspect-ratio: 864 / 1232;
 }
@@ -28,6 +32,20 @@ body[data-mascot="shiritori"], body[data-mascot="shuden"] {
   --mascot-aspect-ratio: 1376 / 768;
   --mascot-position: 30% bottom;
   --mascot-mobile-position: 30% bottom;
+}
+body:is([data-mascot="contact"], [data-mascot="shiryo"], [data-mascot="kanji-of-the-day"]) {
+  --mascot-aspect-ratio: 1376 / 768;
+  --mascot-position: 55% bottom;
+  --mascot-mobile-position: 55% bottom;
+}
+body[data-mascot="shiryo"] {
+  --mascot-position: 40% bottom;
+  --mascot-mobile-position: 40% bottom;
+}
+body[data-mascot="faq"] {
+  --mascot-aspect-ratio: 1408 / 768;
+  --mascot-position: 50% bottom;
+  --mascot-mobile-position: 50% bottom;
 }
 html:has(body:is([data-mascot="shiritori"], [data-mascot="kanji-kuizu"])) {
   background: transparent;
@@ -82,16 +100,20 @@ body[data-mascot] { --mascot-panel-opacity: 70%; }
   body[data-mascot="kanji-kuizu"] :is(.session-setup, #game, #results),
   body[data-mascot="pazuru"] :is(.session-setup, .cw-status-bar, .cw-board-panel, .cw-clues-panel, .cw-study-panel),
   body[data-mascot="onomatope-jiten"] :is(.preview-guide form, .pg-index),
+  body[data-mascot="contact"] .contact-form,
+  body[data-mascot="kanji-of-the-day"] .daily-kanji,
   body[data-mascot] #workspace .session-setup {
     background: color-mix(in srgb, var(--card) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="katsuyo"] .search-panel,
   body[data-mascot="kanji-chizucho"] .search-panel,
-  body[data-mascot="kotoba"] .search-panel {
+  body[data-mascot="kotoba"] .search-panel,
+  body[data-mascot="faq"] .faq details[open] {
     background: color-mix(in srgb, var(--lookup-surface, var(--card)) var(--mascot-panel-opacity), transparent);
   }
   body[data-mascot="kanji-chizucho"] .panel.detail,
   body[data-mascot="onomatope-jiten"] .pg-card,
+  body[data-mascot="faq"] .faq .faq-examples li,
   body[data-mascot] #workspace #roundBody {
     background: color-mix(in srgb, var(--study-surface, var(--card)) var(--mascot-panel-opacity), transparent);
   }
@@ -109,4 +131,17 @@ body[data-mascot] { --mascot-panel-opacity: 70%; }
   body[data-mascot="fumitoki"] .side-panel {
     background: transparent;
   }
+}
+@media screen {
+  @supports (background: color-mix(in srgb, red 50%, transparent)) {
+    body[data-mascot="shiryo"] .download-panel {
+      background: color-mix(in srgb, var(--card) var(--mascot-panel-opacity), transparent);
+    }
+    body[data-mascot="shiryo"] .sheet-stage {
+      background: color-mix(in srgb, var(--soft) var(--mascot-panel-opacity), transparent);
+    }
+  }
+}
+@media print {
+  body[data-mascot="shiryo"]::before { display: none; }
 }

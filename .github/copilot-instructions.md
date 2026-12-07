@@ -93,8 +93,9 @@ exceptions instead of silently omitting them.
    Let the mascot show through primary
    workspace cards using the shared 70% surface treatment, retaining contextual
    palette colors and opaque input and feedback controls. Apply the shared
-   treatment only to the matching tool; the generated kanji catalogue index is set in
-   `frontend/kanji/pages.js`, not its shared shell.
+   treatment only to the matching page; the generated kanji catalogue index and
+   Kanji of the Day set their mascots in `frontend/kanji/pages.js`, not their
+   shared shell or the embedded widget. Keep Shiryō's mascot out of printed sheets.
 4. **Study controls and content:** Include shared Furigana and Romaji controls
    in the sticky workspace reading bar, outside the site header, when meaningful;
    use the existing options to hide irrelevant controls. Keep the bar accessible

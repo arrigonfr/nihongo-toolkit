@@ -46,7 +46,7 @@ Homepage category links and FAQ topic links scroll to their headings without cha
 The homepage links directly to the shared menu and offers a shortcut to the most
 recently visited learning tool. Appearance preferences carry across the homepage
 and tool pages.
-Selected practice tools, references, and games display a subtle,
+Tools with matching artwork, including the support pages, display a subtle,
 theme-aware mascot background that stays behind the workspace as you scroll and
 shows through translucent workspace cards. The sticky reading bar is translucent
 and blurs content behind it where supported, with an opaque fallback.

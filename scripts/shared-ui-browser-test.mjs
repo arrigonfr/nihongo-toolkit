@@ -30,7 +30,8 @@ try {
   const go = (file) => page.goto(`${origin}/${encodeURIComponent(file)}`);
   const newMascots = new Set([
     "eawase", "kotoba-sagashi", "shiritori", "kanji-kuizu", "pazuru",
-    "kanji-anaume", "shuden", "kikitori-karuta", "onomatope-jiten"
+    "kanji-anaume", "shuden", "kikitori-karuta", "onomatope-jiten",
+    "contact", "faq", "shiryo", "kanji-of-the-day"
   ]);
   for (const [route, mascot, cards] of [
     ["kana", "kana", [".quiz-card"]], ["yomi", "yomi", [".quiz-card"]], ["imi", "imi", [".quiz-card"]],
@@ -53,7 +54,11 @@ try {
     ["kanji-anaume", "kanji-anaume", [".session-setup", "#roundBody"]],
     ["shuden", "shuden", [".session-setup", "#roundBody"]],
     ["kikitori-karuta", "kikitori-karuta", [".session-setup", "#roundBody"]],
-    ["onomatope-jiten", "onomatope-jiten", [".preview-guide form"]]
+    ["onomatope-jiten", "onomatope-jiten", [".preview-guide form"]],
+    ["contact", "contact", [".contact-form"]],
+    ["faq", "faq", [".faq details[open]", ".faq-examples li"]],
+    ["shiryo", "shiryo", [".sheet-stage", ".download-panel"]],
+    ["kanji-of-the-day", "kanji-of-the-day", [".daily-kanji"]]
   ]) {
     for (const width of [320, 1280]) {
       await page.setViewportSize({ width, height: 900 });
@@ -141,7 +146,7 @@ try {
             assert.ok(surface.contrast >= 4.5, `${route} ${selector} ${theme} ${palette} body text contrast: ${surface.contrast}`);
             assert.ok(surface.mutedContrast >= 4.5, `${route} ${selector} ${theme} ${palette} muted text contrast: ${surface.mutedContrast}`);
           }
-          const toolbar = page.locator(".study-toolbar:not([hidden])");
+          const toolbar = page.locator(".study-toolbar:not([hidden]):has(.study-toolbar-label)");
           if (await toolbar.count()) {
             const style = await toolbar.evaluate((element) => {
               const css = getComputedStyle(element);
@@ -184,10 +189,15 @@ try {
       }
     }
   }
-  for (const route of ["kanji-of-the-day", "kanji/水", "embed/kanji-of-the-day"]) {
+  for (const route of ["kanji/水", "embed/kanji-of-the-day"]) {
     await page.goto(`${origin}/${route}`);
     assert.equal(await page.locator("body").getAttribute("data-mascot"), null, route);
   }
+  await page.goto(`${origin}/shiryo`);
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body, "::before").display), "none", "Mascot is excluded from print");
+  assert.equal(await page.locator(".sheet-paper").evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(255, 255, 255)", "Printed sheet stays opaque");
+  await page.emulateMedia({ media: null });
   await go("");
   await page.evaluate(() => { localStorage.removeItem("nihon:recent-tool"); localStorage.removeItem("nihon:last-helper"); });
   for (const width of [320, 390, 1280]) {
