@@ -59,12 +59,15 @@ test("pointing lesson illustrations belong to their teaching sections", async ()
   assert.equal(getSectionMedia(content.slug, "kono-sono-ano-dono", 2), null);
 });
 
-test("illustrated Level Zero, JLPT N5 and N4 teaching sections have unique artwork", async () => {
+test("illustrated Level Zero, JLPT N5, N4, N3, N2 and first 10 N1 teaching sections have unique artwork", async () => {
   const lessons = CURRICULUM.filter((meta) =>
-    meta.stage === "zero" || meta.stage === "n5" || meta.stage === "n4");
+    meta.stage === "zero" || meta.stage === "n5" || meta.stage === "n4" || meta.stage === "n3" || meta.stage === "n2" || meta.number <= 166);
   assert.equal(lessons.filter((meta) => meta.stage === "zero").length, 12);
   assert.equal(lessons.filter((meta) => meta.stage === "n5").length, 28);
   assert.equal(lessons.filter((meta) => meta.stage === "n4").length, 34);
+  assert.equal(lessons.filter((meta) => meta.stage === "n3").length, 38);
+  assert.equal(lessons.filter((meta) => meta.stage === "n2").length, 44);
+  assert.equal(lessons.filter((meta) => meta.stage === "n1").length, 10);
   const sources = new Set();
   for (const meta of lessons) {
     const { content } = await loadLessonBySlug(meta.slug);

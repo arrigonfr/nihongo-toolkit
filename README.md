@@ -9,8 +9,8 @@ The project lives at [arrigonfr/nihongo-toolkit](https://github.com/arrigonfr/ni
 
 Kōza lessons include a brief, story-free wrap-up before the vocabulary. The
 separate story takeaway remains after the quick checks.
-Every teaching section in Level Zero, JLPT N5 and JLPT N4 also has its own
-illustration.
+Every teaching section in Level Zero, JLPT N5, JLPT N4, JLPT N3, JLPT N2 and
+the first 10 lessons of JLPT N1 also has its own illustration.
 Kōza's conjugation and formation lessons include tables alongside their
 explanations, from beginner verb and adjective forms to honorific, compound,
 conditional and classical forms. They use shared pronunciation and reading helpers;

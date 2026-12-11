@@ -189,9 +189,10 @@ reader or split narrative sentences heuristically.
 Kōza's lesson hero, scene, and teaching-section illustrations are mapped in
 `frontend/src/lessons/lesson-media.js`. Section images follow their mapped block;
 keep instructional labels in accessible captions rather than in the artwork.
-Each teaching section in the 12 Stage 1 · Zero lessons, 28 JLPT N5 lessons, and
-34 JLPT N4 lessons has its own illustration mapped to the opening block; keep
-the assets and lesson tests in sync. Illustrations must not be repeated across
+Each teaching section in the 12 Stage 1 · Zero lessons, 28 JLPT N5 lessons,
+34 JLPT N4 lessons, 38 JLPT N3 lessons, 44 JLPT N2 lessons, and the first 10
+JLPT N1 lessons (Lessons 157–166) has its own illustration mapped to the
+opening block; keep the assets and lesson tests in sync. Illustrations must not be repeated across
 lesson media; check for visually similar as well as identical files, and remove
 assets only after confirming they have no remaining references.
 Kōza quick-check choices are stacked vertically at all screen widths in
