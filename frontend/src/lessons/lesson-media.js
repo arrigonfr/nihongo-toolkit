@@ -6225,12 +6225,80 @@ export const LESSON_MEDIA = {
       alt: "Leo listens to colleagues debating around an office table",
       caption: "At a strategy meeting, the team weighs possibilities with careful language.",
     },
+    sections: {
+      "naimonodemonai-naitomokagiranai": {
+        0: {
+          src: "/koza-scenes/l167-grammar-01.webp",
+          alt: "Leo hangs a spare house key with a green leather fob onto a wooden wall rack in his sunlit apartment entryway",
+          caption:
+            "Keeping a spare key ready prepares for the chance that even careful people might lose theirs (なくさないとも限らない).",
+        },
+      },
+      "toienakumonai-naimonoka": {
+        0: {
+          src: "/koza-scenes/l167-grammar-02.webp",
+          alt: "Kenji and Mika smile beneath Kissaten Kohaku's wooden eaves as golden sunlight breaks through a cooling summer sun-shower onto potted hydrangeas",
+          caption:
+            "When a sudden summer shower cools the hot afternoon air, one could call it a welcome rain (恵みの雨と言えなくもない).",
+        },
+      },
+      "strategy-debate-scene": {
+        0: {
+          src: "/koza-scenes/l167-grammar-03.webp",
+          alt: "Leo gestures optimistically toward an onboarding wireframe and green retention chart on a conference-room screen while Sato and Manager Takahashi listen",
+          caption:
+            "Improving the onboarding screen makes raising retention next month not entirely out of reach (上げられないものでもない).",
+        },
+      },
+      "rainy-picnic-scene": {
+        0: {
+          src: "/koza-scenes/l167-grammar-04.webp",
+          alt: "Mika, Leo, and Daiki laugh over coffee beside a woven picnic basket and red plaid blanket at an autumn cafe window booth",
+          caption:
+            "Even if afternoon rain interrupts the park plan, holding an indoor floor picnic is not impossible (できないものでもない).",
+        },
+      },
+    },
   },
   "emphatic-denial-yashinai": {
     hero: {
       src: "/koza-scenes/l168-park-jog.webp",
       alt: "Daiki teases Leo on a leafy park path",
       caption: "Daiki teases Leo that his short walk hardly counts as exercise.",
+    },
+    sections: {
+      "demo-nandemonai-marukkiri": {
+        0: {
+          src: "/koza-scenes/l168-grammar-01.webp",
+          alt: "Leo tilts his head in good-natured puzzlement with a pencil over a geometry workbook while Mika laughs warmly across a sunlit dining table",
+          caption:
+            "Reopening high-school geometry years later reveals formulas completely forgotten from memory (まるっきり忘れていた).",
+        },
+      },
+      "yashinai-tameshiganai-uchinihairanai": {
+        0: {
+          src: "/koza-scenes/l168-grammar-02.webp",
+          alt: "Calico cat Mochi sits wide-eyed on a counter stool staring up at a saucer of fish-shaped treats held out of reach by chuckling Kenji",
+          caption:
+            "Announcing a cat diet means little when there is no way Mochi will ever resist treats (我慢しやしない).",
+        },
+      },
+      "sunday-jog-scene": {
+        0: {
+          src: "/koza-scenes/l168-grammar-03.webp",
+          alt: "Leo proudly holds a paper bakery bag with a golden melon-pan outside a sunny parkside bakery as Daiki laughs skeptically and Mika giggles",
+          caption:
+            "A ten-minute stroll to buy morning melon-pan hardly counts as a real workout (運動のうちに入らない).",
+        },
+      },
+      "trivia-night-scene": {
+        0: {
+          src: "/koza-scenes/l168-grammar-04.webp",
+          alt: "Amazed Daiki looks at modestly smiling Leo across Kissaten Kohaku's evening counter while Kenji holds up a cream trivia card",
+          caption:
+            "Guessing one history question from yesterday's novel makes Leo insist he is no expert in the least (詳しくも何ともない).",
+        },
+      },
     },
   },
   "rhetorical-certainty-n1": {
@@ -6239,12 +6307,80 @@ export const LESSON_MEDIA = {
       alt: "Mika and Leo react as a late coworker enters the meeting room",
       caption: "A wildly late arrival and an absurd excuse test Mika's patience.",
     },
+    sections: {
+      "denakute-nandarou-dewa-arumaika": {
+        0: {
+          src: "/koza-scenes/l169-grammar-01.webp",
+          alt: "A kind older shopkeeper in an indigo apron offers a spare clear umbrella to a grateful young traveler on a rain-glistening twilight lane",
+          caption:
+            "Offering a spare umbrella to a stranger captures the true charm of the neighborhood (この町の魅力でなくてなんだろう).",
+        },
+      },
+      "dewa-arumaishi-nimo-hodogaaru": {
+        0: {
+          src: "/koza-scenes/l169-grammar-02.webp",
+          alt: "Mika gestures in playful exasperation across a diner table as sheepish Daiki nudges green bell peppers to the rim of his hamburger-steak plate",
+          caption:
+            "Pushing disliked vegetables to the edge of the plate invites a playful rebuke (小学生ではあるまいし).",
+        },
+      },
+      "late-alarm-scene": {
+        0: {
+          src: "/koza-scenes/l169-grammar-03.webp",
+          alt: "Daiki raises an apologetic palm beside a clockmaker window of twin-bell alarm clocks while Mika folds her arms and Leo chuckles",
+          caption:
+            "Arriving forty-five minutes late and blaming a tired phone alarm pushes an excuse too far (遅刻にもほどがある).",
+        },
+      },
+      "editorial-club-scene": {
+        0: {
+          src: "/koza-scenes/l169-grammar-04.webp",
+          alt: "Seated in a sunlit crimson-velvet corner booth at Kissaten Kohaku, Leo beams over a folded Sunday newspaper feature as Kenji smiles warmly beside the table",
+          caption:
+            "A Sunday column asks whether small craft shops are being rediscovered in an efficiency-driven era (見直されているのではなかろうか).",
+        },
+      },
+    },
   },
   "utmost-extremes-kiwamaru": {
     hero: {
       src: "/koza-scenes/l170-design-award.webp",
       alt: "Leo accepts a design award as colleagues applaud",
       caption: "Leo expresses his delight at a community design awards ceremony.",
+    },
+    sections: {
+      "kiwamaru-kiwamarinai": {
+        0: {
+          src: "/koza-scenes/l170-grammar-01.webp",
+          alt: "An older resident with a garden broom and a young woman beside her parked bicycle look up in concern at a drone buzzing near residential wires",
+          caption:
+            "Buzzing an unlicensed drone low near neighborhood power lines is an utterly reckless act (危険極まりない).",
+        },
+      },
+      "no-itari-no-kiwami-kagirida": {
+        0: {
+          src: "/koza-scenes/l170-grammar-02.webp",
+          alt: "Leo in a navy yukata and camel haori cradles a steaming teacup on a snowy mountain inn veranda beside an outdoor stone bath",
+          caption:
+            "Sipping hot green tea on a snowy hot-spring veranda embodies the height of luxury (贅沢の極み).",
+        },
+      },
+      "award-ceremony-scene": {
+        0: {
+          src: "/koza-scenes/l170-grammar-03.webp",
+          alt: "Kenji in a charcoal tweed blazer speaks gratefully behind an oak lectern beside a crystal trophy while Leo and Mika beam in the front row",
+          caption:
+            "Accepting the community photo-exhibition prize fills Kenji with the utmost honor and joy (光栄の至り・嬉しい限りだ).",
+        },
+      },
+      "youth-folly-scene": {
+        0: {
+          src: "/koza-scenes/l170-grammar-04.webp",
+          alt: "Mika laughs holding up an old photo of bleached-blond twenty-year-old Daiki in a t-shirt beside a snowman while Leo grins and Daiki blushes",
+          caption:
+            "Posing in short sleeves beside a winter snowman at age twenty prompts blushing over youthful folly (若気の至り).",
+        },
+      },
     },
   },
   "intensifiers-konouenai": {
@@ -6253,12 +6389,80 @@ export const LESSON_MEDIA = {
       alt: "Leo and Mika admire a sunrise and Mount Fuji above the clouds",
       caption: "A breathtaking dawn view leaves Leo searching for words.",
     },
+    sections: {
+      "konouenai-toittaranai-nonannotte": {
+        0: {
+          src: "/koza-scenes/l171-grammar-01.webp",
+          alt: "Bundled in winter parkas on a frosted pre-dawn mountain deck, Leo and Mika smile with rosy cheeks beside two steaming enamel mugs of hot cocoa",
+          caption:
+            "Steaming hot cocoa on a freezing pre-dawn observatory deck tastes delicious beyond words (美味しいといったらない).",
+        },
+      },
+      "nantoiu-kiriganai": {
+        0: {
+          src: "/koza-scenes/l171-grammar-02.webp",
+          alt: "Mika laughs while drawing dozens of tiny red coffee-cup icons across a hand-drawn neighborhood map of Kichijoji as Leo watches in amazement",
+          caption:
+            "Once Mika starts listing favorite cafes around Kichijoji, there is truly no end to them (切りがない).",
+        },
+      },
+      "fuji-dawn-scene": {
+        0: {
+          src: "/koza-scenes/l171-grammar-03.webp",
+          alt: "Leo, Mika, and Daiki holding a warm golden coffee can beam in radiant sunrise light above a sea of golden clouds at Mount Fuji",
+          caption:
+            "Watching a sea of clouds turn gold over warm canned coffee brings unsurpassed happiness (幸せなことこの上ない).",
+        },
+      },
+      "souvenir-shop-scene": {
+        0: {
+          src: "/koza-scenes/l171-grammar-04.webp",
+          alt: "Inside a sunlit Mount Fuji gift shop, Mika carries a basket of cookie boxes, Leo holds roasted coffee beans, and Daiki holds up a Fuji-patterned cat collar",
+          caption:
+            "Between mountain cookies, local coffee beans for Kenji, and a collar for Mochi, souvenir shopping has no end (切りがない).",
+        },
+      },
+    },
   },
   "unique-and-unmatched-naradewa": {
     hero: {
       src: "/koza-scenes/l172-autumn-street-fair.webp",
       alt: "Leo writes notes as Kenji roasts coffee at an autumn street fair",
       caption: "Leo celebrates Kichijoji's autumn charm and Kenji's roasting skill.",
+    },
+    sections: {
+      "naradewa-kitteno": {
+        0: {
+          src: "/koza-scenes/l172-grammar-01.webp",
+          alt: "Mika admires a warm speckled handmade clay teacup of roasted green tea in a sunlit Kichijoji pottery studio while a smiling potter stands behind his counter",
+          caption:
+            "Earthy glazed pottery carries a gentle warmth unique to handmade craft (手仕事ならではの温かみ).",
+        },
+      },
+      "ooite-nimomashite-kurabemono": {
+        0: {
+          src: "/koza-scenes/l172-grammar-02.webp",
+          alt: "In a sunlit apartment kitchen, Mika closes her eyes savoring fragrant steam from freshly ground pour-over coffee beside a wooden mill and forgotten instant jar",
+          caption:
+            "A cup brewed from freshly ground beans offers an aroma incomparable to instant coffee (インスタントとは比べものにならない).",
+        },
+      },
+      "magazine-column-scene": {
+        0: {
+          src: "/koza-scenes/l172-grammar-03.webp",
+          alt: "At an autumn window booth overlooking crimson maples and golden ginkgos, Leo beams beside his open laptop as Mika reads his Kichijoji column draft",
+          caption:
+            "Leo's feature praises Kichijoji's autumn pace and introduces Kenji as the town's foremost siphon master (吉祥寺きっての名人).",
+        },
+      },
+      "live-jazz-scene": {
+        0: {
+          src: "/koza-scenes/l172-grammar-04.webp",
+          alt: "A jazz musician plays a brass tenor saxophone under a warm spotlight in a brick basement club while Daiki, Mika, and Leo listen at a candlelit table",
+          caption:
+            "Live basement acoustics deliver a power incomparable to listening through earbuds (イヤホンとは比べものにならない).",
+        },
+      },
     },
   },
   "universal-concession-deare": {
@@ -6267,12 +6471,80 @@ export const LESSON_MEDIA = {
       alt: "Leo and Mika read a bronze plaque in an art museum",
       caption: "A museum charter introduces sweeping, formal concessions.",
     },
+    sections: {
+      "deare-dearouto": {
+        0: {
+          src: "/koza-scenes/l173-grammar-01.webp",
+          alt: "An older gentleman with a vintage film camera and a young art student with a compact camera admire framed photographs together in a sunlit gallery",
+          caption:
+            "Whether professional or amateur, the neighborhood photography exhibition welcomes every entrant (プロであれアマチュアであれ).",
+        },
+      },
+      "ikanaru-ikani-wadoudeare": {
+        0: {
+          src: "/koza-scenes/l173-grammar-02.webp",
+          alt: "A relieved lead designer at an oak studio workbench holding a park pavilion model smiles as two colleagues arrive with drawing tubes to share the work",
+          caption:
+            "However talented someone may be, no one can carry an entire project alone (いかに優秀な人であれ).",
+        },
+      },
+      "museum-charter-scene": {
+        0: {
+          src: "/koza-scenes/l173-grammar-03.webp",
+          alt: "Leo proudly slips a crisp white photo submission envelope into an oak entry box in a sunlit museum lobby while Mika smiles encouragingly",
+          caption:
+            "Whatever the contest outcome may be, Leo takes pride in stepping forward and entering (結果はどうであれ).",
+        },
+      },
+      "company-values-scene": {
+        0: {
+          src: "/koza-scenes/l173-grammar-04.webp",
+          alt: "Manager Takahashi, Sato, and Leo huddle beside a glass whiteboard displaying a smiling user icon and heart-shield graphic in a sunlit office",
+          caption:
+            "However technology evolves, the team keeps real human peace of mind at the center of every design (いかに技術が進歩しようとも).",
+        },
+      },
+    },
   },
   "no-matter-youga-youto": {
     hero: {
       src: "/koza-scenes/l174-park-concert.webp",
       alt: "Leo and Mika prepare instruments for an outdoor concert under cloudy skies",
       caption: "The neighborhood concert is going ahead, rain or shine.",
+    },
+    sections: {
+      "youga-youto": {
+        0: {
+          src: "/koza-scenes/l174-grammar-01.webp",
+          alt: "Mika waves a warm farewell on a golden-sunset bullet-train platform to a smiling childhood friend standing beside a rolling suitcase",
+          caption:
+            "No matter how far away a close friend moves, a lasting bond stays unchanged (どんなに遠くへ引っ越そうと).",
+        },
+      },
+      "paired-extremes-izureni": {
+        0: {
+          src: "/koza-scenes/l174-grammar-02.webp",
+          alt: "Daiki holds a soccer ball against his hip with a bright grin alongside two cheerful teammates on a sunlit park field at sunset",
+          caption:
+            "Whether they win or lose the match, the teammates look forward to celebrating together afterward (勝とうが負けようが).",
+        },
+      },
+      "park-concert-scene": {
+        0: {
+          src: "/koza-scenes/l174-grammar-03.webp",
+          alt: "Beneath a sturdy fairy-lit white waterproof stage canopy in Inokashira Park as storm clouds gather, Mika, Leo, and thumbs-up Daiki stand beside an acoustic guitar",
+          caption:
+            "Protected by the waterproof tent, the park live show starts at four whether it rains or not (雨が降ろうと降るまいと).",
+        },
+      },
+      "career-chat-scene": {
+        0: {
+          src: "/koza-scenes/l174-grammar-04.webp",
+          alt: "Leo in loosened office attire smiles with fresh resolve over evening coffee at Kissaten Kohaku's counter as Kenji nods encouragingly",
+          caption:
+            "Whether he is chosen or not, volunteering for the new project is experience that will never go to waste (選ばれようが選ばれまいが).",
+        },
+      },
     },
   },
   "formal-concession-towaie": {
@@ -6281,12 +6553,80 @@ export const LESSON_MEDIA = {
       alt: "Leo reads a magazine over coffee beside a breezy spring window",
       caption: "Although spring has arrived, the morning at Kohaku is still chilly.",
     },
+    sections: {
+      "towaie-toiedomo-tote": {
+        0: {
+          src: "/koza-scenes/l175-grammar-01.webp",
+          alt: "Mika in a camel spring trench coat holds her cream knit scarf snug against a chilly breeze as pink cherry-blossom petals swirl along a canal path",
+          caption:
+            "Although April has arrived and cherry blossoms are blooming, a brisk morning wind still calls for a coat (春とはいえ).",
+        },
+      },
+      "tatokorode-nishitatokorode": {
+        0: {
+          src: "/koza-scenes/l175-grammar-02.webp",
+          alt: "In a quiet twilight Tokyo office after hours, Manager Takahashi reviews a pastel-coded team timeline binder beside a cup of green tea",
+          caption:
+            "Even from a seemingly strict manager's standpoint, quiet after-hours care goes into protecting the team (部長にしたところで).",
+        },
+      },
+      "hybrid-work-scene": {
+        0: {
+          src: "/koza-scenes/l175-grammar-03.webp",
+          alt: "Leo and Mika talk expressively across steaming coffee cups and an illustrated home-office magazine at a spring window booth in Kissaten Kohaku",
+          caption:
+            "Although remote work is convenient, maintaining warm human connection remains vital for any team (便利だとはいえ).",
+        },
+      },
+      "missed-bus-scene": {
+        0: {
+          src: "/koza-scenes/l175-grammar-04.webp",
+          alt: "On a streetlamp-lit Tokyo avenue at night as the last bus's red taillights recede in the distance, Leo gestures calmly to ruefully laughing Daiki",
+          caption:
+            "Even if they sprinted to the next light now, catching the departed last bus would be impossible (走ったところで).",
+        },
+      },
+    },
   },
   "partial-concession-kosoare": {
     hero: {
       src: "/koza-scenes/l176-neighborhood-bistro.webp",
       alt: "Leo talks with a dining companion at a cozy bistro",
       caption: "A modest neighborhood restaurant makes an unforgettable impression.",
+    },
+    sections: {
+      "kosoare-kososure": {
+        0: {
+          src: "/koza-scenes/l176-grammar-01.webp",
+          alt: "A regular customer savors a traditional grilled-salmon lunch tray across a hinoki wood counter as a kindly older diner owner smiles in a white apron",
+          caption:
+            "A neighborhood diner may lack flashiness, yet its gentle home-cooked flavor draws regulars back every day (派手さこそないが).",
+        },
+      },
+      "naimademo-tokoroo": {
+        0: {
+          src: "/koza-scenes/l176-grammar-02.webp",
+          alt: "Seated on a sunlit bench in Inokashira Park beside a closed study book, Leo speaks politely and apologetically on his smartphone",
+          caption:
+            "Apologizing politely for calling during someone's day off softens an unexpected interruption (お休みのところを).",
+        },
+      },
+      "client-greeting-scene": {
+        0: {
+          src: "/koza-scenes/l176-grammar-03.webp",
+          alt: "Leo holding a navy portfolio and Sato welcome poised client Ms. Hayashi with warm smiles in a sunlit glass office lobby",
+          caption:
+            "Welcoming a busy visitor with お忙しいところを acknowledges their time while promising steady improvements (完璧ではないまでも).",
+        },
+      },
+      "bistro-dinner-scene": {
+        0: {
+          src: "/koza-scenes/l176-grammar-04.webp",
+          alt: "Across a warm candlelit bistro table holding an empty stew cocotte and a slice of chocolate-strawberry cake, Mika winks playfully as Leo laughs",
+          caption:
+            "Caught ordering rich cake despite her diet (ダイエット中というところを), Mika earns a warm laugh at the cozy bistro.",
+        },
+      },
     },
   },
   "defiance-oyosoni-oshite": {
@@ -6295,12 +6635,80 @@ export const LESSON_MEDIA = {
       alt: "A veteran runner crosses a marathon finish line in the rain",
       caption: "A veteran runner reaches the finish despite wind and rain.",
     },
+    sections: {
+      "oyosoni-monotomosezuni": {
+        0: {
+          src: "/koza-scenes/l177-grammar-01.webp",
+          alt: "In a tranquil sunlit back alley far from distant street crowds, calico cat Mochi sleeps on a bench while Kenji waters potted ferns with a copper can",
+          caption:
+            "Far removed from the bustle by the station, a peaceful rhythm flows outside back-alley Kissaten Kohaku (駅前の喧騒をよそに).",
+        },
+      },
+      "okaerimizu-oshite": {
+        0: {
+          src: "/koza-scenes/l177-grammar-02.webp",
+          alt: "A moved young woodworker holds his hand to his chest beside a sculpted wooden vessel as his elderly master arrives smiling with a rain-damp umbrella",
+          caption:
+            "Braving wind and rain, a mentor comes to celebrate his apprentice's very first solo exhibition (悪天候を押して).",
+        },
+      },
+      "tama-marathon-scene": {
+        0: {
+          src: "/koza-scenes/l177-grammar-03.webp",
+          alt: "Daiki sprints grinning through silver rain along the Tama River course while Leo and Mika cheer from the sideline beneath clear umbrellas",
+          caption:
+            "Completely unfazed by the cold rain (冷たい雨をものともせずに), Daiki charges strongly toward the finish.",
+        },
+      },
+      "kenji-origin-scene": {
+        0: {
+          src: "/koza-scenes/l177-grammar-04.webp",
+          alt: "Beside a copper coffee roaster and a framed sepia photo of young Kenji on the wall, silver-bearded Kenji reminisces warmly with admiring Leo",
+          caption:
+            "Twenty years earlier, Kenji pushed past skepticism (周囲の反対を押し切って) and poured himself into roasting craft.",
+        },
+      },
+    },
   },
   "setting-aside-sateoki": {
     hero: {
       src: "/koza-scenes/l178-jigsaw-dinner.webp",
       alt: "Leo works on a jigsaw puzzle while Mika looks on and dinner waits",
       caption: "Leo becomes so absorbed in a puzzle that dinner goes cold.",
+    },
+    sections: {
+      "sateoki-socchinokede": {
+        0: {
+          src: "/koza-scenes/l178-grammar-01.webp",
+          alt: "Leaving his open textbook untouched under a desk lamp, Leo cheerfully dusts his apartment bookshelf with a yellow feather duster",
+          caption:
+            "Ignoring exam prep completely to deep-clean the bookshelf is a classic pre-test distraction (試験勉強をそっちのけで).",
+        },
+      },
+      "naraizashirazu-kaimonaku": {
+        0: {
+          src: "/koza-scenes/l178-grammar-02.webp",
+          alt: "Holding a blue wash towel under a porch roof beside a soapy yellow bucket, Daiki stares in comical defeat as heavy rain drenches his freshly washed car",
+          caption:
+            "An hour of careful car-washing goes all in vain when an afternoon cloudburst hits (丁寧に洗車した甲斐もなく).",
+        },
+      },
+      "puzzle-night-scene": {
+        0: {
+          src: "/koza-scenes/l178-grammar-03.webp",
+          alt: "Laughing Daiki points toward smug calico cat Mochi hiding the final blue jigsaw piece under his paw on the sofa as Leo gasps and Mika giggles beside curry plates",
+          caption:
+            "Once Mochi's hidden puzzle piece is spotted, Daiki suggests setting jokes aside and reheating the neglected curry (冗談はさておき).",
+        },
+      },
+      "office-priorities-scene": {
+        0: {
+          src: "/koza-scenes/l178-grammar-04.webp",
+          alt: "With pastel color swatches set aside at the desk corner, Sato and Leo focus on green search-performance bars on a wide office monitor",
+          caption:
+            "Setting fine color shades aside for now lets the team prioritize search speed first (細かい色合いはさておき).",
+        },
+      },
     },
   },
   "striking-contrasts-hikikae": {
@@ -6309,12 +6717,80 @@ export const LESSON_MEDIA = {
       alt: "Leo considers a crowded commuter train under a clear blue sky",
       caption: "After yesterday's storm, Leo faces blue skies and a packed train.",
     },
+    sections: {
+      "hikikae-uttekawatte": {
+        0: {
+          src: "/koza-scenes/l179-grammar-01.webp",
+          alt: "Mika sits serenely behind an immaculate desk with a succulent while Leo grins sheepishly beside teetering stacks of folders and blank notes",
+          caption:
+            "In stark contrast to Mika's tidy workspace (美香さんに引き換え), Leo's side of the table piles up fast.",
+        },
+      },
+      "kurainara-hougamashida-nara-mo": {
+        0: {
+          src: "/koza-scenes/l179-grammar-02.webp",
+          alt: "Wearing a navy helmet and office suit, Leo rides a mint-green bicycle happily along a sunny riverside path while a distant commuter train crosses a bridge",
+          caption:
+            "Rather than getting squished on a packed express train, Leo prefers waking early to cycle in the sun (満員電車に乗るくらいなら).",
+        },
+      },
+      "rush-hour-scene": {
+        0: {
+          src: "/koza-scenes/l179-grammar-03.webp",
+          alt: "Under a crystal-clear post-storm blue sky, Mika and Leo walk cheerfully past sparkling sidewalk puddles on their way to the local train station",
+          caption:
+            "In total reversal from yesterday's downpour (昨日の大雨とは打って変わって), Tuesday dawns clear and bright.",
+        },
+      },
+      "mochi-regulars-scene": {
+        0: {
+          src: "/koza-scenes/l179-grammar-04.webp",
+          alt: "Calico cat Mochi sleeps curled up on Leo's plaid scarf on Kissaten Kohaku's counter while Leo sips coffee quietly and Daiki and Kenji chuckle",
+          caption:
+            "Mochi sleeps boldly on a guest's scarf, and Leo is just as softhearted for sipping quietly not to wake him (餅も餅ならレオもレオだ).",
+        },
+      },
+    },
   },
   "instant-triggers-yainaya": {
     hero: {
       src: "/koza-scenes/l180-mochi-tuna.webp",
       alt: "Mochi rushes toward Leo as he opens a can of tuna",
       caption: "The instant Leo opens a tuna can, Mochi comes running.",
+    },
+    sections: {
+      "yainaya-gahayaika-nari": {
+        0: {
+          src: "/koza-scenes/l180-grammar-01.webp",
+          alt: "Stepping in from the bright summer sun, Daiki waves enthusiastically for Kissaten Kohaku's coldest iced coffee as Kenji laughs behind a frosty glass",
+          caption:
+            "The very second Daiki steps through the door, he calls out for Kenji's coldest iced coffee (店に入ってくるなり).",
+        },
+      },
+      "tomiruya-tomiruto": {
+        0: {
+          src: "/koza-scenes/l180-grammar-02.webp",
+          alt: "Calico cat Mochi peeks stealthily over the edge of a sunlit dining table toward a steaming plate of grilled mackerel as Leo spots him in amusement",
+          caption:
+            "Spotting grilled fish on the table, Mochi creeps silently into position in an instant (焼き魚と見るや).",
+        },
+      },
+      "mochi-tuna-scene": {
+        0: {
+          src: "/koza-scenes/l180-grammar-03.webp",
+          alt: "Calico cat Mochi happily munches flaked tuna from a blue dish on Kissaten Kohaku's counter while Leo, Mika, and Kenji holding a silver tin laugh",
+          caption:
+            "No sooner does Kenji pop open a tuna tin than Mochi rockets over to feast (缶を開けるや否や).",
+        },
+      },
+      "mystery-novel-scene": {
+        0: {
+          src: "/koza-scenes/l180-grammar-04.webp",
+          alt: "At a cozy cafe booth beside a navy mystery paperback stamped with a gold magnifying glass, Leo raises an animated finger as Mika grins in suspense",
+          caption:
+            "Thrilling mystery novels rely on instant-trigger expressions to dramatize sudden entrances and plot turns.",
+        },
+      },
     },
   },
   "unintended-triggers-sobakara": {
@@ -6323,12 +6799,80 @@ export const LESSON_MEDIA = {
       alt: "Leo studies kanji flashcards scattered across his apartment floor",
       caption: "Leo struggles to remember kanji as fast as he studies them.",
     },
+    sections: {
+      "n1-181-sobakara": {
+        0: {
+          src: "/koza-scenes/l181-grammar-01.webp",
+          alt: "Mika laughs holding a coral yarn ball beside a tidy toy basket as calico cat Mochi bats colorful felt balls right back across the living-room rug",
+          caption:
+            "Mochi scatters his toys across the rug as fast as Mika finishes tidying them up (片付けるそばから).",
+        },
+      },
+      "n1-181-hazumi-hyoshi": {
+        0: {
+          src: "/koza-scenes/l181-grammar-02.webp",
+          alt: "At a sunlit desk stacked with blank flashcards, relieved Leo catches a tipping white teacup one-handed by reflex while Mika smiles beside him",
+          caption:
+            "Bumping a mug on the turn triggers a split-second one-handed reflex save (振り向いた拍子に・とっさに).",
+        },
+      },
+      "n1-181-katoomoikiya-tossani": {
+        0: {
+          src: "/koza-scenes/l181-grammar-03.webp",
+          alt: "Calico cat Mochi pounces atop a stack of blank flashcards on the coffee table sending cards fluttering as Leo gasps and Mika laughs beside two teacups",
+          caption:
+            "Just when Leo thinks he can catch his breath (一息つけるかと思いきや), Mochi scatters the flashcard stack.",
+        },
+      },
+      "n1-181-comparison": {
+        0: {
+          src: "/koza-scenes/l181-grammar-04.webp",
+          alt: "Standing dry under a walkway canopy holding a closed navy umbrella, Leo smiles wryly as heavy rain pours down beneath a deceptive patch of blue sky",
+          caption:
+            "Just when the rain seems to have stopped, an even heavier downpour begins (雨がやんだかと思いきや).",
+        },
+      },
+    },
   },
   "milestones-osakaini-kawakiri": {
     hero: {
       src: "/koza-scenes/l182-retired-mug.webp",
       alt: "Kenji and Leo look at a cracked ceramic mug on the cafe counter",
       caption: "Kenji's old cracked mug marks the end of an era at the cafe.",
+    },
+    sections: {
+      "n1-182-sakai-kini": {
+        0: {
+          src: "/koza-scenes/l182-grammar-01.webp",
+          alt: "From a wooden mountain-pass lookout, Leo admires warm golden autumn maples on the left valley side meeting snow-dusted misty pines on the right",
+          caption:
+            "Across a mountain pass watershed, both the climate and landscape shift dramatically (この峠を境に).",
+        },
+      },
+      "n1-182-kawakiri": {
+        0: {
+          src: "/koza-scenes/l182-grammar-02.webp",
+          alt: "Kenji places his retired twenty-year-old ceramic mug with a fine golden repair seam onto a wooden display shelf while Leo and Mika watch fondly",
+          caption:
+            "Taking last week's crack as a turning point (ひびが入ったのを機に), Kenji gives his longtime partner mug a place of honor.",
+        },
+      },
+      "n1-182-kagiri-tekaratoiumono": {
+        0: {
+          src: "/koza-scenes/l182-grammar-03.webp",
+          alt: "Calico cat Mochi lounges in Kissaten Kohaku's sunny window as visitors admire him outside while Mika, Leo, and Kenji smile beside kraft coffee-bean bags",
+          caption:
+            "Starting with last year's event, bean orders and new visitors have grown steadily alongside Mochi's mascot charm (イベントを機に・てからというもの).",
+        },
+      },
+      "n1-182-comparison": {
+        0: {
+          src: "/koza-scenes/l182-grammar-04.webp",
+          alt: "Leo and Mika stroll happily along a sunlit cobblestone shopping street lined with newly opened cafes and flower wreaths",
+          caption:
+            "Kicking off with one beloved shop's success, new neighborhood cafes opened one after another (成功を皮切りに).",
+        },
+      },
     },
   },
   "time-frames-ohikaete-katsute": {
@@ -6337,12 +6881,80 @@ export const LESSON_MEDIA = {
       alt: "Leo reflects over study books on a riverside bench at dusk",
       caption: "With the N1 exam approaching, Leo reflects on how far he has come.",
     },
+    sections: {
+      "n1-183-hikaete-hete": {
+        0: {
+          src: "/koza-scenes/l183-grammar-01.webp",
+          alt: "In the sunlit hinoki lobby of a new boutique hotel, a female manager with a clipboard and a male staff member inspect a white-orchid arrangement",
+          caption:
+            "With grand opening right ahead, hotel staff complete their final lobby inspections (オープンを控えて).",
+        },
+      },
+      "n1-183-orini-arakajime": {
+        0: {
+          src: "/koza-scenes/l183-grammar-02.webp",
+          alt: "Outside a sunlit brick university gate lined with golden ginkgo trees, confident Leo gestures down the path while proud Mika beams beside him",
+          caption:
+            "Scouting the route to the test center in advance (あらかじめ) shows how far Leo has come since his first day in Tokyo.",
+        },
+      },
+      "n1-183-katsute-mohaya": {
+        0: {
+          src: "/koza-scenes/l183-grammar-03.webp",
+          alt: "Before a conference screen showing three glowing green completion rings, Manager Takahashi stands with poised confidence flanked by smiling Sato and Leo",
+          caption:
+            "After six months of development (六ヶ月の開発を経て), no one doubts the upcoming service launch any longer (もはや).",
+        },
+      },
+      "n1-183-comparison": {
+        0: {
+          src: "/koza-scenes/l183-grammar-04.webp",
+          alt: "An older fisherman in a cable-knit sweater smiles over a sunny harbor where white wooden fishing boats bob beside a lively seaside promenade",
+          caption:
+            "Once a quiet fishing village (かつて小さな漁村だった町), the harbor now welcomes visitors along its sunny boardwalk.",
+        },
+      },
+    },
   },
   "dual-actions-katawara-gatera": {
     hero: {
       src: "/koza-scenes/l184-roaster-essay.webp",
       alt: "Kenji writes in a notebook beside his coffee-roasting equipment",
       caption: "Alongside running his cafe, Kenji writes a neighborhood essay.",
+    },
+    sections: {
+      "n1-184-katawara": {
+        0: {
+          src: "/koza-scenes/l184-grammar-01.webp",
+          alt: "In a sunlit book-lined university study, a smiling professor in tortoiseshell glasses holds a fountain pen over an open notebook beside clothbound volumes",
+          caption:
+            "Alongside teaching at a university, she pursues a second calling as a literary translator (大学で教えるかたわら).",
+        },
+      },
+      "n1-184-gatera-katagata-kanete": {
+        0: {
+          src: "/koza-scenes/l184-grammar-02.webp",
+          alt: "Leo arrives at Kissaten Kohaku carrying two glass milk bottles in a canvas bag while Mika smiles and Kenji stands behind his closed essay notebook",
+          caption:
+            "Picking up milk while out on a morning walk (散歩がてら) meets Kenji finishing the essay he writes alongside running the cafe.",
+        },
+      },
+      "n1-184-nagarani": {
+        0: {
+          src: "/koza-scenes/l184-grammar-03.webp",
+          alt: "Mika beams with a silver spoon over an old-fashioned caramel custard pudding at Kissaten Kohaku while Leo and Kenji smile and calico cat Mochi naps in a sunbeam",
+          caption:
+            "Kenji's traditional firm custard pudding (昔ながらの固めプリン) pairs with Mochi's born talent for napping.",
+        },
+      },
+      "n1-184-comparison": {
+        0: {
+          src: "/koza-scenes/l184-grammar-04.webp",
+          alt: "Around a sunlit restaurant table of bento lunches and yellow flowers, Manager Takahashi raises an iced tea glass with Leo and Sato to welcome a smiling new hire",
+          caption:
+            "A department lunch that also doubles as a newcomer welcome gathering exemplifies 〜を兼ねて.",
+        },
+      },
     },
   },
   "point-of-no-return-tarasaigo": {
@@ -6351,12 +6963,80 @@ export const LESSON_MEDIA = {
       alt: "Leo hesitates over a birthday message on his laptop",
       caption: "Leo thinks twice before sending a secret birthday plan to everyone.",
     },
+    sections: {
+      "n1-185-tarasaigo-soremadeda": {
+        0: {
+          src: "/koza-scenes/l185-grammar-01.webp",
+          alt: "As pale pink dawn filters through his living-room curtains beside a resting gamepad, bleary-eyed Leo holds a coffee mug realizing he stayed up all night",
+          caption:
+            "Once an absorbing game begins, there is no turning back before morning light arrives (始めたら最後).",
+        },
+      },
+      "n1-185-samonaito-temoshiranai": {
+        0: {
+          src: "/koza-scenes/l185-grammar-02.webp",
+          alt: "Beside a wrapped gift box, Mika points alertly to recipient icons on Leo's laptop screen as relieved Leo pulls back before hitting send",
+          caption:
+            "Stopping a Reply-All message in time saves the surprise party before Manager Takahashi sees it (見られたら最後).",
+        },
+      },
+      "n1-185-tara-tade-tokoroda": {
+        0: {
+          src: "/koza-scenes/l185-grammar-03.webp",
+          alt: "Across Kissaten Kohaku's counter, Mika raises a playful teasing finger at sheepish Leo while Kenji laughs warmly",
+          caption:
+            "Even if Leo got a whole month off, Kenji jokes that having free time brings its own restlessness by day three (休めたら休めたで).",
+        },
+      },
+      "n1-185-summary-map": {
+        0: {
+          src: "/koza-scenes/l185-grammar-04.webp",
+          alt: "At an open doorway as autumn leaves swirl outside, Mika holds out a warm cobalt fleece jacket to Daiki standing in a thin short-sleeved t-shirt",
+          caption:
+            "Heading into a cold autumn wind in short sleeves invites a caring warning: don't blame me if you catch a cold (風邪を引いても知らないよ).",
+        },
+      },
+    },
   },
   "thresholds-tonaruto-toareba": {
     hero: {
       src: "/koza-scenes/l186-hokkaido-trip.webp",
       alt: "Excited coworkers raise passports at a meeting about a Hokkaido trip",
       caption: "The mention of a free Hokkaido trip brings out eager volunteers.",
+    },
+    sections: {
+      "n1-186-tonaruto-toareba": {
+        0: {
+          src: "/koza-scenes/l186-grammar-01.webp",
+          alt: "Dressed in a crisp white shirt and tie with arms folded, Daiki studies a dual-monitor network diagram with laser-sharp professional focus",
+          caption:
+            "Even an easygoing friend transforms completely when serious work is on the line (仕事となると).",
+        },
+      },
+      "n1-186-nikakattewa": {
+        0: {
+          src: "/koza-scenes/l186-grammar-02.webp",
+          alt: "Beside a plain brown grocery bag and copper kettle at Kissaten Kohaku, Mika sips her coffee in amazed delight as Leo grins and Kenji beams",
+          caption:
+            "In Kenji's skilled hands, even ordinary supermarket beans taste like a specialty pour-over (健二さんにかかっては).",
+        },
+      },
+      "n1-186-nikakatteiru": {
+        0: {
+          src: "/koza-scenes/l186-grammar-03.webp",
+          alt: "In front of a presentation screen showing a green silhouette map of Hokkaido, Manager Takahashi and Sato smile as Leo pumps a determined fist",
+          caption:
+            "With joint-project success hinging on the opening pitch (プレゼンにかかっている), Hokkaido ramen fires up Leo's resolve.",
+        },
+      },
+      "n1-186-comparison": {
+        0: {
+          src: "/koza-scenes/l186-grammar-04.webp",
+          alt: "Outside a sunny apartment walkway beside stacked moving boxes, Leo smiles gratefully as cheerful Daiki gives an enthusiastic thumbs-up",
+          caption:
+            "When a close friend asks for help, Daiki pitches in without hesitation (親友の頼みとあれば).",
+        },
+      },
     },
   },
   "depending-on-ikan-n1": {
@@ -6365,12 +7045,80 @@ export const LESSON_MEDIA = {
       alt: "Leo and Mika read a festival notice at a train station",
       caption: "An official festival notice explains what depends on the weather.",
     },
+    sections: {
+      "n1-187-ikanda": {
+        0: {
+          src: "/koza-scenes/l187-grammar-01.webp",
+          alt: "Across a sunlit walnut conference table overlooking the Tokyo skyline, Manager Takahashi and a counterpart executive talk calmly over closed leather portfolios",
+          caption:
+            "Depending on how negotiations proceed, an agreement could be finalized within next month (交渉の進み具合いかんでは).",
+        },
+      },
+      "n1-187-ikannikakawarazu-niyorazu": {
+        0: {
+          src: "/koza-scenes/l187-grammar-02.webp",
+          alt: "In a sunlit entryway, curious calico cat Mochi looks up at Leo and Mika holding a painted goldfish summer fan before they head to the festival",
+          caption:
+            "Because the festival venue bars pets regardless of the reason (理由のいかんにかかわらず), Mochi stays cozy at home.",
+        },
+      },
+      "n1-187-youniyottewa": {
+        0: {
+          src: "/koza-scenes/l187-grammar-03.webp",
+          alt: "Beside a closed practice workbook and heart-foam latte at Kissaten Kohaku, Leo smiles with renewed optimism as Mika and Kenji encourage him",
+          caption:
+            "Depending on how one views a tough mock test (受け止めようによっては), spotting weak points early becomes good fortune.",
+        },
+      },
+      "n1-187-comparison": {
+        0: {
+          src: "/koza-scenes/l187-grammar-04.webp",
+          alt: "In a sunlit community workshop, an instructor in an indigo tunic holds up a tied floral furoshiki bundle for three smiling learners of diverse ages and backgrounds",
+          caption:
+            "Open regardless of nationality or experience (国籍や経験のいかんを問わず), the community course welcomes everyone.",
+        },
+      },
+    },
   },
   "formal-cause-yueni-toatte": {
     hero: {
       src: "/koza-scenes/l188-sold-out-bakery.webp",
       alt: "Leo finds a bakery already sold out in the morning",
       caption: "The holiday crowd has emptied the bakery shelves by nine.",
+    },
+    sections: {
+      "n1-188-yueni-kototote": {
+        0: {
+          src: "/koza-scenes/l188-grammar-01.webp",
+          alt: "Outside Kissaten Kohaku on a sunny cobblestone lane, Kenji smiles warmly in his barista apron as an older grandmother and young neighbor greet him",
+          caption:
+            "Because of his steady sincerity, Kenji enjoys deep trust throughout the neighborhood (誠実さゆえに).",
+        },
+      },
+      "n1-188-toatte": {
+        0: {
+          src: "/koza-scenes/l188-grammar-02.webp",
+          alt: "Outside a brick bakery with completely empty bread racks in the morning window, sheepish Leo smiles as Mika cheerfully gestures down the sunny street",
+          caption:
+            "Because the shop was featured on TV yesterday (テレビで紹介されたとあって), every loaf sold out early — sending them to Kohaku for toast.",
+        },
+      },
+      "n1-188-bakoso-monode": {
+        0: {
+          src: "/koza-scenes/l188-grammar-03.webp",
+          alt: "Across Kissaten Kohaku's evening counter, Kenji holds a red pen beside a marked speech draft sheet as Leo in his office suit smiles gratefully",
+          caption:
+            "Precisely because Kenji believes in Leo's ability (実力を信じていればこそ), he offers thorough feedback before the speech.",
+        },
+      },
+      "n1-188-comparison": {
+        0: {
+          src: "/koza-scenes/l188-grammar-04.webp",
+          alt: "In a sunlit glass airport concourse with a white jet outside and holiday travelers strolling behind them, Leo and Mika smile beside rolling carry-on suitcases",
+          caption:
+            "Being the opening morning of a three-day holiday weekend (三連休の初日とあって), the terminal buzzes with travelers.",
+        },
+      },
     },
   },
   "pretexts-and-layered-causes": {
@@ -6379,12 +7127,80 @@ export const LESSON_MEDIA = {
       alt: "Daiki shows Leo a notebook of ramen shop stamps",
       caption: "Daiki returns from a Kyoto business trip with a collection of ramen stamps.",
     },
+    sections: {
+      "n1-189-combined-causes": {
+        0: {
+          src: "/koza-scenes/l189-grammar-01.webp",
+          alt: "From a wooden Kyoto temple veranda at twilight, Leo and Mika admire fiery crimson maple trees reflected in a stone-lantern pond",
+          caption:
+            "Combined with peak autumn foliage (紅葉の美しさとも相まって), the quiet temple garden feels breathtakingly magical.",
+        },
+      },
+      "n1-189-kakotsukete-kamakete": {
+        0: {
+          src: "/koza-scenes/l189-grammar-02.webp",
+          alt: "In a sunlit office break room beside matcha souvenir boxes and a booklet of red ramen-bowl stamps, sheepish Daiki raises a hand as Mika teases him and Leo chuckles",
+          caption:
+            "A notebook full of ramen stamps gives away using a Kyoto business trip as a food-hopping pretext (出張にかこつけて).",
+        },
+      },
+      "n1-189-oiikotoni": {
+        0: {
+          src: "/koza-scenes/l189-grammar-03.webp",
+          alt: "Calico cat Mochi sleeps curled atop a sunlit mound of warm unfolded laundry in a wicker basket while Leo smiles helplessly and Mika laughs",
+          caption:
+            "Taking advantage of the unfolded warm towels (畳んでいないのをいいことに), Mochi claims the laundry basket as his bed.",
+        },
+      },
+      "n1-189-comparison": {
+        0: {
+          src: "/koza-scenes/l189-grammar-04.webp",
+          alt: "At a sunny neighborhood greengrocer stall of fresh vegetables, Leo holds a crisp green cabbage with a woven market basket over his arm",
+          caption:
+            "With payday still ahead and extra expenses piling up, Leo chooses thrifty home-cooked produce.",
+        },
+      },
+    },
   },
   "appearances-and-regret-temae": {
     hero: {
       src: "/koza-scenes/l190-ten-kilometer-boast.webp",
       alt: "Leo looks sheepish in a meeting after boasting to his coworkers",
       caption: "Having boasted about running a 10K, Leo finds it hard to back down.",
+    },
+    sections: {
+      "n1-190-temae": {
+        0: {
+          src: "/koza-scenes/l190-grammar-01.webp",
+          alt: "At a warm lantern-lit izakaya table over yakitori and iced tea, Leo gives a bold thumbs-up as Sato and Daiki smile across the booth",
+          caption:
+            "Having boasted in front of everyone at the company dinner that 10K is easy (大口を叩いた手前), Leo cannot back out now.",
+        },
+      },
+      "n1-190-darouni-monoo": {
+        0: {
+          src: "/koza-scenes/l190-grammar-02.webp",
+          alt: "Along a sunny lakeside path in Inokashira Park, puffing sweat-dampened Leo jogs regretfully beside effortlessly smiling Mika",
+          caption:
+            "Three kilometers in, puffing Leo wishes he had stayed asleep instead of boasting (寝ていればよかったものを).",
+        },
+      },
+      "n1-190-tsumoriwanai-kotonisuru": {
+        0: {
+          src: "/koza-scenes/l190-grammar-03.webp",
+          alt: "With a white sports towel around his neck beside a frosty iced coffee at Kissaten Kohaku, sheepish Leo raises one playful finger as Kenji chuckles",
+          caption:
+            "After walking two kilometers mid-run, Leo asks Kenji to pretend he never saw it (見なかったことにしてください).",
+        },
+      },
+      "n1-190-comparison": {
+        0: {
+          src: "/koza-scenes/l190-grammar-04.webp",
+          alt: "At a warm lantern-lit apartment doorway on a rainy evening, smiling Mika holds out a fluffy cream towel to rain-soaked Leo",
+          caption:
+            "Arriving drenched without an umbrella prompts a warm wistful 'if only you had called ahead' (連絡してくれれば迎えに行ったものを).",
+        },
+      },
     },
   },
   "legal-and-policy-framing-n1": {
@@ -6393,12 +7209,72 @@ export const LESSON_MEDIA = {
       alt: "A manager and colleagues review a policy proposal at a conference table",
       caption: "Bucho Takahashi's team weighs a proposal against data and regulations.",
     },
+    sections: {
+      "n1-191-fumaete-zentei": {
+        0: {
+          src: "/koza-scenes/l191-grammar-01.webp",
+          alt: "Leo reviews survey charts at a conference table with Bucho Takahashi",
+          caption: "Leo's remote-work proposal takes the employee survey results into account.",
+        },
+      },
+      "n1-191-sokushite-nottotte-terashite": {
+        0: {
+          src: "/koza-scenes/l191-grammar-02.webp",
+          alt: "Leo and Sato review documents together at the office",
+          caption: "Sato suggests checking the proposal against labor regulations.",
+        },
+      },
+      "n1-191-nimatsuwaru": {
+        0: {
+          src: "/koza-scenes/l191-grammar-03.webp",
+          alt: "Leo and Mika visit a small neighborhood shrine with a stone cat",
+          caption: "Mika shares a legend associated with the neighborhood shrine.",
+        },
+      },
+      "n1-191-comparison": {
+        0: {
+          src: "/koza-scenes/l191-grammar-04.webp",
+          alt: "Leo and Bucho Takahashi talk beside an office window",
+          caption: "Leo and Bucho discuss the survey-informed proposal.",
+        },
+      },
+    },
   },
   "itaru-family-n1": {
     hero: {
       src: "/koza-scenes/l192-bookstore-revival.webp",
       alt: "Leo and Mika visit an independent bookstore on a lively shopping street",
       caption: "A small bookstore helps spark a neighborhood revival.",
+    },
+    sections: {
+      "n1-192-niitaru-made": {
+        0: {
+          src: "/koza-scenes/l192-grammar-01.webp",
+          alt: "Leo and Mika browse a bookshop with shelves of books and a display of bookmarks",
+          caption: "Komorebi Books pays attention to details from its shelves to its handmade bookmarks.",
+        },
+      },
+      "n1-192-niitattemo-niitattewa": {
+        0: {
+          src: "/koza-scenes/l192-grammar-02.webp",
+          alt: "Leo and Mika discover a tatami reading corner in the bookshop",
+          caption: "The bookshop's back corner even offers a place to read on tatami.",
+        },
+      },
+      "n1-192-nisakigakete-niatte": {
+        0: {
+          src: "/koza-scenes/l192-grammar-03.webp",
+          alt: "Leo writes in a notebook at a cafe table while Mika watches",
+          caption: "Ahead of the exam, Leo prepares a notebook of difficult vocabulary.",
+        },
+      },
+      "n1-192-comparison": {
+        0: {
+          src: "/koza-scenes/l192-grammar-04.webp",
+          alt: "Leo and Mika sit with tea in the bookshop's reading cafe",
+          caption: "The independent bookstore's reading cafe helps bring life to the shopping street.",
+        },
+      },
     },
   },
   "status-and-means-omotte": {
@@ -6407,12 +7283,72 @@ export const LESSON_MEDIA = {
       alt: "A manager bows at a microphone during a company ceremony",
       caption: "Bucho Takahashi formally closes the company awards ceremony.",
     },
+    sections: {
+      "n1-193-omotte": {
+        0: {
+          src: "/koza-scenes/l193-grammar-01.webp",
+          alt: "Bucho Takahashi addresses colleagues at an evening awards ceremony",
+          caption: "Bucho formally closes the company's awards ceremony.",
+        },
+      },
+      "n1-193-nishite": {
+        0: {
+          src: "/koza-scenes/l193-grammar-02.webp",
+          alt: "Bucho Takahashi laughs with Leo and Sato backstage",
+          caption: "Bucho admits he left his reading glasses behind before his speech.",
+        },
+      },
+      "n1-193-exasperation": {
+        0: {
+          src: "/koza-scenes/l193-grammar-03.webp",
+          alt: "Calico cat Mochi grooms himself on the floor while Leo and Mika smile",
+          caption: "After slipping on a jump, Mochi grooms himself as if nothing happened.",
+        },
+      },
+      "n1-193-comparison": {
+        0: {
+          src: "/koza-scenes/l193-grammar-04.webp",
+          alt: "Reading glasses and an award rosette rest on a backstage dressing table",
+          caption: "Bucho gave his closing speech despite leaving his glasses backstage.",
+        },
+      },
+    },
   },
   "formal-assumptions-monotosuru": {
     hero: {
       src: "/koza-scenes/l194-contract-and-news.webp",
       alt: "Leo reads a contract while a news broadcast plays on television",
       caption: "A rental contract and the evening news offer two kinds of formal language.",
+    },
+    sections: {
+      "n1-194-monotosuru": {
+        0: {
+          src: "/koza-scenes/l194-grammar-01.webp",
+          alt: "A contract and an envelope lie on a living-room table beside a mug",
+          caption: "Leo reviews the formal stipulations in his apartment renewal contract.",
+        },
+      },
+      "n1-194-monotoomowareru-tosareru": {
+        0: {
+          src: "/koza-scenes/l194-grammar-02.webp",
+          alt: "Leo and Mika watch a typhoon forecast on television",
+          caption: "The evening news reports that a typhoon is expected to make landfall.",
+        },
+      },
+      "n1-194-niiwasereba": {
+        0: {
+          src: "/koza-scenes/l194-grammar-03.webp",
+          alt: "Kenji talks to Leo across the cafe counter beside jars of light and dark coffee beans",
+          caption: "Kenji offers a coffee roaster's perspective on caffeine in different roasts.",
+        },
+      },
+      "n1-194-comparison": {
+        0: {
+          src: "/koza-scenes/l194-grammar-04.webp",
+          alt: "A contract, snacks and radio sit on a table beneath storm clouds",
+          caption: "Mika suggests getting emergency snacks ahead of the forecast storm.",
+        },
+      },
     },
   },
   "escalation-waoroka-todomarazu": {
@@ -6421,6 +7357,36 @@ export const LESSON_MEDIA = {
       alt: "Leo works late at an office desk piled with project papers",
       caption: "Three deadlines leave Leo with no time for hobbies, let alone sleep.",
     },
+    sections: {
+      "n1-195-waoroka": {
+        0: {
+          src: "/koza-scenes/l195-grammar-01.webp",
+          alt: "Leo faces a laptop and stacks of papers at the office late in the evening",
+          caption: "Overtime leaves Leo no time for a relaxing bath, let alone hobbies.",
+        },
+      },
+      "n1-195-todomarazu-kagitta": {
+        0: {
+          src: "/koza-scenes/l195-grammar-02.webp",
+          alt: "Leo and Mika talk with Kenji across the cafe counter at night",
+          caption: "Kenji reminds Leo that year-end pressure is not limited to his company.",
+        },
+      },
+      "n1-195-mosarukotonagara-demoari": {
+        0: {
+          src: "/koza-scenes/l195-grammar-03.webp",
+          alt: "Leo and Mika smile at calico cat Mochi sitting on a cafe stool",
+          caption: "Mochi is both Leo's companion and the cafe's unofficial head of public relations.",
+        },
+      },
+      "n1-195-comparison": {
+        0: {
+          src: "/koza-scenes/l195-grammar-04.webp",
+          alt: "Leo and Mika sit with coffee by the cafe window on a dark evening",
+          caption: "The cafe is both a place for coffee and a quiet refuge after a busy week.",
+        },
+      },
+    },
   },
   "totality-kotogotoku-mamire": {
     hero: {
@@ -6428,12 +7394,72 @@ export const LESSON_MEDIA = {
       alt: "Leo covered in flour helps at a festival food stall under lanterns",
       caption: "A lantern-lit summer festival leaves Leo covered in takoyaki flour.",
     },
+    sections: {
+      "n1-196-toiu-kotogotoku": {
+        0: {
+          src: "/koza-scenes/l196-grammar-01.webp",
+          alt: "Leo, Mika and Kenji admire rows of glowing lanterns at the summer festival",
+          caption: "Every lantern on the shopping street is lit for the festival.",
+        },
+      },
+      "n1-196-gurumi": {
+        0: {
+          src: "/koza-scenes/l196-grammar-02.webp",
+          alt: "Leo, Kenji and Mika talk at a festival stall with three boxes of takoyaki",
+          caption: "The whole town helped prepare the festival together.",
+        },
+      },
+      "n1-196-zukume-mamire": {
+        0: {
+          src: "/koza-scenes/l196-grammar-03.webp",
+          alt: "Mika laughs as flour-covered Leo stands at the takoyaki stall",
+          caption: "Opening the flour bag leaves Leo covered in flour.",
+        },
+      },
+      "n1-196-comparison": {
+        0: {
+          src: "/koza-scenes/l196-grammar-04.webp",
+          alt: "Leo and Mika notice a large black cat on a wall along a lantern-lit street",
+          caption: "On the way home, Mika mistakes a black cat for someone dressed like a ninja.",
+        },
+      },
+    },
   },
   "vivid-similes-nbakarini": {
     hero: {
       src: "/koza-scenes/l197-mochi-fridge.webp",
-      alt: "Mochi stares at a refrigerator as rain falls outside",
+      alt: "Calico cat Mochi stares at a refrigerator as rain falls outside",
       caption: "Mochi watches the refrigerator as if to demand a meal.",
+    },
+    sections: {
+      "n1-197-nbakarini-tobakarini": {
+        0: {
+          src: "/koza-scenes/l197-grammar-01.webp",
+          alt: "Calico cat Mochi meows up at Leo's feet in a rainy apartment",
+          caption: "Mochi demands dinner as if it were already six o'clock.",
+        },
+      },
+      "n1-197-gotoki-modouzenda": {
+        0: {
+          src: "/koza-scenes/l197-grammar-02.webp",
+          alt: "Leo and Mika smile at meowing Mochi beneath the table on a rainy evening",
+          caption: "Mochi meows as if he hadn't eaten all day, even though he just had a snack.",
+        },
+      },
+      "n1-197-samo-ikanimo": {
+        0: {
+          src: "/koza-scenes/l197-grammar-03.webp",
+          alt: "Leo and Kenji talk across the cafe counter beside a practice-test sheet",
+          caption: "Leo beams after nearly achieving a perfect score on his practice test.",
+        },
+      },
+      "n1-197-comparison": {
+        0: {
+          src: "/koza-scenes/l197-grammar-04.webp",
+          alt: "Calico cat Mochi eats from his bowl in the kitchen while rain falls outside",
+          caption: "After Mochi's dramatic dinner demand, Leo gives him his meal.",
+        },
+      },
     },
   },
   "seeming-suffixes-biru-buru": {
@@ -6442,12 +7468,72 @@ export const LESSON_MEDIA = {
       alt: "Leo listens to an acquaintance discuss wine in an antique cafe",
       caption: "A weathered cafe and a would-be wine expert invite nuanced descriptions.",
     },
+    sections: {
+      "n1-198-biru-meku-jimita": {
+        0: {
+          src: "/koza-scenes/l198-grammar-01.webp",
+          alt: "Leo and Mika sit inside a weathered cafe framed by spring blossoms",
+          caption: "An antique-looking cafe feels especially welcoming on a spring-like morning.",
+        },
+      },
+      "n1-198-buru": {
+        0: {
+          src: "/koza-scenes/l198-grammar-02.webp",
+          alt: "Daiki talks over coffee while Leo and Mika listen at an old wooden table",
+          caption: "Daiki plays the coffee expert after secretly reading the menu.",
+        },
+      },
+      "n1-198-gamashii-kiraigaaru": {
+        0: {
+          src: "/koza-scenes/l198-grammar-03.webp",
+          alt: "Leo and Sato look at a graph on an office monitor",
+          caption: "Leo politely points out an error in the graph to Sato.",
+        },
+      },
+      "n1-198-comparison": {
+        0: {
+          src: "/koza-scenes/l198-grammar-04.webp",
+          alt: "Coffee cups and an open menu sit by a weathered cafe window overlooking blossoms",
+          caption: "A weathered cafe, spring blossoms and a coffee menu bring the day's descriptions together.",
+        },
+      },
+    },
   },
   "action-suffixes-makuru-sokonau": {
     hero: {
       src: "/koza-scenes/l199-gyoza-feast.webp",
       alt: "Leo and Mika photograph plates of gyoza at a lively restaurant",
       caption: "An all-you-can-eat gyoza outing fills the table with plates and photos.",
+    },
+    sections: {
+      "n1-199-makuru-tsukusu-houdai": {
+        0: {
+          src: "/koza-scenes/l199-grammar-01.webp",
+          alt: "Leo and Mika enjoy a table crowded with gyoza and empty plates",
+          caption: "At the all-you-can-eat restaurant, Leo reaches his fourth plate of gyoza.",
+        },
+      },
+      "n1-199-sobireru-sokonau": {
+        0: {
+          src: "/koza-scenes/l199-grammar-02.webp",
+          alt: "Mika talks with Leo over gyoza at the restaurant",
+          caption: "Leo realizes he missed his chance to ask for a receipt.",
+        },
+      },
+      "n1-199-nikasanete": {
+        0: {
+          src: "/koza-scenes/l199-grammar-03.webp",
+          alt: "Kenji talks with Leo and Mika across a cafe counter beside jars of coffee beans",
+          caption: "Kenji describes the months of repeated trials behind his new coffee blend.",
+        },
+      },
+      "n1-199-comparison": {
+        0: {
+          src: "/koza-scenes/l199-grammar-04.webp",
+          alt: "Leo and Mika look toward the register from inside the busy gyoza restaurant",
+          caption: "Mika urges Leo to return for the receipt before they miss the last train.",
+        },
+      },
     },
   },
   "paired-patterns-toii-tsutsu": {
@@ -6456,12 +7542,72 @@ export const LESSON_MEDIA = {
       alt: "Leo celebrates with Mika and Kenji over coffee at the cafe",
       caption: "Leo celebrates lesson 200 with coffee and music at Kohaku.",
     },
+    sections: {
+      "n1-200-toii-toiwazu": {
+        0: {
+          src: "/koza-scenes/l200-grammar-01.webp",
+          alt: "Leo and Mika celebrate with Kenji in the warmly lit cafe",
+          caption: "Coffee and music set the mood for Leo's lesson 200 celebration.",
+        },
+      },
+      "n1-200-narinari-ni": {
+        0: {
+          src: "/koza-scenes/l200-grammar-02.webp",
+          alt: "A caramel pudding and a slice of cake sit beside coffee on the cafe counter",
+          caption: "Kenji offers Leo a choice of cake or pudding; Leo chooses pudding.",
+        },
+      },
+      "n1-200-tsutsu-karekare": {
+        0: {
+          src: "/koza-scenes/l200-grammar-03.webp",
+          alt: "Leo and Mika talk as they walk through a neighborhood at night",
+          caption: "Walking home, the friends reflect on their close mock-test scores and mutual support.",
+        },
+      },
+      "n1-200-comparison": {
+        0: {
+          src: "/koza-scenes/l200-grammar-04.webp",
+          alt: "Leo and Mika look at an open study notebook at a cafe table",
+          caption: "Leo and Mika help each other study as they approach the end of N1.",
+        },
+      },
+    },
   },
   "complaining-lists-danodano": {
     hero: {
       src: "/koza-scenes/l201-izakaya-unwind.webp",
       alt: "Leo and Mika talk over dinner at an izakaya",
       caption: "Leo and Mika decompress after a chaotic summer week.",
+    },
+    sections: {
+      "n1-201-venting-lists": {
+        0: {
+          src: "/koza-scenes/l201-grammar-01.webp",
+          alt: "Leo tells Mika about his week over dinner at an izakaya",
+          caption: "Leo recounts a hectic week of meetings and slide revisions.",
+        },
+      },
+      "n1-201-noyara": {
+        0: {
+          src: "/koza-scenes/l201-grammar-02.webp",
+          alt: "Mika listens to Leo across a table of izakaya dishes",
+          caption: "Mika encourages Leo to forget work for the evening.",
+        },
+      },
+      "n1-201-tomotomo": {
+        0: {
+          src: "/koza-scenes/l201-grammar-03.webp",
+          alt: "Leo and Mika examine a colorful salad at the izakaya",
+          caption: "The chef's creative salad tastes neither distinctly sweet nor spicy.",
+        },
+      },
+      "n1-201-comparison": {
+        0: {
+          src: "/koza-scenes/l201-grammar-04.webp",
+          alt: "A lantern-lit neighborhood izakaya glows along a Tokyo street at dusk",
+          caption: "The neighborhood izakaya offers a break after a chaotic week.",
+        },
+      },
     },
   },
   "hedging-kainaka-oyoso": {
@@ -6470,6 +7616,36 @@ export const LESSON_MEDIA = {
       alt: "Leo and Mika examine a colorful sculpture in a modern art museum",
       caption: "At the museum, Leo searches for the right words for a striking sculpture.",
     },
+    sections: {
+      "n1-202-kainaka-moshikuwa": {
+        0: {
+          src: "/koza-scenes/l202-grammar-01.webp",
+          alt: "A giant sculpture of colorful interwoven ribbons fills a modern museum gallery",
+          caption: "Leo and Mika encounter a striking neon sculpture at the museum.",
+        },
+      },
+      "n1-202-toiuka-toiutokoroda": {
+        0: {
+          src: "/koza-scenes/l202-grammar-02.webp",
+          alt: "Leo and Mika look up at a bright abstract sculpture in a museum",
+          caption: "Leo searches for words to describe the sculpture's intense presence.",
+        },
+      },
+      "n1-202-oyoso": {
+        0: {
+          src: "/koza-scenes/l202-grammar-03.webp",
+          alt: "Leo and Mika talk over tea in a museum cafe overlooking the city",
+          caption: "At the museum cafe, Leo estimates how long he will review for the exam.",
+        },
+      },
+      "n1-202-comparison": {
+        0: {
+          src: "/koza-scenes/l202-grammar-04.webp",
+          alt: "Leo and Mika view the neon sculpture from across the museum gallery",
+          caption: "The gallery visit invites both rough estimates and hard-to-find descriptions.",
+        },
+      },
+    },
   },
   "measure-narini-nami-karaaru": {
     hero: {
@@ -6477,12 +7653,72 @@ export const LESSON_MEDIA = {
       alt: "Leo and Mika stand beneath a towering cedar beside a mountain shrine",
       caption: "A giant cedar tree inspires Leo to describe its extraordinary height.",
     },
+    sections: {
+      "n1-203-narini-nami-buri": {
+        0: {
+          src: "/koza-scenes/l203-grammar-01.webp",
+          alt: "Leo and Mika follow a wooded path toward a mountain shrine",
+          caption: "On a hot day, Leo and Mika hike toward the mountain shrine.",
+        },
+      },
+      "n1-203-karaaru": {
+        0: {
+          src: "/koza-scenes/l203-grammar-02.webp",
+          alt: "A massive cedar stands beside a mountain shrine",
+          caption: "The shrine's ancient cedar towers more than thirty meters high.",
+        },
+      },
+      "n1-203-naritomo-kurainomonoda": {
+        0: {
+          src: "/koza-scenes/l203-grammar-03.webp",
+          alt: "Leo and Mika talk with Kenji beside his coffee equipment",
+          caption: "Kenji describes his own approach to brewing coffee.",
+        },
+      },
+      "n1-203-comparison": {
+        0: {
+          src: "/koza-scenes/l203-grammar-04.webp",
+          alt: "Two glasses of iced tea sit in the shade of a cedar near a shrine",
+          caption: "After the hot hike, Leo looks forward to a cup of cold tea.",
+        },
+      },
+    },
   },
   "stance-adverbs-aete-annojou": {
     hero: {
       src: "/koza-scenes/l204-chefs-special.webp",
-      alt: "Leo and a friend look at a chef's special dish in a restaurant",
+      alt: "Leo and Mika enjoy a spicy dish at a restaurant as rain falls outside",
       caption: "Leo dares to order the chef's mystery special as rain falls outside.",
+    },
+    sections: {
+      "n1-204-aete-akumademo": {
+        0: {
+          src: "/koza-scenes/l204-grammar-01.webp",
+          alt: "A steaming bowl of spicy mapo tofu sits on a bistro counter",
+          caption: "The chef's mystery special turns out to be spicy mapo tofu.",
+        },
+      },
+      "n1-204-annojou-sazo-toriwake": {
+        0: {
+          src: "/koza-scenes/l204-grammar-02.webp",
+          alt: "Leo and Mika talk at a bistro table behind a rain-streaked window",
+          caption: "Leo insists on paying, and rain arrives just as Mika feared.",
+        },
+      },
+      "n1-204-pitfall-scene": {
+        0: {
+          src: "/koza-scenes/l204-grammar-03.webp",
+          alt: "Leo and Sato talk over tea in the office pantry",
+          caption: "Leo checks in on Sato after her demanding project.",
+        },
+      },
+      "n1-204-comparison": {
+        0: {
+          src: "/koza-scenes/l204-grammar-04.webp",
+          alt: "Rain falls outside the warmly lit bistro window",
+          caption: "The evening shower arrives after Leo and Mika leave their umbrellas behind.",
+        },
+      },
     },
   },
   "nuance-adverbs-tomonaku-nanishiro": {
@@ -6491,12 +7727,72 @@ export const LESSON_MEDIA = {
       alt: "Leo gazes at city lights through a train window",
       caption: "On an evening train, Leo watches the city pass without thinking.",
     },
+    sections: {
+      "n1-205-tomonaku-tomosureba": {
+        0: {
+          src: "/koza-scenes/l205-grammar-01.webp",
+          alt: "Leo watches glowing city lights through an evening train window",
+          caption: "On the Chuo Line, Leo absently watches Tokyo pass by.",
+        },
+      },
+      "n1-205-nanishiro-madeda": {
+        0: {
+          src: "/koza-scenes/l205-grammar-02.webp",
+          alt: "Leo and Mika talk together on an evening train",
+          caption: "Leo reflects on a year of Japanese and calmly considers retaking the exam if needed.",
+        },
+      },
+      "n1-205-toiumono": {
+        0: {
+          src: "/koza-scenes/l205-grammar-03.webp",
+          alt: "Kenji talks to Leo beside a notebook and coffee at the cafe",
+          caption: "Kenji notices Leo has come to study every morning for a month.",
+        },
+      },
+      "n1-205-comparison": {
+        0: {
+          src: "/koza-scenes/l205-grammar-04.webp",
+          alt: "An open notebook and coffee rest on a sunlit cafe table",
+          caption: "Leo's study routine gives him time to pause, reflect and continue.",
+        },
+      },
+    },
   },
   "wrapup-toiuwakeda-towa": {
     hero: {
       src: "/koza-scenes/l206-coffee-secret.webp",
-      alt: "Kenji shares coffee with Leo as Mochi rests at the cafe",
+      alt: "Kenji shares coffee with Leo as calico cat Mochi rests at the cafe",
       caption: "Kenji reveals a coffee trick and Mochi's surprising age.",
+    },
+    sections: {
+      "n1-206-toiuwakeda": {
+        0: {
+          src: "/koza-scenes/l206-grammar-01.webp",
+          alt: "Leo listens to Kenji across the cafe counter",
+          caption: "At Kohaku, Kenji explains the reasoning behind his coffee.",
+        },
+      },
+      "n1-206-toiuwakedewanai": {
+        0: {
+          src: "/koza-scenes/l206-grammar-02.webp",
+          alt: "Calico cat Mochi naps on a cafe stool while Leo and Kenji talk",
+          caption: "Kenji reveals that fourteen-year-old Mochi keeps a regular nap schedule.",
+        },
+      },
+      "n1-206-towa": {
+        0: {
+          src: "/koza-scenes/l206-grammar-03.webp",
+          alt: "A thick slice of toast and a small spray bottle sit on the cafe counter",
+          caption: "Kenji lightly mists the bread before toasting it.",
+        },
+      },
+      "n1-206-comparison": {
+        0: {
+          src: "/koza-scenes/l206-grammar-04.webp",
+          alt: "Leo and Mika talk across a cafe counter beside toast and coffee",
+          caption: "A simple toast-making trick surprises Leo and Mika.",
+        },
+      },
     },
   },
   "expressive-endings-sa-wa-zo": {
@@ -6505,12 +7801,72 @@ export const LESSON_MEDIA = {
       alt: "Leo and Mika read a novel together at the kitchen table",
       caption: "Reading a novel aloud lets Leo and Mika bring character voices to life.",
     },
+    sections: {
+      "n1-207-sa-wa": {
+        0: {
+          src: "/koza-scenes/l207-grammar-01.webp",
+          alt: "Leo and Mika read an open novel together at the kitchen table",
+          caption: "Leo and Mika bring the novel's characters to life by reading aloud.",
+        },
+      },
+      "n1-207-zo-ze": {
+        0: {
+          src: "/koza-scenes/l207-grammar-02.webp",
+          alt: "Calico cat Mochi sprawls across an open book on the table",
+          caption: "Mochi interrupts their dramatic reading by settling on the novel.",
+        },
+      },
+      "n1-207-tteba-ttara": {
+        0: {
+          src: "/koza-scenes/l207-grammar-03.webp",
+          alt: "Leo and Mika talk outside the station on a sunny morning",
+          caption: "Mika reminds Leo not to stay up too late studying.",
+        },
+      },
+      "n1-207-comparison": {
+        0: {
+          src: "/koza-scenes/l207-grammar-04.webp",
+          alt: "An open novel and two cups sit on a table by an evening window",
+          caption: "A novel gives the friends a chance to practice expressive endings aloud.",
+        },
+      },
+    },
   },
   "yojijukugo-metaphorical-verbs": {
     hero: {
       src: "/koza-scenes/l208-launch-reflection.webp",
       alt: "A manager discusses a product launch with Leo and colleagues",
       caption: "Bucho sums up months of trial and error in a compact four-character idiom.",
+    },
+    sections: {
+      "n1-208-yojijukugo": {
+        0: {
+          src: "/koza-scenes/l208-grammar-01.webp",
+          alt: "Leo, Bucho Takahashi and Sato discuss a project at a conference table",
+          caption: "The team reflects on the trial and error behind a successful launch.",
+        },
+      },
+      "n1-208-body-idioms": {
+        0: {
+          src: "/koza-scenes/l208-grammar-02.webp",
+          alt: "Leo and Sato discuss a project chart at the office",
+          caption: "Sato recalls how the team responded to a last-minute glitch.",
+        },
+      },
+      "n1-208-register-pitfall": {
+        0: {
+          src: "/koza-scenes/l208-grammar-03.webp",
+          alt: "Leo and Mika talk over coffee at a cafe table",
+          caption: "Leo and Mika discuss Kenji's connections and his eye for coffee beans.",
+        },
+      },
+      "n1-208-comparison": {
+        0: {
+          src: "/koza-scenes/l208-grammar-04.webp",
+          alt: "Project papers and a whiteboard remain in an empty meeting room",
+          caption: "The launch retrospective brings months of work into focus.",
+        },
+      },
     },
   },
   "reading-essays-fiction-n1": {
@@ -6519,12 +7875,72 @@ export const LESSON_MEDIA = {
       alt: "Leo reads a paperback on a sunny park bench",
       caption: "Leo practices reading an unadapted essay in Inokashira Park.",
     },
+    sections: {
+      "n1-209-left-to-right": {
+        0: {
+          src: "/koza-scenes/l209-grammar-01.webp",
+          alt: "Leo reads on a park bench beside Inokashira Pond",
+          caption: "Leo reads a native Japanese paperback on a sunny park bench.",
+        },
+      },
+      "n1-209-omitted-subjects": {
+        0: {
+          src: "/koza-scenes/l209-grammar-02.webp",
+          alt: "Leo and Mika read a paperback together on a bench by the pond",
+          caption: "Mika discovers Leo reading an essay without furigana.",
+        },
+      },
+      "n1-209-voice-shifts": {
+        0: {
+          src: "/koza-scenes/l209-grammar-03.webp",
+          alt: "Mika and Leo discuss an open paperback on a park bench",
+          caption: "The friends discuss how an essay shifts between voices and reveals its thesis.",
+        },
+      },
+      "n1-209-reading-playbook": {
+        0: {
+          src: "/koza-scenes/l209-grammar-04.webp",
+          alt: "An open paperback and a thermos rest on a bench beside the pond",
+          caption: "Reading in context helps Leo tackle unfamiliar native prose.",
+        },
+      },
+    },
   },
   "last-pour-kissaten-kohaku": {
     hero: {
       src: "/koza-scenes/l210-last-pour.webp",
-      alt: "Golden hour at Kissaten Kohaku: Kenji-san pouring pour-over coffee from a copper kettle while Leo reads a Japanese paperback, Mika smiles beside him, and Mochi lounges on a sunlit stool",
+      alt: "At golden hour, Leo and Mika talk with Kenji at the cafe while calico cat Mochi sits on a stool",
       caption: "One year later at Kissaten Kohaku — no longer translating Japanese, just living in it.",
+    },
+    sections: {
+      "n1-210-full-register": {
+        0: {
+          src: "/koza-scenes/l210-grammar-01.webp",
+          alt: "Leo and Mika talk with Kenji inside the cafe, seen through its window",
+          caption: "A year of study lets Leo converse comfortably over coffee.",
+        },
+      },
+      "n1-210-reading-aloud": {
+        0: {
+          src: "/koza-scenes/l210-grammar-02.webp",
+          alt: "A copper kettle and steaming pour-over coffee sit on the cafe counter at golden hour",
+          caption: "Kenji brews the same coffee blend Leo enjoyed a year earlier.",
+        },
+      },
+      "n1-210-sustaining-immersion": {
+        0: {
+          src: "/koza-scenes/l210-grammar-03.webp",
+          alt: "Leo, Mika and Kenji talk outside the cafe at twilight",
+          caption: "Outside Kohaku, the friends celebrate and look ahead to new discoveries.",
+        },
+      },
+      "n1-210-farewell": {
+        0: {
+          src: "/koza-scenes/l210-grammar-04.webp",
+          alt: "Leo speaks with a convenience-store clerk beside a rice ball and microwave",
+          caption: "Leo looks forward to confidently asking for a warmed rice ball on his way home.",
+        },
+      },
     },
   },
 };
