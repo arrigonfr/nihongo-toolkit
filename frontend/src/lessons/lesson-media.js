@@ -149,14 +149,14 @@ export const LESSON_MEDIA = {
       "katakana-vowels-a-to-o": {
         0: {
           src: "/koza-scenes/l004-grammar-01.webp",
-          alt: "Mika demonstrates the five katakana vowel forms to Leo at a cafe table",
+          alt: "Mika shows Leo the five katakana vowels: ア, イ, ウ, エ, and オ",
           caption: "Katakana has the same five steady vowel sounds as hiragana.",
         },
       },
       "katakana-k-and-s-rows": {
         0: {
           src: "/koza-scenes/l004-grammar-02.webp",
-          alt: "Leo and Mika compare curved hiragana forms with their sharper katakana counterparts",
+          alt: "Leo and Mika compare hiragana and katakana cards for ka and ki",
           caption: "Many katakana forms become familiar when compared with hiragana twins.",
         },
       },
@@ -318,7 +318,7 @@ export const LESSON_MEDIA = {
       "stroke-order-and-lookup": {
         0: {
           src: "/koza-scenes/l008-grammar-04.webp",
-          alt: "Leo practices brush strokes in a notebook and checks an unfamiliar character on his phone",
+          alt: "Leo practices writing 木 with a brush while holding his phone, as Mika watches",
           caption: "Stroke order and a dictionary lookup make unfamiliar kanji more manageable.",
         },
       },
@@ -341,7 +341,7 @@ export const LESSON_MEDIA = {
       "the-six-ime-tricks": {
         0: {
           src: "/koza-scenes/l009-grammar-02.webp",
-          alt: "Leo practices useful Japanese typing shortcuts on a laptop keyboard",
+          alt: "Leo types on a laptop at a cafe",
           caption: "A few keyboard tricks make sounds like ん and small っ easier to type.",
         },
       },
@@ -751,7 +751,7 @@ export const LESSON_MEDIA = {
       "i-adjectives": {
         0: {
           src: "/koza-scenes/l020-grammar-01.webp",
-          alt: "Leo watches a drink change from cold to warm as Mika explains its qualities",
+          alt: "Three views of Leo holding a drink as it changes from cold to warm",
           caption: "い-adjectives change their endings to form negative and past descriptions.",
         },
       },
@@ -788,14 +788,14 @@ export const LESSON_MEDIA = {
       "adjectives-to-adverbs": {
         0: {
           src: "/koza-scenes/l021-grammar-01.webp",
-          alt: "Leo walks carefully through a cafe as Mika shows how a description can modify an action",
+          alt: "A sequence of Leo walking carefully through a cafe",
           caption: "い-adjectives change to く and な-adjectives to に to modify verbs.",
         },
       },
       "chaining-adjectives": {
         0: {
           src: "/koza-scenes/l021-grammar-02.webp",
-          alt: "Leo and Mika combine two qualities to describe a bowl of curry",
+          alt: "Leo looks at a bowl of curry with colorful illustrations of its qualities",
           caption: "Join multiple adjective descriptions with 〜くて or 〜で.",
         },
       },
@@ -839,7 +839,7 @@ export const LESSON_MEDIA = {
       "spatial-position-nouns": {
         0: {
           src: "/koza-scenes/l022-grammar-03.webp",
-          alt: "Leo and Mika inspect a small house model to locate objects in different positions",
+          alt: "Leo and Mika inspect a model house with miniature cats in different positions",
           caption: "Position words describe where something is relative to another object.",
         },
       },
@@ -1024,7 +1024,7 @@ export const LESSON_MEDIA = {
       "prohibition-te-wa-ikenai": {
         0: {
           src: "/koza-scenes/l027-grammar-03.webp",
-          alt: "Leo steps back from a roped-off artifact after Mika and an attendant signal him to stop",
+          alt: "Mika and an attendant signal Leo to stop as he reaches toward a roped-off artifact",
           caption: "てはいけません states a rule; ちゃいけない is a common spoken contraction.",
         },
       },
@@ -1401,7 +1401,7 @@ export const LESSON_MEDIA = {
       "great-cold-intervention": {
         0: {
           src: "/koza-scenes/l037-grammar-04.webp",
-          alt: "Friends bring soup and a blanket to help Leo recover from a cold",
+          alt: "Mika and Kenji bring soup and a blanket to help Leo recover from a cold",
           caption: "Friends step in with practical advice and care when Leo catches a cold.",
         },
       },
@@ -1454,7 +1454,7 @@ export const LESSON_MEDIA = {
       "what-ndesu-actually-does": {
         0: {
           src: "/koza-scenes/l039-grammar-01.webp",
-          alt: "Leo explains why he is carrying several umbrellas as Mika notices the rainy street",
+          alt: "Mika carries several umbrellas and gestures toward the rainy street while talking with Leo",
           caption: "んです and のです connect an explanation to shared context.",
         },
       },
@@ -1484,7 +1484,7 @@ export const LESSON_MEDIA = {
   "souvenirs-gifts-n5": {
     hero: {
       src: "/koza-scenes/l040-matcha-omiyage.webp",
-      alt: "Leo cheerfully presenting a wrapped box of Kyoto matcha cookies to Mika and Buchō Takahashi in a sunlit Tokyo office",
+      alt: "Leo presents Kyoto matcha cookies to Kenji and Mika at the café",
       caption: "Closing Stage 2 with omiyage etiquette and the three directional verbs あげる・もらう・くれる.",
     },
     sections: {
@@ -1505,7 +1505,7 @@ export const LESSON_MEDIA = {
       "morau-receiving-from": {
         0: {
           src: "/koza-scenes/l040-grammar-03.webp",
-          alt: "Leo receives a gift from Kenji and returns a gift to a friend",
+          alt: "Leo receives a gift from Kenji while a friend holds another wrapped present",
           caption: "もらう describes receiving something from a giver.",
         },
       },
@@ -1662,7 +1662,7 @@ export const LESSON_MEDIA = {
     },
     hero: {
       src: "/koza-scenes/l044-festival-takoyaki.webp",
-      alt: "Leo explaining a paper boat of sizzling takoyaki to a visiting friend under glowing summer festival lanterns",
+      alt: "Leo explaining a paper boat of sizzling takoyaki to a visiting friend under glowing festival lanterns",
       caption: "Introducing names, definitions, and local dishes with という and casual って.",
     },
   },
@@ -1773,7 +1773,7 @@ export const LESSON_MEDIA = {
     },
     hero: {
       src: "/koza-scenes/l047-fountain-pens.webp",
-      alt: "Leo testing three fountain pens at a Kichijōji stationery counter next to a heavy overstuffed suitcase while Mika smiles",
+      alt: "Leo tests a fountain pen at a Kichijōji stationery counter while Mika watches, with a pink suitcase nearby",
       caption: "Easy to write (書きやすい), tough to use (使いにくい), and awkward to carry (持ちづらい).",
     },
   },
@@ -1803,14 +1803,14 @@ export const LESSON_MEDIA = {
       "sudden-downpour-scene": {
         0: {
           src: "/koza-scenes/l048-grammar-04.webp",
-          alt: "Three people walk in a downpour with umbrellas",
+          alt: "Mika shares an umbrella with Sato while Leo walks beside them with his own",
           caption: "Three People, Two Umbrellas, One Sudden Downpour",
         },
       },
     },
     hero: {
       src: "/koza-scenes/l048-rain-umbrellas.webp",
-      alt: "Leo holding a clear vinyl umbrella over Mika outside Kichijōji Station in the rain as Kenji-san walks beside them under a dark umbrella",
+      alt: "Mika shares a clear umbrella with Sato in the rain while Leo walks beside them under his own umbrella",
       caption: "Tracking social gravity in favors: 〜てあげる, 〜てくれる, and 〜てもらう.",
     },
   },
@@ -1923,7 +1923,7 @@ export const LESSON_MEDIA = {
     },
     hero: {
       src: "/koza-scenes/l051-tara-nara-platform.webp",
-      alt: "Leo and Mika leaning over a train route map on a Tokyo station platform at dusk as an express train arrives",
+      alt: "Leo and Mika looking at a route map on a phone on a Tokyo station platform as a train arrives",
       caption: "Flexible 〜たら for 'once we get there' and contextual 〜なら for 'if that's the plan'.",
     },
   },
@@ -2064,7 +2064,7 @@ export const LESSON_MEDIA = {
       "teapot-mystery-at-kohaku": {
         0: {
           src: "/koza-scenes/l055-grammar-04.webp",
-          alt: "Two people look at a broken teapot",
+          alt: "Leo and Kenji look at a broken teapot in the café",
           caption: "Who Broke Kenji-san's Favorite Teapot?",
         },
       },
@@ -2364,7 +2364,7 @@ export const LESSON_MEDIA = {
       "practice-exam-and-walk-scene": {
         0: {
           src: "/koza-scenes/l063-grammar-04.webp",
-          alt: "A young man walks past a fenced construction site",
+          alt: "Leo walks past a fenced construction site",
           caption: "Practice Exam Morning & Construction-Zone Signs",
         },
       },
@@ -2482,7 +2482,7 @@ export const LESSON_MEDIA = {
     },
     hero: {
       src: "/koza-scenes/l066-rain-report-evidence.webp",
-      alt: "Leo watches pedestrians fold wet umbrellas while Kenji-san points to a typhoon map on the cafe television",
+      alt: "Leo watches pedestrians fold wet umbrellas while Kenji-san gestures beneath a televised typhoon map",
       caption: "Evidence you see suggests ようだ or みたいだ; news you hear suggests らしい.",
     },
   },
@@ -2587,7 +2587,7 @@ export const LESSON_MEDIA = {
       "bus-stop-confession-scene": {
         0: {
           src: "/koza-scenes/l069-grammar-04.webp",
-          alt: "Two friends talk while waiting at a bus stop",
+          alt: "Leo and Mika talk while waiting at a bus stop",
           caption: "Waiting for the Bus & Confessing an All-Ramen Week",
         },
       },
@@ -3296,7 +3296,7 @@ export const LESSON_MEDIA = {
       "hokkaido-and-novel-scene": {
         0: {
           src: "/koza-scenes/l088-grammar-04.webp",
-          alt: "Two friends discuss a trip budget and a novel over coffee",
+          alt: "Leo and Mika discuss a trip budget and a novel over coffee",
           caption: "The friends plan for Hokkaido and talk about reading.",
         },
       },
@@ -3333,7 +3333,7 @@ export const LESSON_MEDIA = {
       "izakaya-toast-scene": {
         0: {
           src: "/koza-scenes/l089-grammar-04.webp",
-          alt: "Friends raise glasses together at a restaurant",
+          alt: "Leo, Mika, Sato, and Takahashi raise glasses together at a restaurant",
           caption: "The friends share a lively izakaya toast.",
         },
       },
@@ -3407,7 +3407,7 @@ export const LESSON_MEDIA = {
       "rainy-bakery-reunion-scene": {
         0: {
           src: "/koza-scenes/l091-grammar-04.webp",
-          alt: "Friends drink coffee together beside a rainy cafe window",
+          alt: "Leo and Mika share coffee with Daiki beside a rainy bakery window",
           caption: "Old friends reunite over coffee on a rainy day.",
         },
       },
@@ -3444,7 +3444,7 @@ export const LESSON_MEDIA = {
       "errand-run-scene": {
         0: {
           src: "/koza-scenes/l092-grammar-04.webp",
-          alt: "Two friends walk down a shopping street with bags",
+          alt: "Leo and Mika walk down a shopping street with bags",
           caption: "The friends combine their errands into one outing.",
         },
       },
@@ -3481,7 +3481,7 @@ export const LESSON_MEDIA = {
       "rooftop-sunset-scene": {
         0: {
           src: "/koza-scenes/l093-grammar-04.webp",
-          alt: "Two friends look out over a city at sunset",
+          alt: "Leo and Mika look out over a city at sunset",
           caption: "A rooftop sunset gives the friends time to reflect on change.",
         },
       },
@@ -3555,7 +3555,7 @@ export const LESSON_MEDIA = {
       "missing-suica-scene": {
         0: {
           src: "/koza-scenes/l095-grammar-04.webp",
-          alt: "Leo spots his green commuter pass inside his wallet as Mika laughs at an evening station plaza",
+          alt: "Leo holds an open wallet displaying his green commuter pass as Mika smiles at an evening station plaza",
           caption: "The missing pass turns up right inside Leo's wallet.",
         },
       },
@@ -3629,7 +3629,7 @@ export const LESSON_MEDIA = {
       "pantry-plot-twist-scene": {
         0: {
           src: "/koza-scenes/l097-grammar-04.webp",
-          alt: "Leo opens a nearly bare kitchen cabinet holding one packet of noodles and an onion while Mika laughs",
+          alt: "Leo opens a nearly bare kitchen cabinet holding one packet of noodles and an onion while Mika smiles",
           caption: "An empty pantry turns Leo's dinner plans into an unexpected plot twist.",
         },
       },
@@ -3675,7 +3675,7 @@ export const LESSON_MEDIA = {
   "escalation-dakedenaku-mochiron": {
     hero: {
       src: "/koza-scenes/l099-cafe-tour.webp",
-      alt: "Leo welcomes a visitor into the cafe, where coffee and toast wait and a fluffy cat appears at the door",
+      alt: "Leo welcomes a visitor into the cafe, where coffee and toast wait and a calico cat appears at the door",
       caption: "Great coffee, thick toast, and a feline greeting: Leo gives a visitor the Kohaku tour.",
     },
     sections: {
@@ -3999,7 +3999,7 @@ export const LESSON_MEDIA = {
       "bookstore-and-fridge-scene": {
         0: {
           src: "/koza-scenes/l107-grammar-04.webp",
-          alt: "Mika points with a laugh at a slightly ajar refrigerator door while Leo hurries over holding a book",
+          alt: "Mika points at an open refrigerator door while Leo hurries over holding a book",
           caption: "An open refrigerator door catches Leo off guard back at his apartment.",
         },
       },
@@ -4934,7 +4934,7 @@ export const LESSON_MEDIA = {
   "unless-and-bad-if-n2": {
     hero: {
       src: "/koza-scenes/l133-late-night-debugging.webp",
-      alt: "Leo and a colleague work on a computer late at night",
+      alt: "Leo works alone at his apartment desk late at night",
       caption: "A stubborn bug keeps Leo debugging late into the night.",
     },
     sections: {
@@ -5379,7 +5379,7 @@ export const LESSON_MEDIA = {
     hero: {
       src: "/koza-scenes/l145-missed-flight.webp",
       alt: "Leo looks worried at an airport counter as a plane takes off",
-      caption: "A forgotten stamp is all it takes for Leo to miss a flight.",
+      caption: "A forgotten stamp nearly makes Leo miss a flight.",
     },
     sections: {
       "bakari-ni": {
@@ -6345,8 +6345,8 @@ export const LESSON_MEDIA = {
   "utmost-extremes-kiwamaru": {
     hero: {
       src: "/koza-scenes/l170-design-award.webp",
-      alt: "Leo accepts a design award as colleagues applaud",
-      caption: "Leo expresses his delight at a community design awards ceremony.",
+      alt: "Kenji accepts a design award as the audience applauds",
+      caption: "Kenji's community photo project wins a local design award.",
     },
     sections: {
       "kiwamaru-kiwamarinai": {
@@ -6755,8 +6755,8 @@ export const LESSON_MEDIA = {
   "instant-triggers-yainaya": {
     hero: {
       src: "/koza-scenes/l180-mochi-tuna.webp",
-      alt: "Mochi rushes toward Leo as he opens a can of tuna",
-      caption: "The instant Leo opens a tuna can, Mochi comes running.",
+      alt: "Mochi rushes toward Kenji as he opens a can of tuna",
+      caption: "The instant Kenji opens a tuna can, Mochi comes running.",
     },
     sections: {
       "yainaya-gahayaika-nari": {

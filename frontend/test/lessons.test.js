@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import sharp from "sharp";
 import { formatFurigana } from "../src/furigana.js";
 import {
   CURRICULUM,
@@ -25,6 +26,37 @@ import { alignFuriganaRuby } from "../src/furigana.js";
 
 const frontendRoot = fileURLToPath(new URL("..", import.meta.url));
 const stageOrder = LESSON_STAGES.map((stage) => stage.id);
+const MAX_IMAGE_HASH_DISTANCE = 5;
+
+async function differenceHash(image) {
+  const pixels = await sharp(image).resize(9, 8, { fit: "fill" }).greyscale().raw().toBuffer();
+  let hash = 0n;
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      hash = (hash << 1n) | BigInt(pixels[y * 9 + x] > pixels[y * 9 + x + 1]);
+    }
+  }
+  return hash;
+}
+
+function hashDistance(left, right) {
+  let bits = left ^ right;
+  let distance = 0;
+  while (bits) {
+    distance++;
+    bits &= bits - 1n;
+  }
+  return distance;
+}
+
+test("perceptual image hashes stay close for minor visual changes", async () => {
+  const image = (center) => Buffer.from(
+    `<svg width="64" height="64"><rect width="64" height="64" fill="#222"/><circle cx="${center}" cy="32" r="12" fill="#eee"/></svg>`,
+  );
+  const first = await differenceHash(image(24));
+  const slightlyChanged = await differenceHash(image(25));
+  assert.ok(hashDistance(first, slightlyChanged) <= MAX_IMAGE_HASH_DISTANCE);
+});
 
 test("authored wrap-ups summarize every lesson without its story", () => {
   for (const meta of PUBLISHED_LESSONS) {
@@ -81,10 +113,11 @@ test("all published teaching sections have unique artwork", async () => {
   }
 });
 
-test("lesson illustrations are referenced once and have distinct file contents", () => {
+test("lesson illustrations are referenced once and have distinct file contents and appearance", async () => {
   const directory = `${frontendRoot}/public/koza-scenes`;
   const sources = new Set();
   const digests = new Map();
+  const visualHashes = [];
   for (const [slug, entry] of Object.entries(LESSON_MEDIA)) {
     const illustrations = [
       entry.hero,
@@ -96,9 +129,19 @@ test("lesson illustrations are referenced once and have distinct file contents",
       const name = illustration.src.slice("/koza-scenes/".length);
       assert.ok(!sources.has(name), `${slug}: ${name} is referenced more than once`);
       sources.add(name);
-      const digest = createHash("sha256").update(readFileSync(`${directory}/${name}`)).digest("hex");
+      const image = readFileSync(`${directory}/${name}`);
+      const digest = createHash("sha256").update(image).digest("hex");
       assert.ok(!digests.has(digest), `${name} duplicates ${digests.get(digest)}`);
       digests.set(digest, name);
+      const visualHash = await differenceHash(image);
+      for (const [otherName, otherHash] of visualHashes) {
+        const distance = hashDistance(visualHash, otherHash);
+        assert.ok(
+          distance > MAX_IMAGE_HASH_DISTANCE,
+          `${name} visually duplicates ${otherName} (difference hash distance ${distance}/64)`,
+        );
+      }
+      visualHashes.push([name, visualHash]);
     }
   }
   assert.deepEqual(readdirSync(directory).sort(), [...sources].sort(), "all Kōza scene assets must be referenced");
