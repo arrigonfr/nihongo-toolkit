@@ -6361,8 +6361,7 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l170-grammar-02.webp",
           alt: "Leo in a navy yukata and camel haori cradles a steaming teacup on a snowy mountain inn veranda beside an outdoor stone bath",
-          caption:
-            "Sipping hot green tea on a snowy hot-spring veranda embodies the height of luxury (贅沢の極み).",
+          caption: "Sipping hot green tea on a snowy hot-spring veranda embodies the height of luxury (贅沢の極み).",
         },
       },
       "award-ceremony-scene": {
@@ -6435,8 +6434,7 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l172-grammar-01.webp",
           alt: "Mika admires a warm speckled handmade clay teacup of roasted green tea in a sunlit Kichijoji pottery studio while a smiling potter stands behind his counter",
-          caption:
-            "Earthy glazed pottery carries a gentle warmth unique to handmade craft (手仕事ならではの温かみ).",
+          caption: "Earthy glazed pottery carries a gentle warmth unique to handmade craft (手仕事ならではの温かみ).",
         },
       },
       "ooite-nimomashite-kurabemono": {
@@ -6484,8 +6482,7 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l173-grammar-02.webp",
           alt: "A relieved lead designer at an oak studio workbench holding a park pavilion model smiles as two colleagues arrive with drawing tubes to share the work",
-          caption:
-            "However talented someone may be, no one can carry an entire project alone (いかに優秀な人であれ).",
+          caption: "However talented someone may be, no one can carry an entire project alone (いかに優秀な人であれ).",
         },
       },
       "museum-charter-scene": {
@@ -6779,8 +6776,7 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l180-grammar-03.webp",
           alt: "Calico cat Mochi happily munches flaked tuna from a blue dish on Kissaten Kohaku's counter while Leo, Mika, and Kenji holding a silver tin laugh",
-          caption:
-            "No sooner does Kenji pop open a tuna tin than Mochi rockets over to feast (缶を開けるや否や).",
+          caption: "No sooner does Kenji pop open a tuna tin than Mochi rockets over to feast (缶を開けるや否や).",
         },
       },
       "mystery-novel-scene": {
@@ -6951,8 +6947,7 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l184-grammar-04.webp",
           alt: "Around a sunlit restaurant table of bento lunches and yellow flowers, Manager Takahashi raises an iced tea glass with Leo and Sato to welcome a smiling new hire",
-          caption:
-            "A department lunch that also doubles as a newcomer welcome gathering exemplifies 〜を兼ねて.",
+          caption: "A department lunch that also doubles as a newcomer welcome gathering exemplifies 〜を兼ねて.",
         },
       },
     },
@@ -7009,8 +7004,7 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l186-grammar-01.webp",
           alt: "Dressed in a crisp white shirt and tie with arms folded, Daiki studies a dual-monitor network diagram with laser-sharp professional focus",
-          caption:
-            "Even an easygoing friend transforms completely when serious work is on the line (仕事となると).",
+          caption: "Even an easygoing friend transforms completely when serious work is on the line (仕事となると).",
         },
       },
       "n1-186-nikakattewa": {
@@ -7033,8 +7027,7 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l186-grammar-04.webp",
           alt: "Outside a sunny apartment walkway beside stacked moving boxes, Leo smiles gratefully as cheerful Daiki gives an enthusiastic thumbs-up",
-          caption:
-            "When a close friend asks for help, Daiki pitches in without hesitation (親友の頼みとあれば).",
+          caption: "When a close friend asks for help, Daiki pitches in without hesitation (親友の頼みとあれば).",
         },
       },
     },
@@ -7156,8 +7149,7 @@ export const LESSON_MEDIA = {
         0: {
           src: "/koza-scenes/l189-grammar-04.webp",
           alt: "At a sunny neighborhood greengrocer stall of fresh vegetables, Leo holds a crisp green cabbage with a woven market basket over his arm",
-          caption:
-            "With payday still ahead and extra expenses piling up, Leo chooses thrifty home-cooked produce.",
+          caption: "With payday still ahead and extra expenses piling up, Leo chooses thrifty home-cooked produce.",
         },
       },
     },

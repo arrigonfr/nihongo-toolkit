@@ -197,6 +197,10 @@ lesson media; check for visually similar as well as identical files, and remove
 assets only after confirming they have no remaining references.
 Kōza quick-check choices are stacked vertically at all screen widths in
 `frontend/src/koza.css`.
+Kōza lesson blocks (hook, prose, scenes, examples, callouts, pitfalls,
+takeaway) span the full reader width, matching the illustration banners and the
+vocabulary/check sections; do not reintroduce `ch`-based width caps. Reader
+paragraphs and authored list items are justified; table cells stay left-aligned.
 Kōza pronunciation buttons play only on request.
 Kōza's lesson-specific conjugation tables are selected by lesson and teaching
 section in `frontend/src/lessons/conjugation-tables.js`; reuse the shared
