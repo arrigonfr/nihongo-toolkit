@@ -331,7 +331,8 @@ try {
   assert.equal(await page.locator("#lessonWrapUpSection").isVisible(), true);
   assert.match(await page.locator("#lessonWrapUpText").textContent(), /register/i);
   assert.equal(await page.locator('#lessonToc [href="#lessonWrapUpSection"]').count(), 1);
-  assert.equal(await page.locator("#nextLessonButton").isVisible(), false);
+  assert.equal(await page.locator("#nextLessonButton").isVisible(), true);
+  assert.match(await page.locator("#nextLessonLabel").textContent(), /Vocabulary/);
   assert.equal(await page.locator("#prevLessonButton").isVisible(), true);
   const finaleCallout = page.locator("#lessonSections .koza-callout").last();
   assert.equal(await finaleCallout.locator(".koza-callout-title").textContent(), "Series Finale Milestone: 210 / 210 Complete!");
@@ -527,6 +528,18 @@ try {
   }
 
   // Reviews are unnumbered curriculum entries and preserve lesson navigation.
+  await page.goto(`${origin}/koza.html?lesson=hiragana-part-2`);
+  await page.locator("#nextLessonLabel").waitFor();
+  await page.click("#nextLessonButton");
+  await page.waitForURL(/checkpoint=1-3-study/);
+  await page.click('[data-checkpoint-go="1-3-quiz"]');
+  await page.waitForURL(/checkpoint=1-3-quiz/);
+  assert.match(await page.locator('[data-checkpoint-question="vocabulary"] .koza-check-prompt').textContent(), /love/i);
+  await page.locator("#lessonCheckpoint [data-checkpoint-lesson]").last().click();
+  await page.waitForURL(/lesson=/);
+  await page.goto(`${origin}/koza.html?lesson=hiragana-part-1`);
+  await page.locator("#lessonSections .koza-pitfall").first().waitFor();
+  assert.equal(await page.locator("#lessonSections .koza-pitfall").first().locator("[data-study-speak]").count(), 0);
   let failCheckpoint = true;
   let emptyCheckpoint = false;
   let slowCheckpoint = false;
@@ -597,15 +610,20 @@ try {
           const bounds = reading.getBoundingClientRect().toJSON();
           const cardBounds = card.getBoundingClientRect().toJSON();
           const text = reading.querySelector('[lang="ja"]').getBoundingClientRect().toJSON();
-          const button = reading.querySelector(".study-audio").getBoundingClientRect().toJSON();
-          return { bounds, cardBounds, text, button };
+          const audio = reading.querySelector(".study-audio");
+          const button = audio.getBoundingClientRect().toJSON();
+          const iconRange = document.createRange();
+          iconRange.selectNodeContents(audio);
+          const icon = iconRange.getBoundingClientRect().toJSON();
+          return { bounds, cardBounds, text, button, icon };
         }),
       })));
       for (const card of layout) {
         assert.ok(card.paragraphs.every((alignment) => alignment === "start" || alignment === "left"));
-        for (const { bounds, cardBounds, text, button } of card.readings) {
+        for (const { bounds, cardBounds, text, button, icon } of card.readings) {
           assert.ok(bounds.left >= cardBounds.left && bounds.right <= cardBounds.right, `${width}px kanji reading fits its card`);
           assert.ok(button.left >= text.right && button.top < text.bottom && button.bottom > text.top, `${width}px reading audio stays beside its text`);
+          assert.ok(Math.abs((text.top + text.height / 2) - (icon.top + icon.height / 2)) <= 2, `${width}px reading audio icon is vertically centered on its Japanese text`);
           assert.ok(button.width >= 44 && button.height >= 44, "Kanji audio remains touch-friendly");
         }
       }

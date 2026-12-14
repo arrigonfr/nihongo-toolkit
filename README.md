@@ -24,6 +24,9 @@ with original kanji memory cues. Quizzes combine reading and character exercises
 with lesson review questions; answers can be retried. Kanji study requires
 dictionary data. Quiz completion follows the existing guest and Google Drive
 study-progress behavior, separately from lessons; answers are not saved.
+The next button guides readers through each group's study and quiz entries
+and, where available, reading practice before the next lesson; the curriculum
+and direct links remain open and quiz answers are not required to advance.
 From lessons 10–12 onward, separate reading entries offer two original Japanese
 dialogues per topic group, with optional English translations for individual
 lines, revealed with the eye button beside each line's audio. Kōza plays audio
@@ -44,8 +47,8 @@ On phones, a cropped mascot welcomes learners above the headline, and the index
 stacks Practice, Reference, and Games with one or two columns of tools per group.
 Homepage category links and FAQ topic links scroll to their headings without changing the URL.
 The homepage links directly to the shared menu and offers a shortcut to the most
-recently visited learning tool. Appearance preferences carry across the homepage
-and tool pages.
+recently visited learning tool. Signed-in appearance preferences sync across the
+homepage and tool pages; signed-out preferences reset on navigation or reload.
 Tools with matching artwork, including the support pages, display a subtle,
 theme-aware mascot background that stays behind the workspace as you scroll and
 shows through translucent workspace cards. The sticky reading bar is translucent
@@ -167,6 +170,8 @@ Jump to [local development](#local-development), [data sources](#importing-data)
 
 The **FAQ** page covers common questions about typing kana (including small
 kana), study controls, preferences, and getting help.
+It also explains how to add a browser shortcut or web app on common devices;
+the homepage offers the same instructions. Adding it does not enable offline use.
 
 The **Contact** page accepts feedback, feature requests, data inconsistencies,
 bug reports and other messages. Its Cloudflare-only API stores submissions in

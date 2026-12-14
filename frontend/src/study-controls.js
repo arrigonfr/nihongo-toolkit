@@ -98,9 +98,9 @@ export function mountSupport() {
   intro.append(content);
   intro.classList.add("study-intro", "tool-intro");
 }
-export function sentenceHTML(text, markup) {
+export function sentenceHTML(text, markup, { audio = true } = {}) {
   const reading = markup?.replace(/\{[^{}|]+\|([^{}]+)\}/g, "$1");
-  return `<span class="study-japanese" lang="ja">${markup ? formatFurigana(markup) : escape(text)}</span>${reading ? `<span class="study-romaji">${escape(romanizeKana(reading))}</span>` : ""}${audioHTML(text)}`;
+  return `<span class="study-japanese" lang="ja">${markup ? formatFurigana(markup) : escape(text)}</span>${reading ? `<span class="study-romaji">${escape(romanizeKana(reading))}</span>` : ""}${audio ? audioHTML(text) : ""}`;
 }
 export function mountStudyControls({
   furigana = true,

@@ -270,8 +270,8 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
               ({ character, mnemonic, record }) => `<div class="koza-vocab-card">
             <div class="koza-vocab-term"><span lang="ja">${escapeHTML(character)}</span></div>
             <p><strong>Meanings:</strong> ${escapeHTML(record.meanings.join(", "))}</p>
-            <p><strong>On:</strong> ${record.on_readings.length ? readingsHTML(record.on_readings) : "None listed"}</p>
-            <p><strong>Kun:</strong> ${record.kun_readings.length ? readingsHTML(record.kun_readings) : "None listed"}</p>
+            <div class="koza-memory-readings"><strong>On:</strong> ${record.on_readings.length ? readingsHTML(record.on_readings) : "None listed"}</div>
+            <div class="koza-memory-readings"><strong>Kun:</strong> ${record.kun_readings.length ? readingsHTML(record.kun_readings) : "None listed"}</div>
             <p><strong>Memory cue:</strong> ${escapeHTML(mnemonic)}</p>
           </div>`,
             )

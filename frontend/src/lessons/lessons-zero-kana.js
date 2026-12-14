@@ -392,7 +392,7 @@ export const LESSONS = {
             type: "prose",
             paragraphs: [
               "Good news—the final stretch is shorter than you think! The **Y-row** only has **three** characters: **や (ya)** (a shaggy yak), **ゆ (yu)** (a unique tropical fish), and **よ (yo)** (a dangling yo-yo). There is no 'yi' or 'ye' in modern Japanese.",
-              "The **R-row** brings five smooth tap-R sounds: **ら (ra), り (ri), る (ru), れ (re), ろ (ro)**. Remember from our pronunciation toolkit that Japanese R is a single light tongue tap! Picture **ら** as a sitting rabbit, **り** as two riverside reeds, and compare **る** (holding a looped ruby at the bottom) with **ろ** (an open road with no ruby).",
+              "The **R-row** brings five smooth tap-R sounds: **ら (ra), り (ri), る (ru), れ (re), ろ (ro)**. Japanese R is a single light tongue tap! Picture **ら** as a sitting rabbit, **り** as two riverside reeds, and compare **る** (holding a looped ruby at the bottom) with **ろ** (an open road with no ruby).",
               "Finally, three iconic characters close out the entire 46-character hiragana chart: **わ (wa)** (round wasp belly), **を (wo, spoken 'o')** (almost exclusively the direct-object particle!), and **ん (n)**—which generously looks just like a sleek cursive English 'n.'",
             ],
           },

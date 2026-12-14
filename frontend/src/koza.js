@@ -448,6 +448,10 @@ import { bindToolBucket } from "./study-store.js";
     renderCurriculumNav();
   }
 
+  function renderLessonSentence(text, markup) {
+    return sentenceHTML(text, markup, { audio: !/[a-z]/.test(text) });
+  }
+
   /** @param {import("./lessons/curriculum.js").LessonBlock} block @param {string} key */
   function renderBlock(block, key) {
     if (block.type === "prose") {
@@ -465,12 +469,12 @@ import { bindToolBucket } from "./study-store.js";
         <div class="koza-pitfall-grid">
           <div class="koza-pitfall-box koza-pitfall-wrong">
             <span class="koza-pitfall-label" data-i18n-scope>Tempting mistake</span>
-            <div class="koza-jp-row">${sentenceHTML(block.wrong.jp, block.wrong.markup)}</div>
+            <div class="koza-jp-row">${renderLessonSentence(block.wrong.jp, block.wrong.markup)}</div>
             <p class="koza-en">${renderLessonInline(block.wrong.literal)}</p>
           </div>
           <div class="koza-pitfall-box koza-pitfall-right">
             <span class="koza-pitfall-label" data-i18n-scope>Natural Japanese</span>
-            <div class="koza-jp-row">${sentenceHTML(block.right.jp, block.right.markup)}</div>
+            <div class="koza-jp-row">${renderLessonSentence(block.right.jp, block.right.markup)}</div>
             <p class="koza-en">${renderLessonInline(block.right.en)}</p>
           </div>
         </div>
@@ -482,7 +486,7 @@ import { bindToolBucket } from "./study-store.js";
       const cards = block.items
         .map(
           (item) => `<div class="koza-example-card">
-            <div class="koza-jp-row">${sentenceHTML(item.jp, item.markup)}</div>
+            <div class="koza-jp-row">${renderLessonSentence(item.jp, item.markup)}</div>
             ${item.literal ? `<p class="koza-literal">Literal: ${renderLessonInline(item.literal)}</p>` : ""}
             <p class="koza-en">${renderLessonInline(item.en)}</p>
             ${item.note ? `<p class="koza-example-note">${renderLessonInline(item.note)}</p>` : ""}
@@ -512,7 +516,7 @@ import { bindToolBucket } from "./study-store.js";
               <span class="koza-speaker">${escapeHTML(line.speaker)}</span>
               ${line.role ? `<span class="koza-speaker-role">· ${escapeHTML(line.role)}</span>` : ""}
             </div>
-            <div class="koza-jp-row">${sentenceHTML(line.jp, line.markup)}</div>
+            <div class="koza-jp-row">${renderLessonSentence(line.jp, line.markup)}</div>
             ${line.literal ? `<p class="koza-literal">Literal: ${renderLessonInline(line.literal)}</p>` : ""}
             <p class="koza-en">${renderLessonInline(line.en)}</p>
           </div>`,
@@ -592,7 +596,7 @@ import { bindToolBucket } from "./study-store.js";
           <p class="koza-check-prompt">${idx + 1}. ${renderLessonInline(check.prompt)}</p>
           ${
             check.contextJp
-              ? `<div class="koza-check-context">${sentenceHTML(check.contextJp, check.contextMarkup || check.contextJp)}</div>`
+              ? `<div class="koza-check-context">${renderLessonSentence(check.contextJp, check.contextMarkup || check.contextJp)}</div>`
               : ""
           }
           <div class="koza-check-choices" role="group" aria-label="${escapeHTML(`Choices for question ${idx + 1}`)}">
@@ -739,13 +743,20 @@ import { bindToolBucket } from "./study-store.js";
 
     const prevMeta = CURRICULUM[meta.number - 2] || null;
     const nextMeta = CURRICULUM[meta.number] || null;
+    const nextCheckpoint = CHECKPOINT_GROUPS.find((group) => group.end === meta.number);
     prevLessonButton.hidden = !prevMeta;
     if (prevMeta) {
       prevLessonButton.dataset.targetSlug = prevMeta.slug;
       prevLessonLabel.textContent = `${prevMeta.number}. ${prevMeta.title}`;
     }
-    nextLessonButton.hidden = !nextMeta;
-    if (nextMeta) {
+    nextLessonButton.hidden = !nextMeta && !nextCheckpoint;
+    nextLessonButton.querySelector("small").textContent = nextCheckpoint ? "Next review →" : "Next lesson →";
+    if (nextCheckpoint) {
+      nextLessonButton.dataset.targetCheckpoint = `${nextCheckpoint.id}-study`;
+      delete nextLessonButton.dataset.targetSlug;
+      nextLessonLabel.textContent = "Vocabulary & kanji study";
+    } else if (nextMeta) {
+      delete nextLessonButton.dataset.targetCheckpoint;
       nextLessonButton.dataset.targetSlug = nextMeta.slug;
       nextLessonLabel.textContent = `${nextMeta.number}. ${nextMeta.title}`;
     }
@@ -977,6 +988,11 @@ import { bindToolBucket } from "./study-store.js";
   });
 
   nextLessonButton.addEventListener("click", () => {
+    const checkpointId = nextLessonButton.dataset.targetCheckpoint;
+    if (checkpointId) {
+      void openCheckpoint(checkpointId, { focusHeading: true });
+      return;
+    }
     const slug = nextLessonButton.dataset.targetSlug;
     if (slug) void openLesson(slug, { updateHistory: "push", focusHeading: true });
   });
@@ -1003,9 +1019,12 @@ import { bindToolBucket } from "./study-store.js";
       completedSlugs.add(activeSlug);
       const pubIdx = PUBLISHED_LESSONS.findIndex((item) => item.slug === activeSlug);
       const nextMeta = pubIdx >= 0 && pubIdx + 1 < PUBLISHED_LESSONS.length ? PUBLISHED_LESSONS[pubIdx + 1] : null;
-      completionNote.textContent = nextMeta
-        ? `Saved! Ready for Lesson ${nextMeta.number}: ${nextMeta.title}.`
-        : "Congratulations — you completed all 4 pilot lessons!";
+      const review = CHECKPOINT_GROUPS.find((group) => group.end === findLessonMeta(activeSlug)?.number);
+      completionNote.textContent = review
+        ? "Saved! Continue to the vocabulary and kanji review."
+        : nextMeta
+          ? `Saved! Ready for Lesson ${nextMeta.number}: ${nextMeta.title}.`
+          : "Congratulations — you completed all lessons!";
     }
     persistCompleted();
     renderOverview();

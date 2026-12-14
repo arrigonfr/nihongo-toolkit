@@ -208,6 +208,8 @@ test("topic reviews cover every lesson with coherent vocabulary and retryable qu
       assert.equal(new Set(question.choices).size, question.choices.length, `${group.id}: ${question.id}`);
       assert.ok(question.explanation, `${group.id}: ${question.id}`);
     }
+    const readingQuestion = material.questions.find((question) => question.id === "vocabulary");
+    assert.ok(!readingQuestion.prompt.includes(readingQuestion.choices[readingQuestion.answerIndex]), `${group.id}: prompt does not reveal the answer`);
     for (const [index, item] of material.kanji.entries()) {
       const question = material.questions.find((entry) => entry.id === (index === 0 ? "kanji" : `kanji-${index}`));
       const example = question.prompt.replace(/^Which character appears in /, "").replace(/\?$/, "");

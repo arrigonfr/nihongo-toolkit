@@ -63,6 +63,9 @@ try {
     for (const width of [320, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`${origin}/${route}`);
+      if (route === "faq") {
+        await page.locator("#typing > details").nth(1).locator("summary").click();
+      }
       await page.waitForFunction(() => getComputedStyle(document.body, "::before").backgroundImage !== "none");
       if (["joshi-renshuu", "josushi-renshuu", "kanji-kaki", "kanji-anaume", "shuden", "kikitori-karuta", "onomatope-jiten"].includes(route)) {
         await page.locator('#workspace[aria-busy="false"]').waitFor();
@@ -233,6 +236,7 @@ try {
   await go("yomi");
   await go("faq");
   await go("");
+  await page.locator("#homeRecent").waitFor();
   assert.equal(await page.locator("#homeRecent").textContent(), "Continue with Yomi →");
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -252,10 +256,16 @@ try {
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await go("faq");
-    assert.equal(await page.locator("h1").textContent(), "How can we help?");
+    assert.match(await page.locator("h1").textContent(), /Have a question\?.*Find an answer\./s);
     assert.equal(await page.locator(".study-appearance .study-support").count(), 1);
     assert.equal(await page.locator('a.helper-link[data-file="faq.html"]').getAttribute("aria-current"), "page");
     assert.ok(await page.locator(".faq").textContent().then((text) => text.includes("xtsu") && text.includes("xya")));
+    assert.equal(await page.locator("#typing > details[open]").count(), 0);
+    const install = page.locator("#site > details").filter({ hasText: "How do I add the website" });
+    await install.locator("summary").first().click();
+    assert.equal(await install.locator(".install-instructions > details").count(), 4);
+    await install.locator(".install-instructions > details").first().locator("summary").click();
+    assert.equal(await install.locator(".install-instructions > details").first().evaluate((el) => el.open), true);
     assert.ok(await page.locator(".faq details summary").first().evaluate((element) => parseFloat(getComputedStyle(element).fontSize)) >= 16, "FAQ questions remain readable");
     assert.ok(await page.locator(".faq-answer p").first().evaluate((element) => parseFloat(getComputedStyle(element).fontSize)) >= 16, "FAQ answers remain readable");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `FAQ fits at ${width}px`);
@@ -273,6 +283,11 @@ try {
   }
   await page.evaluate(() => localStorage.removeItem("nihon:appearance-v1"));
   await go("");
+  await page.click("#homeInstall");
+  assert.equal(await page.locator("#installDialog").evaluate((dialog) => dialog.open), true);
+  assert.equal(await page.locator("#installDialog .install-instructions > details").count(), 4);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#installDialog").evaluate((dialog) => dialog.open), false);
   assert.equal(await page.locator('.home-footer a[href="./faq"]').count(), 1);
   await page.locator('.home-footer a[href="./faq"]').click();
   await page.waitForURL(/\/faq$/);

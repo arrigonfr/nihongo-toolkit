@@ -552,9 +552,9 @@ export const helpSteps = {
       "Revise a conclusão, o vocabulário e as perguntas rápidas. Abra as entradas de estudo, questionário e leitura no currículo; tente novamente as respostas ou use o botão de olho ao lado do áudio para mostrar ou ocultar a tradução em inglês de cada linha.",
     ],
     [
-      "Press Mark lesson complete to save your place, continue to the next ordered lesson, or follow the tool links below the lesson to practice what you just read.",
-      "Pulsa Marcar lección como completada para guardar tu avance, pasa a la siguiente lección en orden o abre las herramientas recomendadas al final para practicar lo aprendido.",
-      "Clique em Marcar lição como concluída para salvar seu progresso, siga para a próxima lição em ordem ou abra as ferramentas recomendadas abaixo para praticar o que acabou de ler.",
+      "Press Mark lesson complete to save your place. The next button leads to any study, quiz and reading entries after the lesson before continuing, or use the tool links to practice.",
+      "Pulsa Marcar lección como completada para guardar tu avance. El botón siguiente conduce al estudio, cuestionario y lectura que correspondan antes de continuar; también puedes usar las herramientas recomendadas.",
+      "Clique em Marcar lição como concluída para salvar seu progresso. O botão seguinte leva ao estudo, questionário e leitura disponíveis antes de continuar; você também pode usar as ferramentas recomendadas.",
     ],
   ],
 };

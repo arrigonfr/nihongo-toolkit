@@ -329,7 +329,10 @@ export function buildCheckpointMaterial(group, lessons) {
     {
       id: "vocabulary",
       category: "Vocabulary",
-      prompt: `Which reading belongs to ${anchor.word}?`,
+      prompt:
+        anchor.word === anchor.reading
+          ? `Which word means “${anchor.meaning}”?`
+          : `Which reading belongs to ${anchor.word}?`,
       choices: [otherReadings[0], anchor.reading, otherReadings[1]],
       answerIndex: 1,
       explanation: `${anchor.word} is read ${anchor.reading}: ${anchor.meaning}.`,

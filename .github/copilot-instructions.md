@@ -103,6 +103,10 @@ exceptions instead of silently omitting them.
    Pronunciation buttons are always available and play on request. Kana,
    Eawase, Kotoba Sagashi, Shiritori and Pazuru use live per-tool automatic
    audio controls, off by default; listening mode prompts for permission.
+   Keep the visible play icon proportional to adjacent text while retaining
+   a 44px touch target. Do not send mixed English explanations to a Japanese
+   voice; Kōza suppresses audio for lesson sentences containing lowercase
+   Latin text.
    Render Japanese and speech through the helpers in `study-controls.js` and
    shared sentence/example helpers where applicable. Reading controls and
    appearance apply live, including to already rendered content.
@@ -210,13 +214,19 @@ vocabulary/kanji study and quiz views. Groups and original kanji cues live in
 `frontend/src/lessons/checkpoint-content.js`; `frontend/src/lessons/checkpoint.js`
 reuses lesson vocabulary/checks and dictionary kanji data. Keep quiz completion
 separate from lesson-completion records, preserve the original Lesson 14 pilot
-completion, and keep active answers ephemeral.
+completion, and keep active answers ephemeral. The lesson next button guides
+readers into the study, quiz and applicable reading entries before the next
+lesson, without blocking direct navigation or requiring quiz answers.
 Kōza's reading-practice entries begin after lessons 10–12 and use two authored
 Japanese dialogues per topic group, with independently revealed English
 translations. Content and furigana markup live in
 `frontend/src/lessons/reading-practice.js`; render through shared sentence and
 audio controls, with an eye button beside each line's audio to toggle its
 translation. Keep reveals ephemeral and maintain separate navigation colors.
+
+The homepage installation dialog and FAQ share the device-specific instructions
+in `frontend/src/install-instructions.js`; keep them consistent and do not imply
+that adding a shortcut enables offline use.
 
 Translation sync writes are disabled pending a reviewed repair plan and preflight
 protection for conflicting machine updates. Preserve remote human translations,
