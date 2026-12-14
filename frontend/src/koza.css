@@ -1248,18 +1248,27 @@ body .koza-choice-btn {
 .koza-checkpoint [data-checkpoint-body]:not(:empty) { display: grid; gap: 14px; }
 .koza-checkpoint h4, .koza-checkpoint p { margin: 0; }
 .koza-checkpoint .koza-vocab-card p { line-height: 1.5; text-align: start; hyphens: manual; }
+.koza-checkpoint :is(.koza-memory-readings, .koza-memory-readings + p) {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
 .koza-checkpoint .koza-memory-readings .study-reading {
   display: grid;
   grid-template-columns: max-content auto;
   justify-content: start;
+  align-content: center;
   align-items: center;
   column-gap: 6px;
+  row-gap: 0;
+  min-height: 44px;
   margin: 0;
   vertical-align: middle;
 }
 .koza-checkpoint .study-reading > [lang="ja"] { grid-column: 1; grid-row: 1; white-space: nowrap; }
 .koza-checkpoint .study-reading > .study-romaji { grid-column: 1; grid-row: 2; white-space: nowrap; }
-.koza-checkpoint .study-reading > .study-audio { grid-column: 2; grid-row: 1; margin: 0; min-width: 44px; min-height: 44px; }
+/* Keep the touch target from stretching the Japanese text row. */
+.koza-checkpoint .study-reading > .study-audio { grid-column: 2; grid-row: 1; margin: -22px 0; min-width: 44px; min-height: 44px; }
 
 /* Takeaway & Footer navigation */
 .koza-takeaway {

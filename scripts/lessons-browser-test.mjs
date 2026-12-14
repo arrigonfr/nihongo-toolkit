@@ -606,24 +606,33 @@ try {
       if ((await page.getAttribute("html", "data-study-romaji")) !== String(showRomaji)) await page.click("#romajiQuickToggle");
       const layout = await memoryCards.locator(".koza-vocab-card").evaluateAll((cards) => cards.map((card) => ({
         paragraphs: [...card.querySelectorAll("p")].map((p) => getComputedStyle(p).textAlign),
+        sections: [...card.querySelectorAll(".koza-memory-readings, .koza-memory-readings + p")].map((section) => ({
+          gap: section.querySelector("strong").getBoundingClientRect().top - section.previousElementSibling.getBoundingClientRect().bottom,
+          borderWidth: parseFloat(getComputedStyle(section).borderTopWidth),
+          borderStyle: getComputedStyle(section).borderTopStyle,
+        })),
         readings: [...card.querySelectorAll(".study-reading")].map((reading) => {
           const bounds = reading.getBoundingClientRect().toJSON();
           const cardBounds = card.getBoundingClientRect().toJSON();
           const text = reading.querySelector('[lang="ja"]').getBoundingClientRect().toJSON();
+          const romaji = reading.querySelector(".study-romaji").getBoundingClientRect().toJSON();
           const audio = reading.querySelector(".study-audio");
           const button = audio.getBoundingClientRect().toJSON();
           const iconRange = document.createRange();
           iconRange.selectNodeContents(audio);
           const icon = iconRange.getBoundingClientRect().toJSON();
-          return { bounds, cardBounds, text, button, icon };
+          return { bounds, cardBounds, text, romaji, button, icon };
         }),
       })));
       for (const card of layout) {
         assert.ok(card.paragraphs.every((alignment) => alignment === "start" || alignment === "left"));
-        for (const { bounds, cardBounds, text, button, icon } of card.readings) {
+        assert.equal(card.sections.length, 3);
+        assert.ok(card.sections.every(({ gap, borderWidth, borderStyle }) => gap >= 20 && borderWidth >= 1 && borderStyle === "solid"), `${width}px memory cue sections have visible dividers and spacing`);
+        for (const { bounds, cardBounds, text, romaji, button, icon } of card.readings) {
           assert.ok(bounds.left >= cardBounds.left && bounds.right <= cardBounds.right, `${width}px kanji reading fits its card`);
           assert.ok(button.left >= text.right && button.top < text.bottom && button.bottom > text.top, `${width}px reading audio stays beside its text`);
           assert.ok(Math.abs((text.top + text.height / 2) - (icon.top + icon.height / 2)) <= 2, `${width}px reading audio icon is vertically centered on its Japanese text`);
+          if (showRomaji) assert.ok(romaji.top - text.bottom >= 0 && romaji.top - text.bottom <= 4, `${width}px romaji stays close to its reading`);
           assert.ok(button.width >= 44 && button.height >= 44, "Kanji audio remains touch-friendly");
         }
       }
