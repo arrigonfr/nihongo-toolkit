@@ -17,6 +17,17 @@ import {
   PUBLISHED_LESSONS,
   searchCurriculum,
 } from "./lessons/curriculum.js";
+import {
+  loadKozaLocale,
+  localizeCastMember,
+  localizeConjugationTable,
+  localizeKanaMnemonic,
+  localizeLessonContent,
+  localizeLessonMeta,
+  localizeMedia,
+  localizeStage,
+  localizeWrapUp,
+} from "./lessons/i18n/index.js";
 import { renderLessonInline, renderLessonText } from "./lessons/inline-format.js";
 import { getKanaMnemonic } from "./lessons/kana-mnemonics.js";
 import { getLessonHeroMedia, getSceneMedia, getSectionMedia } from "./lessons/lesson-media.js";
@@ -112,11 +123,129 @@ import { bindToolBucket } from "./study-store.js";
     romaji: true,
   });
 
-  function updateWrapUpLanguageNote() {
-    wrapUpLanguageNote.hidden = (document.documentElement.dataset.interfaceLanguage || "en") === "en";
+  const KOZA_UI = {
+    en: {
+      lessonOf: (n, total) => `Lesson ${n} of ${total}`,
+      minRead: (m) => `${m} min read`,
+      literal: "Literal:",
+      showTranslations: "Show translations",
+      hideTranslations: "Hide translations",
+      sideBySide: "Side by side",
+      overlapped: "Overlapped",
+      markComplete: "Mark lesson complete",
+      completedUnread: "Completed ✓ — mark unread",
+      checksPrompt: "Answer each quick question to test what you just read.",
+      checksProgress: (a, t, c) => `${a} of ${t} answered · ${c} correct`,
+      spotOn: "Spot on!",
+      notQuite: "Not quite —",
+      nextLesson: "Next lesson →",
+      nextReview: "Next review →",
+      vocabKanjiStudy: "Vocabulary & kanji study",
+      temptingMistake: "Tempting mistake",
+      naturalJapanese: "Natural Japanese",
+      scrollForms: "Scroll horizontally to see all forms.",
+      typeAndExample: "Type and example",
+      progressSummary: (done, total) => `${done} of ${total} ready lessons completed`,
+      progressAllDone: (ready, full) => `All ${ready} ready lessons completed · ${full}-lesson Zero → JLPT N1 curriculum.`,
+      progressOrdered: (full, ready) => `${full}-lesson ordered curriculum from Zero to JLPT N1 (${ready} ready now).`,
+      progressUpNext: (stageLabel, full) => `Up next: ${stageLabel} · ${full} lessons total`,
+      startLessonOne: "Start Lesson 1 →",
+      continueLesson: (n) => `Continue Lesson ${n} →`,
+      reviewLessonOne: (title) => `Review Lesson 1: ${title} →`,
+      lessonCount: (n) => `${n} ${n === 1 ? "lesson" : "lessons"}`,
+      matchCount: (n) => `${n} ${n === 1 ? "match" : "matches"}`,
+      searchResults: "Search results",
+    },
+    es: {
+      lessonOf: (n, total) => `Lección ${n} de ${total}`,
+      minRead: (m) => `${m} min de lectura`,
+      literal: "Literal:",
+      showTranslations: "Mostrar traducciones",
+      hideTranslations: "Ocultar traducciones",
+      sideBySide: "Lado a lado",
+      overlapped: "Superpuesto",
+      markComplete: "Marcar lección como completada",
+      completedUnread: "Completada ✓ — marcar como no leída",
+      checksPrompt: "Responde cada pregunta rápida para comprobar lo que acabas de leer.",
+      checksProgress: (a, t, c) => `${a} de ${t} respondidas · ${c} correctas`,
+      spotOn: "¡Exacto!",
+      notQuite: "Casi —",
+      nextLesson: "Siguiente lección →",
+      nextReview: "Siguiente repaso →",
+      vocabKanjiStudy: "Estudio de vocabulario y kanji",
+      temptingMistake: "Error tentador",
+      naturalJapanese: "Japonés natural",
+      scrollForms: "Desliza horizontalmente para ver todas las formas.",
+      typeAndExample: "Tipo y ejemplo",
+      progressSummary: (done, total) => `${done} de ${total} lecciones listas completadas`,
+      progressAllDone: (ready, full) => `Las ${ready} lecciones listas completadas · Plan de ${full} lecciones de Cero a JLPT N1.`,
+      progressOrdered: (full, ready) => `Plan ordenado de ${full} lecciones de Cero a JLPT N1 (${ready} listas ahora).`,
+      progressUpNext: (stageLabel, full) => `Siguiente: ${stageLabel} · ${full} lecciones en total`,
+      startLessonOne: "Comenzar Lección 1 →",
+      continueLesson: (n) => `Continuar Lección ${n} →`,
+      reviewLessonOne: (title) => `Repasar Lección 1: ${title} →`,
+      lessonCount: (n) => `${n} ${n === 1 ? "lección" : "lecciones"}`,
+      matchCount: (n) => `${n} ${n === 1 ? "resultado" : "resultados"}`,
+      searchResults: "Resultados de búsqueda",
+    },
+    pt: {
+      lessonOf: (n, total) => `Lição ${n} de ${total}`,
+      minRead: (m) => `${m} min de leitura`,
+      literal: "Literal:",
+      showTranslations: "Mostrar traduções",
+      hideTranslations: "Ocultar traduções",
+      sideBySide: "Lado a lado",
+      overlapped: "Sobreposto",
+      markComplete: "Marcar lição como concluída",
+      completedUnread: "Concluída ✓ — marcar como não lida",
+      checksPrompt: "Responda a cada pergunta rápida para testar o que acabou de ler.",
+      checksProgress: (a, t, c) => `${a} de ${t} respondidas · ${c} corretas`,
+      spotOn: "Na mosca!",
+      notQuite: "Quase —",
+      nextLesson: "Próxima lição →",
+      nextReview: "Próxima revisão →",
+      vocabKanjiStudy: "Estudo de vocabulário e kanji",
+      temptingMistake: "Erro tentador",
+      naturalJapanese: "Japonês natural",
+      scrollForms: "Role horizontalmente para ver todas as formas.",
+      typeAndExample: "Tipo e exemplo",
+      progressSummary: (done, total) => `${done} de ${total} lições prontas concluídas`,
+      progressAllDone: (ready, full) => `Todas as ${ready} lições prontas concluídas · Trilha de ${full} lições do Zero ao JLPT N1.`,
+      progressOrdered: (full, ready) => `Trilha ordenada de ${full} lições do Zero ao JLPT N1 (${ready} prontas agora).`,
+      progressUpNext: (stageLabel, full) => `A seguir: ${stageLabel} · ${full} lições no total`,
+      startLessonOne: "Começar Lição 1 →",
+      continueLesson: (n) => `Continuar Lição ${n} →`,
+      reviewLessonOne: (title) => `Revisar Lição 1: ${title} →`,
+      lessonCount: (n) => `${n} ${n === 1 ? "lição" : "lições"}`,
+      matchCount: (n) => `${n} ${n === 1 ? "resultado" : "resultados"}`,
+      searchResults: "Resultados da busca",
+    },
+  };
+  const uiText = () => KOZA_UI[activeLocale] || KOZA_UI.en;
+
+  let activeLocale = document.documentElement.dataset.interfaceLanguage || "en";
+  /** @type {import("./lessons/i18n/index.js").KozaLocaleBundle | null} */
+  let activeLocaleBundle = null;
+  /** @type {import("./lessons/curriculum.js").LessonMeta | null} */
+  let currentRawMeta = null;
+  /** @type {import("./lessons/curriculum.js").LessonContent | null} */
+  let currentRawContent = null;
+
+  async function syncKozaLocale() {
+    const nextLocale = document.documentElement.dataset.interfaceLanguage || "en";
+    activeLocale = nextLocale;
+    activeLocaleBundle = await loadKozaLocale(nextLocale);
+    if (activeLocale !== nextLocale) return;
+    renderCast();
+    renderOverview();
+    renderCurriculumNav();
+    if (currentRawMeta && currentRawContent && !activeCheckpoint) {
+      renderLesson(currentRawMeta, currentRawContent);
+    }
   }
-  document.addEventListener("nihon:language-change", updateWrapUpLanguageNote);
-  updateWrapUpLanguageNote();
+  document.addEventListener("nihon:language-change", () => {
+    void syncKozaLocale();
+  });
 
   /** @param {string} message */
   function showStorageError(message) {
@@ -191,16 +320,17 @@ import { bindToolBucket } from "./study-store.js";
   function renderCast() {
     setHTML(
       castGrid,
-      LESSON_CAST.map(
-        (member) => `<div class="koza-cast-card">
+      LESSON_CAST.map((rawMember) => {
+        const member = localizeCastMember(rawMember, activeLocaleBundle, activeLocale);
+        return `<div class="koza-cast-card">
           <div class="koza-cast-head">
             <strong>${escapeHTML(member.name)}</strong>
             <span>${japaneseHTML(member.japanese, member.reading || "")}</span>
           </div>
           <span class="koza-cast-role">${escapeHTML(member.role)}</span>
           <p class="koza-cast-bio">${escapeHTML(member.bio)}</p>
-        </div>`,
-      ).join(""),
+        </div>`;
+      }).join(""),
     );
   }
 
@@ -213,19 +343,21 @@ import { bindToolBucket } from "./study-store.js";
     const readyTotal = PUBLISHED_LESSONS.length;
     const fullTotal = CURRICULUM.length;
     const percent = readyTotal ? Math.round((done / readyTotal) * 100) : 0;
-    progressSummaryText.textContent = `${done} of ${readyTotal} ready lessons completed`;
+    progressSummaryText.textContent = uiText().progressSummary(done, readyTotal);
     progressFill.style.width = `${percent}%`;
     const recommended = nextRecommendedMeta();
     const stageInfo = LESSON_STAGES.find((stage) => stage.id === recommended.stage);
     if (done === readyTotal) {
-      progressStageHint.textContent = `All ${readyTotal} ready lessons completed · ${fullTotal}-lesson Zero → JLPT N1 curriculum.`;
-      continueLessonButton.textContent = `Review Lesson 1: ${PUBLISHED_LESSONS[0].title} →`;
+      progressStageHint.textContent = uiText().progressAllDone(readyTotal, fullTotal);
+      const firstLocalized = localizeLessonMeta(PUBLISHED_LESSONS[0], activeLocaleBundle, activeLocale);
+      continueLessonButton.textContent = uiText().reviewLessonOne(firstLocalized.title);
     } else if (done === 0) {
-      progressStageHint.textContent = `${fullTotal}-lesson ordered curriculum from Zero to JLPT N1 (${readyTotal} ready now).`;
-      continueLessonButton.textContent = `Start Lesson 1 →`;
+      progressStageHint.textContent = uiText().progressOrdered(fullTotal, readyTotal);
+      continueLessonButton.textContent = uiText().startLessonOne;
     } else {
-      progressStageHint.textContent = `Up next: ${stageInfo ? stageInfo.label : "Next stage"} · ${fullTotal} lessons total`;
-      continueLessonButton.textContent = `Continue Lesson ${recommended.number} →`;
+      const locStageInfo = stageInfo ? localizeStage(stageInfo, activeLocaleBundle, activeLocale) : null;
+      progressStageHint.textContent = uiText().progressUpNext(locStageInfo ? locStageInfo.label : "", fullTotal);
+      continueLessonButton.textContent = uiText().continueLesson(recommended.number);
     }
     continueLessonButton.dataset.targetSlug = recommended.slug;
     renderStageControls();
@@ -237,7 +369,8 @@ import { bindToolBucket } from "./study-store.js";
     const isSearching = Boolean(searchQuery.trim());
     setHTML(
       stageStrip,
-      LESSON_STAGES.map((stage) => {
+      LESSON_STAGES.map((rawStage) => {
+        const stage = localizeStage(rawStage, activeLocaleBundle, activeLocale);
         const items = lessonsForStage(stage.id);
         const doneCount = items.filter((item) => completedSlugs.has(item.slug)).length;
         const firstNum = items[0]?.number ?? 0;
@@ -265,7 +398,8 @@ import { bindToolBucket } from "./study-store.js";
 
     setHTML(
       sidebarStageTabs,
-      LESSON_STAGES.map((stage) => {
+      LESSON_STAGES.map((rawStage) => {
+        const stage = localizeStage(rawStage, activeLocaleBundle, activeLocale);
         const pressed = !isSearching && selectedStage === stage.id;
         const shortBadge = stage.badge.replace(/^JLPT\s+/, "");
         return `<button
@@ -279,8 +413,9 @@ import { bindToolBucket } from "./study-store.js";
     );
   }
 
-  /** @param {import("./lessons/curriculum.js").LessonMeta} lesson @param {boolean} showStageBadge */
-  function renderLessonListItem(lesson, showStageBadge) {
+  /** @param {import("./lessons/curriculum.js").LessonMeta} rawLesson @param {boolean} showStageBadge */
+  function renderLessonListItem(rawLesson, showStageBadge) {
+    const lesson = localizeLessonMeta(rawLesson, activeLocaleBundle, activeLocale);
     const isCurrent = !activeCheckpoint && lesson.slug === activeSlug;
     const isDone = completedSlugs.has(lesson.slug);
     const numberLabel = isDone ? "✓" : String(lesson.number).padStart(2, "0");
@@ -358,8 +493,8 @@ import { bindToolBucket } from "./study-store.js";
       );
       const resultCount =
         matches.length + matchingGroups.reduce((count, group) => count + 2 + (readingPracticeFor(group.id) ? 1 : 0), 0);
-      curriculumDrawerTitle.textContent = "Search results";
-      curriculumCountLabel.textContent = `${resultCount} ${resultCount === 1 ? "match" : "matches"}`;
+      curriculumDrawerTitle.textContent = uiText().searchResults;
+      curriculumCountLabel.textContent = uiText().matchCount(resultCount);
       activeStageDescription.textContent = "";
       activeStageDescription.hidden = true;
       stagePagerRow.hidden = true;
@@ -390,10 +525,10 @@ import { bindToolBucket } from "./study-store.js";
       0,
       LESSON_STAGES.findIndex((stage) => stage.id === selectedStage),
     );
-    const stage = LESSON_STAGES[stageIdx];
+    const stage = localizeStage(LESSON_STAGES[stageIdx], activeLocaleBundle, activeLocale);
     const items = lessonsForStage(stage.id);
     curriculumDrawerTitle.textContent = `${stage.label} (${stage.badge})`;
-    curriculumCountLabel.textContent = `${items.length} ${items.length === 1 ? "lesson" : "lessons"}`;
+    curriculumCountLabel.textContent = uiText().lessonCount(items.length);
     activeStageDescription.textContent = stage.description;
     activeStageDescription.hidden = false;
 
@@ -468,12 +603,12 @@ import { bindToolBucket } from "./study-store.js";
         <h4 class="koza-pitfall-title">${renderLessonInline(block.title)}</h4>
         <div class="koza-pitfall-grid">
           <div class="koza-pitfall-box koza-pitfall-wrong">
-            <span class="koza-pitfall-label" data-i18n-scope>Tempting mistake</span>
+            <span class="koza-pitfall-label">${escapeHTML(uiText().temptingMistake)}</span>
             <div class="koza-jp-row">${renderLessonSentence(block.wrong.jp, block.wrong.markup)}</div>
             <p class="koza-en">${renderLessonInline(block.wrong.literal)}</p>
           </div>
           <div class="koza-pitfall-box koza-pitfall-right">
-            <span class="koza-pitfall-label" data-i18n-scope>Natural Japanese</span>
+            <span class="koza-pitfall-label">${escapeHTML(uiText().naturalJapanese)}</span>
             <div class="koza-jp-row">${renderLessonSentence(block.right.jp, block.right.markup)}</div>
             <p class="koza-en">${renderLessonInline(block.right.en)}</p>
           </div>
@@ -496,13 +631,16 @@ import { bindToolBucket } from "./study-store.js";
       return `<div class="koza-examples" data-block-key="${escapeHTML(key)}">
         <div class="koza-block-top">
           <div>${heading}</div>
-          <button type="button" class="koza-btn koza-btn-small koza-reveal-translations" data-toggle-reveal="${escapeHTML(key)}" aria-pressed="false" data-i18n-scope>Show translations</button>
+          <button type="button" class="koza-btn koza-btn-small koza-reveal-translations" data-toggle-reveal="${escapeHTML(key)}" aria-pressed="false">${escapeHTML(uiText().showTranslations)}</button>
         </div>
         <div class="koza-example-list">${cards}</div>
       </div>`;
     }
     if (block.type === "scene") {
-      const sceneMedia = getSceneMedia(activeSlug, block.title);
+      const rawSceneMedia = getSceneMedia(activeSlug, block.title);
+      const sceneMedia = rawSceneMedia
+        ? localizeMedia(rawSceneMedia, `${activeSlug}.scene.${block.title}`, activeLocaleBundle, activeLocale)
+        : null;
       const sceneBannerMarkup = sceneMedia
         ? `<figure class="koza-scene-banner">
             <img src="${escapeHTML(sceneMedia.src)}" alt="${escapeHTML(sceneMedia.alt)}" loading="lazy" decoding="async" width="864" height="576" />
@@ -528,7 +666,7 @@ import { bindToolBucket } from "./study-store.js";
             <h4 class="koza-scene-title">${renderLessonInline(block.title)}</h4>
             <span class="koza-scene-location">${renderLessonInline(block.location)}</span>
           </div>
-          <button type="button" class="koza-btn koza-btn-small koza-reveal-translations" data-toggle-reveal="${escapeHTML(key)}" aria-pressed="false" data-i18n-scope>Show translations</button>
+          <button type="button" class="koza-btn koza-btn-small koza-reveal-translations" data-toggle-reveal="${escapeHTML(key)}" aria-pressed="false">${escapeHTML(uiText().showTranslations)}</button>
         </div>
         ${sceneBannerMarkup}
         <div class="koza-scene-lines">${lines}</div>
@@ -538,9 +676,9 @@ import { bindToolBucket } from "./study-store.js";
     if (block.type === "kanaGrid") {
       const cards = block.chars
         .map((ch) => {
-          const item = getKanaMnemonic(ch);
+          const item = localizeKanaMnemonic(getKanaMnemonic(ch), activeLocaleBundle, activeLocale);
           if (!item) return "";
-          return `<div class="koza-kana-card">
+          return `<div class="koza-kana-card" lang="${escapeHTML(item._lang || "en")}">
             <div class="koza-kana-card-top">
               <span class="koza-kana-romaji">${escapeHTML(item.romaji)}</span>
               ${audioHTML(item.kana)}
@@ -561,8 +699,8 @@ import { bindToolBucket } from "./study-store.js";
             ${block.subtitle ? `<span class="koza-scene-location">${escapeHTML(block.subtitle)}</span>` : ""}
           </div>
           <div class="koza-kana-mode-toggle" role="group" aria-label="Shape comparison view" data-i18n-scope>
-            <button type="button" class="koza-btn koza-btn-small" data-kana-view-btn="side-by-side" aria-pressed="true">Side by side</button>
-            <button type="button" class="koza-btn koza-btn-small" data-kana-view-btn="overlap" aria-pressed="false">Overlapped</button>
+            <button type="button" class="koza-btn koza-btn-small" data-kana-view-btn="side-by-side" aria-pressed="true">${escapeHTML(uiText().sideBySide)}</button>
+            <button type="button" class="koza-btn koza-btn-small" data-kana-view-btn="overlap" aria-pressed="false">${escapeHTML(uiText().overlapped)}</button>
           </div>
         </div>
         <div class="koza-kana-cards">${cards}</div>
@@ -577,14 +715,14 @@ import { bindToolBucket } from "./study-store.js";
     const answered = currentCheckAnswers.size;
     resetChecksButton.hidden = answered === 0;
     if (answered === 0) {
-      checksStatus.textContent = "Answer each quick question to test what you just read.";
+      checksStatus.textContent = uiText().checksPrompt;
       return;
     }
     let correct = 0;
     for (const check of currentContent.miniChecks) {
       if (currentCheckAnswers.get(check.id) === check.answerIndex) correct++;
     }
-    checksStatus.textContent = `${answered} of ${total} answered · ${correct} correct`;
+    checksStatus.textContent = uiText().checksProgress(answered, total, correct);
   }
 
   /** @param {import("./lessons/curriculum.js").LessonContent} content */
@@ -623,24 +761,34 @@ import { bindToolBucket } from "./study-store.js";
     const isDone = completedSlugs.has(activeSlug);
     lessonCompletedBadge.hidden = !isDone;
     markCompleteButton.setAttribute("aria-pressed", String(isDone));
-    markCompleteButton.textContent = isDone ? "Completed ✓ — mark unread" : "Mark lesson complete";
+    markCompleteButton.textContent = isDone ? uiText().completedUnread : uiText().markComplete;
     markCompleteButton.classList.toggle("koza-btn-primary", !isDone);
   }
 
   /**
-   * @param {import("./lessons/curriculum.js").LessonMeta} meta
-   * @param {import("./lessons/curriculum.js").LessonContent} content
+   * @param {import("./lessons/curriculum.js").LessonMeta} rawMeta
+   * @param {import("./lessons/curriculum.js").LessonContent} rawContent
    */
-  function renderLesson(meta, content) {
-    const wrapUp = LESSON_WRAP_UPS[meta.slug];
-    if (!wrapUp) throw new Error(`Missing wrap-up for lesson: ${meta.slug}`);
+  function renderLesson(rawMeta, rawContent) {
+    currentRawMeta = rawMeta;
+    currentRawContent = rawContent;
+    const meta = localizeLessonMeta(rawMeta, activeLocaleBundle, activeLocale);
+    const localized = localizeLessonContent(rawContent, activeLocaleBundle, activeLocale);
+    const content = localized.content;
+    const rawWrapUp = LESSON_WRAP_UPS[meta.slug];
+    if (!rawWrapUp) throw new Error(`Missing wrap-up for lesson: ${meta.slug}`);
+    const wrapUpResult = localizeWrapUp(meta.slug, rawWrapUp, activeLocaleBundle, activeLocale);
+    const wrapUp = wrapUpResult.text;
+    wrapUpLanguageNote.hidden = !wrapUpResult.fallback;
+    lessonWrapUpText.lang = wrapUpResult.lang;
+    lessonArticle.lang = localized.lang;
     currentContent = content;
     const estimate = estimateLessonLength(content);
     const readMinutes = meta.readingMinutes || estimate.minutes;
 
-    lessonPositionBadge.textContent = `Lesson ${meta.number} of ${CURRICULUM.length}`;
+    lessonPositionBadge.textContent = uiText().lessonOf(meta.number, CURRICULUM.length);
     lessonLevelBadge.textContent = meta.levelBadge;
-    lessonTimeBadge.textContent = `${readMinutes} min read`;
+    lessonTimeBadge.textContent = uiText().minRead(readMinutes);
     lessonTitle.textContent = `${meta.number}. ${meta.title}`;
     lessonSubtitle.textContent = meta.subtitle;
 
@@ -658,7 +806,10 @@ import { bindToolBucket } from "./study-store.js";
         )}<a href="#lessonWrapUpSection" data-section-jump="lessonWrapUpSection" data-i18n-scope>Wrapping it up</a><a href="#lessonVocabSection" data-section-jump="lessonVocabSection" data-i18n-scope>Vocabulary</a><a href="#lessonChecksSection" data-section-jump="lessonChecksSection" data-i18n-scope>Quick check</a>`,
     );
 
-    const heroMedia = getLessonHeroMedia(meta.slug);
+    const rawHeroMedia = getLessonHeroMedia(meta.slug);
+    const heroMedia = rawHeroMedia
+      ? localizeMedia(rawHeroMedia, `${meta.slug}.hero`, activeLocaleBundle, activeLocale)
+      : null;
     const heroBannerMarkup = heroMedia
       ? `<figure class="koza-hero-banner">
           <img src="${escapeHTML(heroMedia.src)}" alt="${escapeHTML(heroMedia.alt)}" loading="eager" decoding="async" width="864" height="576" />
@@ -678,7 +829,10 @@ import { bindToolBucket } from "./study-store.js";
             <h3 id="heading-${escapeHTML(section.id)}">${renderLessonInline(section.heading)}</h3>
             ${section.blocks
               .map((block, bIdx) => {
-                const media = getSectionMedia(meta.slug, section.id, bIdx);
+                const rawMedia = getSectionMedia(meta.slug, section.id, bIdx);
+                const media = rawMedia
+                  ? localizeMedia(rawMedia, `${meta.slug}.section.${section.id}:${bIdx}`, activeLocaleBundle, activeLocale)
+                  : null;
                 const banner = media
                   ? `<figure class="koza-scene-banner koza-section-banner">
                     <img src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt)}" loading="lazy" decoding="async" width="864" height="576" />
@@ -689,16 +843,17 @@ import { bindToolBucket } from "./study-store.js";
               })
               .join("")}
             ${lessonConjugationTables(meta.slug, section.id)
-              .map(
-                (table) => `
+              .map((rawTable) => {
+                const table = localizeConjugationTable(rawTable, activeLocaleBundle, activeLocale);
+                return `
               <div class="koza-conjugation">
                 <h4>${escapeHTML(table.title)}</h4>
                 <p>${escapeHTML(table.note)}</p>
-                ${table.columns.length > 1 ? '<p class="koza-conjugation-hint">Scroll horizontally to see all forms.</p>' : ""}
+                ${table.columns.length > 1 ? `<p class="koza-conjugation-hint">${escapeHTML(uiText().scrollForms)}</p>` : ""}
                 <div class="koza-conjugation-scroll" role="region" aria-label="${escapeHTML(table.title)}" tabindex="0">
                   <table${table.columns.length === 1 ? ' class="koza-conjugation-compact"' : ""}>
                     <caption class="koza-sr-only">${escapeHTML(table.title)}</caption>
-                    <thead><tr><th scope="col">Type and example</th>${table.columns.map((column) => `<th scope="col">${escapeHTML(column)}</th>`).join("")}</tr></thead>
+                    <thead><tr><th scope="col">${escapeHTML(uiText().typeAndExample)}</th>${table.columns.map((column) => `<th scope="col">${escapeHTML(column)}</th>`).join("")}</tr></thead>
                     <tbody>${table.rows
                       .map(
                         (row) => `<tr>
@@ -709,8 +864,8 @@ import { bindToolBucket } from "./study-store.js";
                       .join("")}</tbody>
                   </table>
                 </div>
-              </div>`,
-              )
+              </div>`;
+              })
               .join("")}
           </section>`;
         })
@@ -741,8 +896,10 @@ import { bindToolBucket } from "./study-store.js";
     completionNote.textContent = "";
     syncActiveCompletionUI();
 
-    const prevMeta = CURRICULUM[meta.number - 2] || null;
-    const nextMeta = CURRICULUM[meta.number] || null;
+    const rawPrevMeta = CURRICULUM[meta.number - 2] || null;
+    const rawNextMeta = CURRICULUM[meta.number] || null;
+    const prevMeta = rawPrevMeta ? localizeLessonMeta(rawPrevMeta, activeLocaleBundle, activeLocale) : null;
+    const nextMeta = rawNextMeta ? localizeLessonMeta(rawNextMeta, activeLocaleBundle, activeLocale) : null;
     const nextCheckpoint = CHECKPOINT_GROUPS.find((group) => group.end === meta.number);
     prevLessonButton.hidden = !prevMeta;
     if (prevMeta) {
@@ -750,11 +907,11 @@ import { bindToolBucket } from "./study-store.js";
       prevLessonLabel.textContent = `${prevMeta.number}. ${prevMeta.title}`;
     }
     nextLessonButton.hidden = !nextMeta && !nextCheckpoint;
-    nextLessonButton.querySelector("small").textContent = nextCheckpoint ? "Next review →" : "Next lesson →";
+    nextLessonButton.querySelector("small").textContent = nextCheckpoint ? uiText().nextReview : uiText().nextLesson;
     if (nextCheckpoint) {
       nextLessonButton.dataset.targetCheckpoint = `${nextCheckpoint.id}-study`;
       delete nextLessonButton.dataset.targetSlug;
-      nextLessonLabel.textContent = "Vocabulary & kanji study";
+      nextLessonLabel.textContent = uiText().vocabKanjiStudy;
     } else if (nextMeta) {
       delete nextLessonButton.dataset.targetCheckpoint;
       nextLessonButton.dataset.targetSlug = nextMeta.slug;
@@ -821,6 +978,11 @@ import { bindToolBucket } from "./study-store.js";
     lessonLoadingState.hidden = false;
 
     try {
+      const currentLocale = document.documentElement.dataset.interfaceLanguage || "en";
+      if (currentLocale !== "en" && activeLocaleBundle?.locale !== currentLocale) {
+        activeLocale = currentLocale;
+        activeLocaleBundle = await loadKozaLocale(currentLocale);
+      }
       const loaded = await loadLessonBySlug(meta.slug);
       if (requestId !== activeRequestId || !loaded) return;
       lessonLoadingState.hidden = true;
@@ -1067,7 +1229,7 @@ import { bindToolBucket } from "./study-store.js";
     const nextRevealed = container.getAttribute("data-revealed") !== "true";
     container.setAttribute("data-revealed", String(nextRevealed));
     revealBtn.setAttribute("aria-pressed", String(nextRevealed));
-    revealBtn.textContent = nextRevealed ? "Hide translations" : "Show translations";
+    revealBtn.textContent = nextRevealed ? uiText().hideTranslations : uiText().showTranslations;
   });
 
   lessonChecksList.addEventListener("click", (event) => {
@@ -1097,7 +1259,7 @@ import { bindToolBucket } from "./study-store.js";
       feedback.dataset.correct = String(isCorrect);
       setHTML(
         feedback,
-        `<strong>${isCorrect ? "Spot on!" : "Not quite —"}</strong> ${renderLessonInline(check.explanation)}`,
+        `<strong>${isCorrect ? uiText().spotOn : uiText().notQuite}</strong> ${renderLessonInline(check.explanation)}`,
       );
     }
     updateChecksStatus();
@@ -1134,6 +1296,7 @@ import { bindToolBucket } from "./study-store.js";
   renderCast();
   renderOverview();
   applyReaderSettings();
+  void syncKozaLocale();
   const initialParams = new URLSearchParams(location.search);
   const initialCheckpoint = initialParams.get("checkpoint");
   if (initialCheckpoint) void openCheckpoint(initialCheckpoint, { updateHistory: "replace" });

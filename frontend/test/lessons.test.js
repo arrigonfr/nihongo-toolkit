@@ -19,9 +19,17 @@ import { getKanaMnemonic, HIRAGANA_CHARS, KATAKANA_CHARS } from "../src/lessons/
 import { renderLessonInline, renderLessonText } from "../src/lessons/inline-format.js";
 import { getSectionMedia, LESSON_MEDIA } from "../src/lessons/lesson-media.js";
 import { lessonConjugationTables } from "../src/lessons/conjugation-tables.js";
-import { buildCheckpointMaterial, CHECKPOINT_GROUPS, PILOT_CHECKPOINT } from "../src/lessons/checkpoint-content.js";
+import { buildCheckpointMaterial, CHECKPOINT_GROUPS, CHECKPOINT_INVENTORY, PILOT_CHECKPOINT } from "../src/lessons/checkpoint-content.js";
+import { readingNotesFor, READING_KANJI_BY_LEVEL } from "../src/lessons/reading-notes.js";
 import { READING_PRACTICES } from "../src/lessons/reading-practice.js";
 import { LESSON_WRAP_UPS } from "../src/lessons/wrap-ups.js";
+import {
+  hashSource,
+  loadKozaLocale,
+  localizeKanaMnemonic,
+  localizeLessonContent,
+  resolveText,
+} from "../src/lessons/i18n/index.js";
 import { alignFuriganaRuby } from "../src/furigana.js";
 
 const frontendRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -179,6 +187,61 @@ test("reading practices cover grammar groups with original, annotated dialogues 
   }
 });
 
+test("revised reading passages practice their lesson targets and preserve the intended translations", async () => {
+  const checks = [
+    ["82-84", 1, 1, /人気.*わけ/, /must be popular/],
+    ["87-89", 0, 2, /つい/, /found myself/],
+    ["133-136", 1, 1, /買.*わないことには.*できません/, /can't cook unless/],
+    ["166-169", 1, 1, /ためしがありません/, /never come home late without/],
+    ["206-210", 0, 1, /出会.*えるとは.*思.*いませんでした/, /never thought/],
+  ];
+  for (const [id, passageIndex, lineIndex, grammar, meaning] of checks) {
+    const line = READING_PRACTICES[id][passageIndex].lines[lineIndex];
+    assert.match(line.markup, grammar, id);
+    assert.match(line.en, meaning, id);
+  }
+  const localizedMeanings = {
+    es: [/debe de ser popular/, /sin pensarlo/, /no podemos cocinar si no compramos/, /nunca ha llegado tarde.*sin avisar/, /Nunca pensé/],
+    pt: [/deve ser popular/, /sem pensar/, /não podemos cozinhar se não comprarmos/, /nunca chegou tarde.*sem avisar/, /Nunca imaginei/],
+  };
+  for (const [locale, meanings] of Object.entries(localizedMeanings)) {
+    const bundle = await loadKozaLocale(locale);
+    for (const [index, [id, passageIndex, lineIndex]] of checks.entries()) {
+      assert.match(bundle.readingPractices[id][passageIndex].lines[lineIndex], meanings[index], `${locale}: ${id}`);
+    }
+  }
+});
+
+test("reading notes distinguish sourced character estimates from word estimates", () => {
+  const rows = readFileSync(new URL("../kanji/catalogue.jsonl", import.meta.url), "utf8")
+    .trim().split("\n").slice(1).map(JSON.parse);
+  const catalogue = new Map(rows.map((row) => [row.character, row.jlpt]));
+  const noteLevels = new Map(Object.entries(READING_KANJI_BY_LEVEL)
+    .flatMap(([level, characters]) => [...characters].map((character) => [character, Number(level)])));
+  for (const [character, level] of noteLevels) {
+    assert.equal(level, catalogue.get(character), character);
+  }
+  for (const group of CHECKPOINT_GROUPS.filter((item) => item.start >= 10)) {
+    for (const [index, passage] of READING_PRACTICES[group.id].entries()) {
+      const text = passage.lines.map((line) => line.markup.replace(/\{([^{}|]+)\|[^{}]+\}/g, "$1")).join("");
+      const stage = group.stage === "zero" ? 6 : Number(group.stage.slice(1));
+      const expected = [...new Set([...text])]
+        .filter((character) => catalogue.get(character) && catalogue.get(character) < stage)
+        .map((character) => ({ character, level: catalogue.get(character) }));
+      const notes = readingNotesFor(group.id, group.stage, index, passage);
+      assert.deepEqual(notes.kanji, expected, `${group.id}, passage ${index + 1}`);
+      for (const item of notes.vocabulary) {
+        assert.ok(item.level < stage && item.word && item.reading && item.en && item.es && item.pt, group.id);
+      }
+    }
+  }
+  const rain = READING_PRACTICES["26-29"][0];
+  assert.match(rain.lines.map((line) => line.markup).join(""), /\{傘\|かさ\}/);
+  assert.ok(readingNotesFor("26-29", "n5", 0, rain).kanji.some((item) => item.character === "傘" && item.level === 1));
+  const menu = readingNotesFor("26-29", "n5", 1, READING_PRACTICES["26-29"][1]).vocabulary;
+  assert.ok(menu.some((item) => item.word === "メニュー" && item.level === 2 && item.es === "menú" && item.pt === "cardápio"));
+});
+
 test("beginner checkpoint reviews the lesson vocabulary and provides answerable practice", async () => {
   const lesson = await loadLessonBySlug(PILOT_CHECKPOINT.afterLesson);
   assert.equal(lesson.meta.number, 14);
@@ -195,13 +258,37 @@ test("beginner checkpoint reviews the lesson vocabulary and provides answerable 
 
 test("topic reviews cover every lesson with coherent vocabulary and retryable questions", async () => {
   let next = 1;
+  const words = new Set();
+  const characters = new Set();
+  assert.deepEqual(Object.keys(CHECKPOINT_INVENTORY), CHECKPOINT_GROUPS.map((group) => group.id));
+  const catalogue = new Map(readFileSync(new URL("../kanji/catalogue.jsonl", import.meta.url), "utf8")
+    .trim().split("\n").slice(1).map(JSON.parse).map((row) => [row.character, row.jlpt]));
   for (const group of CHECKPOINT_GROUPS) {
     assert.equal(group.start, next, `no gap before ${group.id}`);
     assert.equal(CURRICULUM[group.start - 1].stage, group.stage);
     assert.equal(CURRICULUM[group.end - 1].stage, group.stage);
     const lessons = await Promise.all(CURRICULUM.slice(group.start - 1, group.end).map((meta) => loadLessonBySlug(meta.slug)));
     const material = buildCheckpointMaterial(group, lessons.map((lesson) => lesson.content));
+    const inventory = CHECKPOINT_INVENTORY[group.id];
     assert.ok(material.vocabulary.some((item) => item.word === group.anchor), group.id);
+    assert.equal(material.vocabulary.length, inventory.words.length);
+    assert.deepEqual(material.kanji.map((item) => item.character), inventory.characters);
+    for (const item of inventory.words) {
+      assert.ok(!words.has(item.word), `${group.id}: repeated ${item.word}`);
+      words.add(item.word);
+      if (group.stage === "zero") {
+        assert.match(item.word, /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u);
+      } else {
+        assert.equal(item.level, Number(group.stage.slice(1)), `${group.id}: ${item.word}`);
+      }
+    }
+    if (group.stage === "zero") assert.equal(material.kanji.length, 0, group.id);
+    else assert.ok(material.kanji.length, `${group.id}: no level-matched kanji`);
+    for (const item of material.kanji) {
+      assert.ok(!characters.has(item.character), `${group.id}: repeated ${item.character}`);
+      assert.equal(catalogue.get(item.character), Number(group.stage.slice(1)), `${group.id}: ${item.character}`);
+      characters.add(item.character);
+    }
     assert.equal(material.questions.filter((question) => question.id.startsWith("lesson-")).length, lessons.length);
     for (const question of material.questions) {
       assert.ok(question.answerIndex >= 0 && question.answerIndex < question.choices.length, `${group.id}: ${question.id}`);
@@ -212,15 +299,32 @@ test("topic reviews cover every lesson with coherent vocabulary and retryable qu
     assert.ok(!readingQuestion.prompt.includes(readingQuestion.choices[readingQuestion.answerIndex]), `${group.id}: prompt does not reveal the answer`);
     for (const [index, item] of material.kanji.entries()) {
       const question = material.questions.find((entry) => entry.id === (index === 0 ? "kanji" : `kanji-${index}`));
-      const example = question.prompt.replace(/^Which character appears in /, "").replace(/\?$/, "");
+      const example = material.vocabulary.find((word) => word.word.includes(item.character));
+      assert.ok(example, group.id);
+      assert.ok(question.prompt.startsWith(`Which character appears in ${example.reading} (“`), group.id);
+      assert.ok(!question.prompt.includes(item.character), `${group.id}: kanji prompt does not reveal the answer`);
       assert.equal(question.choices[question.answerIndex], item.character, group.id);
-      assert.ok(example.includes(item.character), group.id);
-      assert.ok(question.choices.filter((_, choiceIndex) => choiceIndex !== question.answerIndex).every((choice) => !example.includes(choice)), group.id);
-      assert.ok(item.mnemonic && material.vocabulary.some((word) => word.word.includes(item.character)), group.id);
+      assert.ok(question.explanation.includes(example.word), group.id);
+      assert.ok(question.choices.filter((_, choiceIndex) => choiceIndex !== question.answerIndex).every((choice) => !example.word.includes(choice)), group.id);
+      assert.ok(material.vocabulary.some((word) => word.word.includes(item.character)), group.id);
     }
     next = group.end + 1;
   }
   assert.equal(next, CURRICULUM.length + 1);
+  assert.ok(Object.values(CHECKPOINT_INVENTORY).some((item) => item.characters.length > 3));
+});
+
+test("curated checkpoint vocabulary remains available in each localized lesson", async () => {
+  for (const locale of ["es", "pt"]) {
+    const bundle = await loadKozaLocale(locale);
+    for (const group of CHECKPOINT_GROUPS) {
+      const loaded = await Promise.all(CURRICULUM.slice(group.start - 1, group.end).map((meta) => loadLessonBySlug(meta.slug)));
+      const lessons = loaded.map(({ content }) => localizeLessonContent(content, bundle, locale).content);
+      const material = buildCheckpointMaterial(group, lessons);
+      assert.deepEqual(material.vocabulary.map((item) => item.word), CHECKPOINT_INVENTORY[group.id].words.map((item) => item.word), `${locale}: ${group.id}`);
+      assert.ok(material.vocabulary.every((item) => item.meaning), `${locale}: ${group.id}`);
+    }
+  }
 });
 
 test("lesson conjugation tables show the taught paradigms and irregular forms", () => {
@@ -335,6 +439,43 @@ test("lesson text renders authored lists and nested examples without splitting o
     '<p>Intro:</p><ol class="koza-text-list"><li value="1"><strong class="koza-inline-strong">First</strong><ul class="koza-text-list"><li><span class="koza-inline-term">例</span> &lt;example&gt;</li><li>Another</li></ul></li><li value="2">Second</li></ol><p>Closing sentence.</p>',
   );
   assert.equal(renderLessonText("A, B, and C are examples."), "<p>A, B, and C are examples.</p>");
+});
+
+test("Kōza locale catalogs cover stages, cast, 92 kana cards, and all 210 published lessons with zero fallback", async () => {
+  const coveredSlugs = CURRICULUM.map((meta) => meta.slug);
+  assert.equal(coveredSlugs.length, 210);
+  for (const locale of ["es", "pt"]) {
+    const bundle = await loadKozaLocale(locale);
+    assert.ok(bundle, locale);
+    assert.equal(Object.keys(bundle.stages).length, LESSON_STAGES.length, `${locale} stages`);
+    for (const ch of [...HIRAGANA_CHARS, ...KATAKANA_CHARS]) {
+      const loc = localizeKanaMnemonic(getKanaMnemonic(ch), bundle, locale);
+      assert.equal(loc._lang, locale, `${locale} kana ${ch}`);
+      assert.equal(loc._fallback, false, `${locale} kana ${ch} fallback`);
+      assert.ok(loc.cue && loc.story, `${locale} kana ${ch} text`);
+    }
+    for (const slug of coveredSlugs) {
+      const { content } = await loadLessonBySlug(slug);
+      const res = localizeLessonContent(content, bundle, locale);
+      assert.equal(res.fallback, false, `${locale} ${slug} zero English fallback`);
+      assert.equal(res.lang, locale, `${locale} ${slug} lang`);
+      assert.equal(res.content.slug, content.slug);
+      assert.deepEqual(
+        res.content.miniChecks.map((c) => c.answerIndex),
+        content.miniChecks.map((c) => c.answerIndex),
+        `${locale} ${slug} answerIndex preserved`,
+      );
+      assert.deepEqual(
+        res.content.vocabulary.map((v) => v.word),
+        content.vocabulary.map((v) => v.word),
+        `${locale} ${slug} Japanese vocab preserved`,
+      );
+    }
+  }
+  const stale = resolveText("Original", { text: "Viejo", sourceHash: hashSource("Different") }, "es");
+  assert.equal(stale.fallback, true);
+  assert.equal(stale.stale, true);
+  assert.equal(stale.lang, "en");
 });
 
 function stripMarkup(markup) {

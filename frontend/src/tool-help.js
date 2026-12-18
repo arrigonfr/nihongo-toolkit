@@ -43,7 +43,7 @@ const tools = {
   ],
   "koza.html": [
     "Kōza",
-    "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its English translation. Review content and translations are in English. Narratives, dialogues and teaching sentences are original AI-written study content.",
+    "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its translation, and expand vocabulary and kanji notes where available. Narratives, dialogues and teaching sentences are original AI-written study content.",
   ],
   "fumitoki.html": [
     "Fumitoki",

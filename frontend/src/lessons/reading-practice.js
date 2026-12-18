@@ -149,9 +149,9 @@ export const READING_PRACTICES = {
       title: "あめのひ",
       lines: [
         { markup: "みか：{雨|あめ}が{降|ふ}っていますね。", en: "Mika: It's raining, isn't it?" },
-        { markup: "レオ：はい。かさを{持|も}ってきましたか。", en: "Leo: Yes. Did you bring an umbrella?" },
+        { markup: "レオ：はい。{傘|かさ}を{持|も}ってきましたか。", en: "Leo: Yes. Did you bring an umbrella?" },
         { markup: "みか：いいえ、{持|も}ってきませんでした。", en: "Mika: No, I didn't bring one." },
-        { markup: "レオ：このかさを{使|つか}ってください。", en: "Leo: Please use this umbrella." },
+        { markup: "レオ：この{傘|かさ}を{使|つか}ってください。", en: "Leo: Please use this umbrella." },
       ],
     },
     {
@@ -235,7 +235,7 @@ export const READING_PRACTICES = {
       title: "あめのよてい",
       lines: [
         {
-          markup: "みか：{雨|あめ}が{降|ふ}っていますから、かさを{持|も}っていきます。",
+          markup: "みか：{雨|あめ}が{降|ふ}っていますから、{傘|かさ}を{持|も}っていきます。",
           en: "Mika: It's raining, so I'll take an umbrella.",
         },
         {
@@ -278,7 +278,7 @@ export const READING_PRACTICES = {
     {
       title: "かさ",
       lines: [
-        { markup: "けんじ：そのかさ、すてきですね。", en: "Kenji: That's a lovely umbrella." },
+        { markup: "けんじ：その{傘|かさ}、すてきですね。", en: "Kenji: That's a lovely umbrella." },
         { markup: "レオ：みかさんがくれたんです。", en: "Leo: Mika gave it to me." },
         {
           markup: "けんじ：{明日|あした}は{雨|あめ}でしょうから、{使|つか}えますね。",
@@ -313,7 +313,7 @@ export const READING_PRACTICES = {
       title: "わすれもの",
       lines: [
         {
-          markup: "レオ：これは{駅|えき}で{見|み}つけたかさです。",
+          markup: "レオ：これは{駅|えき}で{見|み}つけた{傘|かさ}です。",
           en: "Leo: This is the umbrella I found at the station.",
         },
         {
@@ -557,7 +557,7 @@ export const READING_PRACTICES = {
           markup: "みか：{天気予報|てんきよほう}でも{午後|ごご}は{雨|あめ}だそうです。",
           en: "Mika: According to the forecast, it'll rain this afternoon too.",
         },
-        { markup: "レオ：かさを{持|も}っていきます。", en: "Leo: I'll take an umbrella." },
+        { markup: "レオ：{傘|かさ}を{持|も}っていきます。", en: "Leo: I'll take an umbrella." },
       ],
     },
     {
@@ -611,7 +611,7 @@ export const READING_PRACTICES = {
           en: "Leo: I got caught in the rain on my way home.",
         },
         { markup: "みか：それは{大変|たいへん}でしたね。", en: "Mika: That sounds rough." },
-        { markup: "レオ：ええ。かさを{忘|わす}れてしまいました。", en: "Leo: Yes. I'd forgotten my umbrella." },
+        { markup: "レオ：ええ。{傘|かさ}を{忘|わす}れてしまいました。", en: "Leo: Yes. I'd forgotten my umbrella." },
       ],
     },
     {
@@ -696,7 +696,7 @@ export const READING_PRACTICES = {
     {
       title: "かさ",
       lines: [
-        { markup: "レオ：かさを{持|も}ってくればよかったです。", en: "Leo: I wish I'd brought an umbrella." },
+        { markup: "レオ：{傘|かさ}を{持|も}ってくればよかったです。", en: "Leo: I wish I'd brought an umbrella." },
         {
           markup: "みか：{天気予報|てんきよほう}を{見|み}るべきでしたね。",
           en: "Mika: We should have checked the forecast.",
@@ -765,7 +765,7 @@ export const READING_PRACTICES = {
       title: "あたらしいみせ",
       lines: [
         { markup: "みか：この{店|みせ}、いつも{混|こ}んでいますね。", en: "Mika: This shop is always crowded." },
-        { markup: "レオ：{人気|にんき}があるわけですね。", en: "Leo: That explains why it's popular." },
+        { markup: "レオ：{人気|にんき}があるわけですね。", en: "Leo: So it must be popular." },
         {
           markup: "みか：でも、{高|たか}い{店|みせ}が{必|かなら}ずおいしいとは{限|かぎ}りませんよ。",
           en: "Mika: But expensive shops aren't necessarily good.",
@@ -811,7 +811,7 @@ export const READING_PRACTICES = {
         },
         {
           markup: "レオ：うれしくて、つい{友達|ともだち}に{電話|でんわ}しました。",
-          en: "Leo: I was so happy that I called my friend right away.",
+          en: "Leo: I was so happy that I found myself calling my friend.",
         },
       ],
     },
@@ -1149,7 +1149,7 @@ export const READING_PRACTICES = {
           markup: "みか：{可能性|かのうせい}はありますが、{急|きゅう}に{変|か}わることもあり{得|え}ます。",
           en: "Mika: It's possible, but the weather can also change suddenly.",
         },
-        { markup: "レオ：それなら、かさを{持|も}っていきます。", en: "Leo: In that case, I'll take an umbrella." },
+        { markup: "レオ：それなら、{傘|かさ}を{持|も}っていきます。", en: "Leo: In that case, I'll take an umbrella." },
       ],
     },
     {
@@ -1275,8 +1275,8 @@ export const READING_PRACTICES = {
           en: "Leo: On a rainy day like this, nothing beats reading at home.",
         },
         {
-          markup: "みか：でも、{食|た}べ{物|もの}がないことには{困|こま}りますね。",
-          en: "Mika: But we'll have trouble if we have no food.",
+          markup: "みか：でも、{食|た}べ{物|もの}を{買|か}わないことには、{料理|りょうり}ができませんね。",
+          en: "Mika: But we can't cook unless we buy some food.",
         },
         {
           markup: "レオ：じゃあ、{先|さき}に{買|か}い{物|もの}に{行|い}きましょう。",
@@ -1353,7 +1353,7 @@ export const READING_PRACTICES = {
           markup: "レオ：{駅|えき}に{着|つ}くか{着|つ}かないかのうちに、{雨|あめ}が{降|ふ}り{出|だ}しました。",
           en: "Leo: No sooner had I arrived at the station than it started raining.",
         },
-        { markup: "みか：かさはありましたか。", en: "Mika: Did you have an umbrella?" },
+        { markup: "みか：{傘|かさ}はありましたか。", en: "Mika: Did you have an umbrella?" },
         { markup: "レオ：はい。でも、もう{少|すこ}しでぬれるところでした。", en: "Leo: Yes. But I nearly got wet." },
       ],
     },
@@ -1578,8 +1578,9 @@ export const READING_PRACTICES = {
           en: "Leo: Aren't you worried that Mika isn't home yet?",
         },
         {
-          markup: "けんじ：{連絡|れんらく}がありました。{電車|でんしゃ}が{遅|おく}れているそうです。",
-          en: "Kenji: She got in touch. Apparently the train is delayed.",
+          markup:
+            "けんじ：みかさんは{連絡|れんらく}なしに{帰|かえ}りが{遅|おそ}くなったためしがありません。さっき{電話|でんわ}がありました。",
+          en: "Kenji: Mika has never come home late without getting in touch. She called a little while ago.",
         },
         { markup: "レオ：それなら{安心|あんしん}です。", en: "Leo: That's a relief, then." },
       ],
@@ -1641,7 +1642,7 @@ export const READING_PRACTICES = {
           markup: "みか：{近|ちか}くまでならいいですが、{無理|むり}はしないでください。",
           en: "Mika: Nearby is fine, but please don't overdo it.",
         },
-        { markup: "レオ：はい、かさを{持|も}っていきます。", en: "Leo: All right, I'll take an umbrella." },
+        { markup: "レオ：はい、{傘|かさ}を{持|も}っていきます。", en: "Leo: All right, I'll take an umbrella." },
       ],
     },
   ],
@@ -1892,8 +1893,8 @@ export const READING_PRACTICES = {
           en: "Kenji: The time we've spent in this shop really has been a once-in-a-lifetime encounter.",
         },
         {
-          markup: "レオ：いろいろな{人|ひと}と{出会|であ}って、たくさん{学|まな}びました。",
-          en: "Leo: I've met many people and learned so much.",
+          markup: "レオ：こんなにたくさんの{人|ひと}と{出会|であ}えるとは{思|おも}いませんでした。",
+          en: "Leo: I never thought I'd meet so many people.",
         },
         { markup: "みか：これからも{学|まな}び{続|つづ}けましょう。", en: "Mika: Let's keep learning from here on." },
       ],

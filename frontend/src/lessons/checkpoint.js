@@ -11,7 +11,9 @@ import {
   singleCheckpointWord,
 } from "./checkpoint-content.js";
 import { CURRICULUM, loadLessonBySlug } from "./curriculum.js";
+import { loadKozaLocale, localizeLessonContent } from "./i18n/index.js";
 import { renderLessonInline } from "./inline-format.js";
+import { readingNotesFor } from "./reading-notes.js";
 import { readingPracticeFor } from "./reading-practice.js";
 
 /** @typedef {typeof CHECKPOINT_GROUPS[number]} CheckpointGroup */
@@ -127,17 +129,19 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
   function updateStatus() {
     const status = container.querySelector("[data-checkpoint-status]");
     if (!status || !activeGroup) return;
+    const locale = document.documentElement.dataset.interfaceLanguage || "en";
+    const ui = CP_UI[locale] || CP_UI.en;
     if (progressError || legacyError) {
       setHTML(
         status,
-        'Progress could not be loaded or saved. <button type="button" class="koza-btn koza-btn-small" data-checkpoint-save-retry>Retry progress</button>',
+        `${escapeHTML(ui.progressError)} <button type="button" class="koza-btn koza-btn-small" data-checkpoint-save-retry>${escapeHTML(ui.retryProgress)}</button>`,
       );
       return;
     }
     const correct = questions.filter((question) => answers.get(question.id) === question.answerIndex).length;
     status.textContent = isCompleted(activeGroup)
-      ? `Quiz completed. ${correct} of ${questions.length} correct in this attempt.`
-      : `${correct} of ${questions.length} correct. You can retry any answer.`;
+      ? ui.quizCompleted(correct, questions.length)
+      : ui.quizProgress(correct, questions.length);
   }
 
   function hide() {
@@ -152,6 +156,117 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
     setHTML(container, "");
   }
 
+  const CP_UI = {
+    en: {
+      studyTitle: "Vocabulary & kanji study",
+      quizTitle: "Practice quiz",
+      readingTitle: "Reading practice",
+      lessonsRange: (a, b) => `Lessons ${a}–${b}`,
+      lessonNum: (n) => `Lesson ${n}`,
+      coreVocab: "Core vocabulary & expressions",
+      coreVocabNote: "Lesson vocabulary and related dictionary words. JLPT levels are community study estimates, not official classifications.",
+      supplemental: "Related dictionary word",
+      supplementalFallback: "Related dictionary definitions are in English.",
+      kanjiExampleCue: (word) => `Remember this character in ${word}.`,
+      kanjiCues: "Kanji memory cues",
+      kanjiCuesNote: "Readings vary by word. These original memory cues are imagined associations, not character histories.",
+      meanings: "Meanings:",
+      noneListed: "None listed",
+      memoryCue: "Memory cue:",
+      englishFallback: "Review content is in English.",
+      readingFallback: "Translations are in English.",
+      readingNotes: "Vocabulary and kanji notes",
+      readingNotesSource: "These selected words and individual kanji have higher study estimates than this stage. Estimates are not official JLPT levels, and word and kanji levels can differ.",
+      readingWords: "Words",
+      readingKanji: "Individual kanji",
+      sourcesNote: "Lesson vocabulary is supplemented by OpenJLPT dictionary words and study estimates; kanji data is from KANJIDIC.",
+      sourcesLink: "Sources and licenses",
+      practiceAndReview: "Practice and review",
+      correct: "Correct!",
+      notQuite: "Not quite. Try another answer.",
+      vocabCategory: "Vocabulary",
+      lessonReview: (n) => `Lesson ${n} review`,
+      progressError: "Progress could not be loaded or saved.",
+      retryProgress: "Retry progress",
+      quizCompleted: (c, t) => `Quiz completed. ${c} of ${t} correct in this attempt.`,
+      quizProgress: (c, t) => `${c} of ${t} correct. You can retry any answer.`,
+    },
+    es: {
+      studyTitle: "Estudio de vocabulario y kanji",
+      quizTitle: "Cuestionario de práctica",
+      readingTitle: "Práctica de lectura",
+      lessonsRange: (a, b) => `Lecciones ${a}–${b}`,
+      lessonNum: (n) => `Lección ${n}`,
+      coreVocab: "Vocabulario y expresiones clave",
+      coreVocabNote: "Vocabulario de las lecciones y palabras relacionadas del diccionario. Los niveles JLPT son estimaciones de estudio, no clasificaciones oficiales.",
+      supplemental: "Palabra relacionada del diccionario",
+      supplementalFallback: "Las definiciones del diccionario están en inglés.",
+      kanjiExampleCue: (word) => `Recuerda este carácter en ${word}.`,
+      kanjiCues: "Pistas de memoria para kanji",
+      kanjiCuesNote: "Las lecturas varían según la palabra. Estas pistas son asociaciones imaginadas, no etimologías.",
+      meanings: "Significados:",
+      noneListed: "Ninguna registrada",
+      memoryCue: "Pista de memoria:",
+      englishFallback: "El contenido del repaso está en inglés.",
+      readingFallback: "Las traducciones están en inglés.",
+      readingNotes: "Notas de vocabulario y kanji",
+      readingNotesSource: "Estas palabras y kanji individuales tienen estimaciones de estudio superiores a esta etapa. No son niveles oficiales del JLPT y el nivel de una palabra puede diferir del de sus kanji.",
+      readingWords: "Palabras",
+      readingKanji: "Kanji individuales",
+      sourcesNote: "El vocabulario de las lecciones se complementa con palabras y estimaciones de OpenJLPT; los datos de kanji provienen de KANJIDIC.",
+      sourcesLink: "Fuentes y licencias",
+      practiceAndReview: "Práctica y repaso",
+      correct: "¡Correcto!",
+      notQuite: "Casi. Prueba otra respuesta.",
+      vocabCategory: "Vocabulario",
+      lessonReview: (n) => `Repaso de la Lección ${n}`,
+      progressError: "No se pudo cargar o guardar el progreso.",
+      retryProgress: "Reintentar progreso",
+      quizCompleted: (c, t) => `Cuestionario completado. ${c} de ${t} correctas en este intento.`,
+      quizProgress: (c, t) => `${c} de ${t} correctas. Puedes volver a intentar cualquier respuesta.`,
+    },
+    pt: {
+      studyTitle: "Estudo de vocabulário e kanji",
+      quizTitle: "Questionário de prática",
+      readingTitle: "Prática de leitura",
+      lessonsRange: (a, b) => `Lições ${a}–${b}`,
+      lessonNum: (n) => `Lição ${n}`,
+      coreVocab: "Vocabulário e expressões essenciais",
+      coreVocabNote: "Vocabulário das lições e palavras relacionadas do dicionário. Os níveis JLPT são estimativas de estudo, não classificações oficiais.",
+      supplemental: "Palavra relacionada do dicionário",
+      supplementalFallback: "As definições do dicionário estão em inglês.",
+      kanjiExampleCue: (word) => `Lembre este caractere em ${word}.`,
+      kanjiCues: "Pistas de memória para kanji",
+      kanjiCuesNote: "As leituras variam conforme a palavra. Estas pistas são associações imaginadas, não etimologias.",
+      meanings: "Significados:",
+      noneListed: "Nenhuma registrada",
+      memoryCue: "Pista de memória:",
+      englishFallback: "O conteúdo da revisão está em inglês.",
+      readingFallback: "As traduções estão em inglês.",
+      readingNotes: "Notas de vocabulário e kanji",
+      readingNotesSource: "Estas palavras e kanji individuais têm estimativas de estudo superiores a esta etapa. Não são níveis oficiais do JLPT e o nível de uma palavra pode ser diferente do de seus kanji.",
+      readingWords: "Palavras",
+      readingKanji: "Kanji individuais",
+      sourcesNote: "O vocabulário das lições é complementado com palavras e estimativas do OpenJLPT; os dados de kanji vêm do KANJIDIC.",
+      sourcesLink: "Fontes e licenças",
+      practiceAndReview: "Prática e revisão",
+      correct: "Correto!",
+      notQuite: "Quase. Tente outra resposta.",
+      vocabCategory: "Vocabulário",
+      lessonReview: (n) => `Revisão da Lição ${n}`,
+      progressError: "Não foi possível carregar ou salvar o progresso.",
+      retryProgress: "Tentar progresso novamente",
+      quizCompleted: (c, t) => `Questionário concluído. ${c} de ${t} corretas nesta tentativa.`,
+      quizProgress: (c, t) => `${c} de ${t} corretas. Você pode tentar qualquer resposta novamente.`,
+    },
+  };
+
+  document.addEventListener("nihon:language-change", () => {
+    if (activeGroup && activeType && !container.hidden) {
+      void show(activeGroup, activeType);
+    }
+  });
+
   /** @param {CheckpointGroup} group @param {"study" | "quiz" | "reading"} type */
   async function show(group, type) {
     hide();
@@ -161,23 +276,32 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
     const request = ++generation;
     controller = new AbortController();
     const signal = controller.signal;
-    const title =
-      type === "study" ? "Vocabulary & kanji study" : type === "quiz" ? "Practice quiz" : "Reading practice";
+    const locale = document.documentElement.dataset.interfaceLanguage || "en";
+    const ui = CP_UI[locale] || CP_UI.en;
+    const bundle = await loadKozaLocale(locale);
+    if (request !== generation) return;
+    const title = type === "study" ? ui.studyTitle : type === "quiz" ? ui.quizTitle : ui.readingTitle;
+    const hasLocalizedReading = Boolean(bundle?.readingPractices?.[group.id]);
+    const hasLocalizedLessons = locale === "en" || group.end <= 210;
+    const showFallbackNote =
+      locale !== "en" && (type === "reading" ? !hasLocalizedReading : !hasLocalizedLessons);
     setHTML(
       container,
       `<header class="koza-article-header">
       <div class="koza-meta-top"><span class="koza-pill">${escapeHTML(title)}</span>
-      <span class="koza-pill" data-i18n-scope>Lessons ${group.start}–${group.end}</span></div>
-      <h2 tabindex="-1" data-checkpoint-title data-i18n-scope>${escapeHTML(title)}</h2>
-      <p class="koza-subtitle"><span data-i18n-scope>Lessons ${group.start}–${group.end}.</span> <span data-i18n-scope>${type === "reading" ? "Translations are in English." : "Review content is in English."}</span></p>
-    </header><div data-checkpoint-body lang="en"><p role="status" data-i18n-scope>Loading review…</p></div>`,
+      <span class="koza-pill">${escapeHTML(ui.lessonsRange(group.start, group.end))}</span></div>
+      <h2 tabindex="-1" data-checkpoint-title>${escapeHTML(title)}</h2>
+      <p class="koza-subtitle"><span>${escapeHTML(ui.lessonsRange(group.start, group.end))}.</span>${showFallbackNote ? ` <span>${escapeHTML(type === "reading" ? ui.readingFallback : ui.englishFallback)}</span>` : ""}</p>
+    </header><div data-checkpoint-body lang="${escapeHTML(showFallbackNote ? "en" : locale)}"><p role="status" data-i18n-scope>Loading review…</p></div>`,
     );
     try {
       if (type === "reading") {
         const passages = readingPracticeFor(group.id);
         if (!passages) throw new Error(`Missing reading practice for ${group.id}.`);
+        const locPassages = bundle?.readingPractices?.[group.id] || null;
         const body = /** @type {HTMLElement} */ (container.querySelector("[data-checkpoint-body]"));
         const next = CURRICULUM[group.end];
+        const noteLocale = locale === "es" || locale === "pt" ? locale : "en";
         setHTML(
           body,
           `<section class="koza-section">
@@ -189,6 +313,9 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
               .map((line, lineIndex) => {
                 const text = line.markup.replace(/\{([^{}|]+)\|[^{}]+\}/g, "$1");
                 const translationId = `reading-translation-${passageIndex}-${lineIndex}`;
+                const locLine = locPassages?.[passageIndex]?.lines?.[lineIndex];
+                const lineText = locLine || line.en;
+                const lineLang = locLine ? locale : "en";
                 return `<div class="koza-reading-line">
                 <div class="koza-jp-row">${sentenceHTML(text, line.markup)}
                   <button type="button" class="koza-reading-reveal" data-reading-reveal aria-expanded="false" aria-controls="${translationId}">
@@ -196,16 +323,26 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
                     <span class="koza-sr-only koza-reveal-show" data-i18n-scope>Show translation</span><span class="koza-sr-only koza-reveal-hide" data-i18n-scope>Hide translation</span>
                   </button>
                 </div>
-                <p id="${translationId}" class="koza-reading-translation" lang="en" hidden>${escapeHTML(line.en)}</p>
+                <p id="${translationId}" class="koza-reading-translation" lang="${escapeHTML(lineLang)}" hidden>${escapeHTML(lineText)}</p>
               </div>`;
               })
               .join("")}
+            ${(() => {
+              const notes = readingNotesFor(group.id, group.stage, passageIndex, passage);
+              if (!notes.vocabulary.length && !notes.kanji.length) return "";
+              return `<details class="koza-reading-notes" lang="${noteLocale}">
+                <summary>${escapeHTML(ui.readingNotes)}</summary>
+                <p>${escapeHTML(ui.readingNotesSource)} <a href="./data-sources.html">${escapeHTML(ui.sourcesLink)}</a>.</p>
+                ${notes.vocabulary.length ? `<p><strong>${escapeHTML(ui.readingWords)}:</strong> ${notes.vocabulary.map((item) => `${japaneseHTML(item.word, item.reading)} — ${escapeHTML(item[noteLocale])} (N${item.level})`).join("; ")}</p>` : ""}
+                ${notes.kanji.length ? `<p><strong>${escapeHTML(ui.readingKanji)}:</strong> ${notes.kanji.map((item) => `<span lang="ja">${escapeHTML(item.character)}</span> (N${item.level})`).join(", ")}</p>` : ""}
+              </details>`;
+            })()}
           </article>`,
             )
             .join("")}
         </section><footer class="koza-lesson-footer"><nav class="koza-pager" aria-label="Review navigation">
           <button type="button" class="koza-pager-btn" data-i18n-scope data-checkpoint-go="${group.id}-quiz">← Practice quiz</button>
-          ${next ? `<button type="button" class="koza-pager-btn koza-pager-next" data-i18n-scope data-checkpoint-lesson="${escapeHTML(next.slug)}">Lesson ${next.number} →</button>` : ""}
+          ${next ? `<button type="button" class="koza-pager-btn koza-pager-next" data-checkpoint-lesson="${escapeHTML(next.slug)}">${escapeHTML(ui.lessonNum(next.number))} →</button>` : ""}
         </nav></footer>`,
         );
         return;
@@ -215,10 +352,51 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       );
       if (request !== generation) return;
       if (loaded.some((lesson) => !lesson?.content)) throw new Error("A lesson is unavailable.");
-      const material = buildCheckpointMaterial(
-        group,
-        loaded.map((lesson) => /** @type {LessonContent} */ (lesson.content)),
+      const localizedLessons = loaded.map(
+        (lesson) => localizeLessonContent(/** @type {LessonContent} */ (lesson.content), bundle, locale).content,
       );
+      const material = buildCheckpointMaterial(group, localizedLessons);
+      if (locale !== "en") {
+        material.questions = material.questions.map((q) => {
+          const pq = q.id.startsWith("pilot-") ? bundle?.pilotQuestions?.[q.id.replace(/^pilot-/, "")] : null;
+          if (pq) {
+            return {
+              ...q,
+              category: pq.category || q.category,
+              prompt: pq.prompt || q.prompt,
+              explanation: pq.explanation || q.explanation,
+            };
+          }
+          let { category, prompt, explanation } = q;
+          if (category === "Vocabulary") category = ui.vocabCategory;
+          const lessonRev = /^Lesson (\d+) review$/.exec(category);
+          if (lessonRev) category = ui.lessonReview(lessonRev[1]);
+          if (locale === "es") {
+            prompt = prompt
+              .replace(/^Which word means “(.+)”\?$/, "¿Qué palabra significa «$1»?")
+              .replace(/^Which reading belongs to (.+)\?$/, "¿Qué lectura corresponde a $1?")
+              .replace(/^Which character appears in (.+) \(“(.+)”\)\?$/, "¿Qué carácter aparece en $1 («$2»)?");
+            explanation = explanation
+              .replace(/^(.+) is read (.+): (.+)\.$/, "$1 se lee $2: $3.")
+              .replace(/^(.+) appears in (.+)\.$/, "$1 aparece en $2.");
+          } else if (locale === "pt") {
+            prompt = prompt
+              .replace(/^Which word means “(.+)”\?$/, "Qual palavra significa «$1»?")
+              .replace(/^Which reading belongs to (.+)\?$/, "Qual leitura pertence a $1?")
+              .replace(/^Which character appears in (.+) \(“(.+)”\)\?$/, "Qual caractere aparece em $1 («$2»)?");
+            explanation = explanation
+              .replace(/^(.+) is read (.+): (.+)\.$/, "$1 lê-se $2: $3.")
+              .replace(/^(.+) appears in (.+)\.$/, "$1 aparece em $2.");
+          }
+          return { ...q, category, prompt, explanation };
+        });
+      }
+      if (bundle?.checkpointKanjiCues) {
+        material.kanji = material.kanji.map((k) => ({
+          ...k,
+          mnemonic: bundle.checkpointKanjiCues[k.character] || "",
+        }));
+      }
       let kanjiRecords = [];
       if (type === "study" && material.kanji.length) {
         const payload = await fetchJSON("/api/kanji/bulk", {
@@ -244,8 +422,9 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       if (request !== generation) return;
       const body = /** @type {HTMLElement} */ (container.querySelector("[data-checkpoint-body]"));
       questions = material.questions;
-      const study = `<section class="koza-section"><h3>Core vocabulary & expressions</h3>
-        <p>Selected from these lessons; a word can have other meanings and readings.</p>
+      const study = `<section class="koza-section"><h3>${escapeHTML(ui.coreVocab)}</h3>
+        <p>${escapeHTML(ui.coreVocabNote)}</p>
+        ${locale !== "en" && material.vocabulary.some((item) => item.supplemental) ? `<p>${escapeHTML(ui.supplementalFallback)}</p>` : ""}
         <div class="koza-vocab-grid">${material.vocabulary
           .map(
             (item) => `<div class="koza-vocab-card">
@@ -255,31 +434,40 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
               : `<span lang="ja">${escapeHTML(item.word)}</span>`
           }</span>
             ${singleCheckpointWord.test(item.word) ? audioHTML(item.word) : ""}</div>
-          <span class="koza-vocab-meaning">${renderLessonInline(item.meaning)}</span>
+          <span class="koza-vocab-meaning" lang="${item.supplemental ? "en" : escapeHTML(locale)}">${renderLessonInline(item.meaning)}</span>
           ${item.note ? `<p class="koza-vocab-note">${renderLessonInline(item.note)}</p>` : ""}
-          <p class="koza-vocab-note">Lesson ${item.lessonNumber}</p>
+          <p class="koza-vocab-note">${escapeHTML(item.supplemental ? ui.supplemental : ui.lessonNum(item.lessonNumber))}</p>
         </div>`,
           )
           .join("")}</div></section>
         ${
           kanjiRecords.length
-            ? `<section class="koza-section"><h3>Kanji memory cues</h3>
-          <p>Readings vary by word. These original memory cues are imagined associations, not character histories.</p>
+            ? `<section class="koza-section"><h3>${escapeHTML(ui.kanjiCues)}</h3>
+          <p>${escapeHTML(ui.kanjiCuesNote)}</p>
           <div class="koza-vocab-grid">${kanjiRecords
-            .map(
-              ({ character, mnemonic, record }) => `<div class="koza-vocab-card">
+            .map(({ character, mnemonic, record }) => {
+              const locMeanings =
+                locale !== "en"
+                  ? record.translations?.[locale]?.meanings || record.translations?.[locale]?.definitions
+                  : null;
+              const shownMeanings = Array.isArray(locMeanings) && locMeanings.length ? locMeanings : record.meanings;
+              const meaningsLang = Array.isArray(locMeanings) && locMeanings.length ? locale : "en";
+              const example = material.vocabulary.find((word) => word.word.includes(character));
+              if (!example) throw new Error(`Missing kanji example for ${character}.`);
+              return `<div class="koza-vocab-card">
             <div class="koza-vocab-term"><span lang="ja">${escapeHTML(character)}</span></div>
-            <p><strong>Meanings:</strong> ${escapeHTML(record.meanings.join(", "))}</p>
-            <div class="koza-memory-readings"><strong>On:</strong> ${record.on_readings.length ? readingsHTML(record.on_readings) : "None listed"}</div>
-            <div class="koza-memory-readings"><strong>Kun:</strong> ${record.kun_readings.length ? readingsHTML(record.kun_readings) : "None listed"}</div>
-            <p><strong>Memory cue:</strong> ${escapeHTML(mnemonic)}</p>
-          </div>`,
-            )
+            <p><strong>${escapeHTML(ui.meanings)}</strong> <span lang="${escapeHTML(meaningsLang)}">${escapeHTML(shownMeanings.join(", "))}</span></p>
+            <div class="koza-memory-readings"><strong>On:</strong> ${record.on_readings.length ? readingsHTML(record.on_readings) : escapeHTML(ui.noneListed)}</div>
+            <div class="koza-memory-readings"><strong>Kun:</strong> ${record.kun_readings.length ? readingsHTML(record.kun_readings) : escapeHTML(ui.noneListed)}</div>
+            <p><strong>${escapeHTML(ui.memoryCue)}</strong> ${escapeHTML(mnemonic || ui.kanjiExampleCue(example.word))}</p>
+          </div>`;
+            })
             .join("")}</div></section>`
             : ""
         }
-        <p class="koza-muted">Vocabulary is from the lessons; kanji data is from KANJIDIC. <a href="./data-sources.html">Sources and licenses</a>.</p>`;
-      const quiz = `<section class="koza-section"><h3>Practice and review</h3>
+        <p class="koza-muted">${escapeHTML(ui.sourcesNote)} <a href="./data-sources.html">${escapeHTML(ui.sourcesLink)}</a>.</p>`;
+      const quiz = `<section class="koza-section"><h3>${escapeHTML(ui.practiceAndReview)}</h3>
+        ${locale !== "en" && material.vocabulary.some((item) => item.supplemental) ? `<p>${escapeHTML(ui.supplementalFallback)}</p>` : ""}
         <p role="status" aria-live="polite" data-checkpoint-status data-i18n-scope></p>
         <div class="koza-checks-list">${questions
           .map(
@@ -297,12 +485,12 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
         body,
         `${type === "study" ? study : quiz}
         <footer class="koza-lesson-footer"><nav class="koza-pager" aria-label="Review navigation">
-          <button type="button" class="koza-pager-btn" data-i18n-scope data-checkpoint-lesson="${escapeHTML(CURRICULUM[group.end - 1].slug)}">← Lesson ${group.end}</button>
+          <button type="button" class="koza-pager-btn" data-checkpoint-lesson="${escapeHTML(CURRICULUM[group.end - 1].slug)}">← ${escapeHTML(ui.lessonNum(group.end))}</button>
           ${
             type === "study"
               ? `<button type="button" class="koza-pager-btn koza-pager-next" data-i18n-scope data-checkpoint-go="${group.id}-quiz">Practice quiz →</button>`
               : `<button type="button" class="koza-pager-btn" data-i18n-scope data-checkpoint-go="${group.id}-study">← Study</button>
-              ${readingPracticeFor(group.id) ? `<button type="button" class="koza-pager-btn koza-pager-next" data-i18n-scope data-checkpoint-go="${group.id}-reading">Reading practice →</button>` : next ? `<button type="button" class="koza-pager-btn koza-pager-next" data-i18n-scope data-checkpoint-lesson="${escapeHTML(next.slug)}">Lesson ${next.number} →</button>` : ""}`
+              ${readingPracticeFor(group.id) ? `<button type="button" class="koza-pager-btn koza-pager-next" data-i18n-scope data-checkpoint-go="${group.id}-reading">Reading practice →</button>` : next ? `<button type="button" class="koza-pager-btn koza-pager-next" data-checkpoint-lesson="${escapeHTML(next.slug)}">${escapeHTML(ui.lessonNum(next.number))} →</button>` : ""}`
           }
         </nav></footer>`,
       );
@@ -361,9 +549,10 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
     const feedback = /** @type {HTMLElement} */ (card.querySelector("[data-checkpoint-feedback]"));
     feedback.hidden = false;
     feedback.dataset.correct = String(correct);
+    const activeUi = CP_UI[document.documentElement.dataset.interfaceLanguage || "en"] || CP_UI.en;
     setHTML(
       feedback,
-      `<strong>${correct ? "Correct!" : "Not quite. Try another answer."}</strong> ${renderLessonInline(question.explanation)}`,
+      `<strong>${correct ? activeUi.correct : activeUi.notQuite}</strong> ${renderLessonInline(question.explanation)}`,
     );
     if (!isCompleted(activeGroup) && questions.every((item) => answers.get(item.id) === item.answerIndex)) {
       pending.add(activeGroup.id);

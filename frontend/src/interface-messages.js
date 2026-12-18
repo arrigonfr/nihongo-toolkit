@@ -33,6 +33,22 @@ export const interfaceMessages = {
     "Não foi possível carregar a revisão. Tente novamente.",
   ],
   "Retry review": ["Reintentar repaso", "Tentar revisão novamente"],
+  "Ordered path from Zero to JLPT N1": ["Ruta ordenada de Cero a JLPT N1", "Trilha ordenada do Zero ao JLPT N1"],
+  "Start Lesson 1 →": ["Comenzar Lección 1 →", "Começar Lição 1 →"],
+  "Enable JavaScript to read the interactive Japanese lessons.": [
+    "Activa JavaScript para leer las lecciones interactivas de japonés.",
+    "Ative o JavaScript para ler as lições interativas de japonês.",
+  ],
+  "Change theme": ["Cambiar tema", "Mudar tema"],
+  "Course progress": ["Progreso del curso", "Progresso do curso"],
+  "Stage lessons": ["Lecciones de la etapa", "Lições da etapa"],
+  "Lesson list": ["Lista de lecciones", "Lista de lições"],
+  "Planned topics": ["Temas planeados", "Tópicos planejados"],
+  "Lesson topics": ["Temas de la lección", "Tópicos da lição"],
+  "In this lesson": ["En esta lección", "Nesta lição"],
+  "Opening scene": ["Escena inicial", "Cena de abertura"],
+  "Lesson navigation": ["Navegación de lecciones", "Navegação de lições"],
+  "Curriculum review": ["Repaso del plan de estudios", "Revisão do currículo"],
   "Progress could not be loaded or saved.": [
     "No se pudo cargar o guardar el progreso.",
     "Não foi possível carregar ou salvar o progresso.",
@@ -3174,9 +3190,9 @@ export const interfaceMessages = {
     "Abre directamente una herramienta interactiva de NihongoToolkit para practicar lo que acabas de aprender.",
     "Abra diretamente uma ferramenta interativa do NihongoToolkit para praticar o que acabou de aprender.",
   ],
-  "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its English translation. Review content and translations are in English. Narratives, dialogues and teaching sentences are original AI-written study content.":
+  "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its translation, and expand vocabulary and kanji notes where available. Narratives, dialogues and teaching sentences are original AI-written study content.":
     [
-      "Lee lecciones ordenadas de 15 minutos con historias, desde los silabarios y partículas básicas hasta la prosa formal JLPT N1. Usa los botones de reproducción para escuchar japonés y activa Furigana y Romaji al instante, oculta o revela las traducciones, responde las preguntas rápidas y marca las lecciones completadas. El programa incluye entradas sin número para estudiar y practicar después de cada grupo, y lecturas desde las lecciones 10–12. Usa el botón del ojo junto al audio de cada línea para mostrar u ocultar su traducción al inglés. El contenido del repaso y las traducciones están en inglés. Las historias, diálogos y ejemplos son contenido didáctico original generado con IA.",
-      "Leia lições ordenadas de 15 minutos com histórias, dos silabários e partículas básicas até a prosa formal JLPT N1. Use os botões de reprodução para ouvir japonês e alterne Furigana e Romaji em tempo real, oculte ou revele as traduções, responda às perguntas rápidas e marque as lições concluídas. O currículo inclui entradas sem número para estudo e questionários após cada grupo, além de leituras a partir das lições 10–12. Use o botão de olho ao lado do áudio de cada linha para mostrar ou ocultar sua tradução em inglês. O conteúdo da revisão e as traduções estão em inglês. As narrativas, diálogos e frases didáticas são conteúdo original gerado por IA.",
+      "Lee lecciones ordenadas de 15 minutos con historias, desde los silabarios y partículas básicas hasta la prosa formal JLPT N1. Usa los botones de reproducción para escuchar japonés y activa Furigana y Romaji al instante, oculta o revela las traducciones, responde las preguntas rápidas y marca las lecciones completadas. El programa incluye entradas sin número para estudiar y practicar después de cada grupo, y lecturas desde las lecciones 10–12. Usa el botón del ojo junto al audio de cada línea para mostrar u ocultar su traducción y abre las notas de vocabulario y kanji cuando estén disponibles. Las historias, diálogos y ejemplos son contenido didáctico original generado con IA.",
+      "Leia lições ordenadas de 15 minutos com histórias, dos silabários e partículas básicas até a prosa formal JLPT N1. Use os botões de reprodução para ouvir japonês e alterne Furigana e Romaji em tempo real, oculte ou revele as traduções, responda às perguntas rápidas e marque as lições concluídas. O currículo inclui entradas sem número para estudo e questionários após cada grupo, além de leituras a partir das lições 10–12. Use o botão de olho ao lado do áudio de cada linha para mostrar ou ocultar sua tradução e abra as notas de vocabulário e kanji quando disponíveis. As narrativas, diálogos e frases didáticas são conteúdo original gerado por IA.",
     ],
 };

@@ -18,9 +18,13 @@ wider tables scroll horizontally on narrow screens.
 The pointing-words lesson illustrates demonstrative words, places, and the
 difference between choosing an item and requesting it.
 The Kōza curriculum includes unnumbered, differently colored study and quiz
-entries after groups of lessons across all six stages. Study entries collect
-core lesson vocabulary and, where applicable, KANJIDIC meanings and readings
-with original kanji memory cues. Quizzes combine reading and character exercises
+entries after groups of lessons across all six stages. Study entries feature
+unique lesson vocabulary and related dictionary words matched to the stage's
+sourced JLPT study estimates; Level Zero focuses on kana. Kanji appear only
+once and match the stage's character estimate, with KANJIDIC meanings, readings
+and memory cues. Estimates are community study guides, not official JLPT levels.
+Supplemental dictionary definitions are in English and are labeled as such.
+Quizzes combine reading and character exercises
 with lesson review questions; answers can be retried. Kanji study requires
 dictionary data. Quiz completion follows the existing guest and Google Drive
 study-progress behavior, separately from lessons; answers are not saved.
@@ -32,7 +36,11 @@ dialogues per topic group, with optional English translations for individual
 lines, revealed with the eye button beside each line's audio. Kōza plays audio
 only when a pronunciation button is pressed, regardless of other games'
 setting; furigana and romaji follow the shared live controls. Translations start
-hidden and are not saved.
+hidden and are not saved. Collapsed reading notes identify selected words and
+individual kanji with higher sourced study estimates than the passage's stage.
+Word and character estimates can differ; these are not official JLPT levels.
+The inventory can be regenerated against the imported local dictionary with
+`node scripts/build-koza-checkpoint-inventory.mjs`; pass `--check` to verify it.
 
 Node.js 24 backend (`backend/`) and Vite multi-page frontend (`frontend/`).
 Local development uses SQLite; production uses a Cloudflare Worker API with Turso

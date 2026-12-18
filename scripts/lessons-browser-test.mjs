@@ -8,7 +8,7 @@ import { build, createServer as createVite } from "vite";
 import { chromium } from "playwright";
 import { CURRICULUM, loadLessonBySlug } from "../frontend/src/lessons/curriculum.js";
 import { lessonConjugationTables } from "../frontend/src/lessons/conjugation-tables.js";
-import { CHECKPOINT_GROUPS } from "../frontend/src/lessons/checkpoint-content.js";
+import { CHECKPOINT_GROUPS, CHECKPOINT_INVENTORY } from "../frontend/src/lessons/checkpoint-content.js";
 import { toolPage } from "./tool-page.mjs";
 
 const root = fileURLToPath(new URL("../frontend", import.meta.url));
@@ -665,16 +665,18 @@ try {
   assert.match(await particle.locator("[data-checkpoint-feedback]").textContent(), /Correct/);
   await page.locator('[data-checkpoint-question="pilot-grammar"] [data-choice-index="2"]').click();
   await page.locator('[data-checkpoint-question="vocabulary"] [data-choice-index="1"]').click();
-  await page.locator('[data-checkpoint-question="kanji"] [data-choice-index="2"]').click();
-  await page.locator('[data-checkpoint-question="kanji-1"] [data-choice-index="2"]').click();
-  await page.locator('[data-checkpoint-question="kanji-2"] [data-choice-index="2"]').click();
+  for (const index of CHECKPOINT_INVENTORY["13-14"].characters.keys()) {
+    const id = index === 0 ? "kanji" : `kanji-${index}`;
+    await page.locator(`[data-checkpoint-question="${id}"] [data-choice-index="2"]`).click();
+  }
   await page.locator('[data-checkpoint-question="pilot-vocabulary"] [data-choice-index="1"]').click();
   await page.locator('[data-checkpoint-question="pilot-kanji"] [data-choice-index="2"]').click();
   for (const number of [13, 14]) {
     const lesson = await loadLessonBySlug(CURRICULUM[number - 1].slug);
     await page.locator(`[data-checkpoint-question="lesson-${number}"] [data-choice-index="${lesson.content.miniChecks[0].answerIndex}"]`).click();
   }
-  assert.match(await page.locator("[data-checkpoint-status]").textContent(), /completed.*10 of 10/i);
+  const pilotQuestionCount = 1 + CHECKPOINT_INVENTORY["13-14"].characters.length + 2 + 4;
+  assert.match(await page.locator("[data-checkpoint-status]").textContent(), new RegExp(`completed.*${pilotQuestionCount} of ${pilotQuestionCount}`, "i"));
   assert.equal(await page.locator("#lessonCompletedBadge").isVisible(), false);
   const choiceReading = page.locator('[data-checkpoint-question="pilot-grammar"] rt').first();
   assert.equal(await choiceReading.isVisible(), true);
@@ -690,6 +692,14 @@ try {
   assert.match(page.url(), /checkpoint=13-14-reading/);
   assert.equal(await readingEntry.getAttribute("aria-current"), "true");
   assert.equal(await page.locator(".koza-reading-passage").count(), 2);
+  const readingNotes = page.locator(".koza-reading-notes").first();
+  assert.equal(await readingNotes.getAttribute("open"), null);
+  await readingNotes.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await readingNotes.locator("p").first().isVisible(), true);
+  assert.match(await readingNotes.textContent(), /Individual kanji.*朝.*N4/s);
+  await page.keyboard.press("Enter");
+  assert.equal(await readingNotes.locator("p").first().isVisible(), false);
   const translations = page.locator(".koza-reading-translation");
   const readingReveal = page.locator("[data-reading-reveal]").first();
   assert.equal(await translations.first().isVisible(), false);
@@ -738,15 +748,27 @@ try {
   assert.equal(await page.locator(".koza-reading-passage").count(), 2);
   await raw.goBack();
   await page.locator("[data-checkpoint-status]").waitFor();
-  assert.match(await page.locator("[data-checkpoint-status]").textContent(), /completed.*0 of 10/i);
+  assert.match(await page.locator("[data-checkpoint-status]").textContent(), new RegExp(`completed.*0 of ${pilotQuestionCount}`, "i"));
   await page.reload();
   await page.locator("[data-checkpoint-status]").waitFor();
-  assert.match(await page.locator("[data-checkpoint-status]").textContent(), /0 of 10 correct/i);
+  assert.match(await page.locator("[data-checkpoint-status]").textContent(), new RegExp(`0 of ${pilotQuestionCount} correct`, "i"));
   assert.doesNotMatch(await page.locator("[data-checkpoint-status]").textContent(), /completed/i);
   await page.fill("#lessonSearchInput", "reading");
   assert.equal(await page.locator('[data-checkpoint-entry="13-14-reading"]').count(), 1);
   assert.equal(await page.locator('[data-checkpoint-entry="1-3-reading"]').count(), 0);
   await page.click("#clearSearchButton");
+  for (const [id, target, translation] of [
+    ["133-136", "買わないことには", "can't cook unless"],
+    ["166-169", "ためしがありません", "never come home late without"],
+    ["206-210", "出会えるとは", "never thought"],
+  ]) {
+    await page.goto(`${origin}/koza.html?checkpoint=${id}-reading`);
+    const line = page.locator(".koza-reading-line").filter({ has: page.locator(`[data-study-speak*="${target}"]`) });
+    await line.waitFor();
+    await line.locator("[data-reading-reveal]").click();
+    assert.match(await line.locator(".koza-reading-translation").textContent(), new RegExp(translation, "i"));
+    assert.equal(await line.locator(".koza-reading-translation").isVisible(), true);
+  }
   await page.goto(`${origin}/koza.html?checkpoint=206-210-quiz`);
   await page.locator('[data-checkpoint-question="lesson-210"]').waitFor();
   assert.equal(await page.locator('[data-checkpoint-entry="206-210-quiz"]').getAttribute("aria-current"), "true");
@@ -767,7 +789,15 @@ try {
       (buttons, anchor) => buttons.some((button) => button.getAttribute("data-study-speak") === anchor),
       group.anchor,
     ), `${group.id}: anchor renders`);
-    if (group.kanji.length) assert.match(await page.locator("#lessonCheckpoint").textContent(), /Memory cue:/);
+    if (CHECKPOINT_INVENTORY[group.id].characters.length) assert.match(await page.locator("#lessonCheckpoint").textContent(), /Memory cue:/);
+    if (group.id === "123-125") {
+      await page.locator(".study-language > summary").click();
+      await page.locator(".study-language").getByRole("button", { name: "Español", exact: true }).click();
+      await page.waitForFunction(() => document.querySelector("#lessonCheckpoint")?.textContent?.includes("Las definiciones del diccionario están en inglés"));
+      assert.match(await page.locator("#lessonCheckpoint").textContent(), /Palabra relacionada del diccionario/);
+      assert.ok(await page.locator('#lessonCheckpoint .koza-vocab-meaning[lang="en"]').count() > 0);
+      assert.match(await page.locator("#lessonCheckpoint").textContent(), /Recuerda este carácter en/);
+    }
     await page.goto(`${origin}/koza.html?checkpoint=${group.id}-quiz`);
     await page.locator("#lessonCheckpoint [data-checkpoint-question]").first().waitFor();
     assert.ok(await page.locator("#lessonCheckpoint [data-checkpoint-question]").count() >= group.end - group.start + 2, `${group.id}: vocabulary and lesson checks render`);
@@ -896,23 +926,25 @@ try {
     `Lesson list titles must share one left edge (got ${titleAlignment.minLeft}..${titleAlignment.maxLeft})`,
   );
 
-  // 8. Interface language switching preserves Japanese & story content
+  // 8. Interface language switching localizes content while preserving Japanese
   const langTrigger = page.locator(".study-language > summary");
   await langTrigger.click();
   await page.locator(".study-language").getByRole("button", { name: "Español", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("lessonWrapUpText")?.textContent?.includes("El japonés combina"));
   assert.equal(await page.title(), "Lecciones de japonés con historias | Nihongo Toolkit");
   assert.match(await page.locator("#vocabHeading").textContent(), /Vocabulario/);
   assert.equal(await page.locator("#wrapUpHeading").textContent(), "Para concluir");
   assert.equal(await page.locator('#lessonToc [href="#lessonWrapUpSection"]').textContent(), "Para concluir");
-  assert.equal(await page.locator("#wrapUpLanguageNote").isVisible(), true);
-  assert.match(await page.locator("#wrapUpLanguageNote").textContent(), /En inglés/);
-  assert.match(await page.locator("#lessonWrapUpText").textContent(), /hiragana.*katakana.*kanji/i);
-  assert.match(await page.locator("#lessonTitle").textContent(), /^1\. Three Scripts/, "Story prose remains intact");
+  assert.equal(await page.locator("#wrapUpLanguageNote").isVisible(), false);
+  assert.match(await page.locator("#lessonWrapUpText").textContent(), /El japonés combina.*hiragana.*katakana.*kanji/i);
+  assert.match(await page.locator("#lessonTitle").textContent(), /^1\. Tres escrituras/);
   await page.goto(`${origin}/koza.html?checkpoint=1-3-study`);
   await page.locator("#lessonCheckpoint [data-checkpoint-title]").waitFor();
   await page.locator(".study-language > summary").click();
   await page.locator(".study-language").getByRole("button", { name: "Español", exact: true }).click();
-  await page.waitForFunction(() => document.querySelector("#lessonCheckpoint")?.textContent?.includes("contenido del repaso está en inglés"));
+  await page.waitForFunction(() => document.querySelector("#lessonCheckpoint")?.textContent?.includes("Vocabulario y expresiones clave"));
+  assert.doesNotMatch(await page.locator("#lessonCheckpoint").textContent(), /contenido del repaso está en inglés/);
+  assert.match(await page.locator("#lessonCheckpoint").textContent(), /amor/);
   assert.match(await page.locator("#lessonCheckpoint [data-checkpoint-title]").textContent(), /Estudio de vocabulario y kanji/);
   assert.match(await page.locator('[data-checkpoint-entry="1-3-study"]').textContent(), /Lecciones 1–3/);
   await page.locator('[data-checkpoint-go="1-3-quiz"]').click();
@@ -920,12 +952,15 @@ try {
   await page.goto(`${origin}/koza.html?checkpoint=13-14-reading`);
   await page.locator(".study-language > summary").click();
   await page.locator(".study-language").getByRole("button", { name: "Español", exact: true }).click();
-  await page.waitForFunction(() => document.querySelector("#lessonCheckpoint")?.textContent?.includes("Las traducciones están en inglés"));
+  await page.waitForFunction(() => document.querySelector("#lessonCheckpoint")?.textContent?.includes("¿Qué comiste en la mañana?"));
+  assert.doesNotMatch(await page.locator("#lessonCheckpoint").textContent(), /Las traducciones están en inglés/);
   assert.match(await page.locator("[data-checkpoint-title]").textContent(), /Práctica de lectura/);
   const translatedReveal = page.getByRole("button", { name: "Mostrar traducción" }).first();
   await translatedReveal.click();
   assert.equal(await page.getByRole("button", { name: "Ocultar traducción" }).count(), 1);
   assert.equal(await page.locator(".koza-reading-translation").first().isVisible(), true);
+  assert.match(await page.locator(".koza-reading-translation").first().textContent(), /¿Qué comiste en la mañana\?/);
+  assert.match(await page.locator(".koza-reading-notes summary").first().textContent(), /Notas de vocabulario y kanji/);
   assert.match(await page.locator(".koza-reading-passage [lang=ja]").first().textContent(), /あさごはん/);
 
   // 9. Mobile responsive layout check (no horizontal overflow, collapsed drawer & bounded mobile list)

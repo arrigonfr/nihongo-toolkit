@@ -432,7 +432,6 @@ body .koza-checkpoint-item {
   border-color: var(--text-plum);
   background: color-mix(in srgb, var(--text-plum) 12%, var(--card));
 }
-.koza-checkpoint-item[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
 .koza-checkpoint-icon {
   width: 28px;
   height: 28px;
@@ -485,10 +484,9 @@ body .koza-checkpoint-item {
 .koza-reading-reveal[aria-expanded="false"] .koza-reveal-hide,
 .koza-reading-reveal[aria-expanded="true"] .koza-reveal-show { display: none; }
 .koza-reading-translation { margin: 0; color: var(--muted); line-height: 1.55; }
-.koza-lesson-item-btn[aria-current="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
+.koza-reading-notes { color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
+.koza-reading-notes summary { cursor: pointer; color: var(--ink); }
+.koza-reading-notes p { margin: 8px 0 0; }
 .koza-lesson-num {
   width: 28px;
   height: 28px;
@@ -500,16 +498,31 @@ body .koza-checkpoint-item {
   font-size: 11.5px;
   font-weight: 750;
 }
-.koza-lesson-item-btn[aria-current="true"] .koza-lesson-num {
-  background: var(--accent);
-  color: var(--page);
-}
 .koza-lesson-item-btn[data-completed="true"] .koza-lesson-num {
   border: 1px solid var(--accent);
   color: var(--accent-strong);
 }
-.koza-lesson-item-btn[aria-current="true"][data-completed="true"] .koza-lesson-num {
+.koza-checkpoint-item[aria-current="true"],
+.koza-lesson-item-btn[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--page);
+}
+.koza-checkpoint-item[aria-current="true"] .koza-checkpoint-icon,
+.koza-lesson-item-btn[aria-current="true"] .koza-lesson-num,
+.koza-lesson-item-btn[aria-current="true"][data-completed="true"] .koza-lesson-num {
+  background: color-mix(in srgb, var(--page) 20%, transparent);
+  border-color: transparent;
+  color: var(--page);
+}
+.koza-checkpoint-item[aria-current="true"] .koza-lesson-item-title,
+.koza-lesson-item-btn[aria-current="true"] .koza-lesson-item-title {
+  color: var(--page);
+  font-weight: 700;
+}
+.koza-checkpoint-item[aria-current="true"] .koza-lesson-item-meta,
+.koza-lesson-item-btn[aria-current="true"] .koza-lesson-item-meta {
+  color: color-mix(in srgb, var(--page) 82%, transparent);
 }
 .koza-lesson-item-body {
   min-width: 0;

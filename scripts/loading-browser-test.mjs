@@ -76,6 +76,15 @@ try {
   await assertCooldown("#parseButton", await nextRequest(), payload, 200);
   assert.equal(await page.locator("#parseButton").isEnabled(), true);
   assert.deepEqual(await page.locator(".analysis-stats h3").allTextContents(), ["2 distinct words", "3 distinct kanji"]);
+  await page.check("#translationToggle");
+  await page.click("#parseButton");
+  await assertCooldown("#parseButton", await nextRequest(), payload, 200);
+  assert.equal(await page.evaluate(() => {
+    const card = document.querySelector(".card");
+    return Boolean(card.querySelector("#translationBox") && card.querySelector(".analysis-stats")
+      && card.querySelector("#translationBox").compareDocumentPosition(card.querySelector(".analysis-stats"))
+        & Node.DOCUMENT_POSITION_FOLLOWING);
+  }), true, "translation appears before analysis statistics");
   assert.equal(await page.locator(".jlpt-donut").count(), 12);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, "statistics fit mobile");

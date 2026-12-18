@@ -217,12 +217,28 @@ separate from lesson-completion records, preserve the original Lesson 14 pilot
 completion, and keep active answers ephemeral. The lesson next button guides
 readers into the study, quiz and applicable reading entries before the next
 lesson, without blocking direct navigation or requiring quiz answers.
+When revising checkpoint study material, feature each vocabulary item and kanji
+only once across checkpoints and use the corresponding stage's sourced JLPT
+study estimate; exclude unrated items. Level Zero focuses on kana. Supplement
+lesson vocabulary with relevant level-matched material where necessary, without
+an arbitrary three-kanji limit. The curated selections and pinned-dictionary
+verification live in `scripts/build-koza-checkpoint-inventory.mjs`; regenerate
+`frontend/src/lessons/checkpoint-inventory.json` and run the script with
+`--check` after changing them. Supplemental English dictionary definitions
+must remain labeled when the interface uses another language.
 Kōza's reading-practice entries begin after lessons 10–12 and use two authored
 Japanese dialogues per topic group, with independently revealed English
 translations. Content and furigana markup live in
 `frontend/src/lessons/reading-practice.js`; render through shared sentence and
 audio controls, with an eye button beside each line's audio to toggle its
-translation. Keep reveals ephemeral and maintain separate navigation colors.
+translation. Each passage should practice its group's lesson content. Earlier
+vocabulary and kanji are appropriate in advanced readings; avoid advanced words
+and kanji in earlier readings where practical, and provide discreet notes for
+unavoidable advanced terms. Collapsed, localized reading notes and their sourced
+word and character estimates live in `frontend/src/lessons/reading-notes.js`;
+word and individual kanji levels can differ. Keep them aligned with the actual
+passage and dictionary estimates. Prefer natural kanji spellings. Keep reveals
+ephemeral and maintain separate navigation colors.
 
 The homepage installation dialog and FAQ share the device-specific instructions
 in `frontend/src/install-instructions.js`; keep them consistent and do not imply
