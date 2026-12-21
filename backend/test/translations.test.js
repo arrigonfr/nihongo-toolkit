@@ -108,7 +108,7 @@ test("machine translations never replace current human rows and stale rows becom
   db.close();
 });
 
-test("machine translations require current hash-bound human approval before they can sync", () => {
+test("machine translations can sync without human approval when their source hash is current", () => {
   const db = fixture(), item = translationItem(db, "sense", "1:0");
   translationWriter(db)({ item, lang: "es", value: ["Japón"], method: "machine", source: "local model" });
   const [review] = pendingTranslationReviews(db, "sense", "es");
@@ -117,7 +117,7 @@ test("machine translations require current hash-bound human approval before they
   assert.deepEqual(review.translation, ["Japón"]);
   assert.equal(review.previous_review, null);
   assert.equal(translationReviewCoverage(db, "sense", "es").pending, 1);
-  assert.deepEqual(pendingTranslationSync(db, "turso"), []);
+  assert.equal(pendingTranslationSync(db, "turso").length, 1);
 
   writeTranslationReview(db, { ...review, status: "approved", reviewer: "test reviewer", note: "Checked against Japanese and English" });
   assert.equal(translationReviewCoverage(db, "sense", "es").approved, 1);
@@ -126,14 +126,14 @@ test("machine translations require current hash-bound human approval before they
 
   db.prepare("UPDATE content_translations SET value=?").run('["incorrecto"]');
   assert.equal(translationReviewCoverage(db, "sense", "es").pending, 1, "editing translation invalidates prior approval");
-  assert.equal(pendingTranslationSync(db, "turso").length, 0);
+  assert.equal(pendingTranslationSync(db, "turso").length, 1);
   assert.equal(pendingTranslationReviews(db, "sense", "es")[0].previous_review, null);
   assert.throws(() => writeTranslationReview(db, { ...review, status: "approved", reviewer: "test reviewer" }),
     /changed since review export/);
   db.close();
 });
 
-test("AI approvals remain pending for human review and cannot enable sync", () => {
+test("AI approvals remain separate assessments and do not block owner publishing", () => {
   const db = fixture(), item = translationItem(db, "sense", "1:0");
   translationWriter(db)({ item, lang: "es", value: ["Japón"], method: "machine", source: "local model" });
   const [review] = pendingTranslationReviews(db, "sense", "es");
@@ -145,7 +145,7 @@ test("AI approvals remain pending for human review and cannot enable sync", () =
     machine: 1, approved: 0, humanApproved: 0, aiApproved: 1, rejected: 0, uncertain: 0, pending: 1
   });
   assert.equal(pendingTranslationReviews(db, "sense", "es")[0].previous_reviewer_type, "ai");
-  assert.deepEqual(pendingTranslationSync(db, "turso"), []);
+  assert.equal(pendingTranslationSync(db, "turso").length, 1);
 
   const [humanReview] = pendingTranslationReviews(db, "sense", "es");
   writeTranslationReview(db, {
@@ -185,15 +185,15 @@ test("review schema migration preserves legacy decisions and adds uncertain stat
   db.close();
 });
 
-test("sync skips unreviewed machine rows and reports the holdback without writing them", async () => {
+test("sync publishes structurally valid unreviewed machine rows", async () => {
   const db = fixture(), remote = new DatabaseSync(":memory:"), client = translationClient(remote);
   const item = translationItem(db, "sense", "1:0");
   translationWriter(db)({ item, lang: "es", value: ["Japón"], method: "machine", source: "local model" });
   try {
     const result = await syncTranslations(db, client, "test");
-    assert.equal(result.synced, 0);
-    assert.equal(result.pendingReview, 1);
-    assert.equal(remote.prepare("SELECT count(*) n FROM content_translations").get().n, 0);
+    assert.equal(result.synced, 1);
+    assert.equal(result.pendingReview, 0);
+    assert.equal(remote.prepare("SELECT count(*) n FROM content_translations").get().n, 1);
   } finally { db.close(); remote.close(); }
 });
 
@@ -415,7 +415,7 @@ test("isolated libsql sync resumes safely after an interrupted upsert batch", as
   } finally { remote.close(); db.close(); rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("audit and disabled sync apply do not initialize or modify the local database", () => {
+test("audit and sync CLI keep missing credentials from initializing or modifying the local database", () => {
   const dir = mkdtempSync(join(tmpdir(), "translation-cli-")), path = join(dir, "local.sqlite");
   const db = createDatabase(path);
   db.close();
@@ -425,7 +425,9 @@ test("audit and disabled sync apply do not initialize or modify the local databa
         encoding: "utf8", env: { PATH: process.env.PATH }
       });
       assert.notEqual(run.status, 0);
-      assert.match(run.stderr, args[0] === "audit-turso" ? /TURSO_DATABASE_URL and TURSO_AUTH_TOKEN/ : /writes are disabled/);
+      assert.match(run.stderr, args[0] === "audit-turso"
+        ? /TURSO_DATABASE_URL and TURSO_AUTH_TOKEN/
+        : /TURSO_DATABASE_URL is required/);
       const check = new DatabaseSync(path, { readOnly: true });
       assert.equal(check.prepare("SELECT count(*) n FROM sqlite_master WHERE name='content_translations'").get().n, 0);
       check.close();

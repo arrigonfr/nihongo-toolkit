@@ -27,7 +27,7 @@ import "./analysis-stats.css";
   const statsPanel = document.createElement("div");
   statsPanel.className = "analysis-stats";
   statsPanel.dataset.i18nScope = "";
-  parsedText.after(statsPanel);
+  translationBox.after(statsPanel);
   let analysisKanji = [];
   let tokens = [],
     currentTranslation = "",

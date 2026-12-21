@@ -14,12 +14,13 @@ try {
     window.spokenQuestions = [];
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
     Object.defineProperty(window, "speechSynthesis", { value: {
-      getVoices: () => [], cancel: () => {}, speak: (utterance) => window.spokenQuestions.push(utterance.text)
+      getVoices: () => [{ lang: "ja-JP", name: "Japanese", localService: true }], cancel: () => {}, speak: (utterance) => window.spokenQuestions.push(utterance.text)
     } });
   });
   const errors = [];
   async function returnToSetup() {
     await page.locator("#results [data-play-again]").click();
+    await page.locator("#settings > summary").click();
   }
   async function stopSession() {
     await page.locator("#stop").click();
@@ -41,6 +42,11 @@ try {
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/kanji-kuizu.html`);
   assert.match(await page.locator(".brand-name").textContent(), /Kanji Kuizu/);
   assert.equal(await page.locator('#mode option[value="daily"]').count(), 0);
+  assert.equal(await page.locator("#settings").evaluate((node) => node.open), false);
+  assert.equal(await page.locator("#levelSelect").evaluate((node) => node.closest("#settings") === null), true);
+  assert.equal(await page.locator("#count").evaluate((node) => node.closest("#settings") === null), true);
+  assert.match(await page.locator(".imposters-settings-summary").textContent(), /Practice · All levels · 20 questions · Both directions/);
+  await page.locator("#settings > summary").click();
   await page.waitForFunction(() => document.querySelectorAll('#mode ~ .chips [data-study-help]').length === 5);
   for (const chip of await page.locator('#mode ~ .chips [data-study-help]').all()) {
     assert.ok((await chip.getAttribute("data-study-help")).length > 20);
@@ -62,28 +68,35 @@ try {
   await page.waitForFunction(() => document.querySelector('label[for="variants"] [data-study-help]'));
   assert.match(await page.locator('label[for="variants"] [data-study-help]').getAttribute("data-study-help"), /identify readings.*kanji.*reading/i);
   assert.match(await page.locator('label[for="readingPrompt"] [data-study-help]').getAttribute("data-study-help"), /How do you want your questions to be\?/);
-  assert.deepEqual(await page.locator("#settingsForm > fieldset > legend").allTextContents(), ["Session", "Questions", "Display and feedback", "Help during play"]);
+  assert.deepEqual(await page.locator("#settings > .settings-body > fieldset > legend").allTextContents(), ["Session", "Questions", "Display and feedback", "Help during play"]);
   assert.equal(await page.locator("#customWrap").isVisible(), false);
-  await page.locator("#count").selectOption("custom");
+  await page.locator("#count").selectOption("custom", { force: true });
   assert.equal(await page.locator("#customWrap").isVisible(), true);
-  await page.locator("#count").selectOption("10");
+  await page.locator("#customCount").fill("0");
+  assert.match(await page.locator(".imposters-settings-summary").textContent(), /Fix invalid settings/);
+  await page.locator("#start").click();
+  assert.equal(await page.locator("#game").isVisible(), false, "Invalid settings cannot start a session");
+  await page.locator("#count").selectOption("10", { force: true });
+  await page.locator("#mode").selectOption("timed", { force: true });
+  await page.locator("#seconds").selectOption("30");
+  assert.match(await page.locator(".imposters-settings-summary").textContent(), /Timed Challenge.*30s per question/);
+  await page.locator("#mode").selectOption("sudden", { force: true });
+  assert.match(await page.locator(".imposters-settings-summary").textContent(), /Ends after one incorrect or revealed answer/);
+  await page.locator("#mode").selectOption("practice", { force: true });
+  await page.locator("#hintMode").selectOption("unlimited");
+  await page.locator("#revealMode").selectOption("unlimited");
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `settings overflow at ${width}px`);
     const layout = await page.evaluate(() => {
       const box = (selector) => document.querySelector(selector).getBoundingClientRect();
-      const level = box('label[for="levelSelect"]');
-      const variantBox = box('label[for="variants"]');
       const prompt = box('label[for="readingPrompt"]'), size = box("#fontSizeLabel");
-      return { questionsSideBySide: Math.abs(level.top - variantBox.top) < 70 && variantBox.left > level.right,
-        displaySideBySide: Math.abs(prompt.top - size.top) < 10 && size.left > prompt.right,
-        questionsStacked: variantBox.top > level.bottom, displayStacked: size.top > prompt.bottom };
+      return { displaySideBySide: Math.abs(prompt.top - size.top) < 10 && size.left > prompt.right,
+        displayStacked: size.top > prompt.bottom };
     });
     if (width === 1280) {
-      assert.equal(layout.questionsSideBySide, true, JSON.stringify(layout));
       assert.equal(layout.displaySideBySide, true);
     } else {
-      assert.equal(layout.questionsStacked, true);
       assert.equal(layout.displayStacked, true);
     }
   }
@@ -192,7 +205,7 @@ try {
   const firstAudio = await page.locator("#promptAudio button").getAttribute("data-study-speak");
   assert.deepEqual(await page.evaluate(() => window.spokenQuestions), [firstAudio], "The first question plays automatically");
   assert.equal(await page.locator("#prompt").textContent(), "");
-  assert.match(await page.locator("#promptAudio button").textContent(), /^Replay/);
+  assert.equal(await page.locator("#promptAudio button").getAttribute("aria-label"), "Replay question audio");
   await page.locator("#promptAudio button").click();
   assert.deepEqual(await page.evaluate(() => window.spokenQuestions), [firstAudio, firstAudio], "Replay repeats the prompt");
   await page.locator("#hint").click();

@@ -2,6 +2,7 @@ import { initializeAppearance, mountAppearance } from "./appearance.js";
 import "./study-controls.css";
 import { mountAnalyticsConsent } from "./analytics-consent.js";
 import { mountHomepageShowcase } from "./homepage.js";
+import { mountInstallDialog } from "./install-instructions.js";
 import { initializeInterfaceLocalization } from "./interface-i18n.js";
 import { legacyRoutes, navigationPage, pageFile } from "./routes.js";
 
@@ -19,6 +20,9 @@ for (const link of document.querySelectorAll(".helper-link, .dashboard-link")) {
   name.textContent = title;
 }
 mountHomepageShowcase();
+const homeInstall = document.getElementById("homeInstall");
+const installDialog = document.getElementById("installDialog");
+if (homeInstall && installDialog) mountInstallDialog(homeInstall, installDialog);
 const menuButton = document.getElementById("menuButton");
 const helperMenu = document.getElementById("helperMenu");
 const helperFrame = document.getElementById("helperFrame");

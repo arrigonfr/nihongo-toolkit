@@ -8,8 +8,11 @@ import { confirmAction } from "./confirm-dialog.js";
 import { escape, mountSentenceExamples } from "./examples.js";
 import { mountGameExport } from "./game-export.js";
 import { applyJapaneseFont } from "./japanese-fonts.js";
+import { selectedLevels } from "./jlpt-levels.js";
 import { beginLoading } from "./request-loading.js";
+import { mountSessionAccessibility } from "./session-accessibility.js";
 import { setSettingAvailability } from "./settings-panel.js";
+import { isRestoringSettings } from "./settings-reset.js";
 import { rememberControls } from "./settings-storage.js";
 import {
   audioHTML,
@@ -161,19 +164,21 @@ mountChips($("setting-list"), {
   encode: (values) =>
     values.includes("hidden") ? "hidden" : listRegular.filter((value) => values.includes(value)).join(","),
 });
-const syncModePills = pillSelect($("setting-mode"), {
-  classic: "Find words at your own pace.",
-  timed: "Find all words before the countdown ends.",
-  quick: "An 8 × 8 puzzle with five words.",
-  marathon: "Solve progressively larger puzzles.",
-  sudden: "Stay within the selected mistake limit.",
-  clue: "Search for Japanese words using English definitions.",
-  kanji: "Find written words containing kanji.",
-  kana: "Find words written in kana.",
-  reverse: "Words run backward and diagonally.",
-  memory: "Find the words without a visible list.",
-  review: "Revisit found and missed words from your notebook.",
-});
+const syncModePills = pillSelect(
+  $("setting-mode"),
+  {
+    classic: "Find words at your own pace.",
+    quick: "An 8 × 8 puzzle with five words.",
+    review: "Revisit found and missed words from your notebook.",
+    timed: "Find all words before the countdown ends.",
+    marathon: "Solve progressively larger puzzles.",
+    sudden: "Stay within the selected mistake limit.",
+  },
+  [
+    { label: "Standard", values: ["classic", "quick", "review"] },
+    { label: "Challenge", values: ["timed", "marathon", "sudden"] },
+  ],
+);
 
 function syncSettings() {
   for (const input of document.querySelectorAll("[data-setting]")) {
@@ -191,16 +196,14 @@ function syncSettings() {
 function syncAvailability() {
   const value = (key) => $("setting-" + key).value;
   const mode = value("mode");
-  const styles = listStyles(mode === "clue" ? "english" : mode === "memory" ? "hidden" : value("list"));
+  const styles = listStyles(value("list"));
   const reasons = {
-    script: ["kana", "kanji"].includes(mode) ? "Set by the selected game mode." : "",
     size:
       mode === "quick"
         ? "Quick uses an 8 by 8 grid."
         : $("sizePreset").value !== "custom"
           ? "Choose a custom grid size."
           : "",
-    list: ["clue", "memory"].includes(mode) ? "Set by the selected game mode." : "",
     meanings: !styles.includes("japanese") ? "Used with the Japanese clue style." : "",
     timer: mode === "timed" ? "Timed mode always uses a countdown." : "",
     seconds: !(mode === "timed" || $("setting-timer").checked) ? "Enable the countdown timer." : "",
@@ -213,10 +216,14 @@ function syncAvailability() {
     const key = input.dataset.setting;
     setSettingAvailability(input, reasons[key]);
   }
+  for (const key of ["seconds", "mistakes", "rounds"]) {
+    $("setting-" + key).closest("label, .setting").hidden = Boolean(reasons[key]);
+  }
+  $("setting-mistakes").closest(".settings-section").hidden = Boolean(reasons.mistakes && reasons.rounds);
   setSettingAvailability($("sizePreset"), mode === "quick" ? "Grid size is set by this mode." : "");
 }
 function updateDisplay() {
-  const display = game?.rules || settings;
+  const display = settings;
   applyJapaneseFont(display.font, game?.started ?? "settings");
   document.documentElement.style.setProperty("--cell-font", `${display.fontSize}px`);
   document.documentElement.dataset.contrast = String(display.contrast);
@@ -227,6 +234,47 @@ mountStudyControls({
     renderList();
   },
 });
+const settingsForm = $("settingsForm");
+const settingsPanel = $("settingsPanel");
+const quickSettings = document.createElement("fieldset");
+quickSettings.className = "word-search-quick-settings";
+const quickLegend = document.createElement("legend");
+quickLegend.textContent = "Quick setup";
+const quickGrid = document.createElement("div");
+quickGrid.className = "settings-grid ui-panel";
+quickGrid.append(
+  $("setting-level").closest(".chips-field"),
+  $("sizePreset").closest(".setting"),
+  $("setting-size").closest(".setting"),
+);
+quickSettings.append(quickLegend, quickGrid);
+settingsPanel.before(settingsForm);
+settingsPanel.querySelector(".settings-body").append(...settingsForm.childNodes);
+const settingsSummary = document.createElement("p");
+settingsSummary.className = "word-search-settings-summary small";
+settingsSummary.dataset.i18nScope = "";
+settingsForm.append(quickSettings, settingsSummary, settingsPanel);
+mountSessionAccessibility($("accessibilityButton"), $("setting-font").closest("fieldset"), () => {
+  saveSettings();
+  updateDisplay();
+});
+function updateSettingsSummary() {
+  const rules = effectiveSettings(settings);
+  const level =
+    rules.level === "all"
+      ? "All levels"
+      : rules.level === "none"
+        ? "No levels selected"
+        : `JLPT ${selectedLevels(rules.level)
+            .map((value) => `N${value}`)
+            .join(", ")}`;
+  const limits = [
+    rules.timer && `${rules.seconds}s limit`,
+    rules.mode === "sudden" && `${rules.mistakes} mistake${rules.mistakes === 1 ? "" : "s"} max`,
+    rules.mode === "marathon" && `${rules.rounds} rounds`,
+  ].filter(Boolean);
+  settingsSummary.textContent = `${MODES[rules.mode]} · ${level} · ${rules.size} × ${rules.size} · ${rules.count} words${limits.map((limit) => ` · ${limit}`).join("")}`;
+}
 // Chip titles are labels, which the shared help layer turns into tooltips: swap them for plain text.
 for (const id of ["setting-mode", "setting-level", "setting-font"]) {
   let host = $(id).closest("label, .chips-field");
@@ -250,6 +298,7 @@ $("settingsForm").addEventListener("click", (event) => {
   if (name) name.previousElementSibling.click();
 });
 syncSettings();
+updateSettingsSummary();
 updateDisplay();
 rememberControls("nihon:word-search-controls-v1", ["hintType"], (message) => inform(message, true));
 $("sizePreset").onchange = () => {
@@ -263,18 +312,20 @@ $("settingsForm").addEventListener("change", () => {
   showStartError("");
 });
 $("settingsForm").addEventListener("input", (event) => {
-  if (event.target.type === "number" && $("settingsForm").checkValidity()) saveSettings();
+  if (event.target.type === "number") saveSettings();
 });
 function saveSettings() {
   syncAvailability();
   if (!$("settingsForm").checkValidity()) {
     $("settingsError").textContent = "Enter valid values before these settings can be saved.";
+    settingsSummary.textContent = "Fix invalid settings before starting.";
     return;
   }
   const next = { ...settings };
   for (const input of document.querySelectorAll("[data-setting]")) {
     if (
       input.disabled &&
+      !isRestoringSettings() &&
       !(input.dataset.setting === "size" && !$("sizePreset").disabled && $("sizePreset").value !== "custom")
     )
       continue;
@@ -289,6 +340,7 @@ function saveSettings() {
   }
   try {
     settings = validateSettings(next);
+    updateSettingsSummary();
     updateDisplay();
     if (!persist()) return;
     $("settingsError").textContent = "";
@@ -310,6 +362,11 @@ function updateLifetime() {
 }
 const sessionView = createSessionView({
   settings: $("settingsPanel"),
+  setupContainer: settingsForm,
+  openOnSetup: false,
+  replay: () => {
+    void startGame();
+  },
   start: $("startButton"),
   results: $("results"),
   footer: true,
@@ -323,6 +380,12 @@ const sessionView = createSessionView({
 });
 async function startGame(nextRound = false) {
   if (busy) return;
+  if (!nextRound && !$("settingsForm").checkValidity()) {
+    settingsPanel.open = true;
+    showStartError("Fix invalid settings before starting.");
+    $("settingsForm").reportValidity();
+    return;
+  }
   if (game && !game.ended) {
     const choice = await confirmAction("End this round and create another puzzle?", { review: true });
     if (!choice) return;

@@ -150,8 +150,9 @@ test("settings validate all limits and modes, and preset dimensions have exact c
   assert.equal(rules({ mode: "moves" }).moveLimit, true);
   assert.equal(rules({ timer: "down" }).timeLimit, true);
   assert.equal(rules({ mode: "listening" }).display, "audio");
-  assert.equal(rules({ mode: "meaning" }).display, "english");
-  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "marathon" }, 3).count, 19);
+  assert.equal(rules({ mode: "meaning" }).mode, "classic");
+  assert.equal(rules({ mode: "reverse" }).mode, "classic");
+  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "marathon", grid: "6x5" }, 3).count, 19);
 });
 test("deck generation is deterministic and prioritizes fresh items", () => {
   const r = rules(), first = generateDeck([], r, { seed: "one" });
@@ -263,14 +264,6 @@ test("hints and reveals obey budgets, block mid-turn, and never award unassisted
   assert.equal(assist(active, "reveals", 2000), null);
   const expired = round({ timeLimit: true, seconds: 10 });
   assert.equal(assist(expired, "reveals", 12000), null);
-});
-test("reverse starts with a recall clue and requires the Japanese partner", () => {
-  const game = round({ mode: "reverse" }), cards = cardsFor(game).sort((a, b) => a.side - b.side);
-  assert.equal(cards[0].type, "romaji");
-  assert.equal(flipCard(game, cards[1].id, 2000).type, "order");
-  assert.equal(game.flips, 0);
-  assert.equal(flipCard(game, cards[0].id, 2000).type, "first");
-  assert.equal(flipCard(game, cards[1].id, 2000).type, "match");
 });
 test("obsolete daily modes and categories migrate without changing other preferences", () => {
   const settings = { ...DEFAULTS, mode: "daily", category: "animals", shuffle: false, level: "3" };

@@ -296,15 +296,44 @@ try {
     assert.equal(directText, expected);
   }
   await page.goto(`${base}/katsuyo-renshuu.html`);
-  await page.locator('#quickSettings .study-pills[aria-label="Modo de prática"]').waitFor();
-  assert.equal(await page.locator("#quickSettings .study-pills").getAttribute("aria-label"), "Modo de prática", "Mode group has a localized accessible label");
+  await page.locator("#settingsPanel").locator("xpath=preceding-sibling::p[1]").filter({ hasText: /questões|segundos|desafio terminar/ }).waitFor();
+  await page.locator("#settingsPanel > summary").click();
+  await page.locator('#settingsPanel .study-pills[aria-label="Modo de prática"]').waitFor();
+  assert.equal(await page.locator("#settingsPanel .study-pills").getAttribute("aria-label"), "Modo de prática", "Mode group has a localized accessible label");
+  await page.locator("#setting-mode").selectOption("marathon", { force: true });
+  await page.locator("#setting-mistakes").fill("2");
+  const practiceSummary = page.locator("#settingsPanel").locator("xpath=preceding-sibling::p[1]");
+  await practiceSummary.filter({ hasText: /2 respostas incorretas ou com ajuda/ }).waitFor();
+  await chooseLanguage("Español");
+  await practiceSummary.filter({ hasText: /2 respuestas incorrectas o con ayuda/ }).waitFor();
+  await page.locator("#setting-mode").selectOption("sudden", { force: true });
+  await practiceSummary.filter({ hasText: /1 respuesta incorrecta o con ayuda/ }).waitFor();
+  await page.locator("#setting-mode").selectOption("classic", { force: true });
+  await chooseLanguage("Português");
 
   await page.goto(`${base}/eawase.html`);
+  await page.locator(".memory-settings-summary").filter({ hasText: /pares.*Dicas:/ }).waitFor();
+  await page.waitForFunction(() => document.querySelector(".session-accessibility-dialog")?.getAttribute("aria-label") === "Configurações de acessibilidade");
+  await page.locator("[data-level-clear]").click();
+  await page.locator(".memory-settings-summary").filter({ hasText: /Nenhum nível selecionado/ }).waitFor();
+  await page.locator("#setting-level").selectOption("5", { force: true });
+  await page.locator("#settingsPanel > summary").click();
+  await page.locator("#setting-mode").selectOption("sudden", { force: true });
+  await page.locator("#setting-mistakes").fill("1");
+  await page.locator(".memory-settings-summary").filter({ hasText: /1 erro máx\./ }).waitFor();
+  await page.locator("#setting-mistakes").fill("");
+  await page.locator(".memory-settings-summary").filter({ hasText: /Corrija as configurações inválidas/ }).waitFor();
+  await page.locator("#setting-mistakes").fill("3");
+  await page.locator("#setting-timer").selectOption("down");
+  await page.locator(".memory-settings-summary").filter({ hasText: /limite: 180 s · 3 erros máx\./ }).waitFor();
   const classic = page.locator('#settingsForm .chip-option[data-value="classic"]');
   await classic.scrollIntoViewIfNeeded();
   await classic.hover();
   await page.getByRole("tooltip").filter({ hasText: "Encontre todos os pares no seu ritmo." }).waitFor();
   await chooseLanguage("Español");
+  await page.locator(".memory-settings-summary").filter({ hasText: /parejas.*Pistas:/ }).waitFor();
+  await page.locator(".memory-settings-summary").filter({ hasText: /límite: 180 s · 3 errores máx\./ }).waitFor();
+  await page.waitForFunction(() => document.querySelector(".session-accessibility-dialog")?.getAttribute("aria-label") === "Ajustes de accesibilidad");
   await classic.scrollIntoViewIfNeeded();
   await classic.hover();
   await page.getByRole("tooltip").filter({ hasText: "Encuentra todas las parejas a tu ritmo." }).waitFor();
@@ -325,6 +354,47 @@ try {
   await chooseLanguage("English");
   await page.locator("#languageChipFixture .chip-label").filter({ hasText: "Classic" }).waitFor();
 
+  await chooseLanguage("Español");
+  await page.goto(`${base}/shiritori.html`);
+  await page.locator("#setting-opponent").selectOption("local");
+  await page.locator("#setting-players").fill("2");
+  await page.locator("#settingsPanel > summary").click();
+  await page.locator('#modePills [data-mode="timed"]').click();
+  await page.locator(".shiritori-settings-summary").filter({ hasText: /2 jugadores locales.*por turno.*Pistas:/ }).waitFor();
+  await page.locator("#helpButton").click();
+  await page.locator("#helpDialog summary").click();
+  await page.locator("#helpDialog .help-steps").filter({ hasText: "jugadores locales" }).waitFor();
+  await page.locator("#helpDialog [data-close]").click();
+  await chooseLanguage("Português");
+  await page.locator(".shiritori-settings-summary").filter({ hasText: /2 jogadores locais.*por turno.*Dicas:/ }).waitFor();
+  await page.locator("#helpButton").click();
+  await page.locator("#helpDialog summary").click();
+  await page.locator("#helpDialog .help-steps").filter({ hasText: "Jogadores locais" }).waitFor();
+  await page.locator("#helpDialog [data-close]").click();
+
+  await page.goto(`${base}/kanji-kuizu.html`);
+  await page.locator("#count").selectOption("custom", { force: true });
+  await page.locator("#customCount").fill("1");
+  await page.locator(".imposters-settings-summary").filter({ hasText: /1 questão/ }).waitFor();
+  await page.locator("#settings > summary").click();
+  await page.locator("#mode").selectOption("timed", { force: true });
+  await page.locator(".imposters-settings-summary").filter({ hasText: /por questão/ }).waitFor();
+  await page.locator("#helpButton").click();
+  await page.locator("#helpDialog summary").click();
+  await page.locator("#helpDialog .help-steps").filter({ hasText: "quantidade de perguntas" }).waitFor();
+  await page.locator("#helpDialog .study-help-close").click();
+  await chooseLanguage("Español");
+  await page.locator(".imposters-settings-summary").filter({ hasText: /1 pregunta.*por pregunta/ }).waitFor();
+  await page.locator("#helpButton").click();
+  await page.locator("#helpDialog summary").click();
+  await page.locator("#helpDialog .help-steps").filter({ hasText: "cantidad de preguntas" }).waitFor();
+  await page.locator("#helpDialog .study-help-close").click();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Translated quick setup fits mobile");
+  await page.evaluate(() => {
+    localStorage.removeItem("nihon:guest-settings:shiritori");
+    localStorage.removeItem("nihon:guest-settings:kanji-kuizu");
+  });
+
   await page.route(/\/api\/(?:word-search\/vocabulary|words\/batch|shiritori\/words)\?/, (route) => route.fulfill({ json: { items: vocabulary } }));
   await page.route(/\/api\/kanji\/batch\?/, (route) => route.fulfill({ json: { items: kanji } }));
   await page.route(/\/api\/sentences\?/, (route) => route.fulfill({ json: { data: [] } }));
@@ -337,6 +407,7 @@ try {
 
   await chooseLanguage("Español");
   await page.goto(`${base}/eawase.html`);
+  await page.locator("#settingsPanel > summary").click();
   await page.getByText("Parejas personalizadas", { exact: true }).waitFor();
   await page.locator("#setting-content").selectOption("kana", { force: true });
   await page.locator("#setting-reveals").selectOption("unlimited", { force: true });
@@ -358,6 +429,27 @@ try {
 
   await chooseLanguage("Español");
   await page.goto(`${base}/kotoba-sagashi.html`);
+  await page.locator(".word-search-settings-summary").filter({ hasText: /Todos los niveles · 10 × 10 · 8 palabras/ }).waitFor();
+  await page.locator("#helpButton").click();
+  await page.locator("#helpDialog > p").filter({ hasText: "Los controles de límites aparecen cuando corresponden al modo elegido." }).waitFor();
+  await page.locator("#helpDialog summary").click();
+  await page.locator("#helpDialog .help-steps").filter({ hasText: "los límites aparecen cuando corresponden" }).waitFor();
+  await page.locator("#helpDialog .study-help-close").click();
+  await page.locator("#settingsPanel > summary").click();
+  await page.locator("#setting-mode").selectOption("sudden", { force: true });
+  await page.locator("#setting-mistakes").fill("1");
+  await page.locator(".word-search-settings-summary").filter({ hasText: /1 error máx\./ }).waitFor();
+  await chooseLanguage("Português");
+  await page.locator(".word-search-settings-summary").filter({ hasText: /Todos os níveis · 10 × 10 · 8 palavras · 1 erro máx\./ }).waitFor();
+  await page.locator("#helpButton").click();
+  await page.locator("#helpDialog > p").filter({ hasText: "Os controles de limite aparecem quando são relevantes para o modo escolhido." }).waitFor();
+  await page.locator("#helpDialog .study-help-close").click();
+  await page.locator("#setting-mode").selectOption("marathon", { force: true });
+  await page.locator("#setting-rounds").fill("4");
+  await page.locator(".word-search-settings-summary").filter({ hasText: /4 rodadas/ }).waitFor();
+  await chooseLanguage("Español");
+  await page.locator(".word-search-settings-summary").filter({ hasText: /4 rondas/ }).waitFor();
+  await page.locator("#setting-mode").selectOption("classic", { force: true });
   await page.locator("#setting-hints").selectOption("unlimited", { force: true });
   await page.locator("#setting-reveals").selectOption("unlimited", { force: true });
   await page.locator("#startButton").click();
@@ -456,6 +548,7 @@ try {
   assert.equal(await page.locator('label[for="answerInput"]').textContent(), "Escribe la palabra japonesa");
 
   await page.goto(`${base}/katsuyo-renshuu.html`);
+  await page.locator("#settingsPanel > summary").click();
   await page.getByText("Verbos ru", { exact: true }).waitFor();
   await page.locator("#startButton").click();
   await page.locator("#practice:visible").waitFor();

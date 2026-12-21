@@ -1,6 +1,10 @@
 // @ts-check
 
+import inventoryData from "./checkpoint-inventory.json" with { type: "json" };
 import { CURRICULUM } from "./curriculum.js";
+
+/** @type {Record<string, {words: Array<{word: string, reading: string, level?: number, lessonNumber?: number, original?: string, meaning?: string, translations?: Record<string, string>}>, characters: string[]}>} */
+export const CHECKPOINT_INVENTORY = inventoryData;
 
 export const PILOT_CHECKPOINT = {
   id: "after-14",
@@ -46,7 +50,7 @@ export const PILOT_CHECKPOINT = {
     {
       id: "kanji",
       category: "Kanji",
-      prompt: "Which kanji appears in 飲む (to drink)?",
+      prompt: "Which kanji appears in のむ (“to drink”)?",
       choices: ["食", "行", "飲"],
       readings: ["", "", ""],
       answerIndex: 2,
@@ -55,8 +59,8 @@ export const PILOT_CHECKPOINT = {
   ],
 };
 
-// Each anchor is an authored vocabulary item from its lesson group. The cues
-// are imaginative associations, not claims about the characters' origins.
+// Retain the original lesson anchors and imaginative character cues; the
+// featured words and their quiz anchors now come from the sourced inventory.
 const groups = [
   [3, "あい"],
   [6, "アイス"],
@@ -118,7 +122,7 @@ const groups = [
   [169, "賞賛", "賞", "Picture applause raining down on a prize marked 賞."],
   [172, "光栄の至り", "光", "Picture 光 shining on a stage during a moment of great honor."],
   [176, "無断", "無", "Imagine a permission slip marked 無 because no permission was given."],
-  [179, "寝食", "食", "Picture a pillow next to a bowl of food 食: sleep and meals."],
+  [179, "寝食", "寝", "Picture 寝 tucked under a blanket, ready for sleep."],
   [183, "殺到する", "到", "Picture a crowd rushing toward a finish line labeled 到."],
   [187, "昔ながらの", "昔", "Picture 昔 on an old photograph of a tradition still alive today."],
   [190, "完売", "完", "Imagine the last item sold and a 完 stamp on the empty shelf."],
@@ -129,22 +133,21 @@ const groups = [
   [210, "秘訣", "秘", "Picture a secret recipe locked behind a door marked 秘."],
 ];
 
-/** @type {Array<{id: string, start: number, end: number, stage: import("./curriculum.js").StageId, anchor: string, kanji: Array<{character: string, mnemonic: string}>}>} */
-export const CHECKPOINT_GROUPS = groups.map(([end, anchor, character, mnemonic], index) => {
+/** @type {Array<{id: string, start: number, end: number, stage: import("./curriculum.js").StageId, anchor: string}>} */
+export const CHECKPOINT_GROUPS = groups.map(([end], index) => {
   const start = index ? Number(groups[index - 1][0]) + 1 : 1;
   const last = Number(end);
+  const id = `${start}-${last}`;
+  const anchor = CHECKPOINT_INVENTORY[id]?.words[0]?.word;
+  if (!anchor) throw new Error(`Missing checkpoint anchor for lessons ${id}.`);
   return {
-    id: `${start}-${last}`,
+    id,
     start,
     end: last,
     stage: CURRICULUM[start - 1].stage,
-    anchor: String(anchor),
-    kanji: character && mnemonic ? [{ character: String(character), mnemonic: String(mnemonic) }] : [],
+    anchor,
   };
 });
-
-const pilot = CHECKPOINT_GROUPS.find((group) => group.id === "13-14");
-if (pilot) pilot.kanji = PILOT_CHECKPOINT.kanji;
 
 // Shared cues may recur when a later lesson revisits the same character.
 const additionalKanjiCues = {
@@ -277,40 +280,56 @@ const kanjiCharacter = /\p{Script=Han}/u;
 
 /** @typedef {{id: string, category: string, prompt: string, choices: string[], answerIndex: number, explanation: string, contextJp?: string, contextMarkup?: string, readings?: string[]}} CheckpointQuestion */
 
+/** @type {Map<string, string>} */
+const authoredKanjiCues = new Map(Object.entries(additionalKanjiCues));
+for (const [, , character, mnemonic] of groups) {
+  if (character && mnemonic) authoredKanjiCues.set(String(character), String(mnemonic));
+}
+for (const { character, mnemonic } of PILOT_CHECKPOINT.kanji) authoredKanjiCues.set(character, mnemonic);
+
 /**
- * Select lesson-authored vocabulary and checks alongside reading and character exercises.
+ * Select the curated vocabulary and checks alongside reading and character exercises.
  * @param {typeof CHECKPOINT_GROUPS[number]} group
  * @param {import("./curriculum.js").LessonContent[]} lessons
+ * @param {string} [locale]
  */
-export function buildCheckpointMaterial(group, lessons) {
+export function buildCheckpointMaterial(group, lessons, locale = "en") {
   const allWords = lessons.flatMap((lesson, index) =>
     lesson.vocabulary.map((item) => ({ ...item, lessonNumber: group.start + index })),
   );
-  const anchor = allWords.find((item) => item.word === group.anchor);
-  if (!anchor || !singleCheckpointWord.test(anchor.word) || !checkpointKanaReading.test(anchor.reading)) {
-    throw new Error(`Missing checkpoint anchor for lessons ${group.id}.`);
-  }
-  const vocabulary = [anchor];
-  for (const [index, lesson] of lessons.entries()) {
-    for (const item of lesson.vocabulary.slice(0, 3)) {
-      if (!vocabulary.some((entry) => entry.word === item.word && entry.reading === item.reading)) {
-        vocabulary.push({ ...item, lessonNumber: group.start + index });
-      }
+  const inventory = CHECKPOINT_INVENTORY[group.id];
+  if (!inventory?.words.length) throw new Error(`Missing checkpoint inventory for lessons ${group.id}.`);
+  /** @type {Array<import("./curriculum.js").LessonVocabItem & {lessonNumber?: number, supplemental: boolean, meaningLang?: string}>} */
+  const vocabulary = inventory.words.map((selected) => {
+    if (selected.lessonNumber !== undefined) {
+      const lesson = lessons[selected.lessonNumber - group.start];
+      const item = lesson?.vocabulary.find(
+        (entry) => entry.word === (selected.original || selected.word) && entry.reading === selected.reading,
+      );
+      if (!item) throw new Error(`Missing checkpoint vocabulary ${selected.word} for lessons ${group.id}.`);
+      return {
+        ...item,
+        word: selected.word,
+        lessonNumber: selected.lessonNumber,
+        supplemental: false,
+        meaningLang: locale,
+      };
     }
-  }
-  const kanjiItems = [...group.kanji];
-  if (group.start > 3 && kanjiItems.length < 3) {
-    for (const item of vocabulary) {
-      for (const character of item.word) {
-        const mnemonic = additionalKanjiCues[character];
-        if (mnemonic && !kanjiItems.some((entry) => entry.character === character)) {
-          kanjiItems.push({ character, mnemonic });
-        }
-        if (kanjiItems.length >= 3) break;
-      }
-      if (kanjiItems.length >= 3) break;
-    }
-  }
+    if (!selected.meaning) throw new Error(`Missing supplemental meaning for ${selected.word}.`);
+    const localizedMeaning = locale !== "en" ? selected.translations?.[locale] : null;
+    return {
+      word: selected.word,
+      reading: selected.reading,
+      meaning: localizedMeaning || selected.meaning,
+      supplemental: true,
+      meaningLang: localizedMeaning ? locale : "en",
+    };
+  });
+  const anchor = vocabulary[0];
+  const kanjiItems = inventory.characters.map((character) => ({
+    character,
+    mnemonic: authoredKanjiCues.get(character) || "",
+  }));
   const otherReadings = [
     ...new Set(
       allWords
@@ -329,7 +348,10 @@ export function buildCheckpointMaterial(group, lessons) {
     {
       id: "vocabulary",
       category: "Vocabulary",
-      prompt: `Which reading belongs to ${anchor.word}?`,
+      prompt:
+        anchor.word === anchor.reading
+          ? `Which word means “${anchor.meaning}”?`
+          : `Which reading belongs to ${anchor.word}?`,
       choices: [otherReadings[0], anchor.reading, otherReadings[1]],
       answerIndex: 1,
       explanation: `${anchor.word} is read ${anchor.reading}: ${anchor.meaning}.`,
@@ -346,13 +368,16 @@ export function buildCheckpointMaterial(group, lessons) {
       ),
     ].slice(0, 2);
     if (distractors.length < 2) throw new Error(`Not enough kanji for lessons ${group.id}.`);
+    const cueMeaning = example.meaning.includes(item.character)
+      ? example.meaning.replace(/\s*\([^)]*\)/g, "").trim()
+      : example.meaning;
     questions.push({
       id: index === 0 ? "kanji" : `kanji-${index}`,
       category: "Kanji",
-      prompt: `Which character appears in ${example.word}?`,
+      prompt: `Which character appears in ${example.reading} (“${cueMeaning}”)?`,
       choices: [distractors[0], distractors[1], item.character],
       answerIndex: 2,
-      explanation: `${item.character} appears in ${example.word}.`,
+      explanation: `${item.character} appears in ${example.word} (${example.reading}: ${example.meaning}).`,
     });
   }
   for (const [index, lesson] of lessons.entries()) {

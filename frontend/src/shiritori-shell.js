@@ -7,11 +7,16 @@ export const modes = {
   classic: "Classic",
   timed: "Timed",
   sudden: "Sudden Death",
+  marathon: "Marathon",
   kanji: "Kanji Shiritori",
   katakana: "Katakana Challenge",
-  beginner: "Beginner",
-  marathon: "Marathon",
 };
+
+const modeGroups = [
+  { label: "Standard", values: ["relaxed", "classic"] },
+  { label: "Challenge", values: ["timed", "sudden", "marathon"] },
+  { label: "Script", values: ["kanji", "katakana"] },
+];
 
 export const modeDescriptions = {
   classic: "Build a chain by connecting each word to the previous word's ending.",
@@ -20,7 +25,6 @@ export const modeDescriptions = {
   sudden: "Any invalid play ends the round with a loss.",
   kanji: "Connect words using kanji, rather than kana endings.",
   katakana: "Use words written in katakana.",
-  beginner: "Words up to four morae, unlimited hints and furigana.",
   marathon: "Build a long chain and earn extra points as it grows.",
 };
 
@@ -42,10 +46,15 @@ function checkboxSetting(key, label, description, noHelp = false) {
 function settingsMarkup() {
   return `<p class="small">Settings apply to your next game. Sign in with Google to save your preferred settings across visits. Reading and appearance controls stay live.</p>
   <form id="settingsForm">
-  <div class="mode-pills" id="modePills" role="group" aria-label="Game mode">${Object.entries(modes)
+  <div class="mode-pills chips chips-grouped" id="modePills" role="group" aria-label="Game mode">${modeGroups
     .map(
-      ([key, label]) =>
-        `<button class="mode-pill" type="button" data-mode="${key}" data-setting-description="${escape(modeDescriptions[key])}" aria-pressed="false">${label}</button>`,
+      (subgroup) =>
+        `<div class="chip-subgroup"><span class="chip-subgroup-label">${subgroup.label}</span><div class="chip-subgroup-items">${subgroup.values
+          .map(
+            (key) =>
+              `<button class="mode-pill" type="button" data-mode="${key}" data-setting-description="${escape(modeDescriptions[key])}" aria-pressed="false">${modes[key]}</button>`,
+          )
+          .join("")}</div></div>`,
     )
     .join("")}</div>
   <fieldset class="settings-section" id="gameSettings"><legend>Game</legend><div class="settings-grid">
@@ -101,7 +110,7 @@ export function renderShiritoriShell(root) {
       <div class="turn-strip" data-i18n-scope><span id="turnLabel"><span class="turn-dot"></span>Ready when you are</span><span id="timer" class="timer" aria-label="Time remaining">No timer</span></div>
       <div class="prompt"><div><span class="eyebrow" data-i18n-scope>Previous word</span><div id="previousWord" class="previous-word" lang="ja">しりとり</div><span id="previousReading" class="small" data-i18n-scope>Start a new chain</span></div><span class="connection-arrow" aria-hidden="true">→</span><div class="required-wrap"><span class="eyebrow" data-i18n-scope>Your word can start with:</span><ul id="startOptions" class="start-options" lang="ja"></ul></div></div>
       <form id="wordForm" data-i18n-scope><label class="entry-label" for="wordInput">Keep the chain going</label><div class="entry-row"><input id="wordInput" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Type a Japanese word…" disabled aria-describedby="entryNote feedback"><button id="playWord" class="primary" type="submit" disabled>Play ↵</button></div><p class="entry-note small" id="entryNote">Romaji converts to kana as you type. You can also use a Japanese keyboard.</p></form>
-      <div class="actions" data-i18n-scope><button id="hintButton" type="button" disabled>Hint</button><button id="revealButton" type="button" disabled>Reveal Answer</button><button id="passButton" type="button" disabled>Pass</button><button id="retryComputer" type="button" hidden>Retry computer turn</button><button id="stopGame" type="button" hidden>End round</button></div>
+      <div class="actions" data-i18n-scope><button id="hintButton" type="button" disabled>Hint</button><button id="revealButton" type="button" disabled>Reveal Answer</button><button id="passButton" type="button" disabled>Pass</button><button id="retryComputer" type="button" hidden>Retry computer turn</button><button id="stopGame" type="button" hidden>End round</button><button id="accessibilityButton" type="button">Accessibility</button></div>
       <div id="feedback" class="feedback" role="status" aria-live="polite" data-i18n-scope></div><div id="choices" class="candidates"></div><div id="hintPanel" class="feedback" role="status" data-i18n-scope hidden></div>
     </section>
     <section id="results" class="card results" tabindex="-1" hidden></section>
@@ -111,7 +120,7 @@ export function renderShiritoriShell(root) {
     <section class="card" id="wordDetails"><div class="card-heading" data-i18n-scope><h2>Word notebook</h2><span class="small">Learn as you play</span></div><div id="detailBody" class="muted">Tap or hover over a played word to explore its reading, meaning, and an example. Tap an individual kanji for a closer look.</div></section>
     <section class="card rule-note" data-i18n-scope><h2>A small reminder</h2><p id="ruleSummary"></p><p class="small">Small kana stay with their syllable (しょ → しょ…). Longer overlaps earn bonus points. Prefer a gentler chain? Try Beginner in Settings.</p></section>
   </aside></div>
-  <footer><span>Little connections. Lasting vocabulary.</span><a href="./data-sources.html" target="_blank" rel="noopener">Dictionary &amp; sentence credits ↗</a></footer>
+  <footer><span>Little connections. Lasting vocabulary.</span><a href="./data-sources" target="_blank" rel="noopener">Dictionary &amp; sentence credits ↗</a></footer>
   <dialog id="helpDialog" aria-labelledby="helpTitle" data-i18n-scope><div class="dialog-head"><h2 id="helpTitle">A word game that keeps you learning</h2><button class="close" data-close type="button" aria-label="Close help">×</button></div><div class="dialog-body">
     <div class="help-example" lang="ja">りんご → ごりら → らっぱ</div>
     <p><strong>Shiritori means “taking the tail”.</strong> Start your word with the last syllable of the previous word, or with more of it: the last two or three syllables, or its last kanji or kanji compound. The answer must be longer than the overlap, so it can never begin with the entire previous word. Small kana stay attached (しょ needs しょ, and しょう works). Hiragana and katakana are equivalent. Submit with Enter or Play. Words ending in <strong>ん / ン</strong> and the particle <strong>を / ヲ</strong> are not accepted. Stuck? Use <strong>Pass</strong> to skip your turn; if everyone passes in a row, the round ends.</p>

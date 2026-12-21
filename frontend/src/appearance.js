@@ -8,6 +8,7 @@ import {
   startGoogleSignIn,
   subscribeCloudSync,
 } from "./cloud-sync.js";
+import { readGuestSettings, writeGuestSettings } from "./guest-settings.js";
 import { translateInterface } from "./interface-i18n.js";
 import { getSavedToolSettingsRecord, saveToolSettingsRecord, subscribeStudyStore } from "./study-store.js";
 import { createSupportButton } from "./support.js";
@@ -155,6 +156,8 @@ export function setAppearance(update, { persistCache = true, fromSync = false } 
     if (!fromSync) {
       void persistSharedSettingsFromAppearance();
     }
+  } else if (persistCache && !fromSync) {
+    writeGuestSettings("shared", { ...readGuestSettings("shared"), ...preference });
   }
 }
 
@@ -162,18 +165,23 @@ export function getAppearance() {
   return { ...preference };
 }
 
-async function syncSavedSharedAppearance() {
+async function syncSavedSharedAppearance(reset = false) {
   if (!getCloudSyncState().signedIn) {
     try {
       localStorage.removeItem(key);
     } catch {}
+    const saved = readGuestSettings("shared");
+    const next = reset ? { ...defaultPreference } : {};
+    if (typeof saved?.palette === "string" && saved.palette in colorThemes) next.palette = saved.palette;
+    if (typeof saved?.mode === "string" && ["system", "light", "dark"].includes(saved.mode)) next.mode = saved.mode;
+    if (Object.keys(next).length) setAppearance(next, { persistCache: false, fromSync: true });
     return;
   }
   const saved = await getSavedToolSettingsRecord("shared");
-  if (!saved) return;
-  const next = {};
-  if (typeof saved.palette === "string" && saved.palette in colorThemes) next.palette = saved.palette;
-  if (typeof saved.mode === "string" && ["system", "light", "dark"].includes(saved.mode)) next.mode = saved.mode;
+  if (!getCloudSyncState().signedIn) return;
+  const next = reset ? { ...defaultPreference } : {};
+  if (typeof saved?.palette === "string" && saved.palette in colorThemes) next.palette = saved.palette;
+  if (typeof saved?.mode === "string" && ["system", "light", "dark"].includes(saved.mode)) next.mode = saved.mode;
   if (Object.keys(next).length > 0) {
     setAppearance(next, { persistCache: true, fromSync: true });
   }
@@ -193,6 +201,9 @@ export function initializeAppearance() {
   }
   media.addEventListener("change", render);
   window.addEventListener("storage", (event) => {
+    if (!getCloudSyncState().signedIn && event.key === "nihon:guest-settings:shared") {
+      void syncSavedSharedAppearance();
+    }
     if (languageSelectionEnabled && (event.key === languageKey || event.key === null)) {
       try {
         language = Object.hasOwn(interfaceLanguages, event.newValue) ? event.newValue : browserLanguage();
@@ -206,6 +217,12 @@ export function initializeAppearance() {
     if (source !== "local" && tools.includes("shared")) {
       void syncSavedSharedAppearance();
     }
+  });
+  let signedIn = getCloudSyncState().signedIn;
+  subscribeCloudSync((state) => {
+    if (state.signedIn === signedIn) return;
+    signedIn = state.signedIn;
+    void syncSavedSharedAppearance(true);
   });
   render();
   renderLanguage();
@@ -246,7 +263,7 @@ function createSyncPicker() {
     <div class="study-sync-panel" data-i18n-scope>
       <strong class="study-sync-heading">Save your progress</strong>
       <p class="study-sync-account" hidden></p>
-      <p class="study-sync-copy">Sign in with Google to save your words, missed terms, and preferred settings automatically to your own Google Drive across visits. Without signing in, progress and settings last only while you stay on the page.</p>
+      <p class="study-sync-copy">Without signing in, settings are saved on this device; words and study progress last only while you stay on the page. Sign in with Google to sync your settings and progress to your own Google Drive. Guest and account settings remain separate.</p>
       <p class="study-sync-privacy">Signing in uses an encrypted session cookie and accesses only NihongoToolkit's app-data folder. <a href="/data-sources#privacy">Cookie &amp; cloud details</a></p>
       <p class="study-sync-counts" hidden></p>
       <p class="study-sync-error" role="alert" hidden></p>
@@ -334,7 +351,7 @@ function createSyncPicker() {
       account.textContent = "";
       account.hidden = true;
       copy.textContent = translateInterface(
-        "Sign in with Google to save your words, missed terms, and preferred settings automatically to your own Google Drive across visits. Without signing in, progress and settings last only while you stay on the page.",
+        "Without signing in, settings are saved on this device; words and study progress last only while you stay on the page. Sign in with Google to sync your settings and progress to your own Google Drive. Guest and account settings remain separate.",
       );
       signInBtn.hidden = false;
       signOutBtn.hidden = true;

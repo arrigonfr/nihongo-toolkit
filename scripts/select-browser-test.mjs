@@ -40,6 +40,7 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     for (const [file, ids] of cases) {
       await page.goto(`${base}/${encodeURIComponent(file)}`);
+      if (ids.length) await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
       for (const id of ids) {
         const select = page.locator(`#${id}`);
         await select.evaluate((node) => {
@@ -51,6 +52,8 @@ try {
         await select.evaluate((node) => node.scrollIntoView({ block: "center" }));
         await select.tap();
         await page.waitForFunction((id) => document.getElementById(id).matches(":open"), id);
+        // The browser positions the picker after setting its open state.
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         const geometry = await select.evaluate((node) => {
           const control = node.getBoundingClientRect();
           const style = getComputedStyle(node, "::picker(select)");
@@ -81,6 +84,11 @@ try {
         await select.tap();
         await page.locator(".study-palette > summary").tap();
         assert.equal(await select.evaluate((node) => node.matches(":open")), false, "Tapping outside closes the picker");
+        if (id === "sizePreset") {
+          await select.tap();
+          await select.locator("option:enabled").last().tap();
+          assert.equal(await select.inputValue(), values.at(-1), "The end of the picker remains reachable on short screens");
+        }
         if (id === "sizeSelect") {
           await select.focus();
           await page.keyboard.press("Space");

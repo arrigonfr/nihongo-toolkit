@@ -46,24 +46,51 @@ try {
   });
   page.on("pageerror", (error) => errors.push(error.message));
   const url = `${base}/katsuyo-renshuu.html`;
-  const storageKey = "nihon:conjugation-practice-v1";
+  const storageKey = "nihon:guest-settings:katsuyo-renshuu";
   async function configure(settings) {
     await page.goto(url);
     await page.evaluate(({ key, settings }) => {
-      localStorage.setItem(key, JSON.stringify({ settings, progress: {}, days: [], completed: 0 }));
-    }, { key: storageKey, settings: { types: ["ichidan"], forms: ["te"], polarity: "affirmative", levels: [5], questions: 5, language: "both", ...settings } });
+      const controls = {};
+      const entries = Object.entries(settings).sort(([a], [b]) => Number(b === "levels") - Number(a === "levels"));
+      for (const [name, value] of entries) {
+        if (["levels", "types", "forms"].includes(name)) controls[`list-${name}`] = value.length ? value.join(",") : "none";
+        else if (name === "assistanceLimit") controls["setting-hintLimit"] = controls["setting-revealLimit"] = value;
+        else controls[`setting-${name}`] = value;
+      }
+      localStorage.setItem(key, JSON.stringify({ controls }));
+    }, { key: storageKey, settings: { types: ["ichidan"], forms: ["te"], polarity: "affirmative", levels: [5], questions: 5, hints: "unlimited", reveals: "unlimited", ...settings } });
     await page.reload();
+    await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+    await page.locator("#settingsPanel > summary").click();
   }
   async function answer(text) {
     await page.fill("#answerInput", text);
     await page.press("#answerInput", "Enter");
   }
 
+  await configure({ mode: "marathon", mistakes: 4 });
+  const setupSummary = page.locator("#settingsPanel").locator("xpath=preceding-sibling::p[1]");
+  assert.match(await setupSummary.textContent(), /4 wrong or assisted answers/);
+  await page.locator("#setting-mode").selectOption("sudden", { force: true });
+  assert.match(await setupSummary.textContent(), /1 wrong or assisted answer/);
+  await page.locator("#setting-mode").selectOption("marathon", { force: true });
+  assert.equal(await page.locator("#setting-mistakes").inputValue(), "4", "Inactive limit preferences are preserved");
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.match(await setupSummary.textContent(), /4 wrong or assisted answers/);
+  await page.locator("#settingsPanel > summary").click();
+  await page.locator("#setting-mistakes").fill("0");
+  assert.match(await setupSummary.textContent(), /No mistake limit/);
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Summary fits at ${width}px`);
+  }
   await configure({ forms: ["basic", "te"], polarity: "both", tense: "both", politeness: "both" });
   assert.match(await page.locator("#formSettings").textContent(), /Basic predicate/);
   assert.doesNotMatch(await page.locator("#formSettings").textContent(), /Non-past affirmative|Past negative|Ta-form|Nai-form/);
+  assert.equal(await page.inputValue("#list-forms"), "basic,te");
   await page.click('#levelSettings .chip-action:text-is("All")');
-  assert.deepEqual(await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).settings.forms, storageKey), ["basic", "te"]);
+  assert.equal(await page.inputValue("#list-levels"), "all");
   const saved = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), storageKey);
   async function endSession() {
     await page.click("#endButton");
@@ -71,7 +98,8 @@ try {
     await page.locator("#results").waitFor();
   }
   async function assertDisplayFirst(activeSection) {
-    assert.equal(await page.locator("#practiceDisplay").isVisible(), activeSection === "setup");
+    const expanded = await page.locator("#settingsPanel").evaluate((panel) => panel.open);
+    assert.equal(await page.locator("#practiceDisplay").isVisible(), activeSection === "setup" && expanded);
     assert.equal(await page.locator("#setup #practiceDisplay > legend").textContent(), "Accessibility");
     assert.equal(await page.locator(`#${activeSection}`).isVisible(), true);
   }
@@ -101,6 +129,7 @@ try {
   assert.equal(await page.inputValue("#answerInput"), "たべ", "Display changes preserve the answer in progress");
   assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--jp-size")), "40px");
   assert.equal(await page.textContent("#questionCount"), "Question 1 / 4");
+  const previousWords = [await writtenText(".base-word")];
   assert.match(await page.textContent("#notice"), /Only 4 distinct questions/);
   await page.click("#furiganaQuickToggle");
   await page.fill("#answerInput", "");
@@ -123,6 +152,7 @@ try {
   assert.match(await page.textContent("#kanjiContent"), /meal/);
   await page.locator("#kanjiDialog button").last().click();
   await page.click("#checkButton");
+  previousWords.push(await writtenText(".base-word"));
   await answer("みで");
   assert.equal(await page.getAttribute("#answerInput", "data-grade"), "near");
   assert.equal(await page.locator("#feedback .solution").count(), 0, "Check must not auto-reveal");
@@ -137,15 +167,12 @@ try {
   await answer("みて");
   assert.equal(await page.getAttribute("#answerInput", "data-grade"), "correct");
   assert.equal(await page.locator("#answerInput").evaluate((input) => input.readOnly && !input.disabled), true);
-  assert.equal(Object.values((await saved()).progress).reduce((n, r) => n + r.attempts, 0), 2, "Retry cannot add attempts");
   await endSession();
   await assertDisplayFirst("results");
   assert.match(await page.textContent("#resultContent"), /2 questions counted/);
   assert.match(await page.textContent("#resultContent"), /50%/);
   await page.click("#restartButton");
   await assertDisplayFirst("setup");
-  const previousWords = (await saved()).previousSessionWords;
-  assert.ok(previousWords.length > 0, "The completed session's words are saved for the next quiz");
   await page.click("#startButton");
   await assertDisplayFirst("practice");
   assert.equal(previousWords.includes(await writtenText(".base-word")), false, "The next balanced quiz starts with a different word");
@@ -160,7 +187,7 @@ try {
   await assertDisplayFirst("results");
   await page.reload();
   await assertDisplayFirst("setup");
-  assert.match(await page.textContent("#lifetime"), /25%/);
+  assert.match(await page.textContent("#lifetime"), /0 completed sessions · 0%/, "Guest progress resets on reload");
 
   await configure({ hints: "limited", reveals: "limited", assistanceLimit: 1 });
   await page.click("#startButton");
@@ -215,7 +242,7 @@ try {
     await page.click("#hintButton");
     await page.click("#furiganaQuickToggle");
     assert.equal(await page.textContent(".requested-form"), requested, "Hints and display changes preserve the chosen Mixed prompt");
-    assert.equal((await saved()).settings.prompt, "mixed");
+    assert.equal((await saved()).controls["setting-prompt"], "mixed");
     await page.reload();
     assert.equal(await page.inputValue("#setting-prompt"), "mixed");
   }
@@ -231,14 +258,9 @@ try {
   }
 
   await configure({ mode: "sentence", prompt: "sentence", fontSize: 48 });
-  await page.evaluate((key) => {
-    const saved = JSON.parse(localStorage.getItem(key));
-    saved.progress["test:preserved|te"] = { attempts: 1, correct: 1, wrong: 0, last: 1 };
-    saved.completed = 2;
-    localStorage.setItem(key, JSON.stringify(saved));
-  }, storageKey);
   await page.reload();
-  assert.equal(await page.locator('#setting-mode option[value="sentence"], #setting-prompt option[value="sentence"]').count(), 0);
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.deepEqual(await page.locator('#setting-mode option[value="sentence"], #setting-prompt option[value="sentence"]').evaluateAll((nodes) => nodes.map((node) => node.parentElement.id)), []);
   assert.equal(await page.inputValue("#setting-mode"), "classic");
   assert.equal(await page.inputValue("#setting-prompt"), "name");
   assert.equal(await page.inputValue("#setting-fontSize"), "48");
@@ -246,10 +268,6 @@ try {
   assert.equal(await page.locator("#practice").isVisible(), true);
   await answer("たべて");
   assert.equal(await page.getAttribute("#answerInput", "data-grade"), "correct");
-  assert.equal((await saved()).settings.mode, "classic");
-  assert.equal((await saved()).settings.prompt, "name");
-  assert.equal((await saved()).progress["test:preserved|te"].correct, 1);
-  assert.equal((await saved()).completed, 2);
   for (const [mode, text] of [["reverse", /辞書形/], ["comparison", /何形/]]) {
     await configure({ mode, levels: mode === "comparison" ? [4] : [5], forms: mode === "comparison" ? ["potential"] : ["te"] });
     await page.click("#startButton");
@@ -287,17 +305,15 @@ try {
     await page.click("#checkButton");
     assert.equal(await page.getAttribute("#answerOptions", "data-grade"), "correct");
   }
-  await configure({ mode: "quick", levels: [5, 4, 3, 2, 1], repeat: false });
+  await configure({ mode: "classic", questions: 5, levels: [5, 4, 3, 2, 1], repeat: false });
   await page.click("#startButton");
   for (let index = 0; index < 10; index++) {
     await page.click("#revealButton");
-    if (index === 4) assert.equal("days" in await saved(), false);
     await page.click("#checkButton");
   }
   assert.equal(await page.locator("#results").isVisible(), true);
   assert.equal(await page.locator("#streak").count(), 0);
-  assert.equal("days" in await saved(), false);
-  assert.equal((await saved()).completed, 1);
+  assert.match(await page.textContent("#lifetime"), /^1 completed sessions/);
 
   for (const mode of ["sudden", "marathon"]) {
     await configure({ mode, mistakes: 1 });
@@ -310,7 +326,7 @@ try {
     assert.equal(await page.locator("#results").isVisible(), true);
   }
 
-  await configure({ questions: 2 });
+  await configure({ mode: "reverse" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   assert.equal(await page.locator("#setting-input, #setting-language, #setting-priority, #setting-repeat, #setting-examples").count(), 0);
   for (const [left, right] of [["setting-prompt", "setting-reverseTask"], ["setting-font", "setting-fontSize"]]) {
@@ -324,13 +340,14 @@ try {
   assert.equal(await page.locator("#displaySettings .font-picker").evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(" ").length), 2);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await configure({ questions: 5 });
   await page.clock.install();
   await page.clock.pauseAt(new Date());
   await page.click("#startButton");
   assert.equal(await page.locator(".session-bar #setting-autoAdvance").count(), 1);
   await page.check("#setting-autoAdvance");
   await answer("たべて");
-  assert.equal(await page.textContent("#questionCount"), "Question 1 / 2");
+  assert.equal(await page.textContent("#questionCount"), "Question 1 / 4");
   assert.equal(await page.locator("#correctCaption").isVisible(), true);
   assert.equal(await page.textContent("#answerNotice"), "");
   await page.locator("#answerInput").press("Backspace");
@@ -338,29 +355,33 @@ try {
   await page.clock.runFor(500);
   await page.uncheck("#setting-autoAdvance");
   await page.clock.runFor(1000);
-  assert.equal(await page.textContent("#questionCount"), "Question 1 / 2");
+  assert.equal(await page.textContent("#questionCount"), "Question 1 / 4");
   assert.equal(await page.locator("#correctCaption").isVisible(), true, "Manual feedback persists");
   await page.check("#setting-autoAdvance");
   await page.uncheck("#setting-autoAdvance");
   await page.check("#setting-autoAdvance");
   await page.clock.runFor(749);
-  assert.equal(await page.textContent("#questionCount"), "Question 1 / 2");
+  assert.equal(await page.textContent("#questionCount"), "Question 1 / 4");
   await page.clock.runFor(1);
-  assert.equal(await page.textContent("#questionCount"), "Question 2 / 2");
+  assert.equal(await page.textContent("#questionCount"), "Question 2 / 4");
   assert.equal(await page.locator("#correctCaption").isVisible(), false);
   await page.clock.runFor(1000);
-  assert.equal(await page.textContent("#questionCount"), "Question 2 / 2", "No duplicate timer progression");
+  assert.equal(await page.textContent("#questionCount"), "Question 2 / 4", "No duplicate timer progression");
   await page.uncheck("#setting-autoAdvance");
   await answer("ちがう");
   assert.equal(await page.locator("#answerNotice").evaluate((notice) =>
     notice.getBoundingClientRect().bottom <= document.getElementById("answerInput").getBoundingClientRect().top
     && parseFloat(getComputedStyle(notice).fontSize) <= 12), true);
   await answer("みて");
-  assert.equal(await page.textContent("#questionCount"), "Question 2 / 2");
+  assert.equal(await page.textContent("#questionCount"), "Question 2 / 4");
   assert.equal(await page.textContent("#checkButton"), "Next question");
   await page.check("#setting-autoAdvance");
   await page.locator("#answerInput").press("Enter");
-  // The earlier miss is repeated after the two primary questions.
+  await answer("おきて");
+  await page.clock.runFor(750);
+  await answer("ねて");
+  await page.clock.runFor(750);
+  // The earlier miss is repeated after the primary questions.
   await answer("みて");
   await page.clock.runFor(750);
   assert.equal(await page.locator("#results").isVisible(), true);
@@ -406,9 +427,9 @@ try {
   await endSession();
   await page.click("#resetButton");
   await page.locator(".study-confirm-dialog button").last().click();
-  await page.locator(".study-confirm-dialog").waitFor({ state: "detached" });
-  assert.deepEqual((await saved()).progress, {});
-  assert.equal((await saved()).settings.fontSize, 64, "Reset must preserve settings");
+  await page.locator(".study-confirm-dialog:not(.session-accessibility-dialog)").waitFor({ state: "detached" });
+  assert.match(await page.textContent("#lifetime"), /^0 completed sessions · 0%/);
+  assert.equal(await page.inputValue("#setting-fontSize"), "64", "Reset must preserve settings");
 
   await configure({});
   await page.route("**/api/conjugation-practice?*", (route) => route.fulfill({ status: 503, json: { error: "unavailable" } }));

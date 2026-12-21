@@ -11,7 +11,7 @@ const tools = {
   ],
   "kotoba-sagashi.html": [
     "Kotoba Sagashi",
-    "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.",
+    "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Challenge limit controls appear when relevant to the selected mode. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.",
   ],
   "katsuyo-renshuu.html": [
     "Katsuyō Renshuū",
@@ -43,7 +43,7 @@ const tools = {
   ],
   "koza.html": [
     "Kōza",
-    "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its English translation. Review content and translations are in English. Narratives, dialogues and teaching sentences are original AI-written study content.",
+    "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its translation, and expand vocabulary and kanji notes where available. Narratives, dialogues and teaching sentences are original AI-written study content.",
   ],
   "fumitoki.html": [
     "Fumitoki",

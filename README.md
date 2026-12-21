@@ -18,18 +18,29 @@ wider tables scroll horizontally on narrow screens.
 The pointing-words lesson illustrates demonstrative words, places, and the
 difference between choosing an item and requesting it.
 The Kōza curriculum includes unnumbered, differently colored study and quiz
-entries after groups of lessons across all six stages. Study entries collect
-core lesson vocabulary and, where applicable, KANJIDIC meanings and readings
-with original kanji memory cues. Quizzes combine reading and character exercises
+entries after groups of lessons across all six stages. Study entries feature
+unique lesson vocabulary and related dictionary words matched to the stage's
+sourced JLPT study estimates; Level Zero focuses on kana. Kanji appear only
+once and match the stage's character estimate, with KANJIDIC meanings, readings
+and memory cues. Estimates are community study guides, not official JLPT levels.
+Supplemental dictionary definitions are in English and are labeled as such.
+Quizzes combine reading and character exercises
 with lesson review questions; answers can be retried. Kanji study requires
 dictionary data. Quiz completion follows the existing guest and Google Drive
 study-progress behavior, separately from lessons; answers are not saved.
+The next button guides readers through each group's study and quiz entries
+and, where available, reading practice before the next lesson; the curriculum
+and direct links remain open and quiz answers are not required to advance.
 From lessons 10–12 onward, separate reading entries offer two original Japanese
 dialogues per topic group, with optional English translations for individual
 lines, revealed with the eye button beside each line's audio. Kōza plays audio
 only when a pronunciation button is pressed, regardless of other games'
 setting; furigana and romaji follow the shared live controls. Translations start
-hidden and are not saved.
+hidden and are not saved. Collapsed reading notes identify selected words and
+individual kanji with higher sourced study estimates than the passage's stage.
+Word and character estimates can differ; these are not official JLPT levels.
+The inventory can be regenerated against the imported local dictionary with
+`node scripts/build-koza-checkpoint-inventory.mjs`; pass `--check` to verify it.
 
 Node.js 24 backend (`backend/`) and Vite multi-page frontend (`frontend/`).
 Local development uses SQLite; production uses a Cloudflare Worker API with Turso
@@ -44,8 +55,8 @@ On phones, a cropped mascot welcomes learners above the headline, and the index
 stacks Practice, Reference, and Games with one or two columns of tools per group.
 Homepage category links and FAQ topic links scroll to their headings without changing the URL.
 The homepage links directly to the shared menu and offers a shortcut to the most
-recently visited learning tool. Appearance preferences carry across the homepage
-and tool pages.
+recently visited learning tool. Signed-in appearance preferences sync across the
+homepage and tool pages; guest preferences are saved on this device.
 Tools with matching artwork, including the support pages, display a subtle,
 theme-aware mascot background that stays behind the workspace as you scroll and
 shows through translucent workspace cards. The sticky reading bar is translucent
@@ -127,9 +138,9 @@ for a description. Expand **How to use this tool** for numbered instructions
 and any additional rules. Choose settings and start a session where applicable.
 Audio looks for a voice explicitly labeled Japanese on every browser. It prefers
 enhanced voices when available, and never asks the browser to choose an unspecified voice.
-Without signing in, settings, saved words, and missed/review study items start
-at their defaults, stay active while you remain on the page, and reset when you
-leave. Signing in with Google from the header sets an encrypted session cookie
+Without signing in, settings are saved on this device, while saved words and
+missed/review study items reset when you leave the page. Guest settings remain
+separate from account settings. Signing in with Google from the header sets an encrypted session cookie
 and automatically caches your per-tool saved words, missed terms, and preferred
 settings in your browser's `IndexedDB` (`nihon-study-v1`), syncing them to your
 own Google Drive (`appDataFolder`) across devices without a NihongoToolkit user
@@ -167,6 +178,8 @@ Jump to [local development](#local-development), [data sources](#importing-data)
 
 The **FAQ** page covers common questions about typing kana (including small
 kana), study controls, preferences, and getting help.
+It also explains how to add a browser shortcut or web app on common devices;
+the homepage offers the same instructions. Adding it does not enable offline use.
 
 The **Contact** page accepts feedback, feature requests, data inconsistencies,
 bug reports and other messages. Its Cloudflare-only API stores submissions in
@@ -224,8 +237,11 @@ changes in an issue before implementing them.
 
 ## Using the tools
 
-Games and practice pages open in setup with their settings expanded. Starting a
-session hides setup; finishing or stopping shows results. The **Practice again**
+Games and practice pages open in setup. Eawase, Kotoba Sagashi, Shiritori, Kanji Kuizu and Katsuyō Renshū show quick
+choices with customization collapsed. Pazuru also shows quick choices above a collapsed
+customization drawer; other tools open settings expanded. Starting a
+session hides setup; finishing or stopping shows results. Eawase, Kotoba Sagashi, Shiritori and Katsuyō Renshū offer
+**Play again** with the same settings or **Change settings**. Elsewhere, **Practice again**
 action sits in the results footer and returns to setup without starting another
 session. Shiritori keeps its word chain and sidebar after the round; Eawase keeps its sidebar, and Pazuru keeps its study
 inspector. Start buttons in Kanji Kuizu, Pazuru, Shiritori, Eawase, Kotoba Sagashi and Goi remain
@@ -298,8 +314,8 @@ controls. The appearance button opens the palette selector and light/dark
 toggle together; the same header row includes PayPal and a cloud-sync
 button that lets learners sign in with Google to back up saved words and per-tool
 missed study items automatically to their own Google Drive (`drive.appdata`
-scope, stored as `nihon-study-sync-v1.json.gz`). Without signing in, `IndexedDB`
-still stores study lists locally. The Worker (`backend/src/google-sync-auth.js`)
+scope, stored as `nihon-study-sync-v1.json.gz`). Without signing in, study
+lists remain in memory. The Worker (`backend/src/google-sync-auth.js`)
 handles PKCE login and silent refresh statelessly using `GOOGLE_SYNC_CLIENT_ID`,
 `GOOGLE_SYNC_CLIENT_SECRET`, and `SYNC_COOKIE_SECRET` (no user database or
 table); run `npm run test:cloud-sync` to verify OAuth, `IndexedDB` merging, and
@@ -321,13 +337,13 @@ The same tinted feedback fields appear in the counters, particles, handwriting,
 and missing-kanji tools. In Kanji Anaume, select a kanji and check your answer
 (on desktop, number keys, C, and R work as shortcuts). Onomatope Jiten keeps guide searches and comparisons out of the
 address bar; Back and Forward still restore guide views.
-Preferences are stored
-under `nihon:appearance-v1` and synchronized across tools and other open tabs on
-the same origin. New users default to Sumi in dark
+Guest appearance preferences are stored with shared guest settings; signed-in
+appearance preferences are cached locally and synced with the account.
+They update across tools and other open tabs on the same origin. New users default to Sumi in dark
 mode; the appearance setting can follow the system, and the top-bar toggle
 chooses light or dark mode. Existing saved preferences are preserved.
 
-Tools automatically save valid settings to `localStorage`, including
+Tools automatically save valid guest settings to `localStorage` on this device, including
 quiz modes, directions, levels, fonts, session lengths, review/stat toggles,
 dictionary Kanji mode, sentence translation, game rules and hint type.
 Kanji Kuizu also retains its session limits, variants, reading prompt, font size,
@@ -359,12 +375,13 @@ Kotoba Sagashi, Eawase, Shiritori and Katsuyō Renshuū offer a Japanese font
 selector: system default, Noto Sans JP, Sawarabi Mincho, M PLUS Rounded 1c and
 Zen Kurenaido, plus Rotate fonts and a preview. Rotation chooses a font per game
 or practice session (per question in Kana, Yomi, Imi and Goi).
-Like their other game preferences, fonts are saved independently
-and take effect in the next session. Web fonts use the same Google Fonts source
+Fonts are saved independently; Eawase and Katsuyō Renshū apply accessibility
+changes during play, while the other games use them in the next session. Web fonts use the same Google Fonts source
 as Kana and Goi, with local fallback fonts when unavailable.
 There are no redundant **Save settings** buttons. Games snapshot their settings
 when you start a session or puzzle; edits are saved for the next one without
-changing questions, rules, timers, display settings or progress mid-session.
+changing questions, rules, timers or progress mid-session. Eawase and Katsuyō
+Renshū additionally offer live accessibility controls during play.
 Marathon boards keep the session's original rules. Dictionary and reference
 settings apply live. Shared Furigana and Romaji controls sit in a sticky reading
 bar inside the workspace; they and the header appearance controls apply live
@@ -497,8 +514,10 @@ not an assertion that katakana is the normal spelling.
 Classic, Timed, Move, Sudden Death, Mistake Review, Listening, Meaning,
 Reverse, and Marathon modes are included. Move limits count **card flips**;
 one move normally contains two flips. Timers include background tabs and open
-dialogs. Marathon adds two pairs per board up to 48. Reverse requires a
-romaji/English Recall card before its Japanese match. Local two-player games
+dialogs. The setup summary shows active time and flip limits, Sudden Death's
+mismatch limit, and the number of Marathon boards. Invalid settings must be
+corrected before starting a new game. Marathon adds two pairs per board up to
+48. Reverse requires a romaji/English Recall card before its Japanese match. Local two-player games
 award one point per unassisted pair: matching keeps the turn; mismatching
 passes it after the cards turn back.
 **Shuffle remaining cards**, before **Hide matched cards**, offers **Never**,
@@ -531,19 +550,18 @@ Mismatch explanations, correct-partner previews, post-match details, meanings,
 and real dictionary/Tatoeba example sentences are configurable. Matched pairs
 remain accessible in Your connections even when hidden on the board.
 
-Puzzle settings appear in an expandable panel directly below the intro, open
-initially. Valid settings save automatically for your next board; clicking Save
-settings or successfully starting a
-board collapses the panel. Reopen it with **Puzzle settings**.
+Choose content and level above the collapsed **Customize puzzle settings**
+panel. New learners start with an N5 six-pair board and hints disabled.
+The summary reflects the selected rules; settings save automatically.
 Shared Furigana and Romaji controls stay in the workspace reading bar, while
 palette and light/dark controls stay in the header. Adjustable Japanese font size,
 high contrast, reduced-motion support, tap targets, and arrow/Enter/Space
 keyboard controls are included. Large boards scroll within their panel rather
 than shrinking the characters.
 
-Settings, completed count, recent pairs, and up to 5,000
-missed/assisted/unfinished/saved review items are stored locally under
-`nihon:memory-v1`. Mistake Review respects the current content, level,
+Completed count and recent pairs remain in the current visit. Up to 5,000
+missed/assisted/unfinished/saved review items remain in memory for guests and
+sync for signed-in learners. Mistake Review respects the current content, level,
 and kana filters. Export/import validates and merges Memory notebook JSON.
 Reset requires confirmation and affects only Memory progress, not other tools.
 Imported vocabulary is personal study data rather than dictionary verification.
@@ -555,9 +573,8 @@ and Pazuru legacy-setting migration and playable-round browser checks.
 ## Kotoba Sagashi · Japanese word search
 
 Open **Kotoba Sagashi · 言葉探し** in the launcher.
-Puzzle settings appear in an expandable panel directly below the intro, open
-initially. Rules save automatically for the next game; starting a puzzle successfully
-collapses the panel. Reopen it at any time with **Puzzle settings**.
+Choose JLPT levels and grid size in quick setup, or open **Customize puzzle settings**
+for modes and other options. Rules save automatically for the next game; starting a puzzle hides setup.
 Drag from a word's first character to its last, or tap both endpoints. Keyboard
 users can move with the arrow keys, set endpoints with Enter/Space, and cancel
 with Escape. Select the same cell twice for a single-kanji word. Large grids
@@ -583,6 +600,7 @@ Narrow filters may require repeats; they are never silently widened.
 
 Classic, Timed, Quick, Marathon, Sudden Death, Clue, Kana, Kanji, Reverse,
 No List, and Mixed Review modes are included. Settings describe their overrides.
+The quick summary shows active countdown, mistake, and Marathon round limits.
 Legacy Daily settings migrate to Classic; obsolete category preferences and
 daily snapshots are discarded.
 Marathon increases grid size, word count, and available directions between rounds;
@@ -833,6 +851,8 @@ kana, kana-character count, rule and a partially hidden answer. Hint and reveal
 availability are independently unlimited, limited per session, or disabled.
 Only the first unassisted correct answer earns credit; retries do not inflate
 scores, and assisted answers are included in the “Incorrect / assisted” count.
+Sudden Death ends after one wrong or assisted answer. Marathon ends at its
+configured limit of wrong or assisted answers; zero disables that limit.
 Missed questions return once after all primary questions in a finite session,
 without counting toward its question total, and are weighted more heavily in future
 sessions. Priority is always balanced. Time and mistake limits still end challenges.
@@ -1288,6 +1308,7 @@ npm run db:translations -- translate --lang pt --kind sense --limit 1000 --concu
 npm run db:translations -- export-review --lang es --kind sense --out review/es-sense.jsonl --limit 100
 npm run db:translations -- apply-review --reviewer "Reviewer name" review/es-sense.checked.jsonl
 npm run db:translations -- sync-turso             # local preview only
+npm run db:translations -- sync-turso --apply     # publish validated local translations
 npm run db:translations -- audit-turso            # read-only comparison; requires URL and a read-capable token
 npm run db:translations -- audit-turso --out /path/to/audit.json  # save every differing key
 npm run db:translations -- backup-turso --out /path/to/production-translations.sqlite
@@ -1321,10 +1342,10 @@ reviewer checks the translated meaning against both Japanese and English, then a
 each row. `apply-review` requires a reviewer name and rejects duplicate, modified,
 or stale rows; decisions are bound to both source and translation hashes. Use
 `--review-type ai` to record an AI assessment separately from a human decision.
-AI-approved rows remain in the human review queue and are not eligible for sync.
-Editing a translation invalidates its decision. Only human-sourced rows and machine
-rows with a current human approval are eligible for a future sync. No translation
-is auto-approved by a model or by passing structural checks.
+AI and human review decisions remain visible, but they do not gate owner-controlled
+publishing. Editing a translation invalidates its review decision. Current human
+and machine rows can be published; no translation is auto-approved by a model or
+by passing structural checks.
 
 Example review loop:
 
@@ -1332,21 +1353,22 @@ Example review loop:
 npm run db:translations -- export-review --lang es --kind sense --out reviews/es-sense-001.jsonl --limit 100
 # Review each row's Japanese context, English source, and translation; add a decision and optional note.
 npm run db:translations -- apply-review --reviewer "Reviewer name" reviews/es-sense-001.checked.jsonl
-# AI assessments are recorded separately and still require human approval before sync.
+# AI assessments are recorded separately and do not block owner-controlled sync.
 npm run db:translations -- apply-review --review-type ai --reviewer "AI model name" reviews/es-sense-001.assessed.jsonl
 npm run db:translations -- coverage
 ```
 
-Human approval requires someone able to read Japanese and the target language.
-AI assessment can help find likely errors, but cannot establish full linguistic
-correctness; record uncertain cases as `uncertain` and leave them out of production
-sync. Review in small batches and record the reviewer/source carefully. If no
-qualified human reviewer is available, AI-approved rows remain pending for sync.
+Human approval remains useful when someone able to read Japanese and the target
+language is available. AI assessment can help find likely errors, but cannot
+establish full linguistic correctness. Review is optional for owner-controlled
+publication and can be added later from user reports or by future reviewers.
 
-**Translation sync writes are temporarily disabled**, including `sync-turso --apply`:
-the production additions and updates still need an explicit reviewed repair plan.
-`sync-turso` without `--apply` previews only currently approved local changes since
-the destination's watermark; it does not inspect Turso.
+**Translation sync writes are owner-controlled.** `sync-turso` previews publishable
+local changes and `sync-turso --apply` publishes them to Turso with a write-capable
+token. Machine translations no longer require human pre-approval, but they remain
+machine-generated in provenance and stale source revisions are excluded. Remote
+human translations are never overwritten; user-reported corrections can be applied
+through the normal review workflow later.
 
 The local deletion journal records the full deleted row, retains history for each
 destination, and skips deletion if that key was reinserted locally. A remote

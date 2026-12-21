@@ -173,12 +173,12 @@ export function parseRules(input = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Invalid Shiritori settings.");
   const rules = { ...DEFAULT_RULES };
   const enums = {
-    mode: ["relaxed", "classic", "timed", "sudden", "kanji", "katakana", "beginner", "marathon"],
+    mode: ["relaxed", "classic", "timed", "sudden", "kanji", "katakana", "marathon"],
   };
   for (const key of Object.keys(DEFAULT_RULES)) {
     if (!(key in input)) continue;
     let value = input[key];
-    if (key === "mode" && ["daily", "category"].includes(value)) continue;
+    if (key === "mode" && ["daily", "category", "beginner"].includes(value)) continue;
     if (key === "hints" && ["unlimited", "limited", "disabled"].includes(value)) {
       value = value !== "disabled";
     }

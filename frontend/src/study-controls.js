@@ -2,13 +2,15 @@ import "./study-controls.css";
 import { escapeHTML as escape } from "./html.js";
 import "./tool-intro.css";
 import "./settings-panel.css";
+import "./settings-reset.js";
 import "./select-controls.css";
 import "./ui-kit.css";
 import "./navigation.js";
 import { getAppearance, mountAppearance } from "./appearance.js";
 import { audioIcon } from "./audio-icon.js";
-import { getCloudSyncState, initializeCloudSync } from "./cloud-sync.js";
+import { getCloudSyncState, initializeCloudSync, subscribeCloudSync } from "./cloud-sync.js";
 import { alignFuriganaRuby, formatFurigana } from "./furigana.js";
+import { readGuestSettings, writeGuestSettings } from "./guest-settings.js";
 import { mountFontControls } from "./japanese-fonts.js";
 import { japaneseVoice } from "./japanese-voice.js";
 import { mountLevelControls } from "./jlpt-levels.js";
@@ -98,14 +100,15 @@ export function mountSupport() {
   intro.append(content);
   intro.classList.add("study-intro", "tool-intro");
 }
-export function sentenceHTML(text, markup) {
+export function sentenceHTML(text, markup, { audio = true } = {}) {
   const reading = markup?.replace(/\{[^{}|]+\|([^{}]+)\}/g, "$1");
-  return `<span class="study-japanese" lang="ja">${markup ? formatFurigana(markup) : escape(text)}</span>${reading ? `<span class="study-romaji">${escape(romanizeKana(reading))}</span>` : ""}${audioHTML(text)}`;
+  return `<span class="study-japanese" lang="ja">${markup ? formatFurigana(markup) : escape(text)}</span>${reading ? `<span class="study-romaji">${escape(romanizeKana(reading))}</span>` : ""}${audio ? audioHTML(text) : ""}`;
 }
 export function mountStudyControls({
   furigana = true,
   romaji = true,
   help = undefined,
+  openSettings = true,
   onChange = (_study) => {},
 } = {}) {
   mountSupport();
@@ -119,7 +122,7 @@ export function mountStudyControls({
   for (const panel of document.querySelectorAll(
     "details#settingsPanel, details#settingsDrawer, details:has(> #settings)",
   ))
-    panel.open = true;
+    panel.open = openSettings;
   const toolbar = document.createElement("div");
   toolbar.className = "study-toolbar";
   toolbar.setAttribute("role", "group");
@@ -145,6 +148,8 @@ export function mountStudyControls({
       onChange(study);
       if (getCloudSyncState().signedIn) {
         void saveToolSettingsRecord("shared", { ...getAppearance(), ...study });
+      } else {
+        writeGuestSettings("shared", { ...readGuestSettings("shared"), ...study });
       }
     });
     toolbar.append(button);
@@ -161,14 +166,15 @@ export function mountStudyControls({
       button.setAttribute("aria-pressed", String(study[name]));
     }
   }
-  async function syncSavedSharedStudy() {
-    if (!getCloudSyncState().signedIn) return;
-    const saved = await getSavedToolSettingsRecord("shared");
-    if (!saved) return;
+  async function syncSavedSharedStudy(reset = false) {
+    const signedIn = getCloudSyncState().signedIn;
+    const saved = signedIn ? await getSavedToolSettingsRecord("shared") : readGuestSettings("shared");
+    if (getCloudSyncState().signedIn !== signedIn) return;
     let changed = false;
     for (const name of ["furigana", "romaji"]) {
-      if (typeof saved[name] === "boolean" && study[name] !== saved[name]) {
-        study[name] = saved[name];
+      const value = typeof saved?.[name] === "boolean" ? saved[name] : reset ? name === "furigana" : study[name];
+      if (study[name] !== value) {
+        study[name] = value;
         changed = true;
       }
     }
@@ -182,6 +188,12 @@ export function mountStudyControls({
       void syncSavedSharedStudy();
     }
   });
+  let signedIn = getCloudSyncState().signedIn;
+  subscribeCloudSync((state) => {
+    if (state.signedIn === signedIn) return;
+    signedIn = state.signedIn;
+    void syncSavedSharedStudy(true);
+  });
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-study-speak]");
     if (!button) return;
@@ -189,6 +201,9 @@ export function mountStudyControls({
   });
   refresh();
   void initializeCloudSync().then(() => syncSavedSharedStudy());
+  window.addEventListener("storage", (event) => {
+    if (!getCloudSyncState().signedIn && event.key === "nihon:guest-settings:shared") void syncSavedSharedStudy();
+  });
   window.addEventListener("pagehide", () => {
     stopJapaneseSpeech();
   });

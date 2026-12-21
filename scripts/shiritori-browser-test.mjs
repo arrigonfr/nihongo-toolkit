@@ -35,8 +35,23 @@ try {
   assert.equal(await page.locator("header #furiganaQuickToggle, header #romajiQuickToggle, header #audioQuickToggle").count(), 0);
   assert.equal(await page.locator(".study-toolbar #furiganaQuickToggle, .study-toolbar #romajiQuickToggle").count(), 2);
   assert.equal(await page.locator("#automaticAudio").isChecked(), false);
-  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), true);
+  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), false);
   assert.equal(await page.locator(".session-setup #settingsPanel").count(), 1);
+  assert.equal(await page.locator("#setting-opponent").isVisible(), true);
+  assert.match(await page.locator(".shiritori-settings-summary").textContent(), /Relaxed · vs computer · Hints: unlimited · Reveals: unlimited/);
+  await page.selectOption("#setting-opponent", "local");
+  await page.fill("#setting-players", "3");
+  assert.match(await page.locator(".shiritori-settings-summary").textContent(), /3 local players/);
+  await page.fill("#setting-players", "0");
+  assert.match(await page.locator(".shiritori-settings-summary").textContent(), /Fix invalid settings/);
+  await page.click("#newGame");
+  assert.equal(await page.locator("section[aria-label='Current turn']").isVisible(), false, "Invalid settings cannot start a game");
+  await page.fill("#setting-players", "3");
+  await page.selectOption("#setting-opponent", "computer");
+  if (!await page.locator("#settingsPanel").evaluate((panel) => panel.open)) await page.click("#settingsPanel > summary");
+  await page.click('[data-mode="timed"]');
+  await page.selectOption("#setting-timer", "20");
+  assert.match(await page.locator(".shiritori-settings-summary").textContent(), /20s per turn/);
   await page.click('[data-mode="classic"]');
   await page.uncheck("#setting-hints");
   await page.uncheck("#setting-reveal");
@@ -50,12 +65,19 @@ try {
   assert.equal(await page.locator("#setting-reveal").isChecked(), false, "Relaxed mode preserves the in-memory reveal preference");
   await page.check("#setting-hints");
   await page.check("#setting-reveal");
+  await page.click('[data-mode="relaxed"]');
+  await page.waitForFunction(() => {
+    const saved = JSON.parse(localStorage.getItem("nihon:guest-settings:shiritori") || "null");
+    return saved?.controls?.__modePill === "relaxed" && saved.controls["setting-hints"] === true && saved.controls["setting-reveal"] === true;
+  });
   await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  await page.click("#settingsPanel > summary");
   await page.click('[data-mode="classic"]');
-  assert.equal(await page.locator("#setting-hints").isChecked(), false, "Guest hint settings reset on reload");
-  assert.equal(await page.locator("#setting-reveal").isChecked(), false, "Guest reveal settings reset on reload");
-  await page.check("#setting-hints");
-  await page.check("#setting-reveal");
+  assert.equal(await page.locator("#setting-hints").isChecked(), true, "Guest hint settings survive reload");
+  assert.equal(await page.locator("#setting-reveal").isChecked(), true, "Guest reveal settings survive reload");
+  await page.selectOption("#setting-opponent", "local");
+  assert.equal(await page.locator("#setting-players").inputValue(), "3", "Inactive local-player preference survives reload");
   assert.equal(await page.locator("#modeNote").count(), 0);
   for (const width of [375, 768, 1280]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -71,9 +93,10 @@ try {
   }
   await page.locator("#settingsPanel > summary").focus();
   await page.keyboard.press("Enter");
-  assert.equal(await page.locator("#settingsForm").isVisible(), false);
+  assert.equal(await page.locator("#modePills").isVisible(), false);
+  assert.equal(await page.locator("#setting-opponent").isVisible(), true);
   await page.keyboard.press("Space");
-  await page.waitForSelector("#settingsForm:visible");
+  await page.waitForSelector("#modePills:visible");
   await page.selectOption("#setting-opponent", "local");
   await page.fill("#setting-players", "3");
   assert.equal(await page.locator("#settingsForm [type=submit]").count(), 0);
@@ -142,6 +165,8 @@ try {
   });
   async function reset(overrides = {}) {
     await go();
+    await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+    await page.click("#settingsPanel > summary");
     const values = { mode: "relaxed", opponent: "local", players: 3, ...overrides };
     await page.click(`[data-mode="${values.mode}"]`);
     for (const [key, value] of Object.entries(values)) {
@@ -253,7 +278,7 @@ try {
   await page.click("#reviewButton");
   assert.match(await page.locator("#reviewBody").textContent(), /trumpet/);
   await page.keyboard.press("Escape");
-  await page.click("[data-play-again]");
+  await page.click("[data-change-settings]");
   const downloadPromise = page.waitForEvent("download");
   await page.click("#exportReview");
   const download = await downloadPromise;
@@ -353,12 +378,9 @@ try {
   delayLookup = false;
   await page.clock.resume();
 
-  await reset({ mode: "beginner" });
-  assert.equal(await page.locator("html").getAttribute("data-study-furigana"), "true");
-  await page.waitForSelector("#hintPanel:visible");
-  assert.match(await page.locator("#hintPanel").textContent(), /Beginner hint/);
+  await reset({ mode: "relaxed" });
   await page.evaluate(() => localStorage.setItem("nihon:shiritori-progress-v1", JSON.stringify({ known: ["kept"], review: [], daily: { streak: 7 } })));
-  for (const mode of ["daily", "category"]) {
+  for (const mode of ["daily", "category", "beginner"]) {
     await page.evaluate((value) => localStorage.setItem("nihon:shiritori-settings-v1", JSON.stringify({ mode: value })), mode);
     await reset();
     await page.waitForFunction(() => !document.querySelector("#hintButton").disabled);
@@ -372,14 +394,14 @@ try {
   }
 
   await page.click("#stopGame");
-  await page.click("[data-play-again]");
+  await page.click("[data-change-settings]");
   assert.equal(await page.locator("#gameSettings").evaluate((node) => node.disabled), false);
   await page.selectOption("#setting-fontSize", "larger");
   await page.check("#setting-contrast");
   if (await page.locator("html").getAttribute("data-theme") !== "dark") await toggleTheme(page);
   await page.click(".study-palette > summary");
   await page.click('[data-palette="ocean"]');
-  assert.equal(await page.locator("html").getAttribute("data-contrast"), "false", "Accessibility edits wait for the next game");
+  assert.equal(await page.locator("html").getAttribute("data-contrast"), "true", "Accessibility edits apply live");
   await page.click("#newGame");
   await page.waitForFunction(() => !document.querySelector("#wordInput").disabled || !document.querySelector("#results").hidden);
   for (const width of [375, 768, 1280]) {

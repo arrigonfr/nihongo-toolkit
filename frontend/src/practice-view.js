@@ -135,7 +135,7 @@ export function renderPractice(kind) {
             <div class="session-results" id="sessionResults" aria-live="polite" hidden></div>
           </section>
         </div>
-        <footer><a href="data-sources.html">Data sources and licenses</a></footer>
+        <footer><a href="./data-sources">Data sources and licenses</a></footer>
       </main>
     </div>`,
   );

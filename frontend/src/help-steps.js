@@ -2,9 +2,9 @@
 export const helpSteps = {
   "eawase.html": [
     [
-      "Choose Japanese words or syllabaries, then pick which two sides form each pair (such as Kanji ↔ Hiragana) and a board size. Start with 4 × 3 if you are new.",
-      "Elige palabras japonesas o silabarios, selecciona qué dos caras forman cada pareja (por ejemplo Kanji ↔ Hiragana) y el tamaño del tablero. Empieza con 4 × 3 si estás comenzando.",
-      "Escolha palavras japonesas ou silabários, selecione quais dois lados formam cada par (como Kanji ↔ Hiragana) e o tamanho do tabuleiro. Comece com 4 × 3 se estiver iniciando.",
+      "Choose words or syllabaries and a level, or start with the shown settings. Open Customize puzzle settings to change matching sides, board size or challenge.",
+      "Elige palabras o silabarios y un nivel, o empieza con los ajustes mostrados. Abre Personaliza el juego para cambiar las parejas, el tablero o el desafío.",
+      "Escolha palavras ou silabários e um nível, ou comece com as configurações exibidas. Abra Personalize o jogo para mudar os pares, o tabuleiro ou o desafio.",
     ],
     [
       "Click Start matching, then flip two cards to look for a pair representing the same word or kana. You can also move with arrow keys and press Enter or Space to flip.",
@@ -17,16 +17,16 @@ export const helpSteps = {
       "Ative Automatic audio no jogo para ouvir pares; o modo de escuta pede para ativá-lo. Toque em uma carta de áudio virada para ouvi-la novamente.",
     ],
     [
-      "Use Hint or Reveal pair if you get stuck, and open the Notebook after a round to review missed or saved items in Mistake Review mode.",
-      "Usa Hint o Reveal pair si te atascas, y abre el Notebook al terminar para repasar tus fallos o elementos guardados en el modo Mistake Review.",
-      "Use Hint ou Reveal pair se ficar preso e abra o Notebook após a rodada para revisar itens errados ou salvos no modo Mistake Review.",
+      "Enable hints or reveals in Customize puzzle settings if needed. After a round, open the Notebook to review missed or saved items in Mistake Review mode.",
+      "Activa las pistas o las parejas reveladas en Personaliza el juego si las necesitas. Después, abre el Notebook para repasar fallos o elementos guardados en el modo Mistake Review.",
+      "Ative dicas ou revelações em Personalize o jogo se precisar. Após a rodada, abra o Notebook para revisar itens errados ou salvos no modo Mistake Review.",
     ],
   ],
   "kotoba-sagashi.html": [
     [
-      "Pick a game mode, JLPT level range and grid size, then start a puzzle. Scan the target word list first so you know what characters to look for.",
-      "Elige un modo de juego, un rango de nivel JLPT y el tamaño de la cuadrícula, e inicia el tablero. Revisa primero la lista de palabras para saber qué caracteres buscar.",
-      "Escolha um modo de jogo, faixa de nível JLPT e tamanho da grade e comece. Veja primeiro a lista de palavras para saber quais caracteres procurar.",
+      "Choose JLPT levels and a grid size, or start with the shown settings. Open Customize puzzle settings to change modes; challenge limits appear when relevant. Then scan the target word list.",
+      "Elige niveles JLPT y el tamaño de la cuadrícula, o empieza con los ajustes mostrados. Abre Personaliza el juego para cambiar de modo; los límites aparecen cuando corresponden. Después revisa la lista de palabras.",
+      "Escolha níveis JLPT e o tamanho da grade, ou comece com as configurações exibidas. Abra Personalize o jogo para mudar de modo; os limites aparecem quando aplicáveis. Depois veja a lista de palavras.",
     ],
     [
       "Look for a word’s first character in the grid, then check surrounding cells in straight lines (horizontal, vertical or diagonal, depending on settings).",
@@ -46,9 +46,9 @@ export const helpSteps = {
   ],
   "katsuyo-renshuu.html": [
     [
-      "Choose a practice mode, JLPT level and question count. Open Customize your practice to focus on specific word types or a single conjugation form before mixing several.",
-      "Elige un modo de práctica, nivel JLPT y número de preguntas. Abre Customize your practice para centrarte en un tipo de palabra o una sola forma antes de mezclarlas.",
-      "Escolha um modo de prática, nível JLPT e número de perguntas. Abra Customize your practice para focar em tipos de palavras ou uma única forma antes de misturar.",
+      "Choose a JLPT level and question count, or start with the shown settings. Open Customize your practice to change the mode, word types or conjugation forms.",
+      "Elige un nivel JLPT y número de preguntas, o empieza con los ajustes mostrados. Abre Personaliza tu práctica para cambiar el modo, los tipos de palabra o las formas.",
+      "Escolha um nível JLPT e número de perguntas, ou comece com as configurações exibidas. Abra Personalize sua prática para mudar o modo, os tipos de palavra ou as formas.",
     ],
     [
       "Read the dictionary word and the requested form (including politeness, polarity and tense). Type your answer in kana, kanji or romaji and press Enter to check.",
@@ -283,9 +283,9 @@ export const helpSteps = {
   ],
   "kanji-kuizu.html": [
     [
-      "Choose a mode, JLPT level and direction in Settings: some rounds show a kanji and ask for all its readings, while others show a reading and ask for all matching kanji.",
-      "Elige un modo, nivel JLPT y dirección en Ajustes: unas rondas muestran un kanji y piden todas sus lecturas, y otras muestran una lectura y piden los kanji correspondientes.",
-      "Escolha um modo, nível JLPT e direção nas configurações: algumas rodadas mostram um kanji e pedem todas as leituras; outras mostram uma leitura e pedem os kanjis correspondentes.",
+      "Choose JLPT levels and a question count, or start with the shown settings. Open Game settings to change the mode or question direction.",
+      "Elige niveles JLPT y una cantidad de preguntas, o empieza con los ajustes mostrados. Abre Ajustes del juego para cambiar el modo o la dirección de las preguntas.",
+      "Escolha níveis JLPT e uma quantidade de perguntas, ou comece com as configurações exibidas. Abra Configurações do jogo para mudar o modo ou a direção das perguntas.",
     ],
     [
       "Start the quiz and select every choice that matches — a single question can have more than one correct answer.",
@@ -305,9 +305,9 @@ export const helpSteps = {
   ],
   "pazuru.html": [
     [
-      "Choose a game mode, JLPT range, answer mode (Kana, Kanji or Both) and puzzle size, then start a new crossword.",
-      "Elige un modo de juego, rango JLPT, modo de respuesta (Kana, Kanji o Ambos) y tamaño del crucigrama, e inicia una partida.",
-      "Escolha um modo de jogo, faixa JLPT, modo de resposta (Kana, Kanji ou Ambos) e tamanho, e inicie novas palavras cruzadas.",
+      "Choose a game mode, JLPT range, answer mode (Kana, Kanji or Both) and puzzle size, then start a new crossword. Open Settings & study customization for more options.",
+      "Elige un modo de juego, rango JLPT, modo de respuesta (Kana, Kanji o Ambos) y tamaño del crucigrama, e inicia una partida. Abre Ajustes y personalización del estudio para ver más opciones.",
+      "Escolha um modo de jogo, faixa JLPT, modo de resposta (Kana, Kanji ou Ambos) e tamanho, e inicie novas palavras cruzadas. Abra Configurações e personalização do estudo para ver mais opções.",
     ],
     [
       "Click a clue in the clue panel or a square in the grid to focus a word. Crossing letters from solved words help confirm intersecting answers.",
@@ -327,9 +327,9 @@ export const helpSteps = {
   ],
   "shiritori.html": [
     [
-      "Pick a game mode (such as Classic, Kanji Shiritori, Katakana Challenge or Timed), choose Computer or Local players, and press Start game.",
-      "Elige un modo de juego (como Clásico, Kanji Shiritori, Reto Katakana o Cronometrado), selecciona contra el ordenador o jugadores locales y pulsa Start game.",
-      "Escolha um modo de jogo (Clássico, Kanji Shiritori, Desafio Katakana ou Cronometrado), selecione Computador ou Jogadores locais e clique em Start game.",
+      "Choose Computer or Local players, then start with the shown rules. Open Game settings to change the mode, assistance or other options.",
+      "Elige jugar contra el ordenador o jugadores locales y empieza con las reglas mostradas. Abre Ajustes del juego para cambiar el modo, la ayuda u otras opciones.",
+      "Escolha Computador ou Jogadores locais e comece com as regras exibidas. Abra Configurações do jogo para mudar o modo, a ajuda ou outras opções.",
     ],
     [
       "Look at the final sound (or final kanji in Kanji mode) of the previous word. For example, after りんご (ringo), play ごりら (gorira) because ご ends the first word and begins the next.",
@@ -547,14 +547,14 @@ export const helpSteps = {
       "Leia as cenas da história, explicações gramaticais e cartões de armadilhas comuns. Use os botões de reprodução para ouvir japonês e Furigana e Romaji na barra de leitura como ajuda, ou desative as traduções em inglês para testar sua leitura antes de revelá-las.",
     ],
     [
-      "Review the wrap-up, vocabulary and quick checks. Open the colored study, quiz and reading entries in the curriculum; retry quiz answers or use the eye button beside the audio to show or hide each reading line’s English translation.",
-      "Repasa la conclusión, el vocabulario y las preguntas rápidas. Abre las entradas de estudio, cuestionario y lectura del programa; vuelve a intentar las respuestas o usa el botón del ojo junto al audio para mostrar u ocultar la traducción al inglés de cada línea.",
-      "Revise a conclusão, o vocabulário e as perguntas rápidas. Abra as entradas de estudo, questionário e leitura no currículo; tente novamente as respostas ou use o botão de olho ao lado do áudio para mostrar ou ocultar a tradução em inglês de cada linha.",
+      "Review the wrap-up, vocabulary and quick checks. Open the colored study, quiz and reading entries; retry quiz answers, use the eye button to reveal each line’s translation, and expand reading notes where available.",
+      "Repasa la conclusión, el vocabulario y las preguntas rápidas. Abre las entradas de estudio, cuestionario y lectura; vuelve a intentar las respuestas, usa el botón del ojo para revelar cada traducción y abre las notas de lectura cuando estén disponibles.",
+      "Revise a conclusão, o vocabulário e as perguntas rápidas. Abra as entradas de estudo, questionário e leitura; tente novamente as respostas, use o botão de olho para revelar cada tradução e abra as notas de leitura quando disponíveis.",
     ],
     [
-      "Press Mark lesson complete to save your place, continue to the next ordered lesson, or follow the tool links below the lesson to practice what you just read.",
-      "Pulsa Marcar lección como completada para guardar tu avance, pasa a la siguiente lección en orden o abre las herramientas recomendadas al final para practicar lo aprendido.",
-      "Clique em Marcar lição como concluída para salvar seu progresso, siga para a próxima lição em ordem ou abra as ferramentas recomendadas abaixo para praticar o que acabou de ler.",
+      "Press Mark lesson complete to save your place. The next button leads to any study, quiz and reading entries after the lesson before continuing, or use the tool links to practice.",
+      "Pulsa Marcar lección como completada para guardar tu avance. El botón siguiente conduce al estudio, cuestionario y lectura que correspondan antes de continuar; también puedes usar las herramientas recomendadas.",
+      "Clique em Marcar lição como concluída para salvar seu progresso. O botão seguinte leva ao estudo, questionário e leitura disponíveis antes de continuar; você também pode usar as ferramentas recomendadas.",
     ],
   ],
 };

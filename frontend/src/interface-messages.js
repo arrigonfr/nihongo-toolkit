@@ -33,6 +33,22 @@ export const interfaceMessages = {
     "Não foi possível carregar a revisão. Tente novamente.",
   ],
   "Retry review": ["Reintentar repaso", "Tentar revisão novamente"],
+  "Ordered path from Zero to JLPT N1": ["Ruta ordenada de Cero a JLPT N1", "Trilha ordenada do Zero ao JLPT N1"],
+  "Start Lesson 1 →": ["Comenzar Lección 1 →", "Começar Lição 1 →"],
+  "Enable JavaScript to read the interactive Japanese lessons.": [
+    "Activa JavaScript para leer las lecciones interactivas de japonés.",
+    "Ative o JavaScript para ler as lições interativas de japonês.",
+  ],
+  "Change theme": ["Cambiar tema", "Mudar tema"],
+  "Course progress": ["Progreso del curso", "Progresso do curso"],
+  "Stage lessons": ["Lecciones de la etapa", "Lições da etapa"],
+  "Lesson list": ["Lista de lecciones", "Lista de lições"],
+  "Planned topics": ["Temas planeados", "Tópicos planejados"],
+  "Lesson topics": ["Temas de la lección", "Tópicos da lição"],
+  "In this lesson": ["En esta lección", "Nesta lição"],
+  "Opening scene": ["Escena inicial", "Cena de abertura"],
+  "Lesson navigation": ["Navegación de lecciones", "Navegação de lições"],
+  "Curriculum review": ["Repaso del plan de estudios", "Revisão do currículo"],
   "Progress could not be loaded or saved.": [
     "No se pudo cargar o guardar el progreso.",
     "Não foi possível carregar ou salvar o progresso.",
@@ -43,6 +59,29 @@ export const interfaceMessages = {
     "Activa Permitir pistas para fijar un límite.",
     "Ative Permitir dicas para definir um limite.",
   ],
+  "Without signing in, settings are saved on this device; words and study progress last only while you stay on the page. Sign in with Google to sync your settings and progress to your own Google Drive. Guest and account settings remain separate.":
+    [
+      "Sin iniciar sesión, los ajustes se guardan en este dispositivo; las palabras y el progreso solo duran mientras permaneces en la página. Inicia sesión con Google para sincronizarlos con tu Google Drive. Los ajustes de invitado y de cuenta se mantienen separados.",
+      "Sem entrar, as configurações são salvas neste dispositivo; palavras e progresso duram apenas enquanto você permanece na página. Entre com o Google para sincronizá-los com seu Google Drive. As configurações de visitante e da conta permanecem separadas.",
+    ],
+  "Play again": ["Jugar de nuevo", "Jogar novamente"],
+  "Change settings": ["Cambiar ajustes", "Alterar configurações"],
+  "Quick setup": ["Configuración rápida", "Configuração rápida"],
+  "No levels selected": ["Ningún nivel seleccionado", "Nenhum nível selecionado"],
+  "Both directions": ["Ambas direcciones", "Ambas as direções"],
+  "No direction selected": ["Ninguna dirección seleccionada", "Nenhuma direção selecionada"],
+  "Fix invalid settings before starting.": [
+    "Corrige los ajustes no válidos antes de empezar.",
+    "Corrija as configurações inválidas antes de começar.",
+  ],
+  "Enter valid values before these settings can be saved.": [
+    "Introduce valores válidos para guardar estos ajustes.",
+    "Insira valores válidos para salvar essas configurações.",
+  ],
+  "Accessibility settings": ["Ajustes de accesibilidad", "Configurações de acessibilidade"],
+  "Customize puzzle settings": ["Personaliza el juego", "Personalize o jogo"],
+  "Any kana": ["Cualquier kana", "Qualquer kana"],
+  "Vocab (kanji or kana)": ["Vocabulario (kanji o kana)", "Vocabulário (kanji ou kana)"],
   "Sign in with Google to save your words, missed terms, and preferred settings automatically to your own Google Drive across visits. Without signing in, progress and settings last only while you stay on the page.":
     [
       "Inicia sesión con Google para guardar automáticamente tus palabras, términos fallados y ajustes preferidos en tu Google Drive entre visitas. Sin iniciar sesión, el progreso y los ajustes solo duran mientras permaneces en la página.",
@@ -978,10 +1017,10 @@ export const interfaceMessages = {
       "Voltea dos cartas para emparejar representaciones de la misma palabra o kana. Elige palabras o silabarios, una dirección y un tamaño de tablero en Ajustes. Usa las flechas y pulsa Intro o Espacio para voltear. Un acierto conserva el turno y un fallo lo pasa. Las pistas y respuestas reveladas no suman puntos ni precisión sin ayuda. El audio automático está desactivado inicialmente; el modo de escucha te pide activarlo. Toca una carta de audio descubierta para repetirla. Las pistas de kana describen sonidos, no significados. Las conversiones son ejercicios de reconocimiento. El repaso de errores carga palabras del diccionario, no pistas importadas.",
       "Vire duas cartas para combinar representações da mesma palavra ou kana. Escolha palavras ou silabários, uma direção e um tamanho de tabuleiro nas configurações. Use as setas e pressione Enter ou Espaço para virar. Um acerto mantém o turno e um erro o passa. Dicas e respostas reveladas não rendem pontos nem precisão sem ajuda. O áudio automático começa desativado; o modo de escuta pede para ativá-lo. Toque em uma carta de áudio virada para ouvi-la novamente. As dicas de kana descrevem sons, não significados. As conversões são exercícios de reconhecimento. A revisão de erros carrega palavras do dicionário, não dicas importadas.",
     ],
-  "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.":
+  "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Challenge limit controls appear when relevant to the selected mode. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.":
     [
-      "Encuentra palabras japonesas en líneas rectas. Arrastra desde el primer carácter hasta el último o toca ambos extremos. Con el teclado, usa las flechas para moverte, Enter o Espacio para marcar cada extremo y Esc para cancelar. Las palabras de un carácter usan la misma casilla dos veces. Los ajustes se aplican a juegos nuevos; los controles de lectura y apariencia se aplican de inmediato. Rápido usa una cuadrícula de 8×8 con cinco palabras. Maratón aumenta la cuadrícula y las palabras entre rondas. Muerte súbita termina al alcanzar el límite de errores elegido. Las pistas y respuestas reveladas respetan tus límites; las palabras falladas o reveladas pasan a repaso. El repaso vuelve a cargar palabras del diccionario, no pistas importadas. Las palabras con kanji conservan el okurigana necesario. Los niveles JLPT son estimaciones de estudio.",
-      "Encontre palavras japonesas em linhas retas. Arraste do primeiro ao último caractere ou toque nas duas extremidades. No teclado, use as setas para mover, Enter ou Espaço para marcar cada extremidade e Esc para cancelar. Palavras de um caractere usam a mesma casa duas vezes. As configurações valem para novos jogos; os controles de leitura e aparência são aplicados imediatamente. Rápido usa uma grade 8×8 com cinco palavras. Maratona aumenta a grade e o número de palavras entre rodadas. Morte súbita termina ao atingir o limite de erros escolhido. Dicas e respostas reveladas seguem seus limites; palavras erradas ou reveladas vão para revisão. A revisão recarrega palavras do dicionário, não dicas importadas. Palavras com kanji mantêm o okurigana necessário. Os níveis JLPT são estimativas de estudo.",
+      "Encuentra palabras japonesas en líneas rectas. Arrastra desde el primer carácter hasta el último o toca ambos extremos. Con el teclado, usa las flechas para moverte, Enter o Espacio para marcar cada extremo y Esc para cancelar. Las palabras de un carácter usan la misma casilla dos veces. Los ajustes se aplican a juegos nuevos; los controles de lectura y apariencia se aplican de inmediato. Los controles de límites aparecen cuando corresponden al modo elegido. Rápido usa una cuadrícula de 8×8 con cinco palabras. Maratón aumenta la cuadrícula y las palabras entre rondas. Muerte súbita termina al alcanzar el límite de errores elegido. Las pistas y respuestas reveladas respetan tus límites; las palabras falladas o reveladas pasan a repaso. El repaso vuelve a cargar palabras del diccionario, no pistas importadas. Las palabras con kanji conservan el okurigana necesario. Los niveles JLPT son estimaciones de estudio.",
+      "Encontre palavras japonesas em linhas retas. Arraste do primeiro ao último caractere ou toque nas duas extremidades. No teclado, use as setas para mover, Enter ou Espaço para marcar cada extremidade e Esc para cancelar. Palavras de um caractere usam a mesma casa duas vezes. As configurações valem para novos jogos; os controles de leitura e aparência são aplicados imediatamente. Os controles de limite aparecem quando são relevantes para o modo escolhido. Rápido usa uma grade 8×8 com cinco palavras. Maratona aumenta a grade e o número de palavras entre rodadas. Morte súbita termina ao atingir o limite de erros escolhido. Dicas e respostas reveladas seguem seus limites; palavras erradas ou reveladas vão para revisão. A revisão recarrega palavras do dicionário, não dicas importadas. Palavras com kanji mantêm o okurigana necessário. Os níveis JLPT são estimativas de estudo.",
     ],
   "Solve a Japanese vocabulary crossword. Choose a mode, JLPT range, answer script and puzzle size, then create a puzzle. Select a cell or clue to type; check, hint or reveal according to your settings. Inspect words for definitions, example sentences and kanji details. New puzzles vary and prioritize recently unused words.":
     [
@@ -1332,6 +1371,8 @@ export const interfaceMessages = {
     "Modelos de traços numerados e prática de caligrafia.",
   ],
   Worksheet: ["Hoja de práctica", "Folha de prática"],
+  Focus: ["Enfoque", "Foco"],
+  Script: ["Escritura", "Escrita"],
   Characters: ["Caracteres", "Caracteres"],
   "Kanji Level": ["Nivel de kanji", "Nível de kanji"],
   "Font Size": ["Tamaño de fuente", "Tamanho da fonte"],
@@ -3174,9 +3215,9 @@ export const interfaceMessages = {
     "Abre directamente una herramienta interactiva de NihongoToolkit para practicar lo que acabas de aprender.",
     "Abra diretamente uma ferramenta interativa do NihongoToolkit para praticar o que acabou de aprender.",
   ],
-  "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its English translation. Review content and translations are in English. Narratives, dialogues and teaching sentences are original AI-written study content.":
+  "Read ordered, story-driven 15-minute Japanese lessons from absolute beginner scripts and particles to JLPT N1 formal prose. Use play buttons to hear Japanese and toggle Furigana and Romaji live, hide or reveal English translations, try each lesson’s quick checks, and mark lessons complete to track your place. The curriculum contains unnumbered study and quiz entries after groups of lessons, plus reading practice from lessons 10–12 onward. Use the eye button beside each reading line’s audio to show or hide its translation, and expand vocabulary and kanji notes where available. Narratives, dialogues and teaching sentences are original AI-written study content.":
     [
-      "Lee lecciones ordenadas de 15 minutos con historias, desde los silabarios y partículas básicas hasta la prosa formal JLPT N1. Usa los botones de reproducción para escuchar japonés y activa Furigana y Romaji al instante, oculta o revela las traducciones, responde las preguntas rápidas y marca las lecciones completadas. El programa incluye entradas sin número para estudiar y practicar después de cada grupo, y lecturas desde las lecciones 10–12. Usa el botón del ojo junto al audio de cada línea para mostrar u ocultar su traducción al inglés. El contenido del repaso y las traducciones están en inglés. Las historias, diálogos y ejemplos son contenido didáctico original generado con IA.",
-      "Leia lições ordenadas de 15 minutos com histórias, dos silabários e partículas básicas até a prosa formal JLPT N1. Use os botões de reprodução para ouvir japonês e alterne Furigana e Romaji em tempo real, oculte ou revele as traduções, responda às perguntas rápidas e marque as lições concluídas. O currículo inclui entradas sem número para estudo e questionários após cada grupo, além de leituras a partir das lições 10–12. Use o botão de olho ao lado do áudio de cada linha para mostrar ou ocultar sua tradução em inglês. O conteúdo da revisão e as traduções estão em inglês. As narrativas, diálogos e frases didáticas são conteúdo original gerado por IA.",
+      "Lee lecciones ordenadas de 15 minutos con historias, desde los silabarios y partículas básicas hasta la prosa formal JLPT N1. Usa los botones de reproducción para escuchar japonés y activa Furigana y Romaji al instante, oculta o revela las traducciones, responde las preguntas rápidas y marca las lecciones completadas. El programa incluye entradas sin número para estudiar y practicar después de cada grupo, y lecturas desde las lecciones 10–12. Usa el botón del ojo junto al audio de cada línea para mostrar u ocultar su traducción y abre las notas de vocabulario y kanji cuando estén disponibles. Las historias, diálogos y ejemplos son contenido didáctico original generado con IA.",
+      "Leia lições ordenadas de 15 minutos com histórias, dos silabários e partículas básicas até a prosa formal JLPT N1. Use os botões de reprodução para ouvir japonês e alterne Furigana e Romaji em tempo real, oculte ou revele as traduções, responda às perguntas rápidas e marque as lições concluídas. O currículo inclui entradas sem número para estudo e questionários após cada grupo, além de leituras a partir das lições 10–12. Use o botão de olho ao lado do áudio de cada linha para mostrar ou ocultar sua tradução e abra as notas de vocabulário e kanji quando disponíveis. As narrativas, diálogos e frases didáticas são conteúdo original gerado por IA.",
     ],
 };

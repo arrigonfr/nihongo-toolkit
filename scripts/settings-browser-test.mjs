@@ -26,7 +26,7 @@ const cases = [
   ["katsuyo.html", { "setting-politeness": "polite", "setting-polarity": "negative", "setting-tense": "past", "setting-fontSize": "30", "setting-level": "3", "setting-category": "adjective", "setting-compact": true, "setting-contrast": true }],
   ["katsuyo-renshuu.html", { "setting-mode": "reverse", "setting-questions": "20", "setting-seconds": 73, "setting-mistakes": 4, "setting-hints": "limited", "setting-hintLimit": 8, "setting-revealLimit": 6, "setting-meaning": false, "setting-type": false, "setting-timer": true, "setting-fontSize": "48", "setting-autoAdvance": true }],
   ["pazuru.html", { answerModeSelect: "kanji", levelSelect: "4", sizeSelect: "custom", customWordsInput: 6, fontScaleSelect: "large", checkAvailSelect: "limited", revealAvailSelect: "disabled", hintLimitInput: 7, timedMinutesInput: 9, layoutDirSelect: "rtl", inputStyleSelect: "clues", kanjiFocusToggle: true }],
-  ["shiritori.html", { "setting-mode": "timed", "setting-opponent": "local", "setting-players": 3, "setting-bonus": true, "setting-bonusKana": false, "setting-reveal": true, "setting-hints": "disabled", "setting-timer": "60", "setting-fontSize": "large", "setting-contrast": true }],
+  ["shiritori.html", { "setting-mode": "timed", "setting-opponent": "local", "setting-players": 3, "setting-bonus": true, "setting-bonusKana": false, "setting-reveal": true, "setting-hints": false, "setting-timer": "60", "setting-fontSize": "large", "setting-contrast": true }],
   ["kotoba-sagashi.html", { "setting-mode": "timed", sizePreset: "custom", "setting-size": 10, "setting-overlap": false, "setting-meanings": false, "setting-seconds": 73, "setting-fontSize": 38, "setting-contrast": true, "setting-animation": false, hintType: "length" }],
   ["eawase.html", { "setting-examples": false, "setting-content": "kana", "setting-pairing": "same-katakana", "setting-grid": "custom", "setting-count": 7, "setting-mode": "moves", "setting-flips": 23, "setting-players": "2", "setting-shuffle": "all", "setting-disappear": true, "setting-learning": false, "setting-fontSize": 36, "setting-contrast": true, hintType: "reading" }]
 ];
@@ -48,7 +48,10 @@ try {
   const page = toolPage(raw);
   const errors = [];
   raw.on("pageerror", (error) => errors.push(error.message));
-  const go = (file) => page.goto(`${base}/${encodeURIComponent(file)}`);
+  const go = async (file) => {
+    await page.goto(`${base}/${encodeURIComponent(file)}`);
+    await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true" || !document.body.inert);
+  };
   const snapshot = (tab) => tab.evaluate(() => ({
     controls: Object.fromEntries([...document.querySelectorAll('select[id]:not(#colorThemeSelect):not(#manualType), input[type="checkbox"][id], input[type="number"][id]')]
       .map((node) => [node.id, node.type === "checkbox" ? node.checked : node.value])),
@@ -58,6 +61,15 @@ try {
       document.documentElement.dataset.studyAudio, document.documentElement.dataset.studyFurigana, document.documentElement.dataset.studyRomaji],
     font: document.documentElement.dataset.japaneseFont
   }));
+  const waitForRestore = (tab, expected) => tab.waitForFunction((wanted) => {
+    const controlsMatch = Object.entries(wanted.controls).every(([id, value]) => {
+      const node = document.getElementById(id);
+      return node && (node.type === "checkbox" ? node.checked : node.value) === value;
+    });
+    const html = document.documentElement.dataset;
+    return controlsMatch && [html.colorTheme, html.theme, html.studyAudio, html.studyFurigana, html.studyRomaji]
+      .every((value, index) => value === wanted.appearance[index]);
+  }, expected);
   async function change(id, value) {
     if (id === "setting-mode" && await page.locator(`#modePills [data-mode="${value}"]`).count()) {
       await page.locator(`#modePills [data-mode="${value}"]`).click();
@@ -75,6 +87,7 @@ try {
   }
   for (const [file, values] of cases) {
     await go(file);
+    if (file === "shiritori.html") await page.locator("#settingsPanel > summary").click();
     await page.locator(".study-palette > summary").click();
     await page.locator('[data-palette="wisteria"]').click();
     if (await page.getAttribute("html", "data-theme") !== "dark") await toggleTheme(page);
@@ -93,18 +106,26 @@ try {
     if (file === "eawase.html") {
       await page.locator("#setting-groups").evaluate((node) => { node.value = "voiced"; node.dispatchEvent(new Event("change", { bubbles: true })); });
     }
-    if (file === "pazuru.html") await page.click('[data-mode="kanjiChallenge"]');
+    if (file === "pazuru.html") await page.click('[data-mode="reverse"]');
     const expected = await snapshot(page);
     await page.reload();
+    await waitForRestore(page, expected);
     assert.deepEqual(await snapshot(page), expected, `${file}: every control restores on reload without clicking Save`);
     const reopenedRaw = await context.newPage();
     reopenedRaw.on("pageerror", (error) => errors.push(error.message));
     const reopened = toolPage(reopenedRaw);
     await reopened.goto(`${base}/${encodeURIComponent(file)}`);
+    await waitForRestore(reopened, expected);
     assert.deepEqual(await snapshot(reopened), expected, `${file}: preferences survive in a new tab`);
     if (["kana.html", "imi.html", "yomi.html"].includes(file)) {
       assert.equal(await reopened.locator("#questionSection").isVisible(), false, "Restoring settings does not start a quiz");
       assert.equal(await reopened.locator("#sessionStatsContent").evaluate((node) => !node.hidden), values.showStatsToggle);
+    }
+    if (file === "kana.html") {
+      await change("kanaDirection", "hiragana-romaji");
+      await reopened.waitForFunction(() => document.getElementById("kanaDirection").value === "hiragana-romaji");
+      await change("kanaDirection", "romaji-katakana");
+      await reopened.waitForFunction(() => document.getElementById("kanaDirection").value === "romaji-katakana");
     }
     await reopenedRaw.close();
   }
@@ -130,43 +151,36 @@ try {
   await page.locator("#sessionTarget").fill("");
   await change("showStatsToggle", true);
   await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
   assert.equal(await page.inputValue("#sessionTarget"), "37", "An unfinished number never replaces the last valid setting");
   await page.evaluate(() => localStorage.setItem("nihon:kana-settings-v1", JSON.stringify({
     kanaDirection: "romaji-any", fontChoice: "unknown", showStatsToggle: "false", sessionTarget: -1
   })));
   await page.reload();
-  assert.equal(await page.inputValue("#kanaDirection"), "romaji-any");
-  assert.deepEqual(await page.locator(".direction-chips .is-active").evaluateAll((chips) => chips.map((chip) => chip.dataset.value)),
-    ["romaji-hiragana", "romaji-katakana"]);
-  assert.equal(await page.inputValue("#fontChoice"), "Noto Sans JP");
-  assert.equal(await page.inputValue("#sessionTarget"), "20");
-  assert.equal(await page.locator("#showStatsToggle").isChecked(), true);
-  assert.match(await page.textContent("#apiWarning"), /invalid/);
-  await page.evaluate(() => { Math.random = () => 0; });
-  await page.click("#startSessionButton");
-  assert.equal(await page.textContent("#glyph"), "a");
-  assert.equal(await page.locator("#typeTag").isVisible(), false);
-  await page.fill("#answerInput", "ア");
-  await page.click("#checkButton");
-  assert.equal(await page.textContent("#accuracyStat"), "100%", "Legacy either-script mode accepts katakana for a hiragana draw");
-  await page.evaluate(() => localStorage.setItem("nihon:goi-settings-v1", "{"));
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.equal(await page.inputValue("#kanaDirection"), "romaji-katakana", "Obsolete storage cannot override current guest settings");
+  assert.equal(await page.inputValue("#sessionTarget"), "37");
+  await page.evaluate(() => localStorage.setItem("nihon:guest-settings:goi", "{"));
   await go("goi.html");
-  assert.match(await page.textContent("#warning"), /could not be restored/);
+  assert.match(await page.textContent("#guestSettingsError"), /could not be saved or restored/);
   await change("modeSelect", "typing-ej");
   await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
   assert.equal(await page.inputValue("#modeSelect"), "typing-ej", "A valid change repairs malformed preference storage");
 
   await go("kana.html");
   await page.evaluate(() => {
     const write = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
-      if (key === "nihon:kana-settings-v1") throw new DOMException("Storage full", "QuotaExceededError");
+      if (key === "nihon:guest-settings:kana") throw new DOMException("Storage full", "QuotaExceededError");
       return write.call(this, key, value);
     };
   });
   await change("fontChoice", "Zen Kurenaido");
-  assert.match(await page.textContent("#apiWarning"), /could not save/);
+  await page.locator("#guestSettingsError").waitFor();
+  assert.match(await page.textContent("#guestSettingsError"), /could not be saved/);
   await go("pazuru.html");
+  await page.waitForFunction(() => document.getElementById("customWordsInput").value === "6");
   await page.locator("#customWordsInput").fill("");
   await change("fontScaleSelect", "medium");
   await page.reload();
@@ -174,12 +188,13 @@ try {
   await page.evaluate(() => {
     const write = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
-      if (key === "nihon:crossword-settings-v1") throw new DOMException("Storage full", "QuotaExceededError");
+      if (key === "nihon:guest-settings:pazuru") throw new DOMException("Storage full", "QuotaExceededError");
       return write.call(this, key, value);
     };
   });
   await change("fontScaleSelect", "small");
-  assert.match(await page.textContent("#settingsStorageError"), /could not save/);
+  await page.locator("#guestSettingsError").waitFor();
+  assert.match(await page.textContent("#guestSettingsError"), /could not be saved/);
 
   const liveContext = await browser.newContext({ reducedMotion: "reduce" });
   await liveContext.route("**/*", (route) => new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
@@ -275,8 +290,8 @@ try {
   await changePending("setting-fontSize", "48");
   await sessionPage.locator("#setting-font").evaluate((node, value) => { node.value = value; node.dispatchEvent(new Event("change", { bubbles: true })); }, "Sawarabi Mincho");
   assert.equal(await sessionPage.textContent("#questionBody"), question);
-  assert.equal(await sessionPage.evaluate(() => document.documentElement.style.getPropertyValue("--jp-size")), "40px");
-  assert.equal(await sessionPage.getAttribute("html", "data-japanese-font"), "Noto Sans JP");
+  assert.equal(await sessionPage.evaluate(() => document.documentElement.style.getPropertyValue("--jp-size")), "48px", "Accessibility size applies during the session");
+  assert.equal(await sessionPage.getAttribute("html", "data-japanese-font"), "Sawarabi Mincho", "Accessibility font applies during the session");
   await toggleStudy(() => sessionPage.evaluate(() => [document.getElementById("questionCount").textContent, document.getElementById("answerInput").value]));
   await sessionPage.click("#endButton");
   await sessionPage.locator(".study-confirm-dialog button").last().click();
@@ -288,6 +303,7 @@ try {
   assert.match(await sessionPage.locator(".base-word [lang=ja]").first().evaluate((node) => getComputedStyle(node).fontFamily), /Sawarabi Mincho/);
 
   await sessionGo("pazuru.html");
+  await sessionPage.locator('#modePills [data-mode="classic"]').click();
   await changePending("revealAvailSelect", "disabled");
   await sessionPage.click("#newPuzzleBtn");
   await sessionPage.locator("#crosswordGrid .cw-cell").first().waitFor();
@@ -315,7 +331,7 @@ try {
   for (const [file, start, progressId, mode, contrast] of [
     ["eawase.html", "startButton", "progressText", "timed", "setting-contrast"],
     ["kotoba-sagashi.html", "startButton", "progressText", "timed", "setting-contrast"],
-    ["shiritori.html", "newGame", "chainCount", "relaxed", "setting-contrast"]
+    ["shiritori.html", "newGame", "chainCount", "classic", "setting-contrast"]
   ]) {
     await sessionGo(file);
     if (file === "eawase.html") await sessionPage.selectOption("#setting-content", "kana", { force: true });
@@ -324,7 +340,7 @@ try {
       await sessionPage.fill("#setting-players", "1");
     }
     await sessionPage.click(`#${start}`);
-    await sessionPage.waitForFunction(() => !document.getElementById("settingsPanel").open);
+    await sessionPage.locator("#settingsPanel").waitFor({ state: "hidden" });
     await sessionPage.waitForFunction((id) => !document.getElementById(id).disabled, start);
     const snapshot = () => sessionPage.evaluate((id) => [
       document.getElementById(id).textContent, document.getElementById("modeBadge").textContent
@@ -337,8 +353,8 @@ try {
     await sessionPage.locator("#setting-font").evaluate((node, value) => { node.value = value; node.dispatchEvent(new Event("change", { bubbles: true })); }, fonts.get(file));
     await changePending(contrast, true);
     assert.deepEqual(await snapshot(), before, `${file}: pending game settings preserve progress and mode`);
-    assert.equal(await sessionPage.getAttribute("html", "data-contrast"), "false");
-    assert.equal(await sessionPage.getAttribute("html", "data-japanese-font"), "Noto Sans JP", "Font changes wait for the next game");
+    assert.equal(await sessionPage.getAttribute("html", "data-contrast"), "true");
+    assert.equal(await sessionPage.getAttribute("html", "data-japanese-font"), fonts.get(file), "Display changes follow the tool's live-setting behavior");
     assert.equal(await sessionPage.locator('#settingsForm button[type="submit"]').count(), 0);
     await toggleStudy(snapshot);
     await sessionPage.click(file === "shiritori.html" ? "#stopGame" : "#endButton");
@@ -346,9 +362,9 @@ try {
       assert.ok(await sessionPage.locator(".study-confirm-dialog").count(), `${file}: end-round confirmation appears`);
       await sessionPage.locator(".study-confirm-dialog button").last().click();
     }
-    await sessionPage.click("[data-play-again]");
+    await sessionPage.click("[data-change-settings]");
     await sessionPage.click(`#${start}`);
-    await sessionPage.waitForFunction(() => !document.getElementById("settingsPanel").open);
+    await sessionPage.waitForFunction((previous) => document.getElementById("modeBadge").textContent !== previous, before[1]);
     assert.notEqual((await snapshot())[1], before[1], `${file}: the next game adopts the new mode`);
     assert.equal(await sessionPage.getAttribute("html", "data-contrast"), "true");
     assert.equal(await sessionPage.getAttribute("html", "data-japanese-font"), fonts.get(file));

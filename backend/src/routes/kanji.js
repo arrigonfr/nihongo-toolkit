@@ -37,7 +37,11 @@ export async function handleKanjiRoutes({
     const byCharacter = new Map(rows.map((row) => [row.character, row]));
     await send(
       200,
-      { items: await practiceRecords(db, characters.map((ch) => byCharacter.get(ch)).filter(Boolean)) },
+      {
+        items: await practiceRecords(db, characters.map((ch) => byCharacter.get(ch)).filter(Boolean), {
+          includeTranslations: params.get("translations") === "1",
+        }),
+      },
       CACHE_STATIC,
     );
     return true;

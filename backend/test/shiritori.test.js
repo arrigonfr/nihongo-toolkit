@@ -62,7 +62,7 @@ test("validation distinguishes connection, repeated entries, vocabulary and both
     assert.equal(result.ok, false);
     assert.match(result.message, /ん \/ ン/);
   }
-  assert.match(validateWord(word("ながいなまえ"), null, [], rules({ mode: "beginner" })).message, /up to 4 morae/);
+  assert.equal(rules({ mode: "beginner" }).mode, "relaxed");
 });
 test("Kanji mode rejects forbidden endings in either script and half-width katakana", () => {
   const kanaRules = rules({ mode: "kanji" });

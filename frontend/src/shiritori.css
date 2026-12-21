@@ -137,6 +137,8 @@ dialog::backdrop { background: #0a1b1470; backdrop-filter: blur(4px); }
 .card.game-settings { padding: 0; margin-bottom: 20px; }
 .game-settings > summary { padding: 14px 20px; min-height: 44px; color: var(--accent); cursor: pointer; font-weight: 700; list-style-position: inside; }
 .game-settings > .settings-body { padding: 23px; border-top: 1px solid var(--line); }
+.shiritori-quick-settings { padding: 18px 20px 0; border: 0; min-width: 0; }
+.shiritori-settings-summary { margin: 0; padding: 12px 20px; }
 .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
 .setting { display: grid; gap: 7px; min-width: 0; align-content: start; }
 .setting-title { display: flex; align-items: center; gap: 7px; font-size: .85em; font-weight: 650; }

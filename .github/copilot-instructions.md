@@ -103,6 +103,10 @@ exceptions instead of silently omitting them.
    Pronunciation buttons are always available and play on request. Kana,
    Eawase, Kotoba Sagashi, Shiritori and Pazuru use live per-tool automatic
    audio controls, off by default; listening mode prompts for permission.
+   Keep the visible play icon proportional to adjacent text while retaining
+   a 44px touch target. Do not send mixed English explanations to a Japanese
+   voice; Kōza suppresses audio for lesson sentences containing lowercase
+   Latin text.
    Render Japanese and speech through the helpers in `study-controls.js` and
    shared sentence/example helpers where applicable. Reading controls and
    appearance apply live, including to already rendered content.
@@ -122,11 +126,10 @@ exceptions instead of silently omitting them.
    disable irrelevant dependent controls with an explanation using
    `setSettingAvailability`, without overwriting the user's saved choice.
    Restore valid preferences and synchronize their visual controls and
-   dependencies before interaction. For logged-out users, shared controls, tool
-   settings, and saved/missed study lists start at their defaults, apply
-   in-memory while remaining on the page, and reset on reload/navigation (do not
-   persist settings or study lists to `localStorage` or `IndexedDB` while
-   signed out). For logged-in users, settings (`frontend/src/settings-reset.js`),
+   dependencies before interaction. For logged-out users, shared controls and
+   tool settings save locally via `frontend/src/guest-settings.js`; saved/missed
+   study lists remain in memory and reset on reload/navigation. Guest settings
+   remain separate from account settings. For logged-in users, settings (`frontend/src/settings-reset.js`),
    shared appearance/study controls, and per-tool saved/missed lists
    (`frontend/src/study-store.js`) save and sync automatically to Google Drive
    `appDataFolder` via `frontend/src/cloud-sync.js` without a Save button or
@@ -135,8 +138,18 @@ exceptions instead of silently omitting them.
    as preferences or add a redundant Save button.
 6. **Session behavior:** For games and practice pages, follow the shared
    setup/play/results flow in `frontend/src/session-view.js` when suitable:
-   settings start expanded, starting hides setup, finishing or stopping shows
-   results, and Practice again returns to setup without starting a session.
+   settings start expanded except the Eawase, Kotoba Sagashi, Shiritori, Kanji Kuizu and Katsuyō Renshū quick-start pilots,
+   which start with customization collapsed. Pazuru also keeps its extra customization
+   drawer collapsed on entry and when returning to setup. Starting hides setup; finishing or stopping shows
+   results. Eawase, Kotoba Sagashi, Shiritori and Katsuyō Renshū offer replay with the same settings or a return to setup;
+   elsewhere Practice again returns to setup without starting a session.
+   The quick-start summaries show effective challenge limits: Eawase includes
+   active timers, flips, mismatches and Marathon boards; Kotoba Sagashi includes
+   timers, mistakes and Marathon rounds; Katsuyō Renshū identifies wrong or
+   assisted answers that end a challenge; Shiritori shows its opponent, turn timer
+   and effective assistance; Kanji Kuizu shows its question direction and applicable
+   challenge limits. Preserve inactive saved limits when
+   changing modes, and reject invalid settings before starting a new session.
    Results use the shared `.replay-actions` footer: a transparent, separated,
    right-aligned action row that stays within the results content.
    Keep the start action accessible in the settings footer where the existing
@@ -166,6 +179,11 @@ exceptions instead of silently omitting them.
    keyboard focus, touch targets, and horizontal overflow. Check light and dark
    modes and more than one palette; preserve contrast and the shared header and
    button alignment.
+   Kotoba Sagashi's quick setup places grid size beside JLPT levels on wide
+   screens and stacks them on narrow screens. Eawase similarly places its content
+   and vocabulary/kana groups side by side on wide screens and stacks them on narrow screens.
+   The mobile native-select picker in `frontend/src/select-controls.css` limits
+   its height on short viewports so it stays anchored and scrollable.
 9. **Data and failure states:** Reuse the existing API, loading, example, and
    confirmation helpers where applicable. Provide meaningful empty, loading,
    unavailable, and retryable error states; prevent stale asynchronous results
@@ -210,13 +228,35 @@ vocabulary/kanji study and quiz views. Groups and original kanji cues live in
 `frontend/src/lessons/checkpoint-content.js`; `frontend/src/lessons/checkpoint.js`
 reuses lesson vocabulary/checks and dictionary kanji data. Keep quiz completion
 separate from lesson-completion records, preserve the original Lesson 14 pilot
-completion, and keep active answers ephemeral.
+completion, and keep active answers ephemeral. The lesson next button guides
+readers into the study, quiz and applicable reading entries before the next
+lesson, without blocking direct navigation or requiring quiz answers.
+When revising checkpoint study material, feature each vocabulary item and kanji
+only once across checkpoints and use the corresponding stage's sourced JLPT
+study estimate; exclude unrated items. Level Zero focuses on kana. Supplement
+lesson vocabulary with relevant level-matched material where necessary, without
+an arbitrary three-kanji limit. The curated selections and pinned-dictionary
+verification live in `scripts/build-koza-checkpoint-inventory.mjs`; regenerate
+`frontend/src/lessons/checkpoint-inventory.json` and run the script with
+`--check` after changing them. Supplemental English dictionary definitions
+must remain labeled when the interface uses another language.
 Kōza's reading-practice entries begin after lessons 10–12 and use two authored
 Japanese dialogues per topic group, with independently revealed English
 translations. Content and furigana markup live in
 `frontend/src/lessons/reading-practice.js`; render through shared sentence and
 audio controls, with an eye button beside each line's audio to toggle its
-translation. Keep reveals ephemeral and maintain separate navigation colors.
+translation. Each passage should practice its group's lesson content. Earlier
+vocabulary and kanji are appropriate in advanced readings; avoid advanced words
+and kanji in earlier readings where practical, and provide discreet notes for
+unavoidable advanced terms. Collapsed, localized reading notes and their sourced
+word and character estimates live in `frontend/src/lessons/reading-notes.js`;
+word and individual kanji levels can differ. Keep them aligned with the actual
+passage and dictionary estimates. Prefer natural kanji spellings. Keep reveals
+ephemeral and maintain separate navigation colors.
+
+The homepage installation dialog and FAQ share the device-specific instructions
+in `frontend/src/install-instructions.js`; keep them consistent and do not imply
+that adding a shortcut enables offline use.
 
 Translation sync writes are disabled pending a reviewed repair plan and preflight
 protection for conflicting machine updates. Preserve remote human translations,

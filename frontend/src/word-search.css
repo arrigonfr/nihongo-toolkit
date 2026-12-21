@@ -35,6 +35,8 @@ main, aside { min-width: 0; }
 .board-card { padding: 26px; }
 .board-card > #startButton { display: block; margin: 0 auto 16px; }
 .card.puzzle-settings { padding: 0; overflow: hidden; }
+.word-search-quick-settings { padding: 18px 20px 0; }
+.word-search-settings-summary { margin: 0; padding: 12px 20px; }
 .puzzle-settings summary { padding: 14px 17px; color: var(--accent-strong); cursor: pointer; font-size: 13px; font-weight: 750; list-style-position: inside; }
 .puzzle-settings .settings-body { padding: 16px 22px 22px; border-top: 1px solid var(--line); }
 .board-heading { align-items: flex-start; margin-bottom: 23px; }
@@ -124,6 +126,11 @@ legend { font-weight: 700; font-size: 14px; margin-bottom: 16px; }
 @media (min-width: 761px) {
   #settingsForm .vocabulary-grid { grid-template-columns: 2fr 1fr 1fr; }
   #settingsForm :is(.vocabulary-grid, .clue-grid) > .chips-field { grid-column: auto; }
+}
+@media (min-width: 981px) {
+  #settingsForm .word-search-quick-settings .settings-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  #settingsForm .word-search-quick-settings .settings-grid > .chips-field { grid-column: auto; }
+  #settingsForm .word-search-quick-settings .settings-grid > .setting:not(.chips-field) { grid-column: 2; }
 }
 #settingsForm .settings-section h3 { margin-top: 0; }
 #settingsForm .settings-section .setting { margin-block: 12px; }

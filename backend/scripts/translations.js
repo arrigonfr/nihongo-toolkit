@@ -11,7 +11,8 @@ import {
   LANGUAGES, KINDS, ensureTranslationSchema, translationItem, translationItems, translationStatus,
   translationWriter, translateGemmaPrompt, pendingTranslationSync, pendingTranslationDeletes,
   pendingTranslationReviews, translationReviewCoverage, writeTranslationReview, translationValueHash,
-  auditTranslationContents, backupTranslationContents, planTranslationRepair, splitModelOutput, checkTranslation, parseTatoebaLinks, parseTatoebaSentences, pickTatoebaTranslation
+  auditTranslationContents, backupTranslationContents, planTranslationRepair, syncTranslations,
+  splitModelOutput, checkTranslation, parseTatoebaLinks, parseTatoebaSentences, pickTatoebaTranslation
 } from "./translation-lib.js";
 
 const usage = `Usage: npm run db:translations -- <command> [options]
@@ -31,7 +32,7 @@ const usage = `Usage: npm run db:translations -- <command> [options]
   backup-turso --out FILE          Save a read-only snapshot of Turso translations and compare it with local rows
   plan-turso --backup FILE --out JSON
                                    Build a no-write repair plan from an existing snapshot
-  sync-turso                       Preview local translation changes (writes temporarily disabled)
+  sync-turso [--apply]             Preview or publish local translation changes
 Options: --db PATH (default DATABASE_PATH or backend/data/nihon.sqlite)`;
 
 const { values: options, positionals } = parseArgs({
@@ -48,7 +49,8 @@ const [command, ...files] = positionals;
 if (options.help || !command) { console.log(usage); process.exit(command ? 0 : 1); }
 if (["audit-turso", "backup-turso", "plan-turso"].includes(command) && options.apply) throw new Error(`${command} is read-only and does not accept --apply`);
 if (command === "sync-turso" && options.apply) {
-  throw new Error("Translation sync writes are disabled until a reviewed production plan is approved; use plan-turso and export-review.");
+  if (!process.env.TURSO_DATABASE_URL) throw new Error("TURSO_DATABASE_URL is required (backend/.env or the environment)");
+  if (!process.env.TURSO_AUTH_TOKEN) throw new Error("TURSO_AUTH_TOKEN is required to apply translation sync");
 }
 if (!existsSync(options.db)) throw new Error(`Database not found: ${options.db}`);
 const db = new DatabaseSync(options.db, { readOnly: ["audit-turso", "backup-turso", "plan-turso"].includes(command) });
@@ -306,13 +308,24 @@ async function syncTurso() {
   for (const row of rows) counts[`${row.kind} ${row.lang}`] = (counts[`${row.kind} ${row.lang}`] ?? 0) + 1;
   const deletions = pendingTranslationDeletes(db, destination);
   const legacy = db.prepare("SELECT count(*) n FROM translation_sync_deletions").get().n;
-  const pendingReviews = Object.fromEntries(KINDS.flatMap((kind) => LANGUAGES.map((lang) => {
-    const review = translationReviewCoverage(db, kind, lang);
-    return [`${kind} ${lang}`, review.pending];
-  })).filter(([, count]) => count));
-  console.log(`${rows.length} approved translations pending ${JSON.stringify(counts)}; ${deletions.length} deletion events;`
-    + ` ${legacy} legacy deletions needing review; unreviewed machine rows ${JSON.stringify(pendingReviews)}.`
-    + " Preview only; sync writes are disabled.");
+  console.log(`${rows.length} publishable translations pending ${JSON.stringify(counts)}; ${deletions.length} deletion events;`
+    + ` ${legacy} legacy deletions needing review.`);
+  if (!options.apply) {
+    console.log("Preview only; pass --apply to publish machine and human translations.");
+    return;
+  }
+  if (!process.env.TURSO_AUTH_TOKEN) throw new Error("TURSO_AUTH_TOKEN is required to apply translation sync");
+  const { createClient } = await import("@libsql/client/web");
+  const client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN, intMode: "number" });
+  try {
+    const result = await syncTranslations(db, client, destination);
+    console.log(`Synced ${result.synced} translations and deleted ${result.deleted} translation rows.`);
+    console.log(`Remote audit: ${result.matched} exact matches, ${result.contentMismatches.length} content mismatches,`
+      + ` ${result.localOnly.length} local-only, ${result.remoteOnly.length} remote-only,`
+      + ` ${result.protectedHuman} protected remote-human conflicts.`);
+  } finally {
+    client.close();
+  }
 }
 
 async function auditTurso() {
@@ -397,7 +410,7 @@ function planTurso() {
       remoteRowCount: count,
       remoteRowsSha256: metadata.get("remote_rows_sha256"),
       policy: {
-        machineTranslationsRequireReviewBeforePublication: true,
+        machineTranslationsMayBePublishedWithoutHumanReview: true,
         remoteOnlyRowsArePreserved: true,
         remoteHumanTranslationsAreNeverOverwritten: true
       },

@@ -295,12 +295,12 @@ function pendingTranslationRows(db, destination) {
   db.exec("CREATE TABLE IF NOT EXISTS translation_sync (destination TEXT PRIMARY KEY, synced_until TEXT NOT NULL)");
   const last = db.prepare("SELECT synced_until FROM translation_sync WHERE destination = ?").get(destination)?.synced_until;
   const since = last ? new Date(Date.parse(last) - SYNC_OVERLAP_MS).toISOString() : "";
-  const reviews = reviewLookup(db);
   return db.prepare(`SELECT ${SYNC_COLUMNS.join(", ")} FROM content_translations WHERE updated_at > ?
     ORDER BY updated_at, kind, item_id, lang`).all(since)
-    .filter((row) => row.method === "human" || (
-      currentReview(row, reviews)?.reviewer_type === "human" && reviewStatus(row, reviews) === "approved"
-    ));
+    .filter((row) => {
+      const item = translationItem(db, row.kind, row.item_id);
+      return item?.source_hash === row.source_hash;
+    });
 }
 
 export function pendingTranslationSync(db, destination) {

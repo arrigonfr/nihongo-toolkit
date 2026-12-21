@@ -74,8 +74,9 @@ textarea::placeholder { color: #a7aaa1; }
 .example-en { margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .example-credit,.example-empty { margin-top: 4px; color: var(--muted); font-size: 10px; }
 .example-credit a { color: inherit; }
-.audio-button { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--accent); cursor: pointer; }
-.audio-button svg { width: 15px; height: 15px; }
+.audio-button { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--accent-strong); cursor: pointer; }
+.audio-button svg { width: .85em; height: .85em; }
+.audio-button:focus-visible { outline: var(--ui-focus-ring); outline-offset: -2px; }
 .kanji-card { margin-bottom: 12px; padding: 24px; }
 .kanji-title { display: flex; align-items: center; gap: 18px; }
 .kanji-glyph { font: 64px/1.1 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; }
