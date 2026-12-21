@@ -219,8 +219,7 @@ export const LESSONS_75_80 = {
           "京都ということだ、抹茶のお菓子を食べた？",
           "京都にとって、抹茶のお菓子を食べた？",
         ],
-        explanation:
-          "Mudar para um assunto relacionado despertado por algo que alguém mencionou usa 〜と言えば.",
+        explanation: "Mudar para um assunto relacionado despertado por algo que alguém mencionou usa 〜と言えば.",
       },
       "l75-check-toiunowa": {
         prompt: "Como você pergunta a um amigo japonês o que significa a palavra 'omotenashi'?",
@@ -334,7 +333,8 @@ export const LESSONS_75_80 = {
           {
             title: "Não Use ところで Para Uma Associação Conectada (Nem Use さて Para Uma Tangente Sem Relação)!",
             wrong: {
-              literal: "Usar o saltador de assunto sem relação ところで continuando exatamente no mesmo tema (outono!).",
+              literal:
+                "Usar o saltador de assunto sem relação ところで continuando exatamente no mesmo tema (outono!).",
             },
             right: {
               en: "O outono está fresquinho, né. Pensando bem, já está quase na época da folhagem! (Ou: A propósito, já decidiu os planos do fim de semana?)",
@@ -450,8 +450,7 @@ export const LESSONS_75_80 = {
         prompt:
           "Você e um amigo estão falando sobre lámen há dez minutos, e você quer mudar completamente de assunto para perguntar sobre as férias dele. Qual conector se encaixa?",
         choices: ["つまり", "すなわち", "ところで", "例えば"],
-        explanation:
-          "ところで ('A propósito...') sinaliza um salto limpo para um novo assunto sem relação.",
+        explanation: "ところで ('A propósito...') sinaliza um salto limpo para um novo assunto sem relação.",
       },
       "l76-check-sate": {
         prompt:
@@ -464,8 +463,7 @@ export const LESSONS_75_80 = {
         prompt:
           "Preencha a lacuna: 彼は月曜から金曜まで毎日残業している。___、平日は自分の時間がほとんどないということだ。",
         choices: ["例えば", "ところで", "つまり", "さて"],
-        explanation:
-          "つまり ('Em resumo / Em outras palavras') sintetiza a conclusão da frase anterior.",
+        explanation: "つまり ('Em resumo / Em outras palavras') sintetiza a conclusão da frase anterior.",
       },
       "l76-check-sunawachi": {
         prompt: "Onde é MAIS provável você encontrar すなわち?",
@@ -693,11 +691,11 @@ export const LESSONS_75_80 = {
           "毎日少し運動してべきです。",
           "毎日少し運動しないべきです。",
         ],
-        explanation:
-          "Antes de べきだ, os verbos usam a forma simples de dicionário — e する vira すべき ou するべき.",
+        explanation: "Antes de べきだ, os verbos usam a forma simples de dicionário — e する vira すべき ou するべき.",
       },
       "l77-check-bayokatta": {
-        prompt: "Você esqueceu o guarda-chuva e ficou encharcado. Como se diz 'Eu devia ter trazido meu guarda-chuva!'?",
+        prompt:
+          "Você esqueceu o guarda-chuva e ficou encharcado. Como se diz 'Eu devia ter trazido meu guarda-chuva!'?",
         choices: [
           "傘を持ってくればいい！",
           "傘を持ってくればよかった！",
@@ -1043,7 +1041,8 @@ export const LESSONS_75_80 = {
             ],
           },
           {
-            title: "Não Confunda V(dic) + ことはない ('Não Há Necessidade De') Com V(た) + ことはない ('Nunca Experimentou')!",
+            title:
+              "Não Confunda V(dic) + ことはない ('Não Há Necessidade De') Com V(た) + ことはない ('Nunca Experimentou')!",
             wrong: {
               literal: "Significa 'Nunca me preocupei tanto na minha vida!' em vez de 'Não precisa se preocupar!'",
             },
@@ -1212,8 +1211,7 @@ export const LESSONS_75_80 = {
           "V(dicionário) + ことはない significa 'não há necessidade de ~' (enquanto Vた + ことはない significa 'nunca experimentou').",
       },
       "l79-check-written-koto": {
-        prompt:
-          "Onde você veria naturalmente a frase 教室の中で食べないこと ('Não comer dentro da sala de aula')?",
+        prompt: "Onde você veria naturalmente a frase 教室の中で食べないこと ('Não comer dentro da sala de aula')?",
         choices: [
           "Dita baixinho para um chefe tomando café",
           "Afixada como regra escrita na parede de uma sala de aula ou em um manual",
@@ -1299,7 +1297,8 @@ export const LESSONS_75_80 = {
           {
             title: "Use a Forma de Dicionário Antes de しかない — E ている Antes de 場合じゃない!",
             wrong: {
-              literal: "A forma て não pode vir antes de しかない, e 場合じゃない combina naturalmente com o ている em andamento.",
+              literal:
+                "A forma て não pode vir antes de しかない, e 場合じゃない combina naturalmente com o ている em andamento.",
             },
             right: {
               en: "Não tenho escolha a não ser voltar a pé. Agora não é hora de ficar brincando.",
@@ -1393,7 +1392,8 @@ export const LESSONS_75_80 = {
                 en: "Sim! Não é hora de ficar sofrendo. Beleza, a partir de hoje só resta mandar ver de novo!",
               },
             ],
-            punchline: "Nada supera um やるしかない！ firme quando é hora de transformar preocupação em movimento para frente.",
+            punchline:
+              "Nada supera um やるしかない！ firme quando é hora de transformar preocupação em movimento para frente.",
           },
         ],
       },
@@ -1662,7 +1662,8 @@ export const META_75_80 = {
   },
   "should-and-regret-beki-baii": {
     title: "Devia Ter, Podia Ter, Deveria (べきだ・ばいい・ばよかった)",
-    subtitle: "Dever moral com べきだ / べきではない, conselho prático com ばいい e arrependimento tardio com ばよかった / ば〜のに",
+    subtitle:
+      "Dever moral com べきだ / べきではない, conselho prático com ばいい e arrependimento tardio com ばよかった / ば〜のに",
     summary:
       "Esquecer de levar uma jaqueta para um jogo noturno de beisebol ventoso dá ao Leo toda a escala japonesa de 'você deveria' (べきだ) até 'eu devia ter!' (ばよかった / ば〜のに).",
     focusPoints: [
@@ -1673,7 +1674,8 @@ export const META_75_80 = {
   },
   "wishes-and-effort-toii-youtosuru": {
     title: "Esperanças, Tentativas & Recusar-se a Tentar (といい・ようとする・つもりだった)",
-    subtitle: "Desejando com といい / たらいい, tentando vs. recusando-se (ようとする / ようとしない) e intenções passadas (つもりだった)",
+    subtitle:
+      "Desejando com といい / たらいい, tentando vs. recusando-se (ようとする / ようとしない) e intenções passadas (つもりだった)",
     summary:
       "Tentar convencer a Mochi a entrar na caixa de transporte do veterinário — enquanto ela se recusa a se mexer (動こうとしない) — dá vida às esperanças, tentativas e intenções não cumpridas em japonês.",
     focusPoints: [
@@ -1684,7 +1686,8 @@ export const META_75_80 = {
   },
   "rules-and-prerequisites-n3": {
     title: "Regras da Casa, Sem Necessidade & Fazer Primeiro (ことになっている・てからでないと)",
-    subtitle: "Declarando regras (ことになっている・こと), tranquilizando (ことはない) e pré-requisitos estritos (ないと・てからでないと)",
+    subtitle:
+      "Declarando regras (ことになっている・こと), tranquilizando (ことはない) e pré-requisitos estritos (ないと・てからでないと)",
     summary:
       "Ler as regras afixadas em um sentō (banho público) de bairro ensina ao Leo terminações escritas de regras (こと), costumes estabelecidos (ことになっている) e por que é preciso se lavar primeiro (洗ってからでないと).",
     focusPoints: [

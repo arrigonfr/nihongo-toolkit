@@ -38,7 +38,8 @@ export const LESSONS_164_170 = {
             items: [
               {
                 en: "Acabei deixando até a chave reserva dentro do quarto, então agora não tenho nenhum meio de abrir a porta.",
-                literal: "Chave-reserva também quarto dentro deixei-para-trás-completamente, agora eu para porta abrir meio-não-existe.",
+                literal:
+                  "Chave-reserva também quarto dentro deixei-para-trás-completamente, agora eu para porta abrir meio-não-existe.",
               },
               {
                 en: "Como não restou absolutamente nenhum registro daquela época, não há como saber a verdade.",
@@ -51,15 +52,15 @@ export const LESSONS_164_170 = {
               },
               {
                 en: "Com o trabalho empilhado até o teto, já faz duas semanas inteiras que vivo numa situação em que não consigo descansar nem que queira.",
-                literal: "Trabalho montanha-empilhado-com, querer-descansar-mesmo não-poder-descansar situação duas-semanas-mesmo continua.",
+                literal:
+                  "Trabalho montanha-empilhado-com, querer-descansar-mesmo não-poder-descansar situação duas-semanas-mesmo continua.",
               },
             ],
           },
         ],
       },
       "dounimo-muri-ga-aru": {
-        heading:
-          "2. Impotência Total e Planos Irrealistas: どうにも〜ない, 〜てもどうにもならない e 〜には無理がある",
+        heading: "2. Impotência Total e Planos Irrealistas: どうにも〜ない, 〜てもどうにもならない e 〜には無理がある",
         blocks: [
           {
             paragraphs: [
@@ -88,7 +89,8 @@ export const LESSONS_164_170 = {
               },
               {
                 en: "No final daquele romance policial, achei a reviravolta da trama um pouco forçada.",
-                literal: "Aquele romance-policial's final em, um-pouco desenvolvimento em forçação existe sensação-fez.",
+                literal:
+                  "Aquele romance-policial's final em, um-pouco desenvolvimento em forçação existe sensação-fez.",
               },
             ],
           },
@@ -215,7 +217,8 @@ export const LESSONS_164_170 = {
           "Somos obrigados a entrar em pânico agora.",
           "Mesmo sem entrar em pânico, vamos nos atrasar.",
         ],
-        explanation: "**`〜てもどうにもならない`** significa 'mesmo que você faça X, não vai mudar nada / não adianta.'",
+        explanation:
+          "**`〜てもどうにもならない`** significa 'mesmo que você faça X, não vai mudar nada / não adianta.'",
       },
     },
     takeaway:
@@ -256,15 +259,18 @@ export const LESSONS_164_170 = {
             items: [
               {
                 en: "Por um erro de digitação em um rascunho interno, não há necessidade de chegar ao ponto de convocar uma reunião para pedir desculpas!",
-                literal: "Uso-interno rascunho erro-digitação cerca-de, propositalmente reunião abrindo desculpar-se-extensão-não-existe.",
+                literal:
+                  "Uso-interno rascunho erro-digitação cerca-de, propositalmente reunião abrindo desculpar-se-extensão-não-existe.",
               },
               {
                 en: "Nem é preciso dizer que acumular pequenas verificações diárias leva a uma confiança duradoura.",
-                literal: "Dizer-extensão-não-existindo, diárias pequenas verificações' acúmulo grande confiança a-conecta.",
+                literal:
+                  "Dizer-extensão-não-existindo, diárias pequenas verificações' acúmulo grande confiança a-conecta.",
               },
               {
                 en: "Eu só dei uma orientação rápida de caminho, então realmente não é nada para me agradecer tanto!",
-                literal: "Um-pouco indicação-de-caminho fiz apenas porque, tanto agradecimento ser-dito extensão-assunto não-é.",
+                literal:
+                  "Um-pouco indicação-de-caminho fiz apenas porque, tanto agradecimento ser-dito extensão-assunto não-é.",
               },
               {
                 en: "Minha garganta está só um pouquinho arranhando, então não é nada sério o bastante para faltar ao trabalho.",
@@ -300,7 +306,8 @@ export const LESSONS_164_170 = {
               },
               {
                 en: "Se não se importar, poderia compartilhar um pouco sobre o motivo da sua mudança de emprego desta vez?",
-                literal: "Impedimento-se-não-houver, desta-vez mudança-de-emprego's motivo um-pouco poderia-me-deixar-ouvir?",
+                literal:
+                  "Impedimento-se-não-houver, desta-vez mudança-de-emprego's motivo um-pouco poderia-me-deixar-ouvir?",
               },
               {
                 en: "Terminei de enviar todos os documentos. Agora tudo o que resta é aguardar o anúncio dos resultados.",
@@ -469,7 +476,8 @@ export const LESSONS_164_170 = {
             items: [
               {
                 en: "Sato-san mantém a calma em qualquer situação difícil e é um líder verdadeiramente digno de confiança plena.",
-                literal: "Sato-san qualquer difícil cena em-mesmo calmo-sendo, coração-de confiança para-bastar líder é.",
+                literal:
+                  "Sato-san qualquer difícil cena em-mesmo calmo-sendo, coração-de confiança para-bastar líder é.",
               },
               {
                 en: "Não há necessidade de se deixar levar por fofocas tão triviais!",
@@ -477,7 +485,8 @@ export const LESSONS_164_170 = {
               },
               {
                 en: "A profundidade do caldo desta casa de ramen e o cuidado artesanal no trabalho são verdadeiramente dignos de elogios.",
-                literal: "Esta casa-de-ramen's sopa profundidade e cuidadoso estilo-de-trabalho, realmente elogio merece.",
+                literal:
+                  "Esta casa-de-ramen's sopa profundidade e cuidadoso estilo-de-trabalho, realmente elogio merece.",
               },
               {
                 en: "A nova tecnologia de economia de energia anunciada pelo jovem pesquisador é uma conquista digna de atenção mundial.",
@@ -489,7 +498,8 @@ export const LESSONS_164_170 = {
         ],
       },
       "nitaeru-nikatakunai": {
-        heading: "2. Feito Para Resistir vs. Insuportável e Fácil de Imaginar: 〜に耐える / 〜に耐えない e 〜に難くない",
+        heading:
+          "2. Feito Para Resistir vs. Insuportável e Fácil de Imaginar: 〜に耐える / 〜に耐えない e 〜に難くない",
         blocks: [
           {
             paragraphs: [
@@ -505,11 +515,13 @@ export const LESSONS_164_170 = {
             items: [
               {
                 en: "Não importa quantas vezes você releia, há novas descobertas — verdadeiramente uma obra-prima que resiste ao teste do tempo.",
-                literal: "Muitas-vezes reler-mesmo nova descoberta existe, realmente era's mudança resiste obra-prima é.",
+                literal:
+                  "Muitas-vezes reler-mesmo nova descoberta existe, realmente era's mudança resiste obra-prima é.",
               },
               {
                 en: "Como fã do original, o roteiro daquela sequência era honestamente insuportável de assistir.",
-                literal: "Aquela sequência's roteiro, obra-anterior fã como honestamente assistir não-suporta qualidade era.",
+                literal:
+                  "Aquela sequência's roteiro, obra-anterior fã como honestamente assistir não-suporta qualidade era.",
               },
               {
                 en: "Pelo apoio caloroso de todos, sou profundamente grato além das palavras.",
@@ -623,7 +635,8 @@ export const LESSONS_164_170 = {
           "Um problema insuportável de olhar",
           "Um problema difícil de imaginar",
         ],
-        explanation: "**`取るに足らない`** é uma expressão idiomática clássica do N1 que significa 'trivial / insignificante / abaixo de qualquer atenção'.",
+        explanation:
+          "**`取るに足らない`** é uma expressão idiomática clássica do N1 que significa 'trivial / insignificante / abaixo de qualquer atenção'.",
       },
       "n1-166-check-2": {
         prompt: "Preencha a lacuna: 彼女の勇気ある行動は、心からの賞賛（　）。",
@@ -662,7 +675,8 @@ export const LESSONS_164_170 = {
       },
       {
         action: "Praticar substantivos formais de avaliação",
-        reason: "Revise 賞賛, 鑑賞, 遺憾 e 推察 — os exatos substantivos que sustentam a gramática de avaliação do JLPT N1.",
+        reason:
+          "Revise 賞賛, 鑑賞, 遺憾 e 推察 — os exatos substantivos que sustentam a gramática de avaliação do JLPT N1.",
       },
     ],
   },
@@ -935,7 +949,8 @@ export const LESSONS_164_170 = {
               },
               {
                 en: "Quando olhei para um problema de matemática do ensino médio pela primeira vez em anos, tinha esquecido completamente as fórmulas.",
-                literal: "Após-muito-tempo ensino-médio matemática problema olhei-quando, fórmulas totalmente tinha-esquecido.",
+                literal:
+                  "Após-muito-tempo ensino-médio matemática problema olhei-quando, fórmulas totalmente tinha-esquecido.",
               },
             ],
           },
@@ -1078,14 +1093,12 @@ export const LESSONS_164_170 = {
           "雨が降っているから、家に入らない。",
           "彼はまだ東京へ行ったうちに入らない。",
         ],
-        explanation:
-          "**`運動のうちに入らない`** significa 'nem conta como exercício / passa longe de se qualificar'.",
+        explanation: "**`運動のうちに入らない`** significa 'nem conta como exercício / passa longe de se qualificar'.",
       },
       "n1-168-check-2": {
         prompt: "Preencha a lacuna: あの店はいつも混んでいて、並ばずに入れた（　）。",
         choices: ["やしない", "ためしがない", "でも何でもない", "うちに入らない"],
-        explanation:
-          "**`並ばずに入れたためしがない`** significa 'nem uma única vez consegui entrar sem pegar fila!'",
+        explanation: "**`並ばずに入れたためしがない`** significa 'nem uma única vez consegui entrar sem pegar fila!'",
       },
       "n1-168-check-3": {
         prompt: "O que expressa 「あんなに高い時計、僕に買えやしないよ」?",
@@ -1179,11 +1192,13 @@ export const LESSONS_164_170 = {
             items: [
               {
                 en: "Você não é mais estudante do fundamental — pare de empurrar os legumes de que não gosta para a beira do prato!",
-                literal: "Já aluno-do-fundamental não-sendo-já-que, desgostados legumes prato beira para-empurrar pare!",
+                literal:
+                  "Já aluno-do-fundamental não-sendo-já-que, desgostados legumes prato beira para-empurrar pare!",
               },
               {
                 en: "Você não é mais um novato de primeiro ano — quero que pelo menos cumpra o básico de reportar e comunicar.",
-                literal: "Primeiro-ano novato não-sendo-já-que, básico reportar-contatar-consultar ao-menos cumprir quero.",
+                literal:
+                  "Primeiro-ano novato não-sendo-já-que, básico reportar-contatar-consultar ao-menos cumprir quero.",
               },
               {
                 en: "Chegar uma hora inteira atrasado a um encontro sem nem mandar mensagem — existe limite para a falta de bom senso!",
@@ -1311,7 +1326,8 @@ export const LESSONS_164_170 = {
       "n1-169-check-2": {
         prompt: "Preencha a lacuna: 真夜中に大音量で音楽を流すなんて、迷惑（　）！",
         choices: ["ではあるまいか", "にもほどがある", "でなくてなんだろう", "ではあるまいし"],
-        explanation: "**`迷惑にもほどがある`** significa 'existe limite para incomodar — isso já passou demais dos limites!'",
+        explanation:
+          "**`迷惑にもほどがある`** significa 'existe limite para incomodar — isso já passou demais dos limites!'",
       },
       "n1-169-check-3": {
         prompt: "O que expressa 「現代人に必要なのは、立ち止まって考える時間ではあるまいか」?",
@@ -1336,7 +1352,8 @@ export const LESSONS_164_170 = {
     practiceTools: [
       {
         action: "Comparar ではあるまいか vs. ではあるまいし",
-        reason: "Veja como uma única partícula final (`か` vs. `し`) transforma completamente uma estrutura clássica do N1.",
+        reason:
+          "Veja como uma única partícula final (`か` vs. `し`) transforma completamente uma estrutura clássica do N1.",
       },
       {
         action: "Praticar vocabulário editorial do N1",
@@ -1383,7 +1400,8 @@ export const LESSONS_164_170 = {
               },
               {
                 en: "É extremamente lamentável que o evento comemorativo especial tenha sido cancelado bem na última hora.",
-                literal: "Especial comemorativo evento logo-antes cancelamento tornando-se, verdadeiramente pesar-sem-limites.",
+                literal:
+                  "Especial comemorativo evento logo-antes cancelamento tornando-se, verdadeiramente pesar-sem-limites.",
               },
             ],
           },
@@ -1411,11 +1429,13 @@ export const LESSONS_164_170 = {
               },
               {
                 en: "Sair pelo mundo sem planejamento aos vinte e poucos anos foi, olhando para trás agora, loucura da juventude.",
-                literal: "Vinte-e-poucos por-volta sem-plano volta-ao-mundo para foi coisa, agora pensar-se juventude's ápice era.",
+                literal:
+                  "Vinte-e-poucos por-volta sem-plano volta-ao-mundo para foi coisa, agora pensar-se juventude's ápice era.",
               },
               {
                 en: "Tomar chá quente numa fonte termal ao ar livre admirando a paisagem nevada é verdadeiramente o cúmulo do luxo!",
-                literal: "Paisagem-nevada admirando-enquanto banho-ao-ar-livre em quente chá beber, realmente luxo's pináculo é.",
+                literal:
+                  "Paisagem-nevada admirando-enquanto banho-ao-ar-livre em quente chá beber, realmente luxo's pináculo é.",
               },
               {
                 en: "Poder dar a notícia diretamente a todos que torceram por nós o tempo todo me deixa feliz além da conta.",
@@ -1592,19 +1612,23 @@ export const MEDIA_164_170 = {
   },
   "no-way-to-subeganai.section.subeganai-younimo": {
     alt: "Parado na calçada noturna de pantufas com uma sacola de loja de conveniência no pulso, Leo olha impotente para sua varanda iluminada no terceiro andar onde o gato malhado Mochi observa",
-    caption: "Com a chave reserva trancada lá dentro no terceiro andar, Leo não conseguiria escalar nem que quisesse (登ろうにも登れない).",
+    caption:
+      "Com a chave reserva trancada lá dentro no terceiro andar, Leo não conseguiria escalar nem que quisesse (登ろうにも登れない).",
   },
   "no-way-to-subeganai.section.dounimo-muri-ga-aru": {
     alt: "Leo olha para cima tentando lembrar o rosto de um ator esquecido em uma mesa ensolarada de café enquanto Mika ri com uma xícara de porcelana",
-    caption: "Às vezes um rosto familiar vem nitidamente à mente, mas o nome simplesmente não volta (どうにも思い出せない).",
+    caption:
+      "Às vezes um rosto familiar vem nitidamente à mente, mas o nome simplesmente não volta (どうにも思い出せない).",
   },
   "no-way-to-subeganai.section.lockout-scene": {
     alt: "Leo de pantufas xadrez sorri sem graça na porta aberta do apartamento de Daiki segurando um pote de sorvete de matcha meio derretido com duas colheres enquanto Daiki ri",
-    caption: "Como entrar em pânico não muda nada (焦ってもどうにもならない), Leo leva o sorvete de matcha derretendo direto para a porta de Daiki.",
+    caption:
+      "Como entrar em pânico não muda nada (焦ってもどうにもならない), Leo leva o sorvete de matcha derretendo direto para a porta de Daiki.",
   },
   "no-way-to-subeganai.section.schedule-pushback-scene": {
     alt: "Leo, Sato e o gerente Takahashi revisam calmamente um quadro visual de cronograma colorido em uma área de reuniões ensolarada de um escritório em Tóquio",
-    caption: "Apontar objetivamente quando um cronograma está forçado (無理がある) ajuda a equipe a definir uma data de lançamento realista.",
+    caption:
+      "Apontar objetivamente quando um cronograma está forçado (無理がある) ajuda a equipe a definir uma data de lançamento realista.",
   },
 
   "no-need-mademonai-ataranai.hero": {
@@ -1613,19 +1637,23 @@ export const MEDIA_164_170 = {
   },
   "no-need-mademonai-ataranai.section.mademonai-hodonokoto": {
     alt: "Leo gesticula calorosamente em uma rua arborizada e ensolarada de Kichijōji enquanto um viajante grato com mochila faz uma reverência respeitosa",
-    caption: "Dar uma orientação rápida pelo bairro não é nada grande o suficiente para merecer agradecimentos efusivos (お礼を言われるほどのことではない).",
+    caption:
+      "Dar uma orientação rápida pelo bairro não é nada grande o suficiente para merecer agradecimentos efusivos (お礼を言われるほどのことではない).",
   },
   "no-need-mademonai-ataranai.section.ataranai-oyobanai-sashitsukaenai": {
     alt: "Mika sorri tranquilamente olhando para nuvens douradas do pôr do sol e folhas de ginkgo ao lado de uma caixa de correio vermelha após postar seus documentos",
-    caption: "Depois que todos os documentos são enviados, tudo o que resta é aguardar calmamente pelos resultados (ただ待つのみだ).",
+    caption:
+      "Depois que todos os documentos são enviados, tudo o que resta é aguardar calmamente pelos resultados (ただ待つのみだ).",
   },
   "no-need-mademonai-ataranai.section.intern-typo-scene": {
     alt: "Sato e Leo sorriem de forma tranquilizadora na área de descanso ensolarada do escritório enquanto um jovem estagiário aliviado respira fundo com uma xícara cerâmica de chá verde torrado",
-    caption: "A moderação serena tranquiliza um novato preocupado de que um erro de digitação em um rascunho interno não é motivo de alarme (心配には及ばない).",
+    caption:
+      "A moderação serena tranquiliza um novato preocupado de que um erro de digitação em um rascunho interno não é motivo de alarme (心配には及ばない).",
   },
   "no-need-mademonai-ataranai.section.exam-eve-scene": {
     alt: "Leo confiante senta-se atrás de seu notebook fechado no balcão do Kissaten Kohaku ao lado de Mika orgulhosa e Kenji aprovando",
-    caption: "Com a preparação concluída, Leo fecha seus slides pronto para falar com firmeza no palco (ただ堂々と話すのみ).",
+    caption:
+      "Com a preparação concluída, Leo fecha seus slides pronto para falar com firmeza no palco (ただ堂々と話すのみ).",
   },
 
   "worthy-of-nitaru-niatai.hero": {
@@ -1634,11 +1662,13 @@ export const MEDIA_164_170 = {
   },
   "worthy-of-nitaru-niatai.section.nitaru-niatai": {
     alt: "Um jovem pesquisador de jaleco branco gesticula orgulhosamente para um protótipo brilhante de turbina em folha de energia limpa enquanto dois visitantes admiram",
-    caption: "Uma pesquisa inovadora de energia limpa conquista reconhecimento verdadeiramente digno de atenção mundial (注目に値する).",
+    caption:
+      "Uma pesquisa inovadora de energia limpa conquista reconhecimento verdadeiramente digno de atenção mundial (注目に値する).",
   },
   "worthy-of-nitaru-niatai.section.nitaeru-nikatakunai": {
     alt: "Leo segurando um copo de pipoca suspira dramaticamente ao lado de Mika rindo com pesar enquanto saem do saguão de um cinema ao entardecer",
-    caption: "Até espectadores tolerantes saem resmungando quando o enredo de uma sequência se mostra insuportável de assistir (見るに耐えない).",
+    caption:
+      "Até espectadores tolerantes saem resmungando quando o enredo de uma sequência se mostra insuportável de assistir (見るに耐えない).",
   },
   "worthy-of-nitaru-niatai.section.movie-ramen-scene": {
     alt: "Um chef veterano de ramen de faixa preta na cabeça serve caldo shoyu dourado reluzente de uma panela fumegante em uma tigela de cerâmica enquanto Leo e Mika observam encantados",
@@ -1646,7 +1676,8 @@ export const MEDIA_164_170 = {
   },
   "worthy-of-nitaru-niatai.section.mentor-praise-scene": {
     alt: "Leo fala com sinceridade tomando café em uma mesa ensolarada com o gato malhado Mochi cochilando ao lado enquanto Kenji assente com respeito tranquilo",
-    caption: "Inspirado por um colega veterano digno de confiança (信頼に足る), Leo promete se tornar o mesmo tipo de engenheiro.",
+    caption:
+      "Inspirado por um colega veterano digno de confiança (信頼に足る), Leo promete se tornar o mesmo tipo de engenheiro.",
   },
 
   "hedged-possibility-n1.hero": {
@@ -1655,19 +1686,23 @@ export const MEDIA_164_170 = {
   },
   "hedged-possibility-n1.section.naimonodemonai-naitomokagiranai": {
     alt: "Leo pendura uma chave reserva com chaveiro de couro verde em um suporte de madeira na parede da entrada ensolarada de seu apartamento",
-    caption: "Manter uma chave reserva pronta previne contra a chance de que até pessoas cuidadosas percam a sua (なくさないとも限らない).",
+    caption:
+      "Manter uma chave reserva pronta previne contra a chance de que até pessoas cuidadosas percam a sua (なくさないとも限らない).",
   },
   "hedged-possibility-n1.section.toienakumonai-naimonoka": {
     alt: "Kenji e Mika sorriem sob o beiral de madeira do Kissaten Kohaku enquanto a luz dourada do sol atravessa uma chuva de verão refrescante sobre hortênsias em vasos",
-    caption: "Quando uma chuva repentina de verão refresca o ar quente da tarde, dá para chamá-la de chuva bem-vinda (恵みの雨と言えなくもない).",
+    caption:
+      "Quando uma chuva repentina de verão refresca o ar quente da tarde, dá para chamá-la de chuva bem-vinda (恵みの雨と言えなくもない).",
   },
   "hedged-possibility-n1.section.strategy-debate-scene": {
     alt: "Leo gesticula com otimismo para um wireframe de onboarding e um gráfico verde de retenção na tela da sala de conferências enquanto Sato e o gerente Takahashi ouvem",
-    caption: "Melhorar a tela de onboarding torna o aumento da retenção no próximo mês não totalmente fora de alcance (上げられないものでもない).",
+    caption:
+      "Melhorar a tela de onboarding torna o aumento da retenção no próximo mês não totalmente fora de alcance (上げられないものでもない).",
   },
   "hedged-possibility-n1.section.rainy-picnic-scene": {
     alt: "Mika, Leo e Daiki riem tomando café ao lado de uma cesta de piquenique trançada e uma manta xadrez vermelha em uma mesa de janela de café no outono",
-    caption: "Mesmo que a chuva da tarde interrompa o plano do parque, fazer um piquenique no chão em casa não é impossível (できないものでもない).",
+    caption:
+      "Mesmo que a chuva da tarde interrompa o plano do parque, fazer um piquenique no chão em casa não é impossível (できないものでもない).",
   },
 
   "emphatic-denial-yashinai.hero": {
@@ -1676,19 +1711,23 @@ export const MEDIA_164_170 = {
   },
   "emphatic-denial-yashinai.section.demo-nandemonai-marukkiri": {
     alt: "Leo inclina a cabeça em perplexidade bem-humorada com um lápis sobre um caderno de geometria enquanto Mika ri calorosamente do outro lado de uma mesa ensolarada",
-    caption: "Reabrir geometria do ensino médio anos depois revela fórmulas completamente esquecidas da memória (まるっきり忘れていた).",
+    caption:
+      "Reabrir geometria do ensino médio anos depois revela fórmulas completamente esquecidas da memória (まるっきり忘れていた).",
   },
   "emphatic-denial-yashinai.section.yashinai-tameshiganai-uchinihairanai": {
     alt: "O gato malhado Mochi senta-se de olhos arregalados em um banquinho de balcão encarando um pires de petiscos em forma de peixe segurado fora de alcance por Kenji rindo",
-    caption: "Anunciar uma dieta para gatos significa pouco quando não há a menor chance de Mochi resistir aos petiscos (我慢しやしない).",
+    caption:
+      "Anunciar uma dieta para gatos significa pouco quando não há a menor chance de Mochi resistir aos petiscos (我慢しやしない).",
   },
   "emphatic-denial-yashinai.section.sunday-jog-scene": {
     alt: "Leo segura orgulhosamente um saco de papel de padaria com um melon-pan dourado fora de uma padaria ensolarada perto do parque enquanto Daiki ri cético e Mika dá risadinhas",
-    caption: "Uma caminhada de dez minutos para comprar melon-pan de manhã mal conta como um treino de verdade (運動のうちに入らない).",
+    caption:
+      "Uma caminhada de dez minutos para comprar melon-pan de manhã mal conta como um treino de verdade (運動のうちに入らない).",
   },
   "emphatic-denial-yashinai.section.trivia-night-scene": {
     alt: "Daiki espantado olha para Leo sorrindo modestamente no balcão noturno do Kissaten Kohaku enquanto Kenji segura um cartão de quiz creme",
-    caption: "Acertar uma pergunta de história do romance de ontem faz Leo insistir que não é especialista nem de longe (詳しくも何ともない).",
+    caption:
+      "Acertar uma pergunta de história do romance de ontem faz Leo insistir que não é especialista nem de longe (詳しくも何ともない).",
   },
 
   "rhetorical-certainty-n1.hero": {
@@ -1697,19 +1736,23 @@ export const MEDIA_164_170 = {
   },
   "rhetorical-certainty-n1.section.denakute-nandarou-dewa-arumaika": {
     alt: "Um gentil lojista mais velho de avental índigo oferece um guarda-chuva transparente reserva a um jovem viajante grato em uma viela reluzente de chuva ao entardecer",
-    caption: "Oferecer um guarda-chuva reserva a um desconhecido captura o verdadeiro charme do bairro (この町の魅力でなくてなんだろう).",
+    caption:
+      "Oferecer um guarda-chuva reserva a um desconhecido captura o verdadeiro charme do bairro (この町の魅力でなくてなんだろう).",
   },
   "rhetorical-certainty-n1.section.dewa-arumaishi-nimo-hodogaaru": {
     alt: "Mika gesticula em exasperação brincalhona à mesa de uma lanchonete enquanto Daiki sem graça empurra pimentões verdes para a beira do prato de hambúrguer",
-    caption: "Empurrar legumes de que não gosta para a beira do prato convida uma bronca brincalhona (小学生ではあるまいし).",
+    caption:
+      "Empurrar legumes de que não gosta para a beira do prato convida uma bronca brincalhona (小学生ではあるまいし).",
   },
   "rhetorical-certainty-n1.section.late-alarm-scene": {
     alt: "Daiki levanta uma mão em pedido de desculpas ao lado da vitrine de um relojoeiro cheia de despertadores de sino duplo enquanto Mika cruza os braços e Leo ri",
-    caption: "Chegar quarenta e cinco minutos atrasado e culpar um alarme de celular cansado leva uma desculpa longe demais (遅刻にもほどがある).",
+    caption:
+      "Chegar quarenta e cinco minutos atrasado e culpar um alarme de celular cansado leva uma desculpa longe demais (遅刻にもほどがある).",
   },
   "rhetorical-certainty-n1.section.editorial-club-scene": {
     alt: "Sentado em uma cabine de canto de veludo carmesim ensolarada no Kissaten Kohaku, Leo sorri radiante sobre uma matéria de jornal de domingo dobrada enquanto Kenji sorri calorosamente ao lado da mesa",
-    caption: "Uma coluna de domingo pergunta se pequenas lojas artesanais não estariam sendo redescobertas em uma era movida pela eficiência (見直されているのではなかろうか).",
+    caption:
+      "Uma coluna de domingo pergunta se pequenas lojas artesanais não estariam sendo redescobertas em uma era movida pela eficiência (見直されているのではなかろうか).",
   },
 
   "utmost-extremes-kiwamaru.hero": {
@@ -1718,7 +1761,8 @@ export const MEDIA_164_170 = {
   },
   "utmost-extremes-kiwamaru.section.kiwamaru-kiwamarinai": {
     alt: "Um morador mais velho com uma vassoura de jardim e uma jovem ao lado de sua bicicleta estacionada olham preocupados para um drone zumbindo perto dos fios residenciais",
-    caption: "Voar um drone sem licença baixo perto dos fios elétricos do bairro é um ato extremamente imprudente (危険極まりない).",
+    caption:
+      "Voar um drone sem licença baixo perto dos fios elétricos do bairro é um ato extremamente imprudente (危険極まりない).",
   },
   "utmost-extremes-kiwamaru.section.no-itari-no-kiwami-kagirida": {
     alt: "Leo de yukata azul-marinho e haori caramelo segura uma xícara de chá fumegante na varanda nevada de uma pousada nas montanhas ao lado de um banho externo de pedra",
@@ -1726,24 +1770,28 @@ export const MEDIA_164_170 = {
   },
   "utmost-extremes-kiwamaru.section.award-ceremony-scene": {
     alt: "Kenji de blazer de tweed carvão fala com gratidão atrás de um púlpito de carvalho ao lado de um troféu de cristal enquanto Leo e Mika sorriem radiantes na primeira fila",
-    caption: "Receber o prêmio da exposição fotográfica comunitária enche Kenji da honra suprema e alegria (光栄の至り・嬉しい限りだ).",
+    caption:
+      "Receber o prêmio da exposição fotográfica comunitária enche Kenji da honra suprema e alegria (光栄の至り・嬉しい限りだ).",
   },
   "utmost-extremes-kiwamaru.section.youth-folly-scene": {
     alt: "Mika ri segurando uma foto antiga de Daiki aos vinte anos com cabelo descolorido e camiseta ao lado de um boneco de neve enquanto Leo sorri e Daiki cora",
-    caption: "Posar de manga curta ao lado de um boneco de neve no inverno aos vinte anos provoca rubor pela loucura da juventude (若気の至り).",
+    caption:
+      "Posar de manga curta ao lado de um boneco de neve no inverno aos vinte anos provoca rubor pela loucura da juventude (若気の至り).",
   },
 };
 
 export const META_164_170 = {
   "no-way-to-subeganai": {
     title: "Sem Meios e Impossível Mesmo Tentando (術がない・ようにも〜ない・どうにも〜ない)",
-    subtitle: "Impotência total (術がない・ようにも〜ない・どうにも〜ない・てもどうにもならない) e metas irrealistas (には無理がある)",
+    subtitle:
+      "Impotência total (術がない・ようにも〜ない・どうにも〜ない・てもどうにもならない) e metas irrealistas (には無理がある)",
     summary:
       "Trancado para fora do apartamento com a chave reserva lá dentro, Leo não tem nenhum meio de abrir a porta (開ける術がない) e não conseguiria escalar a varanda nem que quisesse (登ろうにも登れない).",
   },
   "no-need-mademonai-ataranai": {
     title: "Sem Necessidade e Permissão Formal (までもない・には当たらない・には及ばない・ても差し支えない)",
-    subtitle: "Alarde desnecessário (までもない・には当たらない・には及ばない・ほどのことではない), 'tudo bem' formal (ても差し支えない) e ただ〜のみだ",
+    subtitle:
+      "Alarde desnecessário (までもない・には当たらない・には及ばない・ほどのことではない), 'tudo bem' formal (ても差し支えない) e ただ〜のみだ",
     summary:
       "Tranquilizar um colega em pânico — 'não é nada que mereça desculpas' (謝るほどのことではない / 驚くには当たらない / 心配には及ばない) — domina o registro calmo e contido do N1.",
   },
@@ -1755,25 +1803,29 @@ export const META_164_170 = {
   },
   "hedged-possibility-n1": {
     title: "Não Totalmente Impossível e Desejos Nostálgicos (ないものでもない・ないとも限らない・と言えなくもない)",
-    subtitle: "Duplas negativas cautelosas (ないものでもない・ないとも限らない・と言えなくもない), o nostálgico ないものか e 可能性がある",
+    subtitle:
+      "Duplas negativas cautelosas (ないものでもない・ないとも限らない・と言えなくもない), o nostálgico ないものか e 可能性がある",
     summary:
       "Em um debate japonês clássico, ninguém diz 'sim' secamente — dizem 'não é que não dê para chamar de sucesso' (成功と言えなくもない) e 'não haveria algum jeito...?' (ないものだろうか).",
   },
   "emphatic-denial-yashinai": {
     title: "Nem Um Pouco e Nunca Uma Única Vez (でも何でもない・やしない・ためしがない・うちに入らない)",
-    subtitle: "Descarte direto (でも何でもない・うちに入らない・まるっきり), o coloquial やしない e 'nunca aconteceu uma única vez' (ためしがない)",
+    subtitle:
+      "Descarte direto (でも何でもない・うちに入らない・まるっきり), o coloquial やしない e 'nunca aconteceu uma única vez' (ためしがない)",
     summary:
       "Descartando uma caminhada de 10 minutos como 'mal conta como exercício' (運動のうちに入らない) e provocando Leo por nunca ter chegado cedo uma única vez (早く来たためしがない / 来やしない).",
   },
   "rhetorical-certainty-n1": {
     title: "O Que Mais Poderia Ser? Força Retórica (でなくてなんだろう・ではあるまいか・にもほどがある)",
-    subtitle: "Afirmações retóricas (でなくてなんだろう・ではあるまいか), broncas afiadas (ではあるまいし) e 'passar dos limites' (にもほどがある)",
+    subtitle:
+      "Afirmações retóricas (でなくてなんだろう・ではあるまいか), broncas afiadas (ではあるまいし) e 'passar dos limites' (にもほどがある)",
     summary:
       "Rebatendo a desculpa absurda de um colega — 'você não é criança!' (子供ではあるまいし), 'existe limite para se atrasar!' (遅刻するにもほどがある) — domina o impacto retórico do N1.",
   },
   "utmost-extremes-kiwamaru": {
     title: "Extremos Supremos (極まる・極まりない・の至り・の極み・限りだ)",
-    subtitle: "Superlativos formais de emoção e avaliação — da gratidão profunda (光栄の至り) à grosseria extrema (失礼極まりない)",
+    subtitle:
+      "Superlativos formais de emoção e avaliação — da gratidão profunda (光栄の至り) à grosseria extrema (失礼極まりない)",
     summary:
       "Contrastando um discurso de premiação ('honra suprema' — 光栄の至り / 嬉しい限りだ) com um editorial furioso ('extremamente imprudente' — 危険極まりない / 愚の極み).",
   },

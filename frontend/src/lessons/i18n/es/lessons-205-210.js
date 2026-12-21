@@ -41,7 +41,8 @@ export const LESSONS_205_210 = {
               },
               {
                 en: "Si perseguimos únicamente la eficiencia, somos muy propensos a perder nuestra tranquilidad mental.",
-                literal: "Si perseguimos solo la eficiencia, siendo propensos a ello, terminamos perdiendo holgura mental.",
+                literal:
+                  "Si perseguimos solo la eficiencia, siendo propensos a ello, terminamos perdiendo holgura mental.",
               },
             ],
           },
@@ -90,7 +91,8 @@ export const LESSONS_205_210 = {
                 en: "Jaja, qué recuerdos. Y si en el examen real no me va bien, simplemente lo vuelvo a presentar el próximo año, eso es todo.",
               },
             ],
-            punchline: "Nada muestra una verdadera madurez de N1 como cambiar el pánico del examen por un sereno 受け直すまでだ.",
+            punchline:
+              "Nada muestra una verdadera madurez de N1 como cambiar el pánico del examen por un sereno 受け直すまでだ.",
           },
         ],
       },
@@ -203,7 +205,8 @@ export const LESSONS_205_210 = {
       "n1-205-check-2": {
         prompt: "Completa el espacio: 仕事に慣れてくると、（　）確認作業をおろそかにしがちだ。",
         choices: ["見るともなく", "ともすれば", "までだ", "というもの"],
-        explanation: "**`ともすれば`** significa **«propenso a / con tendencia a»** y se combina naturalmente con **`〜がちだ`**.",
+        explanation:
+          "**`ともすれば`** significa **«propenso a / con tendencia a»** y se combina naturalmente con **`〜がちだ`**.",
       },
       "n1-205-check-3": {
         prompt: "Completa el espacio: もしチケットが売り切れていたら、家で映画を見る（　）。",
@@ -259,7 +262,8 @@ export const LESSONS_205_210 = {
               },
               {
                 en: "Entonces eso significa que si usas el cupón de descuento, prácticamente puedes comprarlo a mitad de precio.",
-                literal: "Si se usa el cupón de descuento, significa que se puede comprar prácticamente a mitad de precio.",
+                literal:
+                  "Si se usa el cupón de descuento, significa que se puede comprar prácticamente a mitad de precio.",
               },
             ],
           },
@@ -308,7 +312,8 @@ export const LESSONS_205_210 = {
                 en: "Después de todo, toma sus siestas con un horario estricto todos los días. En otras palabras, dormir bien es el secreto de una larga vida.",
               },
             ],
-            punchline: "Mochi tiene 14 años (`十四歳とは!`): oficialmente el mayor de Leo tanto en edad como en sabiduría tokiota.",
+            punchline:
+              "Mochi tiene 14 años (`十四歳とは!`): oficialmente el mayor de Leo tanto en edad como en sabiduría tokiota.",
           },
         ],
       },
@@ -336,7 +341,9 @@ export const LESSONS_205_210 = {
           },
           {
             title: "¡No uses 〜というわけだ para simples observaciones físicas!",
-            wrong: { literal: "Oh, mira afuera. Así que lógicamente eso significa que está lloviendo (¡poco natural!)." },
+            wrong: {
+              literal: "Oh, mira afuera. Así que lógicamente eso significa que está lloviendo (¡poco natural!).",
+            },
             right: { en: "Oh, me preguntaba por qué subió de golpe la humedad —¡así que empezó a llover, por eso!" },
             explanation:
               "**`〜というわけだ`** siempre cierra una **conexión lógica, explicación o deducción**, ¡nunca una observación visual directa y aislada!",
@@ -583,7 +590,8 @@ export const LESSONS_205_210 = {
                 en: "¡Ya lo sé! Seguro me duermo a medianoche, no te preocupes.",
               },
             ],
-            punchline: "El ぞ de ánimo propio + el ってば informal + el さ desenfadado = charla tokiota natural sin esfuerzo.",
+            punchline:
+              "El ぞ de ánimo propio + el ってば informal + el さ desenfadado = charla tokiota natural sin esfuerzo.",
           },
         ],
       },
@@ -639,7 +647,8 @@ export const LESSONS_205_210 = {
     ],
     miniChecks: {
       "n1-207-check-1": {
-        prompt: "¿Qué partícula encaja mejor en una frase de ánimo propio decidida: 「よし、明日こそ早起きする（　）！」?",
+        prompt:
+          "¿Qué partícula encaja mejor en una frase de ánimo propio decidida: 「よし、明日こそ早起きする（　）！」?",
         choices: ["ぞ", "ってば", "ったら", "とは"],
         explanation: "**`ぞ`** es la partícula clásica para **darte ánimos a ti mismo** (`よし、早起きするぞ！`).",
       },
@@ -715,7 +724,8 @@ export const LESSONS_205_210 = {
               },
               {
                 en: "Si voy al trabajo en bicicleta, ahorro en transporte y además hago ejercicio: ¡dos pájaros de un tiro!",
-                literal: "Si voy en bici, se ahorra el costo de transporte y se vuelve ejercicio: una piedra dos pájaros.",
+                literal:
+                  "Si voy en bici, se ahorra el costo de transporte y se vuelve ejercicio: una piedra dos pájaros.",
               },
             ],
           },
@@ -744,7 +754,8 @@ export const LESSONS_205_210 = {
               },
               {
                 en: "Cuando me dicen que mejore mis hábitos de vida, me duele porque da en el clavo, ya que llevo días desvelándome.",
-                literal: "Cuando me dicen que reforme mis hábitos de vida, a mí que me desvelo seguido me duelen los oídos.",
+                literal:
+                  "Cuando me dicen que reforme mis hábitos de vida, a mí que me desvelo seguido me duelen los oídos.",
               },
             ],
           },
@@ -781,7 +792,9 @@ export const LESSONS_205_210 = {
           },
           {
             title: "¡No uses 自業自得 al consolar a un amigo triste!",
-            wrong: { literal: "¿Te sientes mal por el resfriado? Te vestiste ligero así que bien merecido, ¡que te mejores!" },
+            wrong: {
+              literal: "¿Te sientes mal por el resfriado? Te vestiste ligero así que bien merecido, ¡que te mejores!",
+            },
             right: { en: "Me desvelé y me quedé dormido, así que me lo busqué yo mismo… toca reflexionar." },
             explanation:
               "**`自業自得`** es tajante y duro («te lo buscaste»): úsalo en broma sobre **ti mismo** o para casos claros de karma, ¡no cuando alguien está pasando un mal momento!",
@@ -803,7 +816,8 @@ export const LESSONS_205_210 = {
                 en: "Uf… eso me da justo en el clavo a mí, que anoche estuve viendo dramas hasta las dos de la mañana…",
               },
             ],
-            punchline: "Nada hace que a un amigo le duelan los oídos (`耳が痛い`) más rápido que mencionar casualmente 早寝早起き.",
+            punchline:
+              "Nada hace que a un amigo le duelan los oídos (`耳が痛い`) más rápido que mencionar casualmente 早寝早起き.",
           },
         ],
       },
@@ -861,7 +875,8 @@ export const LESSONS_205_210 = {
       "n1-208-check-1": {
         prompt: "¿Qué 四字熟語 significa «adaptarse con flexibilidad a la situación conforme se desarrolla»?",
         choices: ["試行錯誤", "臨機応変", "一石二鳥", "自業自得"],
-        explanation: "**`臨機応変`** (`りんきおうへん`) significa **adaptarse con flexibilidad a las circunstancias sobre la marcha**.",
+        explanation:
+          "**`臨機応変`** (`りんきおうへん`) significa **adaptarse con flexibilidad a las circunstancias sobre la marcha**.",
       },
       "n1-208-check-2": {
         prompt: "¿Qué significa 「手を抜く」?",
@@ -988,7 +1003,8 @@ export const LESSONS_205_210 = {
                 en: "¡Exacto! Es súper interesante cómo cambia la voz entre dirigirse al lector y murmurar un pensamiento interior.",
               },
             ],
-            punchline: "Un libro de bolsillo en el parque Inokashira sin nada de furigana: Leo dejó oficialmente el nido de los libros de texto.",
+            punchline:
+              "Un libro de bolsillo en el parque Inokashira sin nada de furigana: Leo dejó oficialmente el nido de los libros de texto.",
           },
         ],
       },
@@ -1019,8 +1035,12 @@ export const LESSONS_205_210 = {
           },
           {
             title: "¡No traduzcas cada compuesto de kanji antes de seguir avanzando!",
-            wrong: { literal: "Buscando en el diccionario cada compuesto desconocido, tardé una hora en leer una página." },
-            right: { en: "Seguí leyendo mientras captaba la idea general por el contexto, y solo busqué después las palabras que aparecían repetidamente." },
+            wrong: {
+              literal: "Buscando en el diccionario cada compuesto desconocido, tardé una hora en leer una página.",
+            },
+            right: {
+              en: "Seguí leyendo mientras captaba la idea general por el contexto, y solo busqué después las palabras que aparecían repetidamente.",
+            },
             explanation:
               "La verdadera lectura fluida nace de **avanzar apoyándote en el contexto**: ¡detente por una palabra solo si bloquea la idea principal o aparece varias veces!",
           },
@@ -1041,7 +1061,8 @@ export const LESSONS_205_210 = {
                 en: "¡Sí! Siento que por fin me gradué de depender todo el tiempo del diccionario.",
               },
             ],
-            punchline: "Graduándose de la muleta del diccionario, justo a tiempo para el último café en Kissaten Kohaku.",
+            punchline:
+              "Graduándose de la muleta del diccionario, justo a tiempo para el último café en Kissaten Kohaku.",
           },
         ],
       },
@@ -1097,7 +1118,8 @@ export const LESSONS_205_210 = {
     ],
     miniChecks: {
       "n1-209-check-1": {
-        prompt: "¿Cuál es la forma más rápida de leer una oración japonesa de 80 caracteres con cláusulas relativas anidadas?",
+        prompt:
+          "¿Cuál es la forma más rápida de leer una oración japonesa de 80 caracteres con cláusulas relativas anidadas?",
         choices: [
           "Saltar primero al verbo final y traducir cada palabra hacia atrás al español",
           "Encerrar cada modificador alrededor de su sustantivo y leer hacia adelante bloque por bloque de izquierda a derecha",
@@ -1108,7 +1130,8 @@ export const LESSONS_205_210 = {
           "El **agrupamiento de izquierda a derecha** —encerrando las cláusulas relativas alrededor de sus sustantivos y anclando en el `は` / `が` principal— mantiene tu lectura rápida y natural.",
       },
       "n1-209-check-2": {
-        prompt: "En un párrafo con sujetos omitidos, ¿qué te indica de inmediato que otra persona realizó la acción para el hablante?",
+        prompt:
+          "En un párrafo con sujetos omitidos, ¿qué te indica de inmediato que otra persona realizó la acción para el hablante?",
         choices: [
           "La presencia de una coma",
           "Verbos de dar/recibir como 〜てくれた y honoríficos como おっしゃった",
@@ -1125,7 +1148,8 @@ export const LESSONS_205_210 = {
           "**`〜のではないだろうか`** y **`〜にほかならない`** son señales clásicas de tesis N1 en ensayos y editoriales.",
       },
       "n1-209-check-4": {
-        prompt: "¿Por qué los ensayistas japoneses a veces mezclan una oración llana en だ dentro de un ensayo cortés en です・ます?",
+        prompt:
+          "¿Por qué los ensayistas japoneses a veces mezclan una oración llana en だ dentro de un ensayo cortés en です・ます?",
         choices: [
           "Porque olvidaron qué estilo estaban usando",
           "Para girar hacia adentro y expresar una revelación cruda, un proverbio o un pensamiento interior agudo",
@@ -1234,8 +1258,7 @@ export const LESSONS_205_210 = {
           {
             title: "¡No pienses «terminé el N1, así que debo saber todas las palabras»!",
             wrong: {
-              literal:
-                "Aunque terminé el N1 hubo un kanji que no conocía. Todavía no soy lo suficientemente bueno…",
+              literal: "Aunque terminé el N1 hubo un kanji que no conocía. Todavía no soy lo suficientemente bueno…",
             },
             right: {
               en: "¡Oh, una expresión que nunca había visto! El mundo del japonés sigue siendo tan profundo y fascinante.",
@@ -1335,7 +1358,8 @@ export const LESSONS_205_210 = {
           "Solo sirve para contratos legales",
           "Te obliga a traducir cada oración al español",
         ],
-        explanation: "**`音読`** (`lectura en voz alta`) fija el **ritmo vivo y el flujo de cláusulas** del japonés natural.",
+        explanation:
+          "**`音読`** (`lectura en voz alta`) fija el **ritmo vivo y el flujo de cláusulas** del japonés natural.",
       },
       "n1-210-check-3": {
         prompt: "¿Qué significa 「日本語は奥が深い」?",
@@ -1349,7 +1373,8 @@ export const LESSONS_205_210 = {
           "**`奥が深い`** significa **«profundo / con una riqueza inagotable»**: una forma alegre de ver el aprendizaje de por vida.",
       },
       "n1-210-check-4": {
-        prompt: "¿Cuál es la mentalidad más sana cuando encuentras una palabra o un kanji desconocido después de terminar el N1?",
+        prompt:
+          "¿Cuál es la mentalidad más sana cuando encuentras una palabra o un kanji desconocido después de terminar el N1?",
         choices: [
           "Asumir que no has aprendido suficiente y dejar de leer libros nativos",
           "Tratarlo como un descubrimiento divertido: ¡incluso los hablantes nativos encuentran palabras nuevas cada semana!",
@@ -1369,7 +1394,8 @@ export const LESSONS_205_210 = {
       },
       {
         action: "Volver a cualquier etapa de Cero a N1 en cualquier momento",
-        reason: "Usa el buscador del plan de estudios y las pestañas de etapas cuando quieras un repaso rápido con historia.",
+        reason:
+          "Usa el buscador del plan de estudios y las pestañas de etapas cuando quieras un repaso rápido con historia.",
       },
     ],
   },
@@ -1522,7 +1548,8 @@ export const META_205_210 = {
   "nuance-adverbs-tomonaku-nanishiro": {
     levelBadge: "JLPT N1",
     title: "Sin pensar, propenso a y eso es todo (ともなく・ともすれば・何しろ・までだ・というもの)",
-    subtitle: "Adverbios literarios sutiles para la atención distraída, tendencias, «después de todo», resignación serena y lapsos de tiempo",
+    subtitle:
+      "Adverbios literarios sutiles para la atención distraída, tendencias, «después de todo», resignación serena y lapsos de tiempo",
     summary:
       "Mirar por la ventana del tren sin pensar (見るともなく), notar cómo los días ajetreados suelen mezclarse (ともすれば) y encogerse de hombros: «si falla, simplemente lo intento de nuevo» (やり直すまでだ).",
     focusPoints: [

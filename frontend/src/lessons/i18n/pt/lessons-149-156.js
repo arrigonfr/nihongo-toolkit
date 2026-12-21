@@ -40,7 +40,8 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "Mesmo tendo corrido desesperado até a estação, o último trem já tinha partido há muito tempo.",
-                literal: "Afoitamente estação até corri mesmo-que, último-trem há-tempos partiu-completamente depois era.",
+                literal:
+                  "Afoitamente estação até corri mesmo-que, último-trem há-tempos partiu-completamente depois era.",
               },
               {
                 en: "Se você está falando do arquivo que está procurando, Leo, eu já entreguei para o Sato-san há tempos!",
@@ -80,8 +81,7 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "O romance policial que peguei emprestado com a Mika era tão envolvente que li tudo de uma só vez em uma noite.",
-                literal:
-                  "Mika de emprestado mistério romance bom-demais-e, uma-noite em em-um-fôlego acabei-lendo.",
+                literal: "Mika de emprestado mistério romance bom-demais-e, uma-noite em em-um-fôlego acabei-lendo.",
               },
               {
                 en: "Como a porta se abriu de repente sem nem bater, achei que meu coração fosse parar.",
@@ -114,8 +114,12 @@ export const LESSONS_149_156 = {
             location: "Catraca da Estação de Shinjuku · Sábado, 0h42",
             lines: [
               { en: "Uf, uf... Daiki, corre! Ainda deve dar tempo de pegar o último trem para Kichijōji!" },
-              { en: "Leo, olha o painel eletrônico. O último trem da Linha Chūō já saiu há tempos — faz dez minutos..." },
-              { en: "Quê, mentira?! Agora há pouco eu estava olhando o relógio achando que tinha tempo de sobra e, do nada, estamos presos a um táxi!" },
+              {
+                en: "Leo, olha o painel eletrônico. O último trem da Linha Chūō já saiu há tempos — faz dez minutos...",
+              },
+              {
+                en: "Quê, mentira?! Agora há pouco eu estava olhando o relógio achando que tinha tempo de sobra e, do nada, estamos presos a um táxi!",
+              },
             ],
             punchline:
               "Dividir um táxi de madrugada de volta para Kichijōji ensinou ao Leo uma regra de ouro para sobreviver em Tóquio: confira se é horário de dia útil ou de fim de semana ANTES de pedir a segunda rodada de yakitori.",
@@ -129,9 +133,15 @@ export const LESSONS_149_156 = {
             title: "Domingo de Manhã no Centro Cívico",
             location: "Praça do Centro Cívico de Kichijōji · Domingo, 9h55",
             lines: [
-              { en: "Uau, o Festival de Outono de Kichijōji está finalmente começando! Leo, você já começou a ler aquele romance policial que pegou emprestado ontem?" },
-              { en: "Na verdade, era tão bom que hoje de manhã, tomando café, devorei as últimas cem páginas de uma só vez!" },
-              { en: "Opa, vocês dois estão com uma cara ótima! Este ano está vindo ainda mais gente do que no ano passado — em breve esta praça toda vai ficar lotada. Vamos lá, mais uma vez o festival começa!" },
+              {
+                en: "Uau, o Festival de Outono de Kichijōji está finalmente começando! Leo, você já começou a ler aquele romance policial que pegou emprestado ontem?",
+              },
+              {
+                en: "Na verdade, era tão bom que hoje de manhã, tomando café, devorei as últimas cem páginas de uma só vez!",
+              },
+              {
+                en: "Opa, vocês dois estão com uma cara ótima! Este ano está vindo ainda mais gente do que no ano passado — em breve esta praça toda vai ficar lotada. Vamos lá, mais uma vez o festival começa!",
+              },
             ],
             punchline:
               "Assim que o tambor taiko de abertura ecoou, Leo percebeu que a tampa da lente AINDA estava no bolso — ou seja, desta vez ele garantiu a foto!",
@@ -173,8 +183,7 @@ export const LESSONS_149_156 = {
           "三年間勉強して、いきなりN2に合格した。",
           "予約は先週いきなり終わっている。",
         ],
-        explanation:
-          "**`いきなり`** destaca pular uma etapa preliminar esperada (`挨拶もせず、いきなり本題に入った`).",
+        explanation: "**`いきなり`** destaca pular uma etapa preliminar esperada (`挨拶もせず、いきなり本題に入った`).",
       },
       "n2-149-check-4": {
         prompt: "Qual é a diferença entre いよいよ e やっと?",
@@ -198,7 +207,8 @@ export const LESSONS_149_156 = {
       },
       {
         action: "Identificar advérbios em histórias em japonês",
-        reason: "Veja como advérbios narrativos combinam com tempos verbais (passado, contínuo e futuro) em frases reais.",
+        reason:
+          "Veja como advérbios narrativos combinam com tempos verbais (passado, contínuo e futuro) em frases reais.",
       },
     ],
   },
@@ -299,9 +309,13 @@ export const LESSONS_149_156 = {
             title: "Choque de Realidade na Trilha 6",
             location: "Trilha 6 do Monte Takao · Na metade das escadas de madeira",
             lines: [
-              { en: "Uf, uf... Daiki, você chamou isso de 'trilha fácil', né? Essas escadas são MUITO mais íngremes do que o esperado!" },
+              {
+                en: "Uf, uf... Daiki, você chamou isso de 'trilha fácil', né? Essas escadas são MUITO mais íngremes do que o esperado!",
+              },
               { en: "Ahaha, o Daiki também está com o rosto vermelho. Com certeza estava bem fora de forma!" },
-              { en: "Ugh... mas pelo mapa, faltam só uns dez minutos até o cume! No mínimo, se subirmos mais cem degraus, tem tororo soba quentinho esperando!" },
+              {
+                en: "Ugh... mas pelo mapa, faltam só uns dez minutos até o cume! No mínimo, se subirmos mais cem degraus, tem tororo soba quentinho esperando!",
+              },
             ],
             punchline:
               "Mencionar macarrão quente dobrou imediatamente a velocidade de subida do Leo — provando que soba é muito mais eficaz (`よほど効果的`) do que qualquer discurso motivacional.",
@@ -315,9 +329,15 @@ export const LESSONS_149_156 = {
             title: "Cinco Minutos de Sobra",
             location: "Estação do Teleférico do Monte Takao · 16h55",
             lines: [
-              { en: "Nossa, relaxamos no cume por cerca de uma hora a mais! Faltam apenas cinco minutos para o último teleférico!" },
-              { en: "Corre, corre! Pegar o teleférico é MUITO mais seguro e fácil do que descer a pé daqui no escuro!" },
-              { en: "Conseguimos! Ufa, hoje gastamos muito mais energia do que eu pensava, mas o Monte Fuji lá do cume foi imbatível!" },
+              {
+                en: "Nossa, relaxamos no cume por cerca de uma hora a mais! Faltam apenas cinco minutos para o último teleférico!",
+              },
+              {
+                en: "Corre, corre! Pegar o teleférico é MUITO mais seguro e fácil do que descer a pé daqui no escuro!",
+              },
+              {
+                en: "Conseguimos! Ufa, hoje gastamos muito mais energia do que eu pensava, mas o Monte Fuji lá do cume foi imbatível!",
+              },
             ],
             punchline:
               "Os três dormiram no teleférico antes mesmo de ele chegar ao trecho mais íngreme — e acordaram lá embaixo se sentindo exploradores alpinos experientes.",
@@ -379,8 +399,7 @@ export const LESSONS_149_156 = {
     practiceTools: [
       {
         action: "Comparar todos os padrões de ばかり",
-        reason:
-          "Compare frases com [Número]ばかり, ばかりに e ばかりだ lado a lado para diferenciá-los num relance.",
+        reason: "Compare frases com [Número]ばかり, ばかりに e ばかりだ lado a lado para diferenciá-los num relance.",
       },
       {
         action: "Revisar vocabulário de grau do N2",
@@ -417,7 +436,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Os slides da apresentação estão mais ou menos prontos, mas vou revisar os números detalhados mais uma vez.",
-                literal: "Apresentação-uso slides provisoriamente concluídos mas, mais-uma-vez finos números vou-revisar.",
+                literal:
+                  "Apresentação-uso slides provisoriamente concluídos mas, mais-uma-vez finos números vou-revisar.",
               },
               {
                 en: "Não vamos desistir pensando 'já que vou me atrasar mesmo, correr é inútil' — vamos correr até o fim!",
@@ -453,7 +473,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Tive um mau pressentimento e fui conferir — e, de fato, encontramos um erro no arquivo de configuração.",
-                literal: "Mau pressentimento sentindo conferi-quando, como-esperado configuração arquivo em erro foi-encontrado.",
+                literal:
+                  "Mau pressentimento sentindo conferi-quando, como-esperado configuração arquivo em erro foi-encontrado.",
               },
               {
                 en: "Kichijōji aparece constantemente no topo do chamado 'Ranking de Bairros Mais Desejados para Morar'.",
@@ -486,9 +507,15 @@ export const LESSONS_149_156 = {
             title: "Cinco Minutos Antes do Deploy",
             location: "Escritório em Tóquio · Ilha da Equipe de Produto · 10h55",
             lines: [
-              { en: "Sato-san, a checklist pré-lançamento está mais ou menos toda pronta! Mas... será que vai REALMENTE rodar sem problemas em produção também?" },
-              { en: "Vai dar tudo certo, Leo! Não desanime pensando 'vai aparecer um bug de qualquer jeito'. Nós testamos três vezes inteiras!" },
-              { en: "Beleza, já que vamos ficar nervosos mesmo, vamos todos tomar uma xícara de chá quente como o chamado 'animador de equipe' antes de apertar o botão de publicar!" },
+              {
+                en: "Sato-san, a checklist pré-lançamento está mais ou menos toda pronta! Mas... será que vai REALMENTE rodar sem problemas em produção também?",
+              },
+              {
+                en: "Vai dar tudo certo, Leo! Não desanime pensando 'vai aparecer um bug de qualquer jeito'. Nós testamos três vezes inteiras!",
+              },
+              {
+                en: "Beleza, já que vamos ficar nervosos mesmo, vamos todos tomar uma xícara de chá quente como o chamado 'animador de equipe' antes de apertar o botão de publicar!",
+              },
             ],
             punchline:
               "Eles apertaram deploy às 11h00 em ponto, viram as métricas ficarem verdes e comemoraram — só para descobrir que o Buchō tinha preparado chá de cevada descafeinado sem querer.",
@@ -503,8 +530,12 @@ export const LESSONS_149_156 = {
             location: "Kissaten Kohaku · Sexta-feira à noite",
             lines: [
               { en: "Ué? Não está faltando um dos scones de manteiga que eu coloquei na mesa agora há pouco?" },
-              { en: "Peraí — pensando 'não é possível', dei uma espiada atrás do caixa... e, de fato, o Mochi estava sentado lá com farelos em volta da boca fazendo a maior cara de inocente!" },
-              { en: "Haha, ele é o chamado 'infrator reincidente'. Ainda bem que eu assei um extra por via das dúvidas!" },
+              {
+                en: "Peraí — pensando 'não é possível', dei uma espiada atrás do caixa... e, de fato, o Mochi estava sentado lá com farelos em volta da boca fazendo a maior cara de inocente!",
+              },
+              {
+                en: "Haha, ele é o chamado 'infrator reincidente'. Ainda bem que eu assei um extra por via das dúvidas!",
+              },
             ],
             punchline:
               "Mochi piscou devagar, lambeu um único farelo do bigode e claramente não sentiu remorso algum (`反省の色なし`).",
@@ -517,9 +548,15 @@ export const LESSONS_149_156 = {
       },
     },
     vocabulary: [
-      { meaning: "provisoriamente; mais ou menos; por via das dúvidas", note: "Advérbio campeão do cotidiano de escritório no Japão" },
+      {
+        meaning: "provisoriamente; mais ou menos; por via das dúvidas",
+        note: "Advérbio campeão do cotidiano de escritório no Japão",
+      },
       { meaning: "de qualquer jeito; afinal; mesmo", note: "どうせ〜なら = já que vai fazer mesmo, então..." },
-      { meaning: "será que realmente? (suspense) / de fato! (passado)", note: "Confira o final da frase para saber o sentido" },
+      {
+        meaning: "será que realmente? (suspense) / de fato! (passado)",
+        note: "Confira o final da frase para saber o sentido",
+      },
       { meaning: "o chamado; o que se costuma chamar de", note: "Modificador pré-nominal (só antes de substantivos)" },
       { meaning: "ambiente de produção (TI)", note: "Compare com テスト環境" },
       { meaning: "incentivo para levantar o astral; animador", note: "Substantivo acolhedor de trabalho/eventos" },
@@ -539,7 +576,12 @@ export const LESSONS_149_156 = {
       },
       "n2-151-check-2": {
         prompt: "Em 「嫌な予感がして外を見たら、果たして雨が降り出していた」, o que significa 果たして?",
-        choices: ["Por via das dúvidas", "Como esperado / bem como eu temia", "De qualquer jeito / para quê", "O chamado"],
+        choices: [
+          "Por via das dúvidas",
+          "Como esperado / bem como eu temia",
+          "De qualquer jeito / para quê",
+          "O chamado",
+        ],
         explanation:
           "Quando combinado com uma confirmação no passado (`降り出していた`), **`果たして`** significa 'como esperado / de fato!'",
       },
@@ -638,7 +680,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Falando nisso, a Mika mandou uma mensagem mais cedo perguntando 'Quer jantar junto hoje à noite?'",
-                literal: "Falando-nisso, mais-cedo Mika de 'hoje-à-noite juntos refeição não-comemos?' mensagem tinha-chegado.",
+                literal:
+                  "Falando-nisso, mais-cedo Mika de 'hoje-à-noite juntos refeição não-comemos?' mensagem tinha-chegado.",
               },
               {
                 en: "Por favor, vire à direita na esquina em frente à estação. Então você verá uma cafeteria com placa vermelha à sua esquerda.",
@@ -675,7 +718,8 @@ export const LESSONS_149_156 = {
           {
             title: "Não Use ちなみに Para Pular Para Um Assunto Totalmente Sem Relação!",
             wrong: {
-              literal: "Este relatório é para amanhã. Como-nota-relacionada, quero ir para Hokkaido na viagem do mês que vem.",
+              literal:
+                "Este relatório é para amanhã. Como-nota-relacionada, quero ir para Hokkaido na viagem do mês que vem.",
             },
             right: {
               en: "Este relatório é para amanhã. A propósito (mudando de assunto), eu adoraria ir para Hokkaido na viagem do mês que vem!",
@@ -692,9 +736,15 @@ export const LESSONS_149_156 = {
             title: "Leo Pega o Pincel do Quadro Branco",
             location: "Sala de Reuniões B do Escritório em Tóquio · Quinta-feira, 16h45",
             lines: [
-              { en: "Pessoal, surgiram muitas ideias ótimas. Em resumo, simplificar o design e acelerar o tempo de carregamento é a nossa prioridade máxima, certo?" },
-              { en: "Exato! Aliás, o time de design já enviou os ícones leves. Fazendo isso, o desenvolvimento deve terminar dois dias antes do previsto!" },
-              { en: "Oh, maravilhoso! Isso significa que podemos fazer a conferência final na sexta-feira com folga. Muito bem, vamos todos realizar o nosso melhor lançamento até hoje!" },
+              {
+                en: "Pessoal, surgiram muitas ideias ótimas. Em resumo, simplificar o design e acelerar o tempo de carregamento é a nossa prioridade máxima, certo?",
+              },
+              {
+                en: "Exato! Aliás, o time de design já enviou os ícones leves. Fazendo isso, o desenvolvimento deve terminar dois dias antes do previsto!",
+              },
+              {
+                en: "Oh, maravilhoso! Isso significa que podemos fazer a conferência final na sexta-feira com folga. Muito bem, vamos todos realizar o nosso melhor lançamento até hoje!",
+              },
             ],
             punchline:
               "A reunião terminou cinco minutos antes do horário — um milagre tão raro na história dos escritórios de Tóquio que o Sato-san tirou na hora uma foto comemorativa do quadro branco.",
@@ -705,7 +755,9 @@ export const LESSONS_149_156 = {
             lines: [
               { en: "Falando nisso, Leo, você disse que a reunião de hoje se encaixou super bem! Ótimo trabalho!" },
               { en: "Obrigado! Aliás, nossa equipe decidiu fazer uma festa de comemoração na sexta-feira que vem." },
-              { en: "Que legal! O que significa que hoje à noite é pré-comemoração. Muito bem, vamos brindar naquela casa de gyoza ali!" },
+              {
+                en: "Que legal! O que significa que hoje à noite é pré-comemoração. Muito bem, vamos brindar naquela casa de gyoza ali!",
+              },
             ],
             punchline:
               "Usar gramática de discurso heroico (`乾杯しようではないか`) para pedir gyoza na chapa é oficialmente a piada favorita de Leo e Mika.",
@@ -801,7 +853,8 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "Por favor, preencha seu nome completo e endereço atual com precisão no formulário de inscrição.",
-                literal: "Formulário-inscrição em, honrado nome-completo e endereço-atual precisamente por-favor-preencha.",
+                literal:
+                  "Formulário-inscrição em, honrado nome-completo e endereço-atual precisamente por-favor-preencha.",
               },
               {
                 en: "Pedimos que se abstenha de fotografar e fazer ligações telefônicas dentro do prédio.",
@@ -874,9 +927,15 @@ export const LESSONS_149_156 = {
             title: "Na Imobiliária de Kichijōji",
             location: "Balcão da Imobiliária de Kichijōji · Segunda-feira passada",
             lines: [
-              { en: "Por favor, coloque seu nome completo e carimbo neste contrato. Para o pagamento, você pode usar transferência bancária ou cartão de crédito." },
-              { en: "Sim! Hum, para os serviços essenciais como água e gás, é melhor concluir o cadastro antes do dia da mudança, certo?" },
-              { en: "Sim, exatamente. Agendar eletricidade e sua linha de internet com antecedência também vai te dar tranquilidade." },
+              {
+                en: "Por favor, coloque seu nome completo e carimbo neste contrato. Para o pagamento, você pode usar transferência bancária ou cartão de crédito.",
+              },
+              {
+                en: "Sim! Hum, para os serviços essenciais como água e gás, é melhor concluir o cadastro antes do dia da mudança, certo?",
+              },
+              {
+                en: "Sim, exatamente. Agendar eletricidade e sua linha de internet com antecedência também vai te dar tranquilidade.",
+              },
             ],
             punchline:
               "Leo concordou calmamente com cada `及び` e `あるいは` formal — e logo em seguida mandou mensagem para a Mika perguntando como ligar um aquecedor de água a gás japonês.",
@@ -890,9 +949,15 @@ export const LESSONS_149_156 = {
             title: "Montanha de Caixas em Kichijōji",
             location: "Novo Apartamento do Leo · Sábado, 14h00",
             lines: [
-              { en: "Uau... Leo, seu quarto está uma loucura! Livros e frigideiras e tudo mais — por que está tudo na mesma caixa?" },
-              { en: "Bem, logo antes da mudança eu estava correndo com a papelada da subprefeitura, as malas e tudo mais, então no final só enfiei dentro tudo o que vi pela frente..." },
-              { en: "Haha, bom, você vai morar num lugar novinho, então é meio cansativo e meio empolgante! Bora começar pelos móveis grandes, como a mesa e as cadeiras!" },
+              {
+                en: "Uau... Leo, seu quarto está uma loucura! Livros e frigideiras e tudo mais — por que está tudo na mesma caixa?",
+              },
+              {
+                en: "Bem, logo antes da mudança eu estava correndo com a papelada da subprefeitura, as malas e tudo mais, então no final só enfiei dentro tudo o que vi pela frente...",
+              },
+              {
+                en: "Haha, bom, você vai morar num lugar novinho, então é meio cansativo e meio empolgante! Bora começar pelos móveis grandes, como a mesa e as cadeiras!",
+              },
             ],
             punchline:
               "Duas horas e uma pizza de delivery depois, o chão reapareceu — e Leo finalmente achou seu coador de café guardado com segurança dentro de uma bota de inverno.",
@@ -1052,11 +1117,13 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "[Manchete] Praça da Estação Rumo à Renovação na Próxima Primavera → A praça em frente à estação está prevista para ser reformada na primavera do ano que vem.",
-                literal: "Manchete: Praça frente-estação, próxima-primavera renovação rumo → prevista para ser reformada.",
+                literal:
+                  "Manchete: Praça frente-estação, próxima-primavera renovação rumo → prevista para ser reformada.",
               },
               {
                 en: "[Manchete] Festival de Outono Local Bate Recorde Histórico de Público → O público no festival de outono local bateu um novo recorde.",
-                literal: "Manchete: Festival de outono local, número-visitantes máximo-histórico quebra(parada-substantivo).",
+                literal:
+                  "Manchete: Festival de outono local, número-visitantes máximo-histórico quebra(parada-substantivo).",
               },
               {
                 en: "[Manchete] Primeira Biblioteca Noturna de Tóquio Abre Neste Outono → A primeira biblioteca noturna da Metrópole de Tóquio abre no outono deste ano.",
@@ -1084,9 +1151,15 @@ export const LESSONS_149_156 = {
             title: "Quebrando o Código do Jornal na Linha Chūō",
             location: "Expresso da Linha Chūō para Shinjuku · Terça-feira, 8h25",
             lines: [
-              { en: "Mika, olha a manchete do aplicativo de notícias de hoje de manhã! 'Nova Biblioteca de Kichijōji, Prevista Para Abrir na Próxima Primavera' ...o sentido entrou direto na minha cabeça!" },
-              { en: "Uau, mandou muito bem, Leo! Finais de manchete como '〜へ' e parada em substantivo parecem código secreto no começo!" },
-              { en: "E ainda por cima o fluxo encadeado do texto — 'incorporando as vozes dos moradores, construindo um espaço verdejante e visando se tornar um novo ponto central do bairro' — assim que troquei mentalmente para formas て, entendi tudo de primeira!" },
+              {
+                en: "Mika, olha a manchete do aplicativo de notícias de hoje de manhã! 'Nova Biblioteca de Kichijōji, Prevista Para Abrir na Próxima Primavera' ...o sentido entrou direto na minha cabeça!",
+              },
+              {
+                en: "Uau, mandou muito bem, Leo! Finais de manchete como '〜へ' e parada em substantivo parecem código secreto no começo!",
+              },
+              {
+                en: "E ainda por cima o fluxo encadeado do texto — 'incorporando as vozes dos moradores, construindo um espaço verdejante e visando se tornar um novo ponto central do bairro' — assim que troquei mentalmente para formas て, entendi tudo de primeira!",
+              },
             ],
             punchline:
               "Leo ficou tão orgulhoso lendo o jornal da manhã no trem que quase passou uma estação depois de Shinjuku — salvo apenas pela Mika puxando sua manga no sinal de fechamento das portas.",
@@ -1095,9 +1168,15 @@ export const LESSONS_149_156 = {
             title: "Polindo o Relatório Trimestral",
             location: "Escritório em Tóquio · Quarta-feira à tarde",
             lines: [
-              { en: "Leo, este relatório ficou muito mais fácil de ler! Especialmente aquela frase 'Isto é uma minuta provisória, não a versão final' — ficou super firme!" },
-              { en: "Obrigado! Antes eu ligava tudo com て e で, então tentei reescrever usando encadeamento pelo radical e であり / であって." },
-              { en: "Trabalho esplêndido! Muito bem, mantenha esse ritmo — vou contar com você para o resumo executivo do mês que vem também!" },
+              {
+                en: "Leo, este relatório ficou muito mais fácil de ler! Especialmente aquela frase 'Isto é uma minuta provisória, não a versão final' — ficou super firme!",
+              },
+              {
+                en: "Obrigado! Antes eu ligava tudo com て e で, então tentei reescrever usando encadeamento pelo radical e であり / であって.",
+              },
+              {
+                en: "Trabalho esplêndido! Muito bem, mantenha esse ritmo — vou contar com você para o resumo executivo do mês que vem também!",
+              },
             ],
             punchline:
               "Subir o nível do seu japonês escrito tem um efeito colateral glorioso: de repente, as pessoas começam a pedir que você escreva os resumos executivos.",
@@ -1111,7 +1190,10 @@ export const LESSONS_149_156 = {
     },
     vocabulary: [
       { meaning: "forma continuativa / radical ます do verbo", note: "Motor do encadeamento no japonês escrito" },
-      { meaning: "terminar frase/manchete em um substantivo", note: "Marca registrada de manchetes e poesia japonesas" },
+      {
+        meaning: "terminar frase/manchete em um substantivo",
+        note: "Marca registrada de manchetes e poesia japonesas",
+      },
       { meaning: "manchete; título", note: "新聞の見出し = manchete de jornal" },
       { meaning: "coletiva de imprensa", note: "記者会見を開く = dar uma coletiva de imprensa" },
       { meaning: "maior número já registrado", note: "Compare com 過去最高 (maior nível/pontuação)" },
@@ -1170,7 +1252,8 @@ export const LESSONS_149_156 = {
     practiceTools: [
       {
         action: "Analisar frases reais da NHK e de notícias",
-        reason: "Cole um parágrafo curto de notícia japonesa para identificar cada ponte de radical 連用形 e cópula formal em ação.",
+        reason:
+          "Cole um parágrafo curto de notícia japonesa para identificar cada ponte de radical 連用形 e cópula formal em ação.",
       },
       {
         action: "Revisar radicais ます dos verbos",
@@ -1250,7 +1333,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Esqueci meu guarda-chuva no trem por descuido e voltei correndo da estação até em casa.",
-                literal: "Por-descuido guarda-chuva trem dentro deixei-esquecido-completamente, estação de correndo voltei.",
+                literal:
+                  "Por-descuido guarda-chuva trem dentro deixei-esquecido-completamente, estação de correndo voltei.",
               },
               {
                 en: "Como é uma decisão importante de carreira, é melhor pensar com calma e profundidade antes de decidir, sem pressa.",
@@ -1280,8 +1364,12 @@ export const LESSONS_149_156 = {
             location: "Parque Inokashira · Domingo, 9h15",
             lines: [
               { en: "Ah, Kenji-san! Que raro dar de cara com o senhor no parque tão cedo de manhã!" },
-              { en: "Opa, Leo! O parque numa manhã de garoa fina é gostoso e silencioso. Ultimamente minha cabeça anda meio nublada por causa do novo blend, então pensei em refletir com calma enquanto caminho." },
-              { en: "Eu entendo! Ontem eu também esqueci sem querer de responder um e-mail importante e acabei de soltar um suspiro de alívio depois de enviar hoje de manhã. Respirar o ar matinal clareou totalmente minha cabeça!" },
+              {
+                en: "Opa, Leo! O parque numa manhã de garoa fina é gostoso e silencioso. Ultimamente minha cabeça anda meio nublada por causa do novo blend, então pensei em refletir com calma enquanto caminho.",
+              },
+              {
+                en: "Eu entendo! Ontem eu também esqueci sem querer de responder um e-mail importante e acabei de soltar um suspiro de alívio depois de enviar hoje de manhã. Respirar o ar matinal clareou totalmente minha cabeça!",
+              },
             ],
             punchline:
               "No meio da ponte, Kenji-san estalou os dedos de repente (`はっとした`) — tinha acabado de descobrir a proporção exata de torra para o seu blend de inverno.",
@@ -1295,9 +1383,15 @@ export const LESSONS_149_156 = {
             title: "Brunch de Domingo no Kissaten Kohaku",
             location: "Kissaten Kohaku · Domingo, 11h00",
             lines: [
-              { en: "Uau, as panquecas do Kenji-san são crocantes por fora e fofinhas por dentro! São a combinação exata para este café de torra escura!" },
-              { en: "Sério mesmo! Até ontem eu estava meio irritado estudando para a prova, e depois de uma mordida relaxei na hora." },
-              { en: "Haha, que bom ouvir isso. Esqueça os estudos por hoje e vá tirar uma soneca bem profunda em casa." },
+              {
+                en: "Uau, as panquecas do Kenji-san são crocantes por fora e fofinhas por dentro! São a combinação exata para este café de torra escura!",
+              },
+              {
+                en: "Sério mesmo! Até ontem eu estava meio irritado estudando para a prova, e depois de uma mordida relaxei na hora.",
+              },
+              {
+                en: "Haha, que bom ouvir isso. Esqueça os estudos por hoje e vá tirar uma soneca bem profunda em casa.",
+              },
             ],
             punchline:
               "Repare como, em uma conversa de brunch de três falas, cinco palavras miméticas (`カリッと`, `ふわふわ`, `ぴったり`, `イライラ`, `ぐっすり`) fizeram o trabalho de vinte adjetivos comuns!",
@@ -1310,7 +1404,10 @@ export const LESSONS_149_156 = {
       },
     },
     vocabulary: [
-      { meaning: "palavra mimética (estados, texturas, humores)", note: "Compare com 擬音語 (ぎおんご = efeitos sonoros)" },
+      {
+        meaning: "palavra mimética (estados, texturas, humores)",
+        note: "Compare com 擬音語 (ぎおんご = efeitos sonoros)",
+      },
       { meaning: "renovado; com a mente clara; arrumado", note: "すっきりする = sentir-se renovado" },
       { meaning: "nublado; mentalmente confuso; vagamente inquieto", note: "気持ち／頭がもやもやする" },
       { meaning: "por descuido; sem querer; sem pensar", note: "うっかり忘れる = esquecer sem querer" },
@@ -1339,7 +1436,8 @@ export const LESSONS_149_156 = {
           "**`ばったり`** (`ばったり会う`) captura especificamente dar de cara com alguém de forma inesperada.",
       },
       "n2-155-check-3": {
-        prompt: "Qual palavra mimética descreve sentir-se vagamente inquieto ou com a mente nublada por um assunto não resolvido?",
+        prompt:
+          "Qual palavra mimética descreve sentir-se vagamente inquieto ou com a mente nublada por um assunto não resolvido?",
         choices: ["すっきり", "もやもや", "うっかり", "ぴったり"],
         explanation:
           "**`もやもや`** pinta uma sensação nebulosa, confusa e sem resolução na mente ou no peito (`心がもやもやする`).",
@@ -1400,7 +1498,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Ah, o som estava vazando? Peço mil desculpas — vou tomar cuidado daqui para frente!",
-                literal: "Ah, som estava-ecoando-lamentavelmente? Muito indesculpável, daqui-em-diante tomarei-cuidado!",
+                literal:
+                  "Ah, som estava-ecoando-lamentavelmente? Muito indesculpável, daqui-em-diante tomarei-cuidado!",
               },
             ],
           },
@@ -1426,11 +1525,13 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Em vez de ser contra, não seria mais seguro testar primeiro em pequena escala e depois expandir?",
-                literal: "Oposição ou-melhor, primeiro pequena-escala em testando-depois expandir lado tranquilo não-é?",
+                literal:
+                  "Oposição ou-melhor, primeiro pequena-escala em testando-depois expandir lado tranquilo não-é?",
               },
               {
                 en: "A cafeteria nova perto da estação até é estilosa se você olhar por esse lado, mas o lugar onde eu realmente relaxo ainda é o Kohaku.",
-                literal: "Frente-estação nova cafeteria, estilosa se-dizer estilosa é mas, relaxar lugar afinal Kohaku é.",
+                literal:
+                  "Frente-estação nova cafeteria, estilosa se-dizer estilosa é mas, relaxar lugar afinal Kohaku é.",
               },
               {
                 en: "Não quero apressar você, mas ajudaria muito se pudesse dar uma olhada até amanhã de manhã.",
@@ -1459,10 +1560,16 @@ export const LESSONS_149_156 = {
             title: "Mika Decifra o Subtexto de Apartamento em Tóquio",
             location: "Kissaten Kohaku · Quarta-feira, 19h30",
             lines: [
-              { en: "Mika, escuta só! A moradora do andar de baixo elogiou meu violão, dizendo 'Ontem à noite passou das 23h com um som bem animado, né!'" },
-              { en: "Pffft... cof! Leo, escuta com calma! Isso não é elogio — é um aviso supergentil dizendo '23h já está um pouco alto demais!!'" },
+              {
+                en: "Mika, escuta só! A moradora do andar de baixo elogiou meu violão, dizendo 'Ontem à noite passou das 23h com um som bem animado, né!'",
+              },
+              {
+                en: "Pffft... cof! Leo, escuta com calma! Isso não é elogio — é um aviso supergentil dizendo '23h já está um pouco alto demais!!'",
+              },
               { en: "QUÊÊÊ?! Mentira! Eu literalmente respondi 'Obrigado, hoje à noite também vou me esforçar!'..." },
-              { en: "Hahaha, relaxa, Leo. Amanhã leve só uma caixinha de doces e diga 'Desculpe não ter percebido ontem — à noite vou usar fones de ouvido', e vocês vão virar amigos na hora." },
+              {
+                en: "Hahaha, relaxa, Leo. Amanhã leve só uma caixinha de doces e diga 'Desculpe não ter percebido ontem — à noite vou usar fones de ouvido', e vocês vão virar amigos na hora.",
+              },
             ],
             punchline:
               "Leo levou uma caixa de castella de Kichijōji na tarde seguinte; a vizinha riu tanto que até deu a ele dois caquis colhidos em casa em retribuição.",
@@ -1476,9 +1583,15 @@ export const LESSONS_149_156 = {
             title: "Brinde Pela Conclusão do Estágio 5",
             location: "Kissaten Kohaku · Sexta-feira à noite",
             lines: [
-              { en: "Ei, Leo, pensando bem, no começo você ficava nervoso só de pedir um café gelado aqui, e agora já decifra reuniões, notícias e até tatemae e honne!" },
-              { en: "Não é que eu seja perfeito, mas sinto que consigo ler muito melhor 'entre as linhas' do japonês do que antes. Ainda há tanta coisa que quero aprender!" },
-              { en: "Isso aí, comemoração da formatura no N2! Agora vem finalmente o N1 — o último estágio onde ecos literários e clássicos nos esperam. Hoje à noite, vamos brindar com o meu blend especial da casa!" },
+              {
+                en: "Ei, Leo, pensando bem, no começo você ficava nervoso só de pedir um café gelado aqui, e agora já decifra reuniões, notícias e até tatemae e honne!",
+              },
+              {
+                en: "Não é que eu seja perfeito, mas sinto que consigo ler muito melhor 'entre as linhas' do japonês do que antes. Ainda há tanta coisa que quero aprender!",
+              },
+              {
+                en: "Isso aí, comemoração da formatura no N2! Agora vem finalmente o N1 — o último estágio onde ecos literários e clássicos nos esperam. Hoje à noite, vamos brindar com o meu blend especial da casa!",
+              },
             ],
             punchline:
               "Você conseguiu — **todas as 44 lições do JLPT N2 (Lições 113–156)** estão concluídas! À frente está o **Estágio 6: Ecos Literários (JLPT N1)**.",
@@ -1498,7 +1611,10 @@ export const LESSONS_149_156 = {
       { meaning: "abster-se de; conter-se; evitar", note: "Promessa polida após um aviso gentil" },
       { meaning: "apressar alguém", note: "急かすわけじゃないんですが = não quero apressar, mas..." },
       { meaning: "ecoar / vazar / reverberar (som)", note: "音が響く = o som atravessa as paredes" },
-      { meaning: "consideração; análise (muitas vezes um 'não' suave)", note: "検討します = amortecedor polido clássico" },
+      {
+        meaning: "consideração; análise (muitas vezes um 'não' suave)",
+        note: "検討します = amortecedor polido clássico",
+      },
     ],
     miniChecks: {
       "n2-156-check-1": {
@@ -1557,7 +1673,8 @@ export const LESSONS_149_156 = {
       },
       {
         action: "Revisar todo o vocabulário do JLPT N2",
-        reason: "Comemore o fim do Estágio 5 com uma revisão rápida do vocabulário N2 antes de entrar no Estágio 6 (JLPT N1)!",
+        reason:
+          "Comemore o fim do Estágio 5 com uma revisão rápida do vocabulário N2 antes de entrar no Estágio 6 (JLPT N1)!",
       },
     ],
   },
@@ -1633,7 +1750,8 @@ export const MEDIA_149_156 = {
   },
   "stance-ichiou-douse-hatashite.section.hatashite-iwayuru": {
     alt: "Mika e Leo sorriem diante de refrigerantes cremosos de melão verde-esmeralda em uma cafeteria retrô clássica com painéis de madeira e luminárias de vitral",
-    caption: "O charme acolhedor retrô da era Shōwa atrai uma nova geração de frequentadores às cafeterias clássicas de bairro.",
+    caption:
+      "O charme acolhedor retrô da era Shōwa atrai uma nova geração de frequentadores às cafeterias clássicas de bairro.",
   },
   "stance-ichiou-douse-hatashite.section.launch-day-scene": {
     alt: "O gerente Takahashi, Sato e Leo erguem canecas de cerâmica de chá em um brinde animado ao lado do notebook de Leo",
@@ -1689,15 +1807,18 @@ export const MEDIA_149_156 = {
   },
   "written-conjunctions-news.section.renyoukei-chaining": {
     alt: "Leo, Mika e Kenji de chapéu de palha sorriem ao lado de caixotes de madeira cheios de maçãs vermelhas brilhantes em um pomar ensolarado de outono",
-    caption: "O encadeamento escrito pelo radical verbal liga tempo ensolarado, frutas doces e colheita farta com fluidez.",
+    caption:
+      "O encadeamento escrito pelo radical verbal liga tempo ensolarado, frutas doces e colheita farta com fluidez.",
   },
   "written-conjunctions-news.section.deari-deatte": {
     alt: "Frequentadores leem em silêncio nas mesas do Kissaten Kohaku enquanto dois viajantes de mochila admiram o balcão de café sifão de Kenji",
-    caption: "O Kissaten Kohaku serve tanto como ponto de encontro do bairro quanto como uma descoberta acolhedora para visitantes.",
+    caption:
+      "O Kissaten Kohaku serve tanto como ponto de encontro do bairro quanto como uma descoberta acolhedora para visitantes.",
   },
   "written-conjunctions-news.section.taigendome-headlines": {
     alt: "Visitantes noturnos caminham por trilhas de pedra iluminadas em direção a uma biblioteca pública moderna de madeira e vidro brilhando entre árvores",
-    caption: "Manchetes compactas terminadas em substantivo anunciam grandes inaugurações cívicas em poucas palavras precisas.",
+    caption:
+      "Manchetes compactas terminadas em substantivo anunciam grandes inaugurações cívicas em poucas palavras precisas.",
   },
   "written-conjunctions-news.section.chuo-line-news-scene": {
     alt: "O gerente Takahashi e Sato sorriem aprovando enquanto Leo segura aberto um fichário azul-marinho de relatório bem estruturado em um escritório ensolarado",
@@ -1737,7 +1858,8 @@ export const MEDIA_149_156 = {
   },
   "pragmatics-indirectness-irony.section.guitar-intervention-scene": {
     alt: "Leo faz uma reverência cortês em um corredor ensolarado de apartamento enquanto oferece uma caixa pastel de doces com fita à vizinha sorridente",
-    caption: "Um pedido de desculpas atencioso e uma caixinha de doces transformam um mal-entendido em boa convivência.",
+    caption:
+      "Um pedido de desculpas atencioso e uma caixinha de doces transformam um mal-entendido em boa convivência.",
   },
   "pragmatics-indirectness-irony.section.n2-graduation-scene": {
     alt: "Leo, Kenji e Mika erguem xícaras de porcelana de café em um brinde no balcão do Kissaten Kohaku enquanto o gato tricolor Mochi se senta orgulhoso entre eles",
@@ -1759,7 +1881,8 @@ export const META_149_156 = {
   },
   "degree-ijouni-wazukani-yohodo": {
     title: "Além, Pelo Menos, Mal e Tremendamente (以上に・少なくとも・わずかに・よほど・ばかり)",
-    subtitle: "Calibrando quantidade e intensidade com 以上に, 少なくとも, わずかに, よほど / よっぽど e ばかり aproximado",
+    subtitle:
+      "Calibrando quantidade e intensidade com 以上に, 少なくとも, わずかに, よほど / よっぽど e ばかり aproximado",
     summary:
       "Descobrir que uma trilha foi muito mais difícil do que o esperado (予想以上に / よほど), com apenas cinco minutos de sobra (わずかに) e pelo menos dez bolhas nos pés (少なくとも).",
     focusPoints: [
@@ -1806,7 +1929,8 @@ export const META_149_156 = {
   },
   "written-conjunctions-news": {
     title: "Conjunções Escritas e Decifrando Notícias Japonesas",
-    subtitle: "Encadeamento em 連用形 (radical ます), 〜であり / 〜であって e manchetes terminadas em substantivo (体言止め)",
+    subtitle:
+      "Encadeamento em 連用形 (radical ます), 〜であり / 〜であって e manchetes terminadas em substantivo (体言止め)",
     summary:
       "Leo abre um jornal japonês na Linha Chūō e descobre por que o japonês escrito troca formas て por radicais ます enxutos e condensa histórias inteiras em manchetes de doze kanjis.",
     focusPoints: [

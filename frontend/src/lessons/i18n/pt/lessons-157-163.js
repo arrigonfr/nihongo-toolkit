@@ -46,7 +46,8 @@ export const LESSONS_157_163 = {
               },
               {
                 en: "A cafeteria do Kenji-san tornou-se hoje uma presença indispensável para a cultura de Kichijōji.",
-                literal: "Do-Kenji-san cafeteria, agora Kichijōji-da cultura para não-pode-faltar existência tornou-se.",
+                literal:
+                  "Do-Kenji-san cafeteria, agora Kichijōji-da cultura para não-pode-faltar existência tornou-se.",
               },
               {
                 en: "Não se deve fugir facilmente de um objetivo traçado usando um pequeno fracasso como desculpa.",
@@ -94,7 +95,9 @@ export const LESSONS_157_163 = {
           {
             title: "Não Use たるもの com Substantivos Negativos ou Triviais!",
             wrong: { literal: "Aquele que ocupa o posto exaltado de um mero turista deve carregar um mapa." },
-            right: { en: "Um verdadeiro fotógrafo profissional nunca deve culpar o clima e deve buscar o melhor clique." },
+            right: {
+              en: "Um verdadeiro fotógrafo profissional nunca deve culpar o clima e deve buscar o melhor clique.",
+            },
             explanation:
               "**`〜たるもの`** eleva um **papel, título ou vocação respeitada** (`指導者`, `職人`, `教育者`, `プロ`). Usá-lo com `ただの〜` ('um mero...') entra em choque com seu registro solene!",
           },
@@ -204,7 +207,8 @@ export const LESSONS_157_163 = {
       },
       {
         action: "Treine vocabulário formal do N1",
-        reason: "Pratique 軽率, 不備, 正当 e 妥協 — as palavras de registro elevado que combinam naturalmente com esses padrões.",
+        reason:
+          "Pratique 軽率, 不備, 正当 e 妥協 — as palavras de registro elevado que combinam naturalmente com esses padrões.",
       },
     ],
   },
@@ -233,7 +237,8 @@ export const LESSONS_157_163 = {
             items: [
               {
                 en: "A fim de comprar os melhores grãos de café, o jovem torrefador seguiu sozinho para a América do Sul.",
-                literal: "Melhores grãos-de-café comprar a-fim-de, jovem torrefador sozinho América-do-Sul rumo partiu.",
+                literal:
+                  "Melhores grãos-de-café comprar a-fim-de, jovem torrefador sozinho América-do-Sul rumo partiu.",
               },
               {
                 en: "A fim de revitalizar a rua comercial do bairro, jovens lojistas lançaram uma nova iniciativa.",
@@ -246,7 +251,8 @@ export const LESSONS_157_163 = {
               },
               {
                 en: "Movida unicamente a superar os próprios limites, ela nunca faltou ao treino, fizesse chuva ou vento.",
-                literal: "Próprios limites unicamente-superar, ela dias-de-chuva também dias-de-vento também treino não-descansava.",
+                literal:
+                  "Próprios limites unicamente-superar, ela dias-de-chuva também dias-de-vento também treino não-descansava.",
               },
             ],
           },
@@ -268,7 +274,8 @@ export const LESSONS_157_163 = {
             items: [
               {
                 en: "O título daquele time não foi acaso. Como resultado de treinos constantes, eles venceram porque tinham de vencer.",
-                literal: "Daquele-time título acaso não-é. Constante treino acumulado resultado, destinado-a-vencer venceu.",
+                literal:
+                  "Daquele-time título acaso não-é. Constante treino acumulado resultado, destinado-a-vencer venceu.",
               },
               {
                 en: "Como as inspeções de segurança foram negligenciadas por anos, pode-se dizer que este problema era inevitável.",
@@ -289,7 +296,9 @@ export const LESSONS_157_163 = {
           {
             title: "Não Use べく com Ordens ou Pedidos!",
             wrong: { literal: "A-fim-de-(alguém)-vencer, pessoal por favor torçam muito amanhã!" },
-            right: { en: "A fim de vencer a partida, os jogadores continuaram treinando até o pôr do sol hoje também." },
+            right: {
+              en: "A fim de vencer a partida, os jogadores continuaram treinando até o pôr do sol hoje também.",
+            },
             explanation:
               "**`〜べく`** descreve uma ação determinada pelo **mesmo sujeito** — nunca pedidos, ordens ou desejos dirigidos a outra pessoa! Use `〜ために` para pedidos (`勝つために応援してください`).",
           },
@@ -346,7 +355,10 @@ export const LESSONS_157_163 = {
     },
     vocabulary: [
       { meaning: "comprar no atacado; adquirir diretamente", note: "豆を買い付ける = adquirir grãos de café" },
-      { meaning: "sozinho; desacompanhado (viagem/transferência)", note: "単身赴任 = transferência de trabalho sozinho" },
+      {
+        meaning: "sozinho; desacompanhado (viagem/transferência)",
+        note: "単身赴任 = transferência de trabalho sozinho",
+      },
       { meaning: "revitalização; dinamização", note: "地域の活性化 = revitalização local" },
       { meaning: "negligenciar; deixar de cumprir (dever)", note: "点検を怠る = negligenciar inspeções" },
       { meaning: "constante; honesto; esforço discreto", note: "Adjetivo な; clássico com 努力/練習" },
@@ -400,7 +412,8 @@ export const LESSONS_157_163 = {
       },
       {
         action: "Revise os radicais ない dos verbos",
-        reason: "Lembrar rápido dos radicais ない torna a leitura de 〜んがために (`守らんがために`, `伝えんがために`) natural.",
+        reason:
+          "Lembrar rápido dos radicais ない torna a leitura de 〜んがために (`守らんがために`, `伝えんがために`) natural.",
       },
     ],
   },
@@ -591,7 +604,8 @@ export const LESSONS_157_163 = {
     practiceTools: [
       {
         action: "Compare たまらない do N2 vs. 敵わない do N1",
-        reason: "Inspecione frases emocionais em pares para ver como registro e nuance positiva/negativa separam as duas.",
+        reason:
+          "Inspecione frases emocionais em pares para ver como registro e nuance positiva/negativa separam as duas.",
       },
       {
         action: "Pratique vocabulário de discursos formais",
@@ -624,11 +638,13 @@ export const LESSONS_157_163 = {
             items: [
               {
                 en: "A cena final daquele filme certamente leva às lágrimas até a pessoa mais controlada.",
-                literal: "Daquele-filme última cena, por-mais calma pessoa mesmo lágrimas sem-fazer-derramar não-deixa.",
+                literal:
+                  "Daquele-filme última cena, por-mais calma pessoa mesmo lágrimas sem-fazer-derramar não-deixa.",
               },
               {
                 en: "Um vazamento de dados dessa escala certamente abalará a confiança pública na empresa.",
-                literal: "Desta-escala grande vazamento-de-dados, da-empresa confiança sem-abalar não-deixará provavelmente.",
+                literal:
+                  "Desta-escala grande vazamento-de-dados, da-empresa confiança sem-abalar não-deixará provavelmente.",
               },
               {
                 en: "Mesmo que todos digam que é impossível, eu VOU vencer com minha própria força — espere só para ver!",
@@ -678,7 +694,9 @@ export const LESSONS_157_163 = {
           },
           {
             title: "Não Confunda ずにはおかない vs. ずには済まない vs. ずにはいられない!",
-            wrong: { literal: "Esta história emocionante não pode socialmente escapar sem fazer os leitores chorarem." },
+            wrong: {
+              literal: "Esta história emocionante não pode socialmente escapar sem fazer os leitores chorarem.",
+            },
             right: { en: "Esta história emocionante inevitavelmente leva os leitores às lágrimas." },
             explanation:
               "Mantenha bem nítida a famosa divisão tripla do N1: **`ずにはいられない`** (N3: *eu* não consigo me impedir de chorar), **`ずにはおかない`** (N1: *isso* inevitavelmente faz todos chorarem / determinação feroz), **`ずには済まない`** (N1: *dever/consequência* impede de escapar sem fazer isso).",
@@ -735,7 +753,10 @@ export const LESSONS_157_163 = {
       },
     },
     vocabulary: [
-      { meaning: "identificar com precisão; descobrir (causa/verdade)", note: "原因を突き止める = descobrir a causa raiz" },
+      {
+        meaning: "identificar com precisão; descobrir (causa/verdade)",
+        note: "原因を突き止める = descobrir a causa raiz",
+      },
       { meaning: "ressarcimento; indenização por danos", note: "Parceiro clássico de せずには済まない" },
       { meaning: "abalar; minar (confiança/bases)", note: "信頼を揺るがす" },
       { meaning: "ondulações; repercussões; alvoroço", note: "波紋を広げる = gerar grandes repercussões" },
@@ -834,8 +855,7 @@ export const LESSONS_157_163 = {
         ],
       },
       "hame-shimatsu-zujimai": {
-        heading:
-          "2. Em um Apuro, Desfechos Lamentáveis e Nunca Chegar a Fazer: 〜羽目になる, 〜始末だ e 〜ずじまい",
+        heading: "2. Em um Apuro, Desfechos Lamentáveis e Nunca Chegar a Fazer: 〜羽目になる, 〜始末だ e 〜ずじまい",
         blocks: [
           {
             paragraphs: [
@@ -864,8 +884,7 @@ export const LESSONS_157_163 = {
               },
               {
                 en: "Embora tivéssemos prometido que neste outono certamente iríamos a Quioto, acabamos nunca indo.",
-                literal:
-                  "Deste-ano outono certamente Quioto a vamos prometemos apesar-de, no-fim sem-ir-terminou.",
+                literal: "Deste-ano outono certamente Quioto a vamos prometemos apesar-de, no-fim sem-ir-terminou.",
               },
             ],
           },
@@ -1010,7 +1029,8 @@ export const LESSONS_157_163 = {
             items: [
               {
                 en: "Há três anos, eu nem sequer imaginava trabalhar em Tóquio usando japonês.",
-                literal: "Há-três-anos mim para, Tóquio em japonês usando trabalhar coisa tal-como imaginar-sequer-não-fazia.",
+                literal:
+                  "Há-três-anos mim para, Tóquio em japonês usando trabalhar coisa tal-como imaginar-sequer-não-fazia.",
               },
               {
                 en: "Mesmo quando o aspirador de pó faz barulho, Mochi continua dormindo no sofá sem se mexer um milímetro.",
@@ -1024,8 +1044,7 @@ export const LESSONS_157_163 = {
               },
               {
                 en: "Faltam apenas três dias para o grande dia. A partir daqui, não podemos desperdiçar nem um único minuto!",
-                literal:
-                  "Grande-dia até restam três-dias apenas. Daqui um-minuto sequer desperdiçar não-podemos.",
+                literal: "Grande-dia até restam três-dias apenas. Daqui um-minuto sequer desperdiçar não-podemos.",
               },
             ],
           },
@@ -1068,7 +1087,10 @@ export const LESSONS_157_163 = {
           },
           {
             title: "Use Sempre a Unidade Mínima '1' com たりとも!",
-            wrong: { literal: "Porque este trabalho é importante, você não pode se atrasar nem-a-unidade-mínima-de dez minutos." },
+            wrong: {
+              literal:
+                "Porque este trabalho é importante, você não pode se atrasar nem-a-unidade-mínima-de dez minutos.",
+            },
             right: { en: "Porque este trabalho é importante, você não pode se atrasar nem um único minuto!" },
             explanation:
               "**`〜たりとも〜ない`** exige estritamente a **menor unidade de 1** (`一秒`, `一分`, `一円`, `一人`, `一歩`) combinada com uma terminação negativa.",
@@ -1166,7 +1188,8 @@ export const LESSONS_157_163 = {
       "n1-162-check-4": {
         prompt: "Escolha a continuação natural: この暗号は、プロの専門家（　）解読できなかった。",
         choices: ["ですら", "だに", "たりとも", "ずとも"],
-        explanation: "**`専門家ですら`** significa 'até mesmo um especialista profissional' — o `さえ` formal e enfático.",
+        explanation:
+          "**`専門家ですら`** significa 'até mesmo um especialista profissional' — o `さえ` formal e enfático.",
       },
     },
     takeaway:
@@ -1251,12 +1274,12 @@ export const LESSONS_157_163 = {
               },
               {
                 en: "Levar dados confidenciais da empresa para fora sem permissão prévia é estritamente proibido.",
-                literal:
-                  "Prévia permissão sem, interna confidencial informação fora para levar firmemente é-proibido.",
+                literal: "Prévia permissão sem, interna confidencial informação fora para levar firmemente é-proibido.",
               },
               {
                 en: "Para nunca mais causar o mesmo bug uma segunda vez, revisamos por completo nosso processo de testes.",
-                literal: "Segunda-vez mesmo erro causar coisa-não-haver-para-que, processo-de-testes completamente revisamos.",
+                literal:
+                  "Segunda-vez mesmo erro causar coisa-não-haver-para-que, processo-de-testes completamente revisamos.",
               },
               {
                 en: "Para que você não passe mal na sua viagem tão esperada, descanse cedo na véspera, está bem?",
@@ -1406,11 +1429,13 @@ export const MEDIA_157_163 = {
   },
   "classical-prohibitions-bekarazu.section.bekarazu-bekarazaru": {
     alt: "Leo sorri travesso enquanto coloca um ímã de madeira na porta aberta da geladeira ao lado de um pudim de caramelo, enquanto Mika sorri",
-    caption: "Proibições clássicas como べからず dão autoridade solene de brincadeira até a uma regra caseira do pudim.",
+    caption:
+      "Proibições clássicas como べからず dão autoridade solene de brincadeira até a uma regra caseira do pudim.",
   },
   "classical-prohibitions-bekarazu.section.majiki-tarumono-shikarubeki": {
     alt: "Uma fotógrafa profissional concentrada sob um pavilhão do parque aponta sua câmera para uma garça branca sobre pedras com musgo no lago enquanto a névoa da manhã se dissipa",
-    caption: "Padrões dignos de papel com たるもの esperam que profissionais busquem seu melhor trabalho independentemente do clima.",
+    caption:
+      "Padrões dignos de papel com たるもの esperam que profissionais busquem seu melhor trabalho independentemente do clima.",
   },
   "classical-prohibitions-bekarazu.section.park-sign-scene": {
     alt: "Mika gesticula com carinho em direção a camélias e cosmos floridos protegidos atrás de uma cerca baixa de bambu ao longo de um caminho ensolarado do Parque Inokashira enquanto Leo observa",
@@ -1418,7 +1443,8 @@ export const MEDIA_157_163 = {
   },
   "classical-prohibitions-bekarazu.section.coffee-code-scene": {
     alt: "Kenji, corado, desliza um prato com dois scones dourados pelo balcão do Kissaten Kohaku em direção a Leo e Mika encantados",
-    caption: "Elogiar os padrões rigorosos de barista do Kenji com てしかるべきだ rende dois scones quentinhos de cortesia.",
+    caption:
+      "Elogiar os padrões rigorosos de barista do Kenji com てしかるべきだ rende dois scones quentinhos de cortesia.",
   },
   "beku-and-ngatameni-n1.hero": {
     alt: "Leo lê a biografia de um torrefador de café na cafeteria",
@@ -1426,15 +1452,18 @@ export const MEDIA_157_163 = {
   },
   "beku-and-ngatameni-n1.section.beku-ngatameni": {
     alt: "Um jovem torrefador japonês determinado examina grãos maduros de café vermelho em uma bandeja trançada em uma fazenda de café ensolarada e enevoada na montanha ao lado de um produtor local sorridente",
-    caption: "Expressões formais de propósito como べく e んがために capturam jornadas obstinadas para dominar um ofício.",
+    caption:
+      "Expressões formais de propósito como べく e んがために capturam jornadas obstinadas para dominar um ofício.",
   },
   "beku-and-ngatameni-n1.section.bekushite-bekumonai": {
     alt: "Leo olha com admiração humilde para sua caneca simples de amador ao lado da luminosa xícara âmbar coada do Kenji no balcão do Kissaten Kohaku",
-    caption: "Trinta anos de ofício produzem uma xícara à qual um preparo amador não pode nem de longe se comparar (比べるべくもない).",
+    caption:
+      "Trinta anos de ofício produzem uma xícara à qual um preparo amador não pode nem de longe se comparar (比べるべくもない).",
   },
   "beku-and-ngatameni-n1.section.biography-scene": {
     alt: "Leo segura animado uma biografia ilustrada de capa dura aberta ao lado da estante de madeira do Kissaten Kohaku enquanto Kenji ri com carinho",
-    caption: "Anos de pesquisa constante por trás de um título exemplificam vencer porque tinha de vencer (勝つべくして勝った).",
+    caption:
+      "Anos de pesquisa constante por trás de um título exemplificam vencer porque tinha de vencer (勝つべくして勝った).",
   },
   "beku-and-ngatameni-n1.section.sports-column-scene": {
     alt: "Daiki ergue o punho com um jornal matutino dobrado em uma mesa ensolarada da cafeteria enquanto Leo, rindo, segura um açucareiro prateado",
@@ -1454,11 +1483,13 @@ export const MEDIA_157_163 = {
   },
   "irresistible-emotion-kinjienai.section.farewell-speech-scene": {
     alt: "Leo, de rosto corado, sorri sem graça para um microfone de mão ao lado de um púlpito do escritório enquanto o gerente Takahashi e colegas riem com carinho",
-    caption: "Esquecer de ligar o microfone transforma um nervoso 恥ずかしい思い em uma risada calorosa que descontrai todo o salão.",
+    caption:
+      "Esquecer de ligar o microfone transforma um nervoso 恥ずかしい思い em uma risada calorosa que descontrai todo o salão.",
   },
   "irresistible-emotion-kinjienai.section.summer-walk-scene": {
     alt: "Leo com o paletó no braço e Mika caminham felizes por uma calçada úmida de noite de verão segurando picolés gelados diante de uma loja de conveniência iluminada",
-    caption: "Picolés gelados da loja de conveniência salvam a caminhada de volta quando a umidade noturna de Tóquio fica insuportavelmente abafada (蒸し暑くて敵わない).",
+    caption:
+      "Picolés gelados da loja de conveniência salvam a caminhada de volta quando a umidade noturna de Tóquio fica insuportavelmente abafada (蒸し暑くて敵わない).",
   },
   "cannot-leave-undone-okanai.hero": {
     alt: "Leo trabalha em seu notebook enquanto colegas deixam o escritório",
@@ -1470,15 +1501,18 @@ export const MEDIA_157_163 = {
   },
   "cannot-leave-undone-okanai.section.zuniha-sumanai-dewa-sumanai": {
     alt: "Leo faz uma reverência sincera enquanto oferece um envelope branco de ressarcimento sobre uma mesa com uma câmera vintage e um filtro de lente rachado enquanto seu amigo sorri tranquilizador",
-    caption: "Danificar uma câmera emprestada cria um dever claro no qual não se pode escapar sem reparar o dano (弁償せずには済まない).",
+    caption:
+      "Danificar uma câmera emprestada cria um dever claro no qual não se pode escapar sem reparar o dano (弁償せずには済まない).",
   },
   "cannot-leave-undone-okanai.section.friday-bug-scene": {
     alt: "Leo ergue o punho determinado diante de barras vermelhas de alerta no monitor da mesa do escritório enquanto o gerente Takahashi e Sato ficam ao fundo dando apoio",
-    caption: "Quando um erro no checkout não pode esperar até depois do feriado, Leo jura consertá-lo em uma hora (直してみせます).",
+    caption:
+      "Quando um erro no checkout não pode esperar até depois do feriado, Leo jura consertá-lo em uma hora (直してみせます).",
   },
   "cannot-leave-undone-okanai.section.yakiniku-toast-scene": {
     alt: "Leo e Sato brindam com canecas geladas de chá oolong sobre uma grelha fumegante de yakiniku em comemoração",
-    caption: "Uma correção impecável transforma a pressão de sexta à noite em um brinde vitorioso de yakiniku e determinação renovada para a prova.",
+    caption:
+      "Uma correção impecável transforma a pressão de sexta à noite em um brinde vitorioso de yakiniku e determinação renovada para a prova.",
   },
   "forced-by-fate-yoginaku.hero": {
     alt: "Leo sentado ao lado de pilhas de caixas de bentō enquanto uma tempestade ruge lá fora",
@@ -1486,7 +1520,8 @@ export const MEDIA_157_163 = {
   },
   "forced-by-fate-yoginaku.section.yoginaku-sareru": {
     alt: "Dois voluntários do festival vestindo capas de chuva amarelas ficam sob um pórtico de pedra observando a chuva levada pelo vento varrer uma praça de palco ao ar livre fechada",
-    caption: "O tempo severo deixa os organizadores sem escolha senão cancelar eventos ao ar livre (中止を余儀なくされる).",
+    caption:
+      "O tempo severo deixa os organizadores sem escolha senão cancelar eventos ao ar livre (中止を余儀なくされる).",
   },
   "forced-by-fate-yoginaku.section.hame-shimatsu-zujimai": {
     alt: "Leo olha com pesar para tênis de corrida corais impecáveis e nunca usados na entrada do apartamento enquanto a gata tricolor Mochi se enrosca dentro da tampa da caixa",
@@ -1494,11 +1529,13 @@ export const MEDIA_157_163 = {
   },
   "forced-by-fate-yoginaku.section.typhoon-bento-scene": {
     alt: "Kenji, Mika e clientes fiéis de capa de chuva chegam sorrindo ao saguão do centro cívico enquanto Leo, aliviado, fica atrás de uma mesa com caixas de bentō abertas",
-    caption: "Kenji e clientes fiéis do bairro se mobilizam de capa de chuva para que os bentō extras do festival não sejam desperdiçados.",
+    caption:
+      "Kenji e clientes fiéis do bairro se mobilizam de capa de chuva para que os bentō extras do festival não sejam desperdiçados.",
   },
   "forced-by-fate-yoginaku.section.kyoto-missed-scene": {
     alt: "Leo segurando uma caneca de café quente e Daiki sorriem diante de um notebook exibindo um ícone de confirmação com pagode e cerejeiras no Kissaten Kohaku",
-    caption: "Reservar logo o hotel da primavera garante que a viagem a Quioto não acabe como mais um plano não realizado.",
+    caption:
+      "Reservar logo o hotel da primavera garante que a viagem a Quioto não acabe como mais um plano não realizado.",
   },
   "not-even-dani-sura-taritomo.hero": {
     alt: "Leo e colegas trabalham com urgência ao redor de uma mesa de escritório",
@@ -1506,15 +1543,18 @@ export const MEDIA_157_163 = {
   },
   "not-even-dani-sura-taritomo.section.dani-sura-taritomo": {
     alt: "Leo segura um aspirador vertical sem fio com um sorriso divertido enquanto a gata tricolor Mochi dorme serenamente em um sofá verde ensolarado sem se mexer",
-    caption: "Mesmo com o aspirador ligado por perto, Mochi continua dormindo sem se mexer um milímetro (微動だにせず).",
+    caption:
+      "Mesmo com o aspirador ligado por perto, Mochi continua dormindo sem se mexer um milímetro (微動だにせず).",
   },
   "not-even-dani-sura-taritomo.section.zutomo-moshinaide": {
     alt: "Leo lê em voz alta com alegria com uma caneca de café na escrivaninha ensolarada junto à janela do apartamento diante de um livro aberto em um suporte de madeira",
-    caption: "A leitura diária constante em voz alta melhora a pronúncia mesmo sem comprar materiais caros (買わずとも).",
+    caption:
+      "A leitura diária constante em voz alta melhora a pronúncia mesmo sem comprar materiais caros (買わずとも).",
   },
   "not-even-dani-sura-taritomo.section.bookshelf-manual-scene": {
     alt: "Leo, sem graça, segura uma chave de fenda ao lado de uma estante de madeira levemente inclinada, um esquema desdobrado e quatro parafusos sobrando enquanto Daiki e Mika riem",
-    caption: "Montar móveis sem nem sequer olhar o manual (読みもしないで) deixa quatro parafusos misteriosos sobrando.",
+    caption:
+      "Montar móveis sem nem sequer olhar o manual (読みもしないで) deixa quatro parafusos misteriosos sobrando.",
   },
   "not-even-dani-sura-taritomo.section.exam-countdown-scene": {
     alt: "Leo sorri grato diante de uma xícara de vidro fumegante de chá de camomila e um caderno azul-marinho fechado para Kenji, encorajador, atrás do balcão do Kissaten Kohaku",
@@ -1526,11 +1566,13 @@ export const MEDIA_157_163 = {
   },
   "indispensable-nakushitewa.section.nakushitewa-atteno": {
     alt: "Kenji sorri atrás do balcão do Kissaten Kohaku ao lado de um saco de juta com grãos de café recém-torrados diante de dois clientes matinais felizes",
-    caption: "Uma cafeteria de bairro se sustenta graças aos seus clientes fiéis (お客様あっての店) e aos grãos frescos (豆なくしては語れない).",
+    caption:
+      "Uma cafeteria de bairro se sustenta graças aos seus clientes fiéis (お客様あっての店) e aos grãos frescos (豆なくしては語れない).",
   },
   "indispensable-nakushitewa.section.kotonashini-kotononaiyouni": {
     alt: "Na luz tranquila antes do amanhecer, Kenji despeja um fio dourado constante de uma chaleira de cobre bico de ganso em um coador de vidro",
-    caption: "Vinte anos preparando café sem fazer corpo mole nem uma única vez (手を抜くことなしに) sustentam o ofício de Kenji.",
+    caption:
+      "Vinte anos preparando café sem fazer corpo mole nem uma única vez (手を抜くことなしに) sustentam o ofício de Kenji.",
   },
   "indispensable-nakushitewa.section.anniversary-interview-scene": {
     alt: "Uma repórter de revista sorridente fotografa a gata tricolor Mochi sentada majestosamente no balcão do Kissaten Kohaku ao lado de flores de aniversário enquanto Kenji e Leo riem",
@@ -1538,7 +1580,8 @@ export const MEDIA_157_163 = {
   },
   "indispensable-nakushitewa.section.postmortem-scene": {
     alt: "Leo gesticula com entusiasmo para marcas verdes de testes automatizados na tela de uma sala de reuniões enquanto o gerente Takahashi e Sato sorriem em aprovação",
-    caption: "Verificações automatizadas e revisões prévias garantem que a equipe evite repetir o mesmo erro (起こすことのないように).",
+    caption:
+      "Verificações automatizadas e revisões prévias garantem que a equipe evite repetir o mesmo erro (起こすことのないように).",
   },
 };
 
@@ -1604,8 +1647,7 @@ export const META_157_163 = {
   },
   "not-even-dani-sura-taritomo": {
     title: "Nem Um Único Segundo (だに・すら・たりとも・ずとも・もしないで)",
-    subtitle:
-      "Ênfase dramática no mínimo (だに・すら・たりとも), 'mesmo sem' (ずとも) e 'sem nem sequer' (もしないで)",
+    subtitle: "Ênfase dramática no mínimo (だに・すら・たりとも), 'mesmo sem' (ずとも) e 'sem nem sequer' (もしないで)",
     summary:
       "De 'nem sequer imaginava' (想像だにしなかった) a 'nem um único minuto a perder' (一分たりとも), essas partículas compactas do N1 afiam cada extremo.",
     focusPoints: [

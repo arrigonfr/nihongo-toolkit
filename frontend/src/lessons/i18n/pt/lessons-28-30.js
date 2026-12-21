@@ -199,7 +199,8 @@ export const LESSONS_28_30 = {
     ],
     miniChecks: {
       "l28-check-shiranai": {
-        prompt: "Alguém pergunta この漢字を知っていますか ('Você conhece este kanji?'). Como você diz educadamente 'Não, não conheço'?",
+        prompt:
+          "Alguém pergunta この漢字を知っていますか ('Você conhece este kanji?'). Como você diz educadamente 'Não, não conheço'?",
         choices: [
           "いいえ、知っていません。",
           "いいえ、知りません。",
@@ -210,7 +211,8 @@ export const LESSONS_28_30 = {
           "O afirmativo 'Eu sei' é 知っています, enquanto o negativo 'Não sei' perde ている e usa 知りません.",
       },
       "l28-check-mada": {
-        prompt: "Mika pergunta もう宿題をしましたか ('Você já fez a lição de casa?'). Como você diz 'Não, ainda não fiz'?",
+        prompt:
+          "Mika pergunta もう宿題をしましたか ('Você já fez a lição de casa?'). Como você diz 'Não, ainda não fiz'?",
         choices: [
           "いいえ、もうしませんでした。",
           "いいえ、まだしていません。",
@@ -233,14 +235,8 @@ export const LESSONS_28_30 = {
       },
       "l28-check-mou-neg": {
         prompt: "O que significa もう雨は降っていません?",
-        choices: [
-          "Já está chovendo.",
-          "Ainda não choveu.",
-          "Ainda está chovendo.",
-          "Não está mais chovendo.",
-        ],
-        explanation:
-          "もう + negativo significa 'não mais / já não' (em contraste com まだ + afirmativo = 'ainda').",
+        choices: ["Já está chovendo.", "Ainda não choveu.", "Ainda está chovendo.", "Não está mais chovendo."],
+        explanation: "もう + negativo significa 'não mais / já não' (em contraste com まだ + afirmativo = 'ainda').",
       },
     },
     takeaway:
@@ -260,7 +256,8 @@ export const LESSONS_28_30 = {
   "prepared-states-and-without-doing": {
     status: "draft",
     hook: {
-      setting: "18h50 · Um Kissaten Kohaku decorado em segredo dez minutos antes da festa surpresa de aniversário de Kenji-san",
+      setting:
+        "18h50 · Um Kissaten Kohaku decorado em segredo dez minutos antes da festa surpresa de aniversário de Kenji-san",
       text: "Leo empurra a porta do café e paralisa de alegria: as mesas de madeira estão cuidadosamente juntas, lanternas de papel estão penduradas na viga, bebidas geladas já estão na geladeira e uma faixa escrita à mão dizendo 'Feliz Aniversário!' está colada com capricho sobre o balcão de expresso. Ninguém está pendurando faixas agora — tudo foi *preparado deliberadamente com antecedência*. Em japonês, essa exata sensação de 'alguém preparou isso com carinho' tem seu próprio motor gramatical dedicado: **`〜てある`**. Enquanto isso, Mika entra correndo pela porta completamente encharcada porque saiu *sem* levar guarda-chuva — desbloqueando a segunda ferramenta elegante de N5 de hoje: **`〜ないで`** ('sem fazer X').",
     },
     sections: {
@@ -460,7 +457,8 @@ export const LESSONS_28_30 = {
     ],
     miniChecks: {
       "l29-check-tearu": {
-        prompt: "Você quer dizer a um convidado 'O chá gelado já está gelando na geladeira para você.' Qual frase usa 〜てある corretamente?",
+        prompt:
+          "Você quer dizer a um convidado 'O chá gelado já está gelando na geladeira para você.' Qual frase usa 〜てある corretamente?",
         choices: [
           "冷蔵庫に冷たいお茶が冷やしてあります。",
           "冷蔵庫に冷たいお茶を冷やしています。",
@@ -478,8 +476,7 @@ export const LESSONS_28_30 = {
           "朝ご飯を食べなくで学校へ行きました。",
           "朝ご飯を食べませんで学校へ行きました。",
         ],
-        explanation:
-          "Ligue で diretamente à forma negativa simples ない: 食べない + で → 食べないで.",
+        explanation: "Ligue で diretamente à forma negativa simples ない: 食べない + で → 食べないで.",
       },
       "l29-check-contrast": {
         prompt: "Qual é a diferença de nuance entre 窓が開いています e 窓が開けてあります?",
@@ -500,8 +497,7 @@ export const LESSONS_28_30 = {
           "Em vez de pegar um táxi, voltei a pé para casa.",
           "Por favor, não pegue um táxi para voltar para casa.",
         ],
-        explanation:
-          "V1 ないで + V2 expressa fazer V2 sem fazer (ou em vez de fazer) V1.",
+        explanation: "V1 ないで + V2 expressa fazer V2 sem fazer (ou em vez de fazer) V1.",
       },
     },
     takeaway:
@@ -521,7 +517,8 @@ export const LESSONS_28_30 = {
   "likes-skills-and-nominalizing": {
     status: "draft",
     hook: {
-      setting: "19h20 · Um izakaya animado em Kichijōji, onde a equipe de Leo está fazendo seu jantar oficial de boas-vindas do escritório",
+      setting:
+        "19h20 · Um izakaya animado em Kichijōji, onde a equipe de Leo está fazendo seu jantar oficial de boas-vindas do escritório",
       text: "Sentado de frente para o Buchō Takahashi e três colegas sorridentes, Leo recebe o clássico quebra-gelo: 'Quais são seus hobbies? Em que você é bom?' Ele já sabe dizer `コーヒーが好きです` ('Eu gosto de café'). Fácil! Isso é um substantivo. Espera — como diabos você diz 'Eu gosto de *cozinhar*', 'Sou bom em *tirar fotos*' ou 'Sou péssimo em *cantar*'? Não dá para colar `が好き` direto em um verbo (`料理を作るが好き` trava na hora!). Hoje você aprende o truque mais elegante do japonês: envolver qualquer verbo na forma simples com a pequena bolha **`の`** (ou **`こと`**) para transformar uma ação inteira em substantivo — desbloqueando **`〜のが好き`**, **`〜のが上手`** e **`〜のが下手`**!",
     },
     sections: {
@@ -668,8 +665,7 @@ export const LESSONS_28_30 = {
                 en: "Ahaha, tudo bem, é só pegar no escritório amanhã!",
               },
             ],
-            punchline:
-              "Até esquecer um cartão de visitas deu a Leo a chance de acertar 〜のを忘れました na vida real.",
+            punchline: "Até esquecer um cartão de visitas deu a Leo a chance de acertar 〜のを忘れました na vida real.",
           },
         ],
       },
@@ -725,8 +721,7 @@ export const LESSONS_28_30 = {
           "映画を見てのが好きです。",
           "映画を見るを好きです。",
         ],
-        explanation:
-          "Use a forma de dicionário simples + の + が好きです: 映画を見るのが好きです.",
+        explanation: "Use a forma de dicionário simples + の + が好きです: 映画を見るのが好きです.",
       },
       "l30-check-shumi": {
         prompt: "Como você diz 'Meu hobby é assar pão' (パンを焼く)?",
@@ -753,8 +748,7 @@ export const LESSONS_28_30 = {
       "l30-check-wakaru": {
         prompt: "Escolha a partícula certa: 私は英語 ___ 少しわかります。",
         choices: ["を", "に", "が", "で"],
-        explanation:
-          "わかる ('entender') pertence ao esquadrão do が e sempre marca o que você entende com が.",
+        explanation: "わかる ('entender') pertence ao esquadrão do が e sempre marca o que você entende com が.",
       },
     },
     takeaway:

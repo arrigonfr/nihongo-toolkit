@@ -258,7 +258,8 @@ export const LESSONS_106_112 = {
   "suitability-muke-muki-ppanashi": {
     status: "draft",
     hook: {
-      setting: "Jueves por la tarde · Hojeando estantes en la librería, seguido de un suave regaño en el departamento de Leo",
+      setting:
+        "Jueves por la tarde · Hojeando estantes en la librería, seguido de un suave regaño en el departamento de Leo",
       text: "En la librería de Kichijōji, Leo toma un libro de texto **diseñado específicamente para principiantes** (**`初心者向けの教科書`**), y luego descubre una cafetería tranquila **naturalmente adecuada para estudiar** (**`勉強向きのカフェ`**). Más tarde, en su departamento, Mika ve la puerta del refrigerador **dejada abierta de par en par** (**`開けっぱなし`**) y suspira: «Dejas las luces encendidas (**`つけっぱなし`**) y no haces **más que jugar videojuegos** (**`ゲームをしてばかりいる`**)». ¡Cuatro distinciones afiladísimas del JLPT N3 —**`向け`** vs. **`向き`**, **`っぱなし`** y **`ばかりで / てばかりいる`**— en una tarde divertidísima!",
     },
     sections: {
@@ -305,7 +306,8 @@ export const LESSONS_106_112 = {
               },
               {
                 en: "Hoy estuve parado sin parar en el recinto del evento desde la mañana, así que tengo las piernas destrozadas.",
-                literal: "Hoy recinto-del-evento-en mañana-desde continuamente parado-dejado-en-estado, piernas hinchadas-están.",
+                literal:
+                  "Hoy recinto-del-evento-en mañana-desde continuamente parado-dejado-en-estado, piernas hinchadas-están.",
               },
             ],
           },
@@ -603,7 +605,8 @@ export const LESSONS_106_112 = {
                 en: "…¡Uff! ¡Me terminé hasta el último trozo de chashu y el caldo! ¡Con esto también puedo darlo todo en la tarde!",
               },
             ],
-            punchline: "El chef de ramen le dedicó a Leo un silencioso y respetuoso gesto con la cabeza desde detrás de la barra humeante.",
+            punchline:
+              "El chef de ramen le dedicó a Leo un silencioso y respetuoso gesto con la cabeza desde detrás de la barra humeante.",
           },
           {
             title: "Puliendo la propuesta juntos",
@@ -619,7 +622,8 @@ export const LESSONS_106_112 = {
                 en: "¡Listo, impecable! Ayudándonos entre todos, ¡logramos armar una propuesta estupenda hasta el final!",
               },
             ],
-            punchline: "Tanto el ramen gigante como la propuesta trimestral quedaron conquistados antes de las 5:30 p. m.",
+            punchline:
+              "Tanto el ramen gigante como la propuesta trimestral quedaron conquistados antes de las 5:30 p. m.",
           },
           {
             title: "¡No uses 〜直す para una simple repetición sin mejora!",
@@ -635,7 +639,8 @@ export const LESSONS_106_112 = {
           {
             title: "¡Recuerda el par transitivo/intransitivo 〜上げる vs. 〜上がる!",
             wrong: {
-              literal: "Con la partícula de sujeto が («el pastel terminó de hornearse»), ¡usa el intransitivo 〜上がる!",
+              literal:
+                "Con la partícula de sujeto が («el pastel terminó de hornearse»), ¡usa el intransitivo 〜上がる!",
             },
             right: {
               en: "El delicioso pastel terminó de hornearse muy bonito.",
@@ -688,7 +693,8 @@ export const LESSONS_106_112 = {
       "n3-l108-q1": {
         prompt: "Elige el verbo compuesto correcto: 「空には（　　）ほどの星が輝いていた。」",
         choices: ["数え切れない", "数え直す", "数え合う", "数え上げる"],
-        explanation: "数え切れない («demasiadas para terminar de contarlas / incontables») es una frase icónica con 〜切れない.",
+        explanation:
+          "数え切れない («demasiadas para terminar de contarlas / incontables») es una frase icónica con 〜切れない.",
       },
       "n3-l108-q2": {
         prompt: "Completa el espacio: 「レポートに計算ミスがあったので、もう一度（　　）ことにした。」",
@@ -805,7 +811,8 @@ export const LESSONS_106_112 = {
               },
               {
                 en: "La mañana que caminé por el tranquilo bosque de bambú de Kioto sigue siendo hasta hoy un recuerdo inolvidable.",
-                literal: "Kioto-de tranquilo bosque-de-bambú caminé mañana, ahora-incluso difícil-de-olvidar recuerdo-es.",
+                literal:
+                  "Kioto-de tranquilo bosque-de-bambú caminé mañana, ahora-incluso difícil-de-olvidar recuerdo-es.",
               },
             ],
           },
@@ -991,11 +998,13 @@ export const LESSONS_106_112 = {
             items: [
               {
                 en: "Cuando juego videojuegos con mi hermano menor, a veces pierdo a propósito para que se divierta.",
-                literal: "Hermano-menor-con juego hacer momento, entretener-para a-propósito perder-por-él-también-hago.",
+                literal:
+                  "Hermano-menor-con juego hacer momento, entretener-para a-propósito perder-por-él-también-hago.",
               },
               {
                 en: "Muchas gracias por tomarse la molestia de venir a recogerme a la estación estando tan ocupado.",
-                literal: "Ocupado en-medio-de, tomándose-la-molestia estación-hasta recoger-vino-por-mí muchas-gracias.",
+                literal:
+                  "Ocupado en-medio-de, tomándose-la-molestia estación-hasta recoger-vino-por-mí muchas-gracias.",
               },
             ],
           },
@@ -1015,7 +1024,8 @@ export const LESSONS_106_112 = {
             items: [
               {
                 en: "Cada vez que veo artículos en oferta, aunque no los necesite, termino comprándolos otra vez sin querer.",
-                literal: "Artículos-en-oferta ver-cuando, necesario-no-aunque otra-vez sin-querer compro-lamentablemente.",
+                literal:
+                  "Artículos-en-oferta ver-cuando, necesario-no-aunque otra-vez sin-querer compro-lamentablemente.",
               },
               {
                 en: "Cuando por casualidad miré por la ventana del tren, había salido un hermoso arcoíris.",
@@ -1052,7 +1062,8 @@ export const LESSONS_106_112 = {
                 en: "¡Guau, muchas gracias por tomarse la molestia! La verdad es que en la panadería de la estación me venció el buen olor y sin querer también compré un croissant… ¡me comeré los dos!",
               },
             ],
-            punchline: "Mochi ronroneó fuerte, claramente satisfecho de que su deliberada caída de bolígrafo llamara la atención de todos.",
+            punchline:
+              "Mochi ronroneó fuerte, claramente satisfecho de que su deliberada caída de bolígrafo llamara la atención de todos.",
           },
           {
             title: "Un recuerdo repentino de otoño",
@@ -1084,7 +1095,8 @@ export const LESSONS_106_112 = {
           {
             title: "¡No uses ふと para sobresaltos externos fuertes y dramáticos!",
             wrong: {
-              literal: "ふと es estrictamente para pensamientos suaves y tranquilos o miradas casuales, ¡no para rayos!",
+              literal:
+                "ふと es estrictamente para pensamientos suaves y tranquilos o miradas casuales, ¡no para rayos!",
             },
             right: {
               en: "Mientras caminaba, de repente cayó un enorme rayo.",
@@ -1149,7 +1161,8 @@ export const LESSONS_106_112 = {
     ],
     miniChecks: {
       "n3-l110-q1": {
-        prompt: "Elige el adverbio para un agradecimiento cálido: 「雨の中、（　　）届けてくださってありがとうございます。」",
+        prompt:
+          "Elige el adverbio para un agradecimiento cálido: 「雨の中、（　　）届けてくださってありがとうございます。」",
         choices: ["わざと", "わざわざ", "つい", "ふと"],
         explanation: "Agradecer a alguien por tomarse la molestia de entregar algo bajo la lluvia requiere わざわざ.",
       },
@@ -1318,7 +1331,8 @@ export const LESSONS_106_112 = {
                 en: "Ah, en ese caso, ¿no es famosa la pastelería frente a la estación? Me pregunto si todavía quedará algo si vamos a comprarlo el viernes por la tarde… Kenji-san, conviene reservar uno, ¿verdad?",
               },
             ],
-            punchline: "Kenji-san asintió con sabiduría, y Leo reservó de inmediato un pastel entero de matcha de Kioto para el viernes.",
+            punchline:
+              "Kenji-san asintió con sabiduría, y Leo reservó de inmediato un pastel entero de matcha de Kioto para el viernes.",
           },
           {
             title: "¡No uses 〜たものだ para un único evento reciente!",
@@ -1385,7 +1399,8 @@ export const LESSONS_106_112 = {
     ],
     miniChecks: {
       "n3-l111-q1": {
-        prompt: "Elige la terminación de hábito nostálgico: 「学生時代は、お金がなくてよく学食のカレーを食べた（　　）。」",
+        prompt:
+          "Elige la terminación de hábito nostálgico: 「学生時代は、お金がなくてよく学食のカレーを食べた（　　）。」",
         choices: ["ものだ", "っけ", "んだって", "のでしょうか"],
         explanation: "Recordar con cariño un hábito pasado repetido usa Vた + ものだ.",
       },
@@ -1402,7 +1417,8 @@ export const LESSONS_106_112 = {
           "Escuché que alguien más lo limpió.",
           "Me pregunto si quedará limpio.",
         ],
-        explanation: "Pronunciado con tono ascendente o exclamativo, 〜じゃない expresa sorpresa cálida y confirmación.",
+        explanation:
+          "Pronunciado con tono ascendente o exclamativo, 〜じゃない expresa sorpresa cálida y confirmación.",
       },
       "n3-l111-q4": {
         prompt: "¿Qué oración usa 〜のでしょうか para una pregunta cortés e indirecta?",
@@ -1474,7 +1490,8 @@ export const LESSONS_106_112 = {
             items: [
               {
                 en: "¿A dónde diablos habrá ido a parar el cuaderno que estaba aquí mismo hace un momento?",
-                literal: "Hace-un-momento-hasta aquí-en estaba cuaderno, diablos dónde-a fue-lamentablemente-me-pregunto.",
+                literal:
+                  "Hace-un-momento-hasta aquí-en estaba cuaderno, diablos dónde-a fue-lamentablemente-me-pregunto.",
               },
               {
                 en: "Revisemos las noticias para ver por qué diablos bajó la temperatura tan de repente así.",
@@ -1503,7 +1520,8 @@ export const LESSONS_106_112 = {
               },
               {
                 en: "El local nuevo frente a la estación es tan popular que no se consigue reservación fácilmente.",
-                literal: "Frente-a-la-estación nuevo local demasiado-popular-y, no-fácilmente reservación no-se-consigue.",
+                literal:
+                  "Frente-a-la-estación nuevo local demasiado-popular-y, no-fácilmente reservación no-se-consigue.",
               },
             ],
           },
@@ -1537,8 +1555,7 @@ export const LESSONS_106_112 = {
                 en: "Jaja, no hace falta ser tan modesto. ¡Últimamente tu conversación se ha vuelto un japonés bastante natural y admirable, verdad! Hoy, para celebrar, te prepararé una mezcla especial o algo.",
               },
             ],
-            punchline:
-              "Kenji-san sacó sus preciados granos Blue Mountain, y Mochi saltó a la barra para el brindis.",
+            punchline: "Kenji-san sacó sus preciados granos Blue Mountain, y Mochi saltó a la barra para el brindis.",
           },
           {
             title: "Mirando hacia el JLPT N2",
@@ -1560,7 +1577,8 @@ export const LESSONS_106_112 = {
           {
             title: "¡No le pongas なんか a un superior o invitado de honor!",
             wrong: {
-              literal: "なんか le quita importancia al sustantivo anterior; ¡nunca lo uses con un jefe o persona respetada!",
+              literal:
+                "なんか le quita importancia al sustantivo anterior; ¡nunca lo uses con un jefe o persona respetada!",
             },
             right: {
               en: "El presidente siempre está ocupado. / A alguien como yo todavía le falta mucho.",
@@ -1571,7 +1589,8 @@ export const LESSONS_106_112 = {
           {
             title: "¡No uses 一体 sin una palabra interrogativa!",
             wrong: {
-              literal: "一体 solo intensifica preguntas que contienen una palabra interrogativa (何, どこ, 誰, どうして).",
+              literal:
+                "一体 solo intensifica preguntas que contienen una palabra interrogativa (何, どこ, 誰, どうして).",
             },
             right: {
               en: "¿Por qué diablos hace tanto frío hoy, me pregunto?",
@@ -1664,7 +1683,8 @@ export const LESSONS_106_112 = {
       },
       {
         action: "Practica desglosando oraciones completas del N3",
-        reason: "¡Combina todos los conectores, verbos compuestos y terminaciones de matiz del N3 antes de dar el paso al JLPT N2!",
+        reason:
+          "¡Combina todos los conectores, verbos compuestos y terminaciones de matiz del N3 antes de dar el paso al JLPT N2!",
       },
     ],
   },
@@ -1871,7 +1891,8 @@ export const META_106_112 = {
   "compound-verbs-part-2": {
     levelBadge: "JLPT N3",
     title: "Verbos compuestos, parte 2: a fondo, a medias y difícil de (込む・かける・通す・がたい)",
-    subtitle: "Expresar profundidad (込む), acciones interrumpidas o a medias (かける), persistencia (通す) y dificultad psicológica (がたい)",
+    subtitle:
+      "Expresar profundidad (込む), acciones interrumpidas o a medias (かける), persistencia (通す) y dificultad psicológica (がたい)",
     summary:
       "Mirar fijamente una novela a medio leer (読みかけの本) sumido en pensamientos (考え込む), cumplir una promesa hasta el final (やり通す) y escuchar una historia difícil de creer (信じがたい).",
     focusPoints: [
@@ -1883,7 +1904,8 @@ export const META_106_112 = {
   "intent-wazato-wazawaza-tsui": {
     levelBadge: "JLPT N3",
     title: "A propósito, tomarse la molestia y «uy» (わざと・わざわざ・つい・ふと)",
-    subtitle: "Cuatro pequeños adverbios que revelan si una acción fue deliberada, considerada, involuntaria o espontánea",
+    subtitle:
+      "Cuatro pequeños adverbios que revelan si una acción fue deliberada, considerada, involuntaria o espontánea",
     summary:
       "¿Tiró Mochi el bolígrafo a propósito (わざと)? ¿Se tomó la molestia Kenji-san de guardar un muffin (わざわざ)? ¿Por qué compró Leo sin querer dos postres (つい) tras un pensamiento repentino (ふと)?",
     focusPoints: [
@@ -1895,7 +1917,8 @@ export const META_106_112 = {
   "spoken-nuance-tamono-kke": {
     levelBadge: "JLPT N3",
     title: "Nostalgia, memoria y preguntas suaves (たものだ・っけ・んだって・のでしょうか)",
-    subtitle: "Rememorar (たものだ), comprobar recuerdos borrosos (っけ), rumores informales (んだって), confirmación じゃない y cortés のでしょうか",
+    subtitle:
+      "Rememorar (たものだ), comprobar recuerdos borrosos (っけ), rumores informales (んだって), confirmación じゃない y cortés のでしょうか",
     summary:
       "Con un café nocturno, Kenji-san rememora el viejo Kichijōji (よく行ったものだ) mientras Leo intenta recordar el cumpleaños de un compañero («¿qué día era otra vez?» — 何日だっけ？).",
     focusPoints: [
@@ -1907,7 +1930,8 @@ export const META_106_112 = {
   "vagueness-nanka-ittai-nakanaka": {
     levelBadge: "JLPT N3",
     title: "Modestia, vaguedad y exasperación (なんか・か何か・一体・なかなか)",
-    subtitle: "Atenuación informal con なんか / なんて / など y か何か, el enfático «qué diablos» 一体 y el なかなか positivo",
+    subtitle:
+      "Atenuación informal con なんか / なんて / など y か何か, el enfático «qué diablos» 一体 y el なかなか positivo",
     summary:
       "Restar importancia a un cumplido con modestia («alguien como yo…» — 私なんか), sugerir «café o algo» (コーヒーか何か) y descubrir que なかなか sin ない en realidad significa «¡bastante impresionante!».",
     focusPoints: [

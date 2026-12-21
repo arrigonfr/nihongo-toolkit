@@ -215,7 +215,8 @@ export const LESSONS_37_38 = {
           "傘を持っていってほうがいいですよ。",
           "傘を持っていきほうがいいですよ。",
         ],
-        explanation: "El consejo positivo usa la forma た en pasado llano + ほうがいいです: 持っていったほうがいいですよ.",
+        explanation:
+          "El consejo positivo usa la forma た en pasado llano + ほうがいいです: 持っていったほうがいいですよ.",
       },
       "l37-check-advice-neg": {
         prompt: "¿Cómo le aconsejas a un amigo «Mejor no te desveles esta noche» (遅くまで起きる)?",
@@ -233,7 +234,8 @@ export const LESSONS_37_38 = {
     practiceTools: [
       {
         action: "Practicar pares de forma ない y forma た",
-        reason: "Cada patrón de esta lección se construye directamente sobre el dominio instantáneo de la forma ない y la forma た.",
+        reason:
+          "Cada patrón de esta lección se construye directamente sobre el dominio instantáneo de la forma ない y la forma た.",
       },
       {
         action: "Inspeccionar terminaciones de obligación y consejo",
@@ -441,29 +443,23 @@ export const LESSONS_37_38 = {
           "定期を落としましたなあ。",
           "定期を落としましただろう。",
         ],
-        explanation:
-          "Usa よ cuando alertas a alguien sobre información nueva que aún no ha notado: 落としましたよ！",
+        explanation: "Usa よ cuando alertas a alguien sobre información nueva que aún no ha notado: 落としましたよ！",
       },
       "l38-check-deshou-noun": {
         prompt: "¿Qué oración dice correctamente «Mañana probablemente habrá buen clima (晴れ)»?",
-        choices: [
-          "明日は晴れだでしょう。",
-          "明日は晴れでしょう。",
-          "明日は晴れのでしょう。",
-          "明日は晴れなでしょう。",
-        ],
+        choices: ["明日は晴れだでしょう。", "明日は晴れでしょう。", "明日は晴れのでしょう。", "明日は晴れなでしょう。"],
         explanation: "Los sustantivos y adjetivos な se unen directamente a でしょう sin だ: 晴れでしょう.",
       },
       "l38-check-rising-desho": {
-        prompt:
-          "Mika sonríe y dice このケーキ、すごくおいしいでしょ？ (con tono ascendente). ¿Qué quiere decir?",
+        prompt: "Mika sonríe y dice このケーキ、すごくおいしいでしょ？ (con tono ascendente). ¿Qué quiere decir?",
         choices: [
           "No tengo idea de si este pastel sabe bien.",
           "Este pastel está súper delicioso, ¿verdad?! (esperando que estés de acuerdo)",
           "No debes comer este pastel.",
           "Este pastel probablemente caducará mañana.",
         ],
-        explanation: "Con entonación ascendente, でしょう？ (informal: でしょ？) busca un acuerdo cálido («¿verdad?!»).",
+        explanation:
+          "Con entonación ascendente, でしょう？ (informal: でしょ？) busca un acuerdo cálido («¿verdad?!»).",
       },
       "l38-check-darou-ka": {
         prompt: "¿Qué expresa 明日の試験は難しいだろうか?",

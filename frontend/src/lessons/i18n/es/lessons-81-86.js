@@ -94,7 +94,8 @@ export const LESSONS_81_86 = {
               },
               {
                 en: "Para no olvidar los documentos importantes, los dejaré guardados en mi bolso esta noche.",
-                literal: "Importantes documentos olvidar-no-se-debe-porque, esta-noche-durante bolso-en guardar-de-antemano.",
+                literal:
+                  "Importantes documentos olvidar-no-se-debe-porque, esta-noche-durante bolso-en guardar-de-antemano.",
               },
             ],
           },
@@ -147,14 +148,18 @@ export const LESSONS_81_86 = {
                 en: "¡Gracias! ¡Gracias a ti me ahorro tener que madrugar! Igual, para no perder el tren, dejaré puestas dos alarmas.",
               },
             ],
-            punchline: "Cero menús arruinados, cero estrés y cuatro cálidas expresiones N3 listas para amistades reales en Tokio.",
+            punchline:
+              "Cero menús arruinados, cero estrés y cuatro cálidas expresiones N3 listas para amistades reales en Tokio.",
           },
         ],
       },
     },
     vocabulary: [
       { meaning: "no me importa si ~, está totalmente bien si ~", note: "Cortés: 〜ても構いません" },
-      { meaning: "resolverse con solo ~ / arreglárselas sin hacer ~", note: "Expresa alivio de que un problema terminara bien" },
+      {
+        meaning: "resolverse con solo ~ / arreglárselas sin hacer ~",
+        note: "Expresa alivio de que un problema terminara bien",
+      },
       { meaning: "anímate a probar ~ (cálido, hacia abajo/amigos)", note: "¡NUNCA lo uses con jefes o desconocidos!" },
       { meaning: "para que no pase ~ (precaución)", note: "忘れてはいけないからメモしておく" },
       { meaning: "pagar por daños, indemnizar, reponer", note: "すぐ弁償します = Lo pagaré/repondré de inmediato" },
@@ -217,7 +222,8 @@ export const LESSONS_81_86 = {
       {
         name: "文解き · Fumitoki",
         action: "Inspeccionar 〜て済む y 〜ても構わない en contexto",
-        reason: "Observa cómo funcionan las frases de alivio y permiso del N3 dentro de oraciones naturales en japonés.",
+        reason:
+          "Observa cómo funcionan las frases de alivio y permiso del N3 dentro de oraciones naturales en japonés.",
       },
       {
         name: "言葉 · Kotoba",
@@ -387,9 +393,18 @@ export const LESSONS_81_86 = {
     },
     vocabulary: [
       { meaning: "sin hacer ~ (gemelo formal/preciso de 〜ないで)", note: "¡する SIEMPRE se convierte en せずに!" },
-      { meaning: "no poder evitar hacer ~, sentirse irresistiblemente impulsado a ~", note: "Gemelo hablado: 〜ないではいられない" },
-      { meaning: "insoportablemente ~, extremadamente ~, morirse por ~", note: "¡Sin も! (Contrasta con 〜てもしょうがない = ¡no tiene caso!)" },
-      { meaning: "taiyaki (gofre en forma de pez relleno de pasta dulce de frijol rojo)", note: "Icónico antojito callejero japonés" },
+      {
+        meaning: "no poder evitar hacer ~, sentirse irresistiblemente impulsado a ~",
+        note: "Gemelo hablado: 〜ないではいられない",
+      },
+      {
+        meaning: "insoportablemente ~, extremadamente ~, morirse por ~",
+        note: "¡Sin も! (Contrasta con 〜てもしょうがない = ¡no tiene caso!)",
+      },
+      {
+        meaning: "taiyaki (gofre en forma de pez relleno de pasta dulce de frijol rojo)",
+        note: "Icónico antojito callejero japonés",
+      },
       { meaning: "pasta dulce de frijol rojo con trocitos", note: "Contrasta con こしあん (pasta fina)" },
       { meaning: "crujiente (corteza delgada)", note: "パリパリで熱い = crujiente y bien caliente" },
       { meaning: "falta, trampa (en broma: «¡criminalmente bueno!»)", note: "このにおいは反則だよ！" },
@@ -437,7 +452,8 @@ export const LESSONS_81_86 = {
           "旅行が楽しみてしょうがない！",
           "旅行が楽しみでもしょうがない！",
         ],
-        explanation: "Los adjetivos な se conectan a しょうがない con で: 楽しみでしょうがない (o 楽しみでしかたがない).",
+        explanation:
+          "Los adjetivos な se conectan a しょうがない con で: 楽しみでしょうがない (o 楽しみでしかたがない).",
       },
     },
     takeaway:
@@ -601,16 +617,28 @@ export const LESSONS_81_86 = {
       },
     },
     vocabulary: [
-      { meaning: "con razón ~, así que eso significa ~ (conclusión lógica)", note: "Combina de forma natural con どうりで" },
+      {
+        meaning: "con razón ~, así que eso significa ~ (conclusión lógica)",
+        note: "Combina de forma natural con どうりで",
+      },
       { meaning: "no es que ~, no significa necesariamente que ~", note: "Negación parcial / aclaración cortés" },
       { meaning: "no hay manera de que ~, es imposible que ~", note: "Negación lógica fuerte" },
-      { meaning: "de ninguna manera poder ~ (por deber/moral/consecuencias)", note: "〜ないわけにはいかない = no poder NO hacerlo (¡tener que hacerlo!)" },
+      {
+        meaning: "de ninguna manera poder ~ (por deber/moral/consecuencias)",
+        note: "〜ないわけにはいかない = no poder NO hacerlo (¡tener que hacerlo!)",
+      },
       { meaning: "con razón, eso explica por qué", note: "どうりで寒いわけだ！" },
       { meaning: "aparecer / publicarse (en una revista/artículo)", note: "雑誌に載る = salir en una revista" },
       { meaning: "tienda o restaurante famoso / icónico", note: "東京の名店喫茶" },
-      { meaning: "no ser bueno en, no ser muy afín a (forma cortés de decir que no te gusta)", note: "嫌い suena duro; ¡苦手 es súper cortés!" },
+      {
+        meaning: "no ser bueno en, no ser muy afín a (forma cortés de decir que no te gusta)",
+        note: "嫌い suena duro; ¡苦手 es súper cortés!",
+      },
       { meaning: "ahorrar dinero", note: "毎日千円貯金する" },
-      { meaning: "adulto trabajador, miembro activo de la sociedad", note: "立派な社会人 = un adulto trabajador ejemplar" },
+      {
+        meaning: "adulto trabajador, miembro activo de la sociedad",
+        note: "立派な社会人 = un adulto trabajador ejemplar",
+      },
     ],
     miniChecks: {
       "l83-check-wakeda": {
@@ -625,7 +653,8 @@ export const LESSONS_81_86 = {
         explanation: "どうりで〜わけだ expresa una realización lógica de «¡Ajá, con razón!».",
       },
       "l83-check-wakedewanai": {
-        prompt: "¿Cómo aclaras diplomáticamente «No es que no me guste el café, es solo que no puedo tomarlo de noche»?",
+        prompt:
+          "¿Cómo aclaras diplomáticamente «No es que no me guste el café, es solo que no puedo tomarlo de noche»?",
         choices: [
           "コーヒーが嫌いなわけではないんですが、夜は飲めなくて……",
           "コーヒーが嫌いなわけがないんですが、夜は飲めなくて……",
@@ -636,15 +665,15 @@ export const LESSONS_81_86 = {
           "La negación parcial diplomática («No es que ~») usa 〜わけではない (el adjetivo な 嫌い lleva な).",
       },
       "l83-check-wakeniwaikanai": {
-        prompt: "Tu mejor amigo te pidió guardar un secreto. ¿Cómo dices «¡De ninguna manera puedo contárselo a nadie más!»?",
+        prompt:
+          "Tu mejor amigo te pidió guardar un secreto. ¿Cómo dices «¡De ninguna manera puedo contárselo a nadie más!»?",
         choices: [
           "他の人に話すわけがない。",
           "他の人に話すわけではない。",
           "他の人に話すわけにはいかない。",
           "他の人に話すわけだ。",
         ],
-        explanation:
-          "Una obligación moral o social que te impide hacer algo usa V(diccionario) + わけにはいかない.",
+        explanation: "Una obligación moral o social que te impide hacer algo usa V(diccionario) + わけにはいかない.",
       },
       "l83-check-wakeganai": {
         prompt: "¿Qué oración significa «¡No hay manera de que un reloj nuevo se rompa en un día!»?",
@@ -663,7 +692,8 @@ export const LESSONS_81_86 = {
       {
         name: "文解き · Fumitoki",
         action: "Comparar los cuatro patrones de わけ en oraciones reales",
-        reason: "Observa cómo un solo sustantivo (わけ) cambia entre conclusión, negación parcial, imposibilidad y deber.",
+        reason:
+          "Observa cómo un solo sustantivo (わけ) cambia entre conclusión, negación parcial, imposibilidad y deber.",
       },
       {
         name: "語彙 · Goi",
@@ -793,7 +823,8 @@ export const LESSONS_81_86 = {
                 en: "Sí, el color también es lindo; no es que no sea un poco pesado, pero es mucho mejor que ser liviano y romperse enseguida.",
               },
             ],
-            punchline: "El paraguas azul marino de 3,000 yenes ganó por unanimidad y sobrevivió a tres tifones seguidos en Tokio.",
+            punchline:
+              "El paraguas azul marino de 3,000 yenes ganó por unanimidad y sobrevivió a tres tifones seguidos en Tokio.",
           },
           {
             title: "Probando mapo tofu picante",
@@ -815,7 +846,10 @@ export const LESSONS_81_86 = {
       },
     },
     vocabulary: [
-      { meaning: "no necesariamente ~, no siempre es cierto que ~", note: "Combina de forma natural con 必ずしも / いつも / みんな" },
+      {
+        meaning: "no necesariamente ~, no siempre es cierto que ~",
+        note: "Combina de forma natural con 必ずしも / いつも / みんな",
+      },
       { meaning: "no es que no ~ («sí» matizado)", note: "Moderación cortés, a menudo seguida de が / けど" },
       { meaning: "no hay forma / no hay método de ~", note: "V(raíz ます) + ようがない (直しようがない)" },
       { meaning: "no tiene ninguna pinta de ~", note: "V(raíz ます) + そうもない (やみそうもない)" },
@@ -1004,7 +1038,8 @@ export const LESSONS_81_86 = {
                 en: "¡Sí! Estoy tan preocupado que no hay manera de que pueda concentrarme durante el trabajo… cuatro horas más, ¡y definitivamente iré a confirmarlo!",
               },
             ],
-            punchline: "A las 5:01 p. m. en punto, Leo y Sato-san caminaron a paso veloz directo hacia Kissaten Kohaku.",
+            punchline:
+              "A las 5:01 p. m. en punto, Leo y Sato-san caminaron a paso veloz directo hacia Kissaten Kohaku.",
           },
           {
             title: "Kenji-san aclara el rumor",
@@ -1028,9 +1063,18 @@ export const LESSONS_81_86 = {
     vocabulary: [
       { meaning: "nunca, de ningún modo, bajo ninguna circunstancia", note: "Promesa fuerte o negación firme" },
       { meaning: "rara vez, casi nunca", note: "Mucho menos frecuente que あまり〜ない" },
-      { meaning: "no poder de ninguna manera ~ (con potencial negativo)", note: "とても食べきれない = no hay manera de terminarlo de comer" },
-      { meaning: "nada en particular, en realidad no, no especialmente", note: "Mantén un tono cálido con la frase negativa completa" },
-      { meaning: "¡No puede ser! / ¡Seguramente no! / ¡No me digas…!", note: "Exclamación icónica de incredulidad en japonés" },
+      {
+        meaning: "no poder de ninguna manera ~ (con potencial negativo)",
+        note: "とても食べきれない = no hay manera de terminarlo de comer",
+      },
+      {
+        meaning: "nada en particular, en realidad no, no especialmente",
+        note: "Mantén un tono cálido con la frase negativa completa",
+      },
+      {
+        meaning: "¡No puede ser! / ¡Seguramente no! / ¡No me digas…!",
+        note: "Exclamación icónica de incredulidad en japonés",
+      },
       { meaning: "rumor, chisme", note: "噂が立つ = corre un rumor" },
       { meaning: "por si acaso, para asegurarse", note: "¡Frase cotidiana de oficina súper útil!" },
       { meaning: "concentrarse, enfocarse", note: "仕事に集中する" },
@@ -1167,7 +1211,8 @@ export const LESSONS_81_86 = {
               },
               {
                 en: "Quizá porque leo en voz alta todos los días, siento como que mi pronunciación mejoró un poco.",
-                literal: "Todos-los-días lectura-en-voz-alta-porque-?, un-poco pronunciación mejoró-como sensación ocurre.",
+                literal:
+                  "Todos-los-días lectura-en-voz-alta-porque-?, un-poco pronunciación mejoró-como sensación ocurre.",
               },
               {
                 en: "A juzgar por los lentes dejados sobre la mesa, parece que tenía bastante prisa.",
@@ -1235,7 +1280,10 @@ export const LESSONS_81_86 = {
     },
     vocabulary: [
       { meaning: "sin duda ~, debe de ser ~ (convicción fuerte)", note: "Quita だ en sustantivos y adjetivos な" },
-      { meaning: "ciertamente, es verdad que (a menudo seguido de が/けど)", note: "Ideal para argumentos equilibrados y corteses" },
+      {
+        meaning: "ciertamente, es verdad que (a menudo seguido de が/けど)",
+        note: "Ideal para argumentos equilibrados y corteses",
+      },
       { meaning: "tal vez, quizá, posiblemente", note: "Combina de forma natural con 〜かもしれない" },
       { meaning: "tener la corazonada/sensación de que ~, sentir como que ~", note: "Intuición suave y modesta" },
       { meaning: "parece que ~, se ve como si ~", note: "Describe impresiones visuales o acciones completas" },
@@ -1258,7 +1306,8 @@ export const LESSONS_81_86 = {
         explanation: "La convicción personal férrea («¡sin duda debe de ser ~!») usa 〜に違いない.",
       },
       "l86-check-tashikani": {
-        prompt: "Completa el espacio para una concesión equilibrada: ___ このアパートは少し古いですが、駅に近くて便利です。",
+        prompt:
+          "Completa el espacio para una concesión equilibrada: ___ このアパートは少し古いですが、駅に近くて便利です。",
         choices: ["まさか", "確かに", "めったに", "決して"],
         explanation:
           "確かに〜が («Ciertamente..., pero...») concede un punto con elegancia antes de presentar el contrapunto más fuerte.",
@@ -1271,7 +1320,8 @@ export const LESSONS_81_86 = {
           "どこかで会ったことがあるとみえます。",
           "どこかで会ったことがあるわけにはいきません。",
         ],
-        explanation: "〜ような気がする expresa una corazonada suave e intuitiva («siento como que / tengo la corazonada de que ~»).",
+        explanation:
+          "〜ような気がする expresa una corazonada suave e intuitiva («siento como que / tengo la corazonada de que ~»).",
       },
       "l86-check-tomiete": {
         prompt: "¿Qué significa かなり疲れていたとみえて、ソファですぐ眠ってしまった?",
@@ -1487,8 +1537,7 @@ export const META_81_86 = {
   "not-necessarily-and-limits-n3": {
     levelBadge: "JLPT N3",
     title: "No necesariamente, no imposible y poco probable (とは限らない・ないことはない・ようがない)",
-    subtitle:
-      "Posibilidad e imposibilidad matizadas con とは限らない, ないことはない, ようがない y そうもない",
+    subtitle: "Posibilidad e imposibilidad matizadas con とは限らない, ないことはない, ようがない y そうもない",
     summary:
       "Debatir si vale la pena comprar un paraguas caro («caro no siempre significa resistente» — とは限らない) muestra cómo el N3 evita los absolutos tajantes.",
     focusPoints: [

@@ -88,7 +88,8 @@ export const CURRICULUM_META = {
   "hiragana-part-1": {
     levelBadge: "Cero",
     title: "Hiragana Parte 1: De las vocales a la fila N (あ–の)",
-    subtitle: "Mnemotecnias visuales para los primeros 25 caracteres hiragana y lectura de tus primeras palabras reales",
+    subtitle:
+      "Mnemotecnias visuales para los primeros 25 caracteres hiragana y lectura de tus primeras palabras reales",
     summary:
       "Con un café matutino en Kissaten Kohaku, Leo aprende de あ a の usando dibujos visuales lado a lado y superpuestos, y lee すし, ねこ, いぬ y さかな antes de que se enfríe su taza.",
     focusPoints: [
@@ -124,7 +125,8 @@ export const CURRICULUM_META = {
   "katakana-part-2": {
     levelBadge: "Cero",
     title: "Katakana Parte 2: De la fila H a ン y el duelo シ/ツ · ソ/ン (ハ–ン)",
-    subtitle: "Mnemotecnias visuales para los últimos 21 katakana más el truco de dirección de trazo para シ/ツ y ソ/ン",
+    subtitle:
+      "Mnemotecnias visuales para los últimos 21 katakana más el truco de dirección de trazo para シ/ツ y ソ/ン",
     summary:
       "De vuelta en Kissaten Kohaku, Leo completa los 92 kana base y aprende la regla de pared izquierda hacia arriba vs. techo hacia abajo que separa para siempre シ/ツ y ソ/ン.",
     focusPoints: [
@@ -136,7 +138,8 @@ export const CURRICULUM_META = {
   "kana-mechanics-and-loanwords": {
     levelBadge: "Cero",
     title: "Dakuten, combinaciones pequeñas y la magia de los préstamos en katakana",
-    subtitle: "Marcas sonoras (゛/゜), combinaciones pequeñas ゃ・ゅ・ょ, lecturas de partículas (は・へ・を) y lógica katakana",
+    subtitle:
+      "Marcas sonoras (゛/゜), combinaciones pequeñas ゃ・ゅ・ょ, lecturas de partículas (は・へ・を) y lógica katakana",
     summary:
       "Descifrar el menú de una cafetería de Tokio le muestra a Leo cómo dos puntitos convierten か en が, cómo fluyen las pequeñas ゃ・ゅ・ょ y por qué «smartphone» se vuelve スマホ mientras «trabajo de medio tiempo» es バイト.",
     focusPoints: [
@@ -151,7 +154,11 @@ export const CURRICULUM_META = {
     subtitle: "Sonoridad natural en japonés sin obsesionarse con diagramas de acento desde el día uno",
     summary:
       "Leo aprende por qué el japonés suena rítmico y parejo, cuándo desaparecen i y u entre consonantes sordas y cómo el acento tonal distingue palabras como 橋 (puente) y 箸 (palillos).",
-    focusPoints: ["Vocales ensordecidas (i / u)", "Introducción práctica al acento tonal", "Ritmo natural en frases cortas"],
+    focusPoints: [
+      "Vocales ensordecidas (i / u)",
+      "Introducción práctica al acento tonal",
+      "Ritmo natural en frases cortas",
+    ],
   },
   "how-kanji-actually-work": {
     levelBadge: "Cero",
@@ -159,7 +166,11 @@ export const CURRICULUM_META = {
     subtitle: "Radicales, componentes fonéticos y la lógica entre lecturas on'yomi y kun'yomi",
     summary:
       "En lugar de tratar los kanji como garabatos aleatorios, Leo descubre que son piezas reutilizables que combinan significado y pista sonora.",
-    focusPoints: ["Radicales y componentes", "Lecturas on'yomi vs. kun'yomi", "Estrategia sostenible para aprender kanji"],
+    focusPoints: [
+      "Radicales y componentes",
+      "Lecturas on'yomi vs. kun'yomi",
+      "Estrategia sostenible para aprender kanji",
+    ],
   },
   "typing-japanese-ime-survival": {
     levelBadge: "Cero",

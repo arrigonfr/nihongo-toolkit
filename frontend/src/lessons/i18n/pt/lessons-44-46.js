@@ -229,8 +229,7 @@ export const LESSONS_44_46 = {
           "緑茶は体にいいということですか。",
           "緑茶は体にいいかどうかわかりません。",
         ],
-        explanation:
-          "〜と言われている / 〜と言われています expressa crenças gerais ou ditados ('Diz-se que ~').",
+        explanation: "〜と言われている / 〜と言われています expressa crenças gerais ou ditados ('Diz-se que ~').",
       },
       "l44-check-tte": {
         prompt: "Mika diz 明日の会議、中止だって！ O que significa って no final da frase aqui?",
@@ -695,34 +694,28 @@ export const LESSONS_44_46 = {
       "l46-check-godan-pot": {
         prompt: "Qual é a forma potencial do verbo Godan 泳ぐ (およぐ — 'nadar')?",
         choices: ["泳ぐられる", "泳げる", "泳がる", "泳ぎる"],
-        explanation:
-          "Verbos Godan mudam sua sílaba final em -u para a coluna -e + る: 泳ぐ (gu) → 泳げる (geru).",
+        explanation: "Verbos Godan mudam sua sílaba final em -u para a coluna -e + る: 泳ぐ (gu) → 泳げる (geru).",
       },
       "l46-check-ga": {
         prompt: "Escolha a partícula mais natural: 私は日本語の新聞 ___ 読めます。",
         choices: ["が", "に", "で", "へ"],
-        explanation:
-          "Verbos potenciais normalmente marcam o objeto da habilidade com が: 新聞が読めます.",
+        explanation: "Verbos potenciais normalmente marcam o objeto da habilidade com が: 新聞が読めます.",
       },
       "l46-check-mieru": {
-        prompt: "Você abre as cortinas do hotel e o Monte Fuji está bem ali diante dos seus olhos. Qual verbo se encaixa melhor?",
+        prompt:
+          "Você abre as cortinas do hotel e o Monte Fuji está bem ali diante dos seus olhos. Qual verbo se encaixa melhor?",
         choices: [
           "窓から富士山が見えます！",
           "窓から富士山を見られます！",
           "窓から富士山が聞こえます！",
           "窓から富士山を聞けます！",
         ],
-        explanation:
-          "A percepção visual espontânea e sem esforço usa 見える (富士山が見えます).",
+        explanation: "A percepção visual espontânea e sem esforço usa 見える (富士山が見えます).",
       },
       "l46-check-kikoeru": {
-        prompt: "Sua ligação telefônica está falhando e você quer dizer 'Não consigo ouvir bem a sua voz!' Qual frase está certa?",
-        choices: [
-          "声がよく聞けません。",
-          "声がよく聞こえません。",
-          "声をよく見えます。",
-          "声が見られません。",
-        ],
+        prompt:
+          "Sua ligação telefônica está falhando e você quer dizer 'Não consigo ouvir bem a sua voz!' Qual frase está certa?",
+        choices: ["声がよく聞けません。", "声がよく聞こえません。", "声をよく見えます。", "声が見られません。"],
         explanation:
           "Se um som chega naturalmente aos seus ouvidos, usa-se 聞こえる / 聞こえません ('Não consigo te ouvir!').",
       },
@@ -832,7 +825,8 @@ export const META_44_46 = {
   "noun-modifiers-relative-clauses": {
     levelBadge: "JLPT N4",
     title: "Modificadores de Substantivo: Descrevendo Antes do Substantivo",
-    subtitle: "Orações relativas na forma simples (昨日買った本), materiais com から作る e さ de adjetivo para substantivo",
+    subtitle:
+      "Orações relativas na forma simples (昨日買った本), materiais com から作る e さ de adjetivo para substantivo",
     summary:
       "Leo tenta dizer 'o guarda-chuva que esqueci na estação ontem' e descobre que o japonês empilha minifrases inteiras diretamente antes de um substantivo — além de como さ transforma adjetivos como 高い em substantivos como 高さ.",
     focusPoints: [

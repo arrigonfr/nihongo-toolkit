@@ -69,7 +69,8 @@ export const LESSONS_93_98 = {
               },
               {
                 en: "Junto con el avance de la tecnología, nuestras vidas se vuelven cada vez más convenientes.",
-                literal: "Tecnología-de desarrollo junto-con, nuestras vidas cada-vez-más convenientes volviéndose-están.",
+                literal:
+                  "Tecnología-de desarrollo junto-con, nuestras vidas cada-vez-más convenientes volviéndose-están.",
               },
             ],
           },
@@ -128,7 +129,8 @@ export const LESSONS_93_98 = {
                 en: "Kichijōji de verdad es un barrio que te gusta cada vez más cuanto más tiempo vives aquí. Los alrededores de la estación son prácticos y el parque también queda cerca.",
               },
             ],
-            punchline: "Una baja de cinco grados en la brisa vespertina perdona al instante una tarde de treinta y cinco grados en Tokio.",
+            punchline:
+              "Una baja de cinco grados en la brisa vespertina perdona al instante una tarde de treinta y cinco grados en Tokio.",
           },
           {
             title: "La pila imparable de manga",
@@ -147,7 +149,8 @@ export const LESSONS_93_98 = {
                 en: "¡Uf, demasiado acertada…! Aun así, ¡creo que alguien dijo una vez «cuantos más libros tengas, más feliz eres»!",
               },
             ],
-            punchline: "El tsundoku (積読 — comprar libros más rápido de lo que los lees) es oficialmente un estilo de vida JLPT N3.",
+            punchline:
+              "El tsundoku (積読 — comprar libros más rápido de lo que los lees) es oficialmente un estilo de vida JLPT N3.",
           },
           {
             title: "¡Usa un verbo de cambio antes de 〜一方だ (nunca un verbo estático o puntual)!",
@@ -226,7 +229,8 @@ export const LESSONS_93_98 = {
       "n3-l93-q3": {
         prompt: "Elige la opción natural: 「少子化が進み、地方の人口は（　　）。」",
         choices: ["減る一方だ", "減ったとたんだ", "減るついでだ", "減りたてだ"],
-        explanation: "Una tendencia continua e imparable en una sola dirección («no deja de disminuir») usa V(dicc.) + 一方だ.",
+        explanation:
+          "Una tendencia continua e imparable en una sola dirección («no deja de disminuir») usa V(dicc.) + 一方だ.",
       },
       "n3-l93-q4": {
         prompt: "¿Qué frase forma correctamente «cuanto más corto, más claro» usando el adjetivo い 短い?",
@@ -236,7 +240,8 @@ export const LESSONS_93_98 = {
           "説明は短くれば短いほど分かりやすい。",
           "説明は短かったら短いほど分かりやすい。",
         ],
-        explanation: "Los adjetivos い forman ば cambiando い → ければ: 短ければ短いほど («cuanto más corto, más claro»).",
+        explanation:
+          "Los adjetivos い forman ば cambiando い → ければ: 短ければ短いほど («cuanto más corto, más claro»).",
       },
     },
     takeaway:
@@ -275,7 +280,8 @@ export const LESSONS_93_98 = {
             items: [
               {
                 en: "Supón que pudieras volver a ser estudiante universitario una vez más: ¿qué tipo de cosas te gustaría intentar estudiar?",
-                literal: "Una-vez-más universitario-a poder-volver suponiendo-si, qué-tipo cosa intentar-estudiar quieres?",
+                literal:
+                  "Una-vez-más universitario-a poder-volver suponiendo-si, qué-tipo cosa intentar-estudiar quieres?",
               },
               {
                 en: "Asumiendo que se cancele la reunión de mañana, entregar los materiales la próxima semana debería estar bien.",
@@ -284,7 +290,8 @@ export const LESSONS_93_98 = {
               },
               {
                 en: "Si por casualidad pudiera tomarme una semana libre a mi gusto, me encantaría relajarme en un pueblo de aguas termales.",
-                literal: "Si-por-casualidad una-semana libremente descanso poder-tomar-si, aguas-termales-pueblo-en tranquilamente pasar-quiero.",
+                literal:
+                  "Si-por-casualidad una-semana libremente descanso poder-tomar-si, aguas-termales-pueblo-en tranquilamente pasar-quiero.",
               },
             ],
           },
@@ -385,7 +392,8 @@ export const LESSONS_93_98 = {
                 en: "¡¿Qué, Kenji-san tomándose vacaciones?! Aun así, con tal de reservar en el teléfono puede ir enseguida. ¡Tómese un respiro de vez en cuando!",
               },
             ],
-            punchline: "Mochi se acurrucó en el banco de la barra, votando en silencio por «cualquier lugar con una ventana soleada».",
+            punchline:
+              "Mochi se acurrucó en el banco de la barra, votando en silencio por «cualquier lugar con una ventana soleada».",
           },
           {
             title: "¡No olvides だ después de sustantivos y adjetivos な antes de としたら / とすれば!",
@@ -464,12 +472,14 @@ export const LESSONS_93_98 = {
           "あなたが社長のとしたら、どう判断しますか。",
           "あなたが社長なとしたら、どう判断しますか。",
         ],
-        explanation: "Los sustantivos y adjetivos な llevan だ justo antes de としたら / とすれば / とすると (社長だとしたら).",
+        explanation:
+          "Los sustantivos y adjetivos な llevan だ justo antes de としたら / とすれば / とすると (社長だとしたら).",
       },
       "n3-l94-q3": {
         prompt: "¿Qué significa さえ en 「忙しすぎて、水を飲む時間さえない」?",
         choices: ["Solo agua", "Ni siquiera tiempo para beber agua", "Con tal de beber agua", "Cada vez que bebo agua"],
-        explanation: "El さえ independiente resalta un caso extremo: «tan ocupado que ni siquiera tengo tiempo para beber agua».",
+        explanation:
+          "El さえ independiente resalta un caso extremo: «tan ocupado que ni siquiera tengo tiempo para beber agua».",
       },
       "n3-l94-q4": {
         prompt: "Elige la oración gramaticalmente correcta con さえ:",
@@ -491,7 +501,8 @@ export const LESSONS_93_98 = {
       },
       {
         action: "Analiza cláusulas hipotéticas con としたら y さえ〜ば",
-        reason: "Observa cómo las cláusulas llanas y las partículas se unen limpiamente antes de los marcadores hipotéticos.",
+        reason:
+          "Observa cómo las cláusulas llanas y las partículas se unen limpiamente antes de los marcadores hipotéticos.",
       },
     ],
   },
@@ -499,7 +510,8 @@ export const LESSONS_93_98 = {
   "no-matter-what-temo-tatte": {
     status: "draft",
     hook: {
-      setting: "Martes, 7:55 a. m. · La entrada del departamento de Leo, palpándose todos los bolsillos de la chamarra en círculos frenéticos",
+      setting:
+        "Martes, 7:55 a. m. · La entrada del departamento de Leo, palpándose todos los bolsillos de la chamarra en círculos frenéticos",
       text: "**Por más temprano que** Leo ponga su alarma (**`いくら早く起きても`**), **por más cuidado que** tenga al preparar su mochila la noche anterior (**`どんなに気をつけても`**), **simplemente no puede evitar** olvidar su tarjeta Suica en la barra de la cocina (**`どうしても忘れてしまう`**). Mika se ríe en el andén: «**Aunque** te la pegues en la frente (**`たとえおでこに貼っても`**), igual olvidarías las llaves, ¡y **aunque te quejes** (**`言ったって`**) el tren expreso no va a regresar!». ¡Bienvenido a las cinco herramientas poderosas del JLPT N3 para la determinación incondicional y la realidad terca: **`どんなに〜ても`**, **`いくら〜ても`**, **`たとえ〜ても`**, el coloquial **`〜たって`** y **`どうしても`**!",
     },
     sections: {
@@ -628,7 +640,8 @@ export const LESSONS_93_98 = {
                 en: "¡De acuerdo! ¡Aunque solo queden boletos de pie, aseguremos entradas sí o sí!",
               },
             ],
-            punchline: "A las 7:00 p. m., ya tenían dos boletos asegurados y Leo prometió guardarlos a salvo en su teléfono.",
+            punchline:
+              "A las 7:00 p. m., ya tenían dos boletos asegurados y Leo prometió guardarlos a salvo en su teléfono.",
           },
           {
             title: "¡No uses el coloquial 〜たって en japonés formal de trabajo!",
@@ -965,7 +978,8 @@ export const LESSONS_93_98 = {
           "冗談のにしても、それは少し言いすぎだと思う。",
           "冗談なにしても、それは少し言いすぎだと思う。",
         ],
-        explanation: "Los sustantivos se unen directamente a にしても (omitiendo だ): 冗談にしても («incluso si fue una broma»).",
+        explanation:
+          "Los sustantivos se unen directamente a にしても (omitiendo だ): 冗談にしても («incluso si fue una broma»).",
       },
     },
     takeaway:
@@ -1003,7 +1017,8 @@ export const LESSONS_93_98 = {
             items: [
               {
                 en: "Pensé que el café nuevo estaría vacío. Sin embargo, para mi sorpresa, había una larga fila frente al local.",
-                literal: "Café nuevo vacío-está pensando-estaba. Sin-embargo-giro, tienda-frente-en larga fila se-había-formado.",
+                literal:
+                  "Café nuevo vacío-está pensando-estaba. Sin-embargo-giro, tienda-frente-en larga fila se-había-formado.",
               },
               {
                 en: "Contrario al pronóstico del tiempo, desde la tarde se extendió un cielo azul sin una sola nube.",
@@ -1092,7 +1107,8 @@ export const LESSONS_93_98 = {
                 en: "Estaba seguro de que había comprado ayer. Sin embargo, mirando bien, ¡no queda ni un solo paquete de fideos instantáneos!",
               },
             ],
-            punchline: "Una auditoría rápida del refrigerador reveló tres huevos, media cebolla, queso y cátsup de emergencia.",
+            punchline:
+              "Una auditoría rápida del refrigerador reveló tres huevos, media cebolla, queso y cátsup de emergencia.",
           },
           {
             title: "El veredicto del omelette de rescate",
@@ -1187,7 +1203,8 @@ export const LESSONS_93_98 = {
       "n3-l97-q2": {
         prompt: "Completa la matización honesta: 「ピアノが弾ける（　　）、簡単な曲だけです。」",
         choices: ["に反して", "といっても", "ところが", "くせに"],
-        explanation: "〜といっても rebaja una afirmación que suena grande a su realidad modesta («solo canciones sencillas»).",
+        explanation:
+          "〜といっても rebaja una afirmación que suena grande a su realidad modesta («solo canciones sencillas»).",
       },
       "n3-l97-q3": {
         prompt: "Llena el espacio: 「みんなの（　　）に反して、新人チームが優勝した。」",
@@ -1223,7 +1240,8 @@ export const LESSONS_93_98 = {
   "alternatives-kawarini-mushiro": {
     status: "draft",
     hook: {
-      setting: "Lunes por la mañana · Escritorio de oficina y luego una peculiar tostadora de café de barrio calle abajo",
+      setting:
+        "Lunes por la mañana · Escritorio de oficina y luego una peculiar tostadora de café de barrio calle abajo",
       text: "Cuando Sato-san pesca un resfriado de verano, Leo da un paso al frente para dirigir la reunión con el cliente **en su lugar** (**`佐藤さんにかわって`**), ¡y Sato-san insiste en invitarle el almuerzo **a cambio** (**`手伝ってくれた代わりに`**)! Caminando hacia un café nuevo y peculiar lleno de máquinas de escribir antiguas, Mika se ríe: «Este lugar no es “acogedor”; **más que** acogedor, parece un museo (**`居心地がいいというより、博物館みたい`**); **si acaso**, es encantadoramente excéntrico (**`むしろ`**). Entonces, ¿café **o** té de hierbas (**`それとも`**)?». ¡Cinco herramientas nítidas del N3 para reemplazos, replanteamientos y elecciones claras!",
     },
     sections: {
@@ -1242,7 +1260,8 @@ export const LESSONS_93_98 = {
             items: [
               {
                 en: "A cambio de tener muchas horas extra entre semana, es una empresa donde puedes descansar bien los fines de semana.",
-                literal: "Días-laborales horas-extra muchas a-cambio-de, fines-de-semana bien poder-descansar empresa-es.",
+                literal:
+                  "Días-laborales horas-extra muchas a-cambio-de, fines-de-semana bien poder-descansar empresa-es.",
               },
               {
                 en: "Hoy, en representación del presidente ausente, el vicepresidente dará el discurso.",
@@ -1330,7 +1349,8 @@ export const LESSONS_93_98 = {
                 en: "¡Genial! Entonces no se esfuerce de más y hoy, en lugar de trabajar, ¡duerma bien!",
               },
             ],
-            punchline: "Cubrir una reunión de 20 minutos le ganó oficialmente a Leo un almuerzo gratis en Kichijōji la semana siguiente.",
+            punchline:
+              "Cubrir una reunión de 20 minutos le ganó oficialmente a Leo un almuerzo gratis en Kichijōji la semana siguiente.",
           },
           {
             title: "El café de máquinas de escribir antiguas",
@@ -1444,7 +1464,8 @@ export const LESSONS_93_98 = {
     practiceTools: [
       {
         action: "Compara 代わりに vs. にかわって en oraciones completas",
-        reason: "Detecta cómo las compensaciones con verbos y los reemplazos con sustantivos estructuran las oraciones de forma distinta.",
+        reason:
+          "Detecta cómo las compensaciones con verbos y los reemplazos con sustantivos estructuran las oraciones de forma distinta.",
       },
       {
         action: "Practica vocabulario N3 de oficina y cafetería",
@@ -1601,7 +1622,8 @@ export const META_93_98 = {
   "proportion-ba-hodo-tsurete": {
     levelBadge: "JLPT N3",
     title: "Cuanto más, más: cambio paralelo (ば〜ほど・につれて・にしたがって・一方だ)",
-    subtitle: "Cambio proporcional con ば〜ほど, につれて, にしたがって, と共に y tendencias en una sola dirección con 一方だ",
+    subtitle:
+      "Cambio proporcional con ば〜ほど, につれて, にしたがって, と共に y tendencias en una sola dirección con 一方だ",
     summary:
       "Nota cómo cuanto más practicas japonés, más divertido se vuelve (練習すればするほど), mientras los veranos de Tokio parecen ponerse cada vez más calurosos (暑くなる一方だ).",
     focusPoints: [
@@ -1626,7 +1648,8 @@ export const META_93_98 = {
   "no-matter-what-temo-tatte": {
     levelBadge: "JLPT N3",
     title: "Por más que lo intente (どんなに・いくら・たとえ〜ても・たって・どうしても)",
-    subtitle: "Concesión incondicional con どんなに〜ても, いくら〜ても, たとえ〜ても, el coloquial たって y el terco どうしても",
+    subtitle:
+      "Concesión incondicional con どんなに〜ても, いくら〜ても, たとえ〜ても, el coloquial たって y el terco どうしても",
     summary:
       "Por más temprano que Leo ponga su alarma (いくら早く起きても), de alguna manera siempre olvida su tarjeta de transporte (どうしても): domina las cinco formas en que el japonés dice «pase lo que pase».",
     focusPoints: [
@@ -1650,7 +1673,8 @@ export const META_93_98 = {
   "contrast-tokoroga-toittemo": {
     levelBadge: "JLPT N3",
     title: "Sin embargo, giros y contrario a (ところが・といっても・ことは〜が・に反して)",
-    subtitle: "Giros narrativos (ところが), matizar afirmaciones (といっても・ことは〜が), el coloquial だけど y に反して",
+    subtitle:
+      "Giros narrativos (ところが), matizar afirmaciones (といっても・ことは〜が), el coloquial だけど y に反して",
     summary:
       "Leo declara «¡sé cocinar!» —aunque por cocinar se refiere sobre todo a hervir ramen (料理ができるといっても)— y aprende el poder narrativo de ところが y に反して.",
     focusPoints: [
@@ -1662,7 +1686,8 @@ export const META_93_98 = {
   "alternatives-kawarini-mushiro": {
     levelBadge: "JLPT N3",
     title: "En lugar de, más bien y ¿o bien? (代わりに・にかわって・というより・むしろ・それとも)",
-    subtitle: "Sustitutos y compensaciones (代わりに・にかわって), replanteamientos (というより・むしろ) y preguntas binarias (それとも)",
+    subtitle:
+      "Sustitutos y compensaciones (代わりに・にかわって), replanteamientos (というより・むしろ) y preguntas binarias (それとも)",
     summary:
       "Cubrir un turno en nombre de un compañero enfermo (にかわって) a cambio de un almuerzo (代わりに) y decidir si una cafetería es «acogedora o más bien excéntrica» (というより / むしろ).",
     focusPoints: [

@@ -231,7 +231,8 @@ export const LESSONS_53_55 = {
           "会議は十時に始まって予定です。",
           "会議は十時に始まりの予定です。",
         ],
-        explanation: "Verbos se ligam a 予定です na forma simples de dicionário (始まる予定です); substantivos usam の予定です.",
+        explanation:
+          "Verbos se ligam a 予定です na forma simples de dicionário (始まる予定です); substantivos usam の予定です.",
       },
     },
     takeaway:
@@ -327,7 +328,8 @@ export const LESSONS_53_55 = {
             ],
           },
           {
-            title: "Guarde てしまう / ちゃう Para Arrependimento ou Conclusão Total — Não Para Ações Neutras do Dia a Dia!",
+            title:
+              "Guarde てしまう / ちゃう Para Arrependimento ou Conclusão Total — Não Para Ações Neutras do Dia a Dia!",
             wrong: {
               literal: "Soa como 'Toda manhã eu infelizmente/sem querer acordo às sete!'",
             },
@@ -622,8 +624,7 @@ export const LESSONS_53_55 = {
                 en: "Talvez a Mochi tenha pulado na prateleira e derrubado o bule! Olha, tem um caco caído bem perto da Mochi!",
               },
             ],
-            punchline:
-              "Mochi encarou os três humanos, deu um bocejo magnífico e se recusou a depor sem um advogado.",
+            punchline: "Mochi encarou os três humanos, deu um bocejo magnífico e se recusou a depor sem um advogado.",
           },
           {
             title: "Consertando Com Ouro de Kintsugi",
@@ -700,7 +701,8 @@ export const LESSONS_53_55 = {
         explanation: "Verbos terminados em -す (壊す, 消す, 落とす, 直す) são sempre transitivos e levam を.",
       },
       "l55-check-keys": {
-        prompt: "Suas chaves perdidas finalmente apareceram! Qual frase diz naturalmente 'Minhas chaves foram encontradas!'?",
+        prompt:
+          "Suas chaves perdidas finalmente apareceram! Qual frase diz naturalmente 'Minhas chaves foram encontradas!'?",
         choices: ["鍵を見つけました！", "鍵が見つかりました！", "鍵を見つかりました！", "鍵が見つけました！"],
         explanation:
           "鍵が見つかりました (intransitivo 見つかる + が) significa 'Minhas chaves apareceram / foram encontradas!' (enquanto 鍵を見つけました significa 'Eu encontrei as chaves!').",
@@ -713,8 +715,7 @@ export const LESSONS_53_55 = {
           "手袋が落としていますよ。",
           "手袋を落ちていますよ。",
         ],
-        explanation:
-          "O intransitivo 落ちる + ている com が descreve um objeto caído no chão: 手袋が落ちていますよ.",
+        explanation: "O intransitivo 落ちる + ている com が descreve um objeto caído no chão: 手袋が落ちていますよ.",
       },
     },
     takeaway:
@@ -809,7 +810,8 @@ export const MEDIA_53_55 = {
 export const META_53_55 = {
   "volitional-and-plans": {
     title: "Forma Volitiva e Pensar em Fazer (意向形・ようと思う・予定だ)",
-    subtitle: "Construindo a forma volitiva (行こう・食べよう), expressando intenções (ようと思う) e agendas firmes (予定だ)",
+    subtitle:
+      "Construindo a forma volitiva (行こう・食べよう), expressando intenções (ようと思う) e agendas firmes (予定だ)",
     summary:
       "Planejar uma trilha de fim de semana no Monte Takao mostra como o casual 'vamos!' (行こう) também serve de motor para 'estou pensando em ir' (行こうと思う) — em contraste com um roteiro fechado (予定だ).",
     focusPoints: [
@@ -820,7 +822,8 @@ export const META_53_55 = {
   },
   "trying-prepping-regret": {
     title: "Experimentar, Preparar Antes e Momentos de 'Ops!' (てみる・ておく・てしまう)",
-    subtitle: "Testar com てみる, preparar com antecedência com ておく e arrependimento acidental ou conclusão com てしまう / ちゃう",
+    subtitle:
+      "Testar com てみる, preparar com antecedência com ておく e arrependimento acidental ou conclusão com てしまう / ちゃう",
     summary:
       "Receber visitas para o primeiro jantar em um minúsculo apartamento em Tóquio faz Leo provar um molho misterioso (てみる), gelar bebidas com antecedência (ておく) e queimar o pão de alho sem querer (てしまう / ちゃう).",
     focusPoints: [

@@ -13,7 +13,8 @@ export const LESSONS_19_21 = {
   "always-sometimes-frequency": {
     status: "draft",
     hook: {
-      setting: "19h30 · Mesa de canto no Kissaten Kohaku, onde o caderno novinho 'Plano Fitness 2026' de Leo está aberto",
+      setting:
+        "19h30 · Mesa de canto no Kissaten Kohaku, onde o caderno novinho 'Plano Fitness 2026' de Leo está aberto",
       text: "Em janeiro, Leo disse a Mika que ia correr pelo Parque Inokashira *todas as manhãs* por quarenta e cinco minutos. Em meados de fevereiro, Mika faz uma auditoria gentil do progresso dele tomando hojicha gelado. Ele *sempre* corre? Bem, não. *Com frequência*? Depende de quão generosamente você define 'com frequência'. *Quase nunca*? Não vamos usar palavras duras — embora o tênis de corrida dele esteja servindo no momento de travesseiro de luxo para Mochi. Comparar as resoluções heroicas de Leo com seus hábitos semanais reais é a forma mais fácil de dominar os advérbios de frequência em japonês — especialmente a dupla traiçoeira (**あまり** e **ぜんぜん**) que *exige* um verbo negativo — além de estimar horários com **ごろ**, durações com **ぐらい** e rotinas como **週に二回**.",
     },
     sections: {
@@ -237,7 +238,8 @@ export const LESSONS_19_21 = {
           "七時間ごろ寝て、八時ごろ起きました。",
           "七時間ぐらい寝て、八時ぐらい起きました。",
         ],
-        explanation: "Duração ('7 horas') leva ぐらい (七時間ぐらい), enquanto um ponto no relógio ('8h') leva ごろ (八時ごろ).",
+        explanation:
+          "Duração ('7 horas') leva ぐらい (七時間ぐらい), enquanto um ponto no relógio ('8h') leva ごろ (八時ごろ).",
       },
       "l19-check-per-week": {
         prompt: "Como se diz 'Eu vou à academia três vezes por semana'?",
@@ -257,7 +259,8 @@ export const LESSONS_19_21 = {
           "今日のテストはいつも難しくないです。",
           "今日のテストはときどき難しくなかったです。",
         ],
-        explanation: "ぜんぜん combina com um predicado negativo — no passado, 難しくなかったです ('não foi nada difícil').",
+        explanation:
+          "ぜんぜん combina com um predicado negativo — no passado, 難しくなかったです ('não foi nada difícil').",
       },
     },
     takeaway:
@@ -277,7 +280,8 @@ export const LESSONS_19_21 = {
   "two-adjectives-judgmental-cat": {
     status: "draft",
     hook: {
-      setting: "14h15 · Parapeito ensolarado do Kissaten Kohaku, onde a gata tricolor Mochi está avaliando silenciosamente o japonês de Leo",
+      setting:
+        "14h15 · Parapeito ensolarado do Kissaten Kohaku, onde a gata tricolor Mochi está avaliando silenciosamente o japonês de Leo",
       text: "Leo quer elogiar Mochi. Ele olha para a pelagem tricolor brilhante dela, sua postura serena e o fato de metade de Kichijōji visitar o café só para fotografá-la, e declara orgulhoso: 'もちはきれいです！きれい猫です！' Mochi pisca devagar, vira as costas 180 graus e sai andando do parapeito. Por que o desprezo felino? Porque **きれい** termina em `-い` — mas é secretamente um **adjetivo-な** usando bigode falso! Os adjetivos em japonês se dividem com clareza em duas famílias distintas (**adjetivos-い** e **adjetivos-な**), e assim que você aprende como cada família se conjuga e reconhece os três impostores famosos, descrever qualquer coisa — de curry picante a uma gata tricolor crítica — vira segunda natureza.",
     },
     sections: {
@@ -513,7 +517,8 @@ export const LESSONS_19_21 = {
           "この公園はきれなかったです。",
           "この公園はきれいなじゃないです。",
         ],
-        explanation: "きれい é um adjetivo-な (não um adjetivo-い), então se conjuga como substantivo: きれいじゃないです.",
+        explanation:
+          "きれい é um adjetivo-な (não um adjetivo-い), então se conjuga como substantivo: きれいじゃないです.",
       },
       "l20-check-ii-past": {
         prompt: "Como se diz 'O tempo de ontem estava bom'?",
@@ -523,7 +528,8 @@ export const LESSONS_19_21 = {
           "昨日の天気はよかったです。",
           "昨日の天気はよくなかったです。",
         ],
-        explanation: "いい é irregular e sempre usa a raiz よ- nas formas conjugadas: o passado afirmativo é よかったです.",
+        explanation:
+          "いい é irregular e sempre usa a raiz よ- nas formas conjugadas: o passado afirmativo é よかったです.",
       },
       "l20-check-i-past-neg": {
         prompt: "Qual frase significa 'Aquele filme não foi interessante'?",
@@ -533,12 +539,14 @@ export const LESSONS_19_21 = {
           "あの映画はおもしろかったじゃないです。",
           "あの映画はおもしろくないでした。",
         ],
-        explanation: "Para adjetivos-い, tire い e acrescente くなかったです no passado negativo: おもしろくなかったです.",
+        explanation:
+          "Para adjetivos-い, tire い e acrescente くなかったです no passado negativo: おもしろくなかったです.",
       },
       "l20-check-yuumei-noun": {
         prompt: "Preencha a lacuna para 'um restaurante famoso': ___ レストラン",
         choices: ["有名", "有名の", "有名な", "有名い"],
-        explanation: "有名 (ゆうめい) é um adjetivo-な impostor, então precisa de な logo antes de um substantivo: 有名なレストラン.",
+        explanation:
+          "有名 (ゆうめい) é um adjetivo-な impostor, então precisa de な logo antes de um substantivo: 有名なレストラン.",
       },
     },
     takeaway:
@@ -786,7 +794,8 @@ export const LESSONS_19_21 = {
           "この喫茶店は静かで居心地がいいです。",
           "この喫茶店は静かに居心地がいいです。",
         ],
-        explanation: "Adjetivos-な se encadeiam com 〜で (静かで), enquanto adjetivos-い se encadeiam com 〜くて (安くて).",
+        explanation:
+          "Adjetivos-な se encadeiam com 〜で (静かで), enquanto adjetivos-い se encadeiam com 〜くて (安くて).",
       },
       "l21-check-naru": {
         prompt: "Como se diz 'Esquentou hoje' usando 暖かい?",

@@ -1,6 +1,6 @@
 import { escapeHTML as escape, setHTML } from "./html.js";
-import { createSessionView } from "./session-view.js";
 import { mountSessionAccessibility } from "./session-accessibility.js";
+import { createSessionView } from "./session-view.js";
 import "./shiritori.css";
 import { bind, toKana } from "wanakana";
 import {
@@ -152,24 +152,23 @@ const settingsSummary = document.createElement("p");
 settingsSummary.className = "shiritori-settings-summary small";
 settingsSummary.dataset.i18nScope = "";
 settingsForm.append(quickSettings, settingsSummary, settingsPanel);
-mountSessionAccessibility(
-  $("accessibilityButton"),
-  $("setting-font").closest("fieldset"),
-  () => {
-    saveSettings();
-    applyAccessibility();
-  },
-);
+mountSessionAccessibility($("accessibilityButton"), $("setting-font").closest("fieldset"), () => {
+  saveSettings();
+  applyAccessibility();
+});
 
 function updateSettingsSummary() {
   const rules = parseRules(settings);
-  const opponent = settings.opponent === "computer" ? "vs computer"
-    : settings.players === 1 ? "solo" : `${settings.players} local players`;
+  const opponent =
+    settings.opponent === "computer"
+      ? "vs computer"
+      : settings.players === 1
+        ? "solo"
+        : `${settings.players} local players`;
   const timer = rules.mode === "timed" ? ` · ${rules.timer}s per turn` : "";
-  const hints = rules.mode === "relaxed" ? "unlimited"
-    : rules.hints ? `${rules.hintLimit} per player` : "disabled";
-  const reveals = rules.mode === "relaxed" ? "unlimited"
-    : rules.reveal ? `${rules.revealLimit} per player` : "disabled";
+  const hints = rules.mode === "relaxed" ? "unlimited" : rules.hints ? `${rules.hintLimit} per player` : "disabled";
+  const reveals =
+    rules.mode === "relaxed" ? "unlimited" : rules.reveal ? `${rules.revealLimit} per player` : "disabled";
   settingsSummary.textContent = `${modes[rules.mode]} · ${opponent}${timer} · Hints: ${hints} · Reveals: ${reveals}`;
 }
 function applyAccessibility() {
@@ -1053,7 +1052,9 @@ const sessionView = createSessionView({
   settings: $("settingsPanel"),
   setupContainer: settingsForm,
   openOnSetup: false,
-  replay: () => { void startGame(); },
+  replay: () => {
+    void startGame();
+  },
   start: $("newGame"),
   results: $("results"),
   footer: true,

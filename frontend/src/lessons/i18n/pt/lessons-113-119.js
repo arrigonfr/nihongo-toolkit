@@ -17,7 +17,8 @@ export const LESSONS_113_119 = {
   "surviving-conference-room-keigo": {
     status: "draft",
     hook: {
-      setting: "Segunda-feira, 9h15 · Sala de Reuniões 4B, dez minutos antes da primeira grande apresentação do Leo para um cliente externo",
+      setting:
+        "Segunda-feira, 9h15 · Sala de Reuniões 4B, dez minutos antes da primeira grande apresentação do Leo para um cliente externo",
       text: "Bem-vindo ao **Estágio 5 · JLPT N2**! Leo está parado do lado de fora da Sala de Reuniões 4B ajeitando a gravata como se estivesse se preparando para pousar na Lua. Em dez minutos, dois executivos de uma empresa parceira externa vão atravessar aquela porta — e Leo está apavorado com a ideia de elevar o próprio chefe sem querer ou rebaixar o cliente. Então o Gerente Takahashi se inclina com um sorriso calmo e compartilha o único modelo mental que faz todo o keigo japonês fazer sentido para sempre: **o Modelo do Elevador** (`ウチ` vs. `ソト`). Você não está decorando feitiços reais — está simplesmente decidindo qual elevador **sobe (`尊敬語`)**, qual **desce (`謙譲語`)**, como fazer pedidos formais diretos (**`お〜願う`**) e como reconhecer comandos clássicos de superiores (**`たまえ`**) quando os ouvir em romances, dramas ou salas de diretoria à moda antiga!",
     },
     sections: {
@@ -60,7 +61,8 @@ export const LESSONS_113_119 = {
             items: [
               {
                 en: "Sinto muito incomodar, mas poderia, por gentileza, assinar este formulário de inscrição?",
-                literal: "Cheio-de-reverência-mas, este formulário-de-inscrição-em honorífico-assinatura pode-pedir-será?",
+                literal:
+                  "Cheio-de-reverência-mas, este formulário-de-inscrição-em honorífico-assinatura pode-pedir-será?",
               },
               {
                 en: "Solicitamos gentilmente que evitem fotografar no interior do edifício.",
@@ -140,36 +142,47 @@ export const LESSONS_113_119 = {
                 en: "Com licença, vou distribuir os materiais de hoje; se não se importar, poderia, por gentileza, dar uma olhada antes?",
               },
             ],
-            punchline: "Quando o Gerente Takahashi entrou trinta segundos depois, a Sra. Hayashi sorriu e elogiou a recepção impecável de Leo.",
+            punchline:
+              "Quando o Gerente Takahashi entrou trinta segundos depois, a Sra. Hayashi sorriu e elogiou a recepção impecável de Leo.",
           },
           {
             title: "Nunca Use 尊敬語 ou Títulos Honoríficos para o Próprio Chefe Diante de um Cliente Externo!",
             wrong: {
-              literal: "Elevar o próprio chefe diante de alguém de fora vira o elevador ウチ/ソト de cabeça para baixo!",
+              literal:
+                "Elevar o próprio chefe diante de alguém de fora vira o elevador ウチ/ソト de cabeça para baixo!",
             },
             right: {
               en: "(Para um cliente) Takahashi está na sala de reuniões no momento.",
             },
-            explanation: "Ao falar com alguém de fora (ソト), todos na sua empresa — até o presidente — são ウチ (grupo interno). Retire o cargo e use verbos humildes (おります, 参ります, 申しております)!",
+            explanation:
+              "Ao falar com alguém de fora (ソト), todos na sua empresa — até o presidente — são ウチ (grupo interno). Retire o cargo e use verbos humildes (おります, 参ります, 申しております)!",
           },
           {
             title: "Nunca Use 〜たまえ Para Cima, Com um Superior ou Colega!",
             wrong: {
-              literal: "たまえ é um comando de cima para baixo vindo de um superior — usá-lo com um chefe é um desastre hilário!",
+              literal:
+                "たまえ é um comando de cima para baixo vindo de um superior — usá-lo com um chefe é um desastre hilário!",
             },
             right: {
               en: "Gerente, poderia, por gentileza, conferir estes materiais?",
             },
-            explanation: "Reconheça V(radical ます) + たまえ como um comando digno de cima para baixo em histórias e na audição do N2 — nunca o aponte para cima!",
+            explanation:
+              "Reconheça V(radical ます) + たまえ como um comando digno de cima para baixo em histórias e na audição do N2 — nunca o aponte para cima!",
           },
         ],
       },
     },
     vocabulary: [
       { meaning: "linguagem honorífica (丁寧語・尊敬語・謙譲語)", note: "Os três pilares da precisão social" },
-      { meaning: "grupo interno vs. grupo externo (fronteira social dinâmica)", note: "Muda dependendo de com quem você está falando!" },
+      {
+        meaning: "grupo interno vs. grupo externo (fronteira social dinâmica)",
+        note: "Muda dependendo de com quem você está falando!",
+      },
       { meaning: "solicitar gentilmente ~ (formal)", note: "お待ち願えますか / ご確認願います" },
-      { meaning: "faça ~ (comando digno de cima para baixo)", note: "V(radical ます) + たまえ; de superior para subordinado" },
+      {
+        meaning: "faça ~ (comando digno de cima para baixo)",
+        note: "V(radical ます) + たまえ; de superior para subordinado",
+      },
       { meaning: "fora da empresa / externo", note: "Contrasta com 社内 (dentro da empresa)" },
       { meaning: "afastar-se da própria mesa / lugar", note: "ただいま席を外しております" },
       { meaning: "assinatura (manuscrita)", note: "ご署名願えますでしょうか" },
@@ -178,24 +191,22 @@ export const LESSONS_113_119 = {
     ],
     miniChecks: {
       "n2-l113-q1": {
-        prompt: "Um cliente externo liga procurando o Gerente Sato. Qual resposta segue o Modelo do Elevador ウチ/ソト?",
+        prompt:
+          "Um cliente externo liga procurando o Gerente Sato. Qual resposta segue o Modelo do Elevador ウチ/ソト?",
         choices: [
           "佐藤部長はただいまお出かけになっていらっしゃいます。",
           "佐藤はただいま外出しております。",
           "佐藤さんは今いませんよ。",
           "佐藤部長は外出たまえ。",
         ],
-        explanation: "Para um cliente externo (ソト), seu gerente é ウチ: retire o cargo (佐藤) e use o humilde おります.",
+        explanation:
+          "Para um cliente externo (ソト), seu gerente é ウチ: retire o cargo (佐藤) e use o humilde おります.",
       },
       "n2-l113-q2": {
         prompt: "Complete o pedido formal polido: 「恐れ入りますが、少々お（　　）願えますでしょうか。」",
-        choices: [
-          "待って",
-          "待ち",
-          "待つ",
-          "待った",
-        ],
-        explanation: "お〜願う se liga ao radical ます do verbo: お待ち願えますでしょうか ('Poderia aguardar um momento?').",
+        choices: ["待って", "待ち", "待つ", "待った"],
+        explanation:
+          "お〜願う se liga ao radical ます do verbo: お待ち願えますでしょうか ('Poderia aguardar um momento?').",
       },
       "n2-l113-q3": {
         prompt: "Quem diria naturalmente 「君の率直な意見を聞かせたまえ」?",
@@ -205,20 +216,18 @@ export const LESSONS_113_119 = {
           "Um atendente de loja cumprimentando um cliente",
           "Um condutor de trem fazendo um anúncio na estação",
         ],
-        explanation: "V(radical ます) + たまえ é um comando digno e levemente antiquado de cima para baixo, de um superior para um júnior.",
+        explanation:
+          "V(radical ます) + たまえ é um comando digno e levemente antiquado de cima para baixo, de um superior para um júnior.",
       },
       "n2-l113-q4": {
         prompt: "Qual pilar do keigo rebaixa a SUA PRÓPRIA ação para demonstrar respeito por quem a recebe?",
-        choices: [
-          "丁寧語 (Teineigo)",
-          "尊敬語 (Sonkeigo)",
-          "謙譲語 (Kenjōgo)",
-          "タメ口 (Tameguchi)",
-        ],
-        explanation: "謙譲語 (linguagem humilde) rebaixa a sua ação ou a do seu grupo interno para elevar o interlocutor.",
+        choices: ["丁寧語 (Teineigo)", "尊敬語 (Sonkeigo)", "謙譲語 (Kenjōgo)", "タメ口 (Tameguchi)"],
+        explanation:
+          "謙譲語 (linguagem humilde) rebaixa a sua ação ou a do seu grupo interno para elevar o interlocutor.",
       },
     },
-    takeaway: "Keigo não é sobre falar difícil — é o Modelo do Elevador: mapeie ウチ vs. ソト em relação ao seu ouvinte, eleve ソト com 尊敬語, rebaixe ウチ com 謙譲語, faça pedidos oficiais limpos com お〜願う / ご〜願う e reconheça o comando digno de cima para baixo 〜たまえ.",
+    takeaway:
+      "Keigo não é sobre falar difícil — é o Modelo do Elevador: mapeie ウチ vs. ソト em relação ao seu ouvinte, eleve ソト com 尊敬語, rebaixe ウチ com 謙譲語, faça pedidos oficiais limpos com お〜願う / ご〜願う e reconheça o comando digno de cima para baixo 〜たまえ.",
     practiceTools: [
       {
         action: "Revisar vocabulário N2 de negócios e keigo",
@@ -234,7 +243,8 @@ export const LESSONS_113_119 = {
   "respectful-humble-baito-keigo": {
     status: "draft",
     hook: {
-      setting: "Terça-feira à tarde · Ensaiando recepção de clientes no lounge do escritório enquanto Mika interpreta uma convidada VIP exigente",
+      setting:
+        "Terça-feira à tarde · Ensaiando recepção de clientes no lounge do escritório enquanto Mika interpreta uma convidada VIP exigente",
       text: "Agora que você domina o Modelo do Elevador, é hora de dominar os **botões reais dentro do elevador**! Em um ensaio hilário com a Mika, Leo se pega quase servindo 'o senhor café' (**`コーヒーのほうになります`** — clássico **baito-keigo** de trabalho de meio período!) e elogiando sem querer o próprio e-mail com **keigo duplo** (**`二重敬語`**). Hoje você vai fixar os pares irregulares essenciais de verbos respeitosos e humildes do Japão (**`いらっしゃる / 伺う`**, **`おっしゃる / 申す`**, **`ご覧になる / 拝見する`**), os dois moldes produtivos (**`お〜になる`** e **`お〜する`**) e como escapar das gafes de keigo mais engraçadas de Tóquio!",
     },
     sections: {
@@ -361,7 +371,8 @@ export const LESSONS_113_119 = {
                 en: "Amanhã farei uma visita à sua empresa às 14h. Também levarei nossas amostras mais recentes, então muito obrigado desde já!",
               },
             ],
-            punchline: "Mika tirou os óculos escuros VIP e entregou a Leo um certificado oficial de 'Zero Baito-Keigo' desenhado em um post-it.",
+            punchline:
+              "Mika tirou os óculos escuros VIP e entregou a Leo um certificado oficial de 'Zero Baito-Keigo' desenhado em um post-it.",
           },
           {
             title: "Nunca Use 拝見する ('Ver Humildemente') Para a Ação de Outra Pessoa!",
@@ -371,7 +382,8 @@ export const LESSONS_113_119 = {
             right: {
               en: "Gerente, por gentileza, dê uma olhada nesta proposta.",
             },
-            explanation: "Mantenha o par travado: VOCÊ vê → 拝見する (DESCE). CLIENTE/CHEFE vê → ご覧になる / ご覧ください (SOBE)!",
+            explanation:
+              "Mantenha o par travado: VOCÊ vê → 拝見する (DESCE). CLIENTE/CHEFE vê → ご覧になる / ご覧ください (SOBE)!",
           },
           {
             title: "Não Use お〜する Para Ações Pessoais Que Não Envolvem o Ouvinte!",
@@ -381,7 +393,8 @@ export const LESSONS_113_119 = {
             right: {
               en: "Eu acordo às sete todas as manhãs.",
             },
-            explanation: "お〜する é linguagem humilde para ações dirigidas a alguém (お持ちする, お送りする, ご案内する). Para rotinas pessoais, use o polido 丁寧語 (起きます / 起きております).",
+            explanation:
+              "お〜する é linguagem humilde para ações dirigidas a alguém (お持ちする, お送りする, ご案内する). Para rotinas pessoais, use o polido 丁寧語 (起きます / 起きております).",
           },
         ],
       },
@@ -393,8 +406,14 @@ export const LESSONS_113_119 = {
       { meaning: "ver / olhar (尊敬語 — SOBE!)", note: "Gêmeo humilde: 拝見する" },
       { meaning: "ver / ler humildemente (謙譲語 — DESCE!)", note: "メールを拝見いたしました" },
       { meaning: "comer / beber (尊敬語 — SOBE!)", note: "Gêmeo humilde: いただく" },
-      { meaning: "keigo duplo (empilhar dois honoríficos do mesmo tipo)", note: "Evite ご覧になられる, おっしゃられる" },
-      { meaning: "nossa empresa (humilde) / sua empresa (falado polido)", note: "'Sua empresa' por escrito = 貴社 (きしゃ)" },
+      {
+        meaning: "keigo duplo (empilhar dois honoríficos do mesmo tipo)",
+        note: "Evite ご覧になられる, おっしゃられる",
+      },
+      {
+        meaning: "nossa empresa (humilde) / sua empresa (falado polido)",
+        note: "'Sua empresa' por escrito = 貴社 (きしゃ)",
+      },
       { meaning: "orçamento / documento de cotação", note: "Clássico do mundo corporativo" },
     ],
     miniChecks: {
@@ -430,16 +449,13 @@ export const LESSONS_113_119 = {
       },
       "n2-l114-q4": {
         prompt: "Escolha a oferta humilde natural: 「出口まで私が（　　）。」",
-        choices: [
-          "ご案内いたします",
-          "ご覧になります",
-          "おっしゃいます",
-          "召し上がります",
-        ],
-        explanation: "ご + [漢語名詞] + いたします (ご案内いたします = 'Eu o guiarei humildemente') é o molde humilde clássico!",
+        choices: ["ご案内いたします", "ご覧になります", "おっしゃいます", "召し上がります"],
+        explanation:
+          "ご + [漢語名詞] + いたします (ご案内いたします = 'Eu o guiarei humildemente') é o molde humilde clássico!",
       },
     },
-    takeaway: "Domine os pares irregulares centrais de keigo do Japão (いらっしゃる/伺う, おっしゃる/申す, ご覧になる/拝見する, 召し上がる/いただく), aplique お〜になる (SOBE) e お〜する (DESCE) com limpeza e mantenha seu keigo elegante evitando keigo duplo e baito-keigo.",
+    takeaway:
+      "Domine os pares irregulares centrais de keigo do Japão (いらっしゃる/伺う, おっしゃる/申す, ご覧になる/拝見する, 召し上がる/いただく), aplique お〜になる (SOBE) e お〜する (DESCE) com limpeza e mantenha seu keigo elegante evitando keigo duplo e baito-keigo.",
     practiceTools: [
       {
         action: "Treinar pares de verbos respeitosos e humildes do N2",
@@ -455,7 +471,8 @@ export const LESSONS_113_119 = {
   "cushion-words-business-emails": {
     status: "draft",
     hook: {
-      setting: "Quarta-feira à tarde · Redigindo um e-mail delicado de recusa de prazo para um cliente com Mika espiando por cima do ombro de Leo",
+      setting:
+        "Quarta-feira à tarde · Redigindo um e-mail delicado de recusa de prazo para um cliente com Mika espiando por cima do ombro de Leo",
       text: "Um cliente acabou de perguntar se a equipe do Leo pode adiantar um prazo de lançamento em dez dias — o que é fisicamente impossível sem clonar três engenheiros! Em português, você poderia escrever 'Desculpe, não podemos fazer isso.' Nos negócios japoneses, um `できません` seco cai como um tijolo — então Mika entrega a Leo duas ferramentas de veludo: **frases de amortecimento (`クッション言葉`)** como **`恐れ入りますが`** e **`大変恐縮ですが`**, além da recusa diplomática do N2 **`〜かねる`** (**`対応いたしかねます`** — 'infelizmente não podemos atender'). Depois, ela o alerta sobre seu gêmeo negativo traiçoeiro **`〜かねない`** ('pode muito bem causar um resultado ruim!' — **`品質が落ちかねない`**). E-mails elegantes + dois dos pontos gramaticais mais cobrados no JLPT N2 em uma lição certeira!",
     },
     sections: {
@@ -503,7 +520,8 @@ export const LESSONS_113_119 = {
               },
               {
                 en: "Como ninguém além do responsável sabe informar os detalhes, retornaremos o contato em breve.",
-                literal: "Responsável-outro-para detalhes entender-não-pode-então, retorno-contato humildemente-fazemos.",
+                literal:
+                  "Responsável-outro-para detalhes entender-não-pode-então, retorno-contato humildemente-fazemos.",
               },
             ],
           },
@@ -562,7 +580,8 @@ export const LESSONS_113_119 = {
                 en: "Entendi! Primeiro começo com 'Sempre agradecemos muito pela parceria', e escrevo 'Lamentamos profundamente, mas não podemos atender a um adiantamento de dez dias!'",
               },
             ],
-            punchline: "Leo também adicionou uma contraproposta construtiva: adiantar a demonstração prévia em três dias.",
+            punchline:
+              "Leo também adicionou uma contraproposta construtiva: adiantar a demonstração prévia em três dias.",
           },
           {
             title: "A Resposta Aveludada",
@@ -578,7 +597,8 @@ export const LESSONS_113_119 = {
                 en: "Conseguimos! Realmente, o combo de palavras-almofada com 'itashikanemasu' é imbatível!",
               },
             ],
-            punchline: "Tanto a qualidade do lançamento quanto o relacionamento com a cliente sobreviveram sem um único arranhão.",
+            punchline:
+              "Tanto a qualidade do lançamento quanto o relacionamento com a cliente sobreviveram sem um único arranhão.",
           },
           {
             title: "Nunca Use 〜かねない Para Possibilidades Felizes e Desejáveis!",
@@ -588,7 +608,8 @@ export const LESSONS_113_119 = {
             right: {
               en: "Como treinamos muito, talvez a gente vença o jogo de amanhã!",
             },
-            explanation: "Reserve V(radical ます) + かねない estritamente para riscos preocupantes e negativos (事故を起こしかねない, 誤解を招きかねない, 信頼を失いかねない).",
+            explanation:
+              "Reserve V(radical ます) + かねない estritamente para riscos preocupantes e negativos (事故を起こしかねない, 誤解を招きかねない, 信頼を失いかねない).",
           },
           {
             title: "Não Use 〜かねる Para Incapacidade Puramente Física!",
@@ -598,18 +619,28 @@ export const LESSONS_113_119 = {
             right: {
               en: "Esta caixa é pesada demais, então não consigo levantá-la.",
             },
-            explanation: "〜かねる expressa incapacidade polida, social ou de política para atender a um pedido (お受けいたしかねます, 判断しかねます, 分かりかねます).",
+            explanation:
+              "〜かねる expressa incapacidade polida, social ou de política para atender a um pedido (お受けいたしかねます, 判断しかねます, 分かりかねます).",
           },
         ],
       },
     },
     vocabulary: [
-      { meaning: "palavras-almofada (amortecedores polidos antes de pedidos/recusas)", note: "恐れ入りますが, お手数ですが, 差し支えなければ" },
+      {
+        meaning: "palavras-almofada (amortecedores polidos antes de pedidos/recusas)",
+        note: "恐れ入りますが, お手数ですが, 差し支えなければ",
+      },
       { meaning: "não poder ~ / achar difícil ~ (recusa polida)", note: "V(radical ます) + かねます; いたしかねます" },
-      { meaning: "pode muito bem ~ (alerta de risco indesejável!)", note: "V(radical ます) + かねない; 信頼を失いかねない" },
+      {
+        meaning: "pode muito bem ~ (alerta de risco indesejável!)",
+        note: "V(radical ます) + かねない; 信頼を失いかねない",
+      },
       { meaning: "lamento muito incomodar, mas...", note: "A almofada corporativa japonesa nº 1 em versatilidade" },
       { meaning: "desculpe o trabalho, mas...", note: "Usado ao pedir que alguém realize uma ação" },
-      { meaning: "se não se importar / se não houver inconveniente", note: "Usado antes de perguntas sensíveis ou pessoais" },
+      {
+        meaning: "se não se importar / se não houver inconveniente",
+        note: "Usado antes de perguntas sensíveis ou pessoais",
+      },
       { meaning: "adiantamento de cronograma/prazo", note: "十日間の前倒し" },
       { meaning: "gerar / provocar mal-entendido", note: "Parceiro clássico de かねない!" },
       { meaning: "omitir / pular / cortar", note: "確認を省く = pular a verificação" },
@@ -617,33 +648,20 @@ export const LESSONS_113_119 = {
     miniChecks: {
       "n2-l115-q1": {
         prompt: "Escolha a recusa corporativa diplomática: 「あいにくですが、その条件には賛成（　　）。」",
-        choices: [
-          "いたしかねます",
-          "いたしかねません",
-          "いたしたまえ",
-          "いたしっぱなしです",
-        ],
+        choices: ["いたしかねます", "いたしかねません", "いたしたまえ", "いたしっぱなしです"],
         explanation: "Recusa polida / incapacidade usa V(radical ます) + かねます (賛成いたしかねます).",
       },
       "n2-l115-q2": {
-        prompt: "Preencha a lacuna para alertar sobre um risco sério: 「パスワードを簡単なものにしておくと、不正アクセスを許し（　　）。」",
-        choices: [
-          "かねる",
-          "かねない",
-          "がちだ",
-          "向けだ",
-        ],
+        prompt:
+          "Preencha a lacuna para alertar sobre um risco sério: 「パスワードを簡単なものにしておくと、不正アクセスを許し（　　）。」",
+        choices: ["かねる", "かねない", "がちだ", "向けだ"],
         explanation: "Alertar que algo perigoso pode muito bem acontecer usa V(radical ます) + かねない.",
       },
       "n2-l115-q3": {
         prompt: "Qual frase-almofada precede melhor uma pergunta sobre idade ou preferência pessoal?",
-        choices: [
-          "差し支えなければ",
-          "前倒しですが",
-          "いたしかねますが",
-          "かねないですが",
-        ],
-        explanation: "差し支えなければ ('se não se importar / se não houver inconveniente') suaviza perguntas pessoais.",
+        choices: ["差し支えなければ", "前倒しですが", "いたしかねますが", "かねないですが"],
+        explanation:
+          "差し支えなければ ('se não se importar / se não houver inconveniente') suaviza perguntas pessoais.",
       },
       "n2-l115-q4": {
         prompt: "Qual frase usa 〜かねない INCORRETAMENTE?",
@@ -656,7 +674,8 @@ export const LESSONS_113_119 = {
         explanation: "Tornar-se profissional é um sonho positivo — nunca combine 〜かねない com resultados desejáveis!",
       },
     },
-    takeaway: "Escreva e-mails corporativos japoneses elegantes e respeitados abrindo com クッション言葉 (恐れ入りますが・お手数ですが・差し支えなければ), recusando com diplomacia com 〜かねる (いたしかねます・分かりかねます) e alertando sobre riscos reais com 〜かねない.",
+    takeaway:
+      "Escreva e-mails corporativos japoneses elegantes e respeitados abrindo com クッション言葉 (恐れ入りますが・お手数ですが・差し支えなければ), recusando com diplomacia com 〜かねる (いたしかねます・分かりかねます) e alertando sobre riscos reais com 〜かねない.",
     practiceTools: [
       {
         action: "Treinar frases de e-mail corporativo e almofadas do N2",
@@ -672,7 +691,8 @@ export const LESSONS_113_119 = {
   "classic-negatives-zaru-o-enai": {
     status: "draft",
     hook: {
-      setting: "Quinta-feira de manhã · Lendo um aviso formal de reparo do elevador do prédio e um memorando urgente de projeto",
+      setting:
+        "Quinta-feira de manhã · Lendo um aviso formal de reparo do elevador do prédio e um memorando urgente de projeto",
       text: "Você não precisa estudar poesia medieval para encontrar o **japonês clássico** — ele está escondido bem no aviso do elevador do seu prédio! Leo lê a placa impressa: 'Devido a uma falha **imprevista** de equipamento (**`思わぬ故障`**), **não temos escolha senão** interromper o elevador (**`停止せざるを得ない`**); **devemos** priorizar a segurança dos passageiros (**`優先せねばならない`**), portanto os ocupantes **não têm outra opção senão** usar as escadas (**`階段を使うよりほかない`**)!' Destravar o negativo clássico **`ぬ`** destrava imediatamente quatro dos padrões formais mais dignos e frequentes do JLPT N2!",
     },
     sections: {
@@ -690,7 +710,8 @@ export const LESSONS_113_119 = {
             items: [
               {
                 en: "Aconteceu um imprevisto na minha viagem, mas acabou virando uma lembrança ainda mais inesquecível.",
-                literal: "Destino-de-viagem-em impensado acontecimento ocorreu-mas, pelo-contrário inesquecível lembrança tornou-se.",
+                literal:
+                  "Destino-de-viagem-em impensado acontecimento ocorreu-mas, pelo-contrário inesquecível lembrança tornou-se.",
               },
               {
                 en: "Para nunca mais causar um erro desse tipo, devemos revisar nosso sistema de verificação.",
@@ -803,17 +824,20 @@ export const LESSONS_113_119 = {
             right: {
               en: "Devido ao tufão, não temos escolha senão cancelar o jogo.",
             },
-            explanation: "Todo verbo する vira せざるを得ない (中止せざるを得ない, 延期せざるを得ない, 変更せざるを得ない). Essa é uma das conjugações nº 1 mais cobradas no JLPT N2!",
+            explanation:
+              "Todo verbo する vira せざるを得ない (中止せざるを得ない, 延期せざるを得ない, 変更せざるを得ない). Essa é uma das conjugações nº 1 mais cobradas no JLPT N2!",
           },
           {
             title: "Não Use 〜ざるを得ない Para Escolhas Felizes e Voluntárias!",
             wrong: {
-              literal: "ざるを得ない expressa necessidade relutante forçada pelas circunstâncias, não vontade entusiasmada.",
+              literal:
+                "ざるを得ない expressa necessidade relutante forçada pelas circunstâncias, não vontade entusiasmada.",
             },
             right: {
               en: "Como meu bolo favorito está bem aqui, não consigo evitar comê-lo!",
             },
-            explanation: "Guarde 〜ざるを得ない para obrigações relutantes e inevitáveis (中止せざるを得ない, 認めざるを得ない). Para impulsos irresistíveis, use 〜ずにはいられない!",
+            explanation:
+              "Guarde 〜ざるを得ない para obrigações relutantes e inevitáveis (中止せざるを得ない, 認めざるを得ない). Para impulsos irresistíveis, use 〜ずにはいられない!",
           },
         ],
       },
@@ -821,33 +845,29 @@ export const LESSONS_113_119 = {
     vocabulary: [
       { meaning: "não ~ (terminação negativa clássica/formal)", note: "思わぬ, 知らぬ間に, 見知らぬ人; する → せぬ" },
       { meaning: "deve ~ / tem o sério dever de ~ (formal)", note: "行動せねばならない, 見直さねばならない" },
-      { meaning: "não ter escolha senão ~ (necessidade relutante)", note: "V(radical ない) + ざるを得ない; する → せざるを得ない" },
+      {
+        meaning: "não ter escolha senão ~ (necessidade relutante)",
+        note: "V(radical ない) + ざるを得ない; する → せざるを得ない",
+      },
       { meaning: "não restar outra opção senão ~", note: "V(dicionário) + よりほかない / ほかない" },
       { meaning: "inesperado / imprevisto", note: "思わぬ故障, 思わぬハプニング" },
       { meaning: "falha / defeito / mau funcionamento", note: "システムの不具合" },
       { meaning: "recusar / declinar (oferta/convite)", note: "出張を辞退する" },
       { meaning: "a fundo / exaustivamente / completamente", note: "徹底的に調査する" },
-      { meaning: "entendido / perfeitamente (corporativo formal)", note: "Gêmeo mais polido de 分かりました no trabalho" },
+      {
+        meaning: "entendido / perfeitamente (corporativo formal)",
+        note: "Gêmeo mais polido de 分かりました no trabalho",
+      },
     ],
     miniChecks: {
       "n2-l116-q1": {
         prompt: "Escolha a conjugação correta de する: 「予算削減のため、計画を（　　）。」",
-        choices: [
-          "変更しざるを得ない",
-          "変更せざるを得ない",
-          "変更するざるを得ない",
-          "変更しないざるを得ない",
-        ],
+        choices: ["変更しざるを得ない", "変更せざるを得ない", "変更するざるを得ない", "変更しないざるを得ない"],
         explanation: "Verbos する sempre usam o radical clássico せ antes de ざるを得ない: 変更せざるを得ない!",
       },
       "n2-l116-q2": {
         prompt: "Preencha a lacuna: 「終電もバスも終わったのだから、朝まで駅前のカフェで（　　）。」",
-        choices: [
-          "待つよりほかない",
-          "待ったよりほかない",
-          "待たよりほかない",
-          "待てよりほかない",
-        ],
+        choices: ["待つよりほかない", "待ったよりほかない", "待たよりほかない", "待てよりほかない"],
         explanation: "〜よりほかない liga-se diretamente à forma de dicionário do verbo: 待つよりほかない.",
       },
       "n2-l116-q3": {
@@ -862,16 +882,12 @@ export const LESSONS_113_119 = {
       },
       "n2-l116-q4": {
         prompt: "Complete a declaração formal de dever: 「未来の子どもたちのために、今こそ行動（　　）。」",
-        choices: [
-          "せねばならない",
-          "しねばならない",
-          "するねばならない",
-          "してねばならない",
-        ],
+        choices: ["せねばならない", "しねばならない", "するねばならない", "してねばならない"],
         explanation: "Assim como em ざるを得ない, する vira せ antes de ねばならない: 行動せねばならない!",
       },
     },
-    takeaway: "O negativo clássico 〜ぬ vive bem dentro do japonês N2 moderno: reconheça 思わぬ e 知らぬ間に, declare dever digno com 〜ねばならない, expresse necessidade relutante com 〜ざるを得ない (lembrando de する → せ!) e aceite últimos recursos com V(dicionário) + よりほかない.",
+    takeaway:
+      "O negativo clássico 〜ぬ vive bem dentro do japonês N2 moderno: reconheça 思わぬ e 知らぬ間に, declare dever digno com 〜ねばならない, expresse necessidade relutante com 〜ざるを得ない (lembrando de する → せ!) e aceite últimos recursos com V(dicionário) + よりほかない.",
     practiceTools: [
       {
         action: "Treinar vocabulário N2 de avisos formais e negócios",
@@ -887,7 +903,8 @@ export const LESSONS_113_119 = {
   "will-not-and-cannot-afford-n2": {
     status: "draft",
     hook: {
-      setting: "Sexta-feira, 23h45 · Parado do lado de fora da Estação Kichijōji sob uma garoa fina após uma semana puxada de prazo",
+      setting:
+        "Sexta-feira, 23h45 · Parado do lado de fora da Estação Kichijōji sob uma garoa fina após uma semana puxada de prazo",
       text: "Arrastando-se para fora do escritório após um sprint tardio de design, Leo ergue um punho exausto para o céu noturno de Tóquio e faz um juramento solene: 'Eu **nunca mais vou** virar a noite trabalhando!' (**`二度と徹夜するまい！`**). Parado junto ao ponto de táxi, ele fica **dividido entre** pegar um táxi ou ir andando para casa (**`乗ろうか乗るまいか`**) — até lembrar do workshop de amanhã às 9h! Ele **não pode se dar ao luxo de ficar parado** (**`迷ってはいられない`**), e como membro da equipe **jamais deve** quebrar a promessa de descansar direito (**`体調管理を怠ってはならない`**). Quatro padrões afiados do JLPT N2 para determinação feroz, hesitação, urgência e princípios morais!",
     },
     sections: {
@@ -995,7 +1012,8 @@ export const LESSONS_113_119 = {
                 en: "Como o workshop de amanhã começa às nove, não podemos nos dar ao luxo de ficar aqui hesitando! Beleza, vamos rachar a corrida e voltar de táxi!",
               },
             ],
-            punchline: "Cinco minutos depois, os dois estavam seguros em casa — provando que dividir um táxi vence uma caminhada encharcada à meia-noite.",
+            punchline:
+              "Cinco minutos depois, os dois estavam seguros em casa — provando que dividir um táxi vence uma caminhada encharcada à meia-noite.",
           },
           {
             title: "Sabedoria no Workshop de Sábado de Manhã",
@@ -1011,7 +1029,8 @@ export const LESSONS_113_119 = {
                 en: "Beleza, com esse embalo, a apresentação de hoje certamente não vai falhar! Vamos começar!",
               },
             ],
-            punchline: "Eles arrasaram no workshop antes do meio-dia — e marcaram na hora a folga de segunda-feira no Kissaten Kohaku.",
+            punchline:
+              "Eles arrasaram no workshop antes do meio-dia — e marcaram na hora a folga de segunda-feira no Kissaten Kohaku.",
           },
           {
             title: "Não Use 〜てはならない Para Lembretes Casuais do Dia a Dia!",
@@ -1021,7 +1040,8 @@ export const LESSONS_113_119 = {
             right: {
               en: "Leo, não come o pudim da geladeira sem pedir!",
             },
-            explanation: "〜てはならない carrega peso moral, ético ou institucional solene (ルールを無視してはならない, 秘密を漏らしてはならない). Para conversas casuais, fique com 〜ちゃだめ ou 〜てはいけない!",
+            explanation:
+              "〜てはならない carrega peso moral, ético ou institucional solene (ルールを無視してはならない, 秘密を漏らしてはならない). Para conversas casuais, fique com 〜ちゃだめ ou 〜てはいけない!",
           },
           {
             title: "Não Ligue 〜まい ao Radical ない!",
@@ -1031,15 +1051,22 @@ export const LESSONS_113_119 = {
             right: {
               en: "Nunca mais vou lá.",
             },
-            explanation: "Verbos do Grupo 1 SEMPRE usam forma de dicionário + まい (行くまい, 飲むまい, 書くまい). Apenas verbos do Grupo 2 permitem forma de dicionário ou radical ます (食べるまい / 食べまい).",
+            explanation:
+              "Verbos do Grupo 1 SEMPRE usam forma de dicionário + まい (行くまい, 飲むまい, 書くまい). Apenas verbos do Grupo 2 permitem forma de dicionário ou radical ます (食べるまい / 食べまい).",
           },
         ],
       },
     },
     vocabulary: [
-      { meaning: "nunca vou ~ (juramento) / certamente não vai ~ (suposição negativa)", note: "Verbos u: dicionário + まい; する → するまい/すまい" },
+      {
+        meaning: "nunca vou ~ (juramento) / certamente não vai ~ (suposição negativa)",
+        note: "Verbos u: dicionário + まい; する → するまい/すまい",
+      },
       { meaning: "dividido entre fazer ~ ou não", note: "買おうか買うまいか迷う" },
-      { meaning: "não poder se dar ao luxo de continuar fazendo ~ (urgente demais!)", note: "のんびり休んではいられない" },
+      {
+        meaning: "não poder se dar ao luxo de continuar fazendo ~ (urgente demais!)",
+        note: "のんびり休んではいられない",
+      },
       { meaning: "não poder se dar ao luxo de ficar só fazendo ~", note: "落ち込んでばかりはいられない" },
       { meaning: "jamais deve ~ (proibição moral/legal formal)", note: "ルールを無視してはならない" },
       { meaning: "dividir / rachar a conta igualmente", note: "二人で割り勘する" },
@@ -1050,33 +1077,19 @@ export const LESSONS_113_119 = {
     miniChecks: {
       "n2-l117-q1": {
         prompt: "Escolha a forma correta de 言う para 'Nunca vou contar a ninguém':",
-        choices: [
-          "言わまい",
-          "言うまい",
-          "言いまい",
-          "言えまい",
-        ],
+        choices: ["言わまい", "言うまい", "言いまい", "言えまい"],
         explanation: "Verbos do Grupo 1 (u) ligam まい diretamente à forma de dicionário: 言うまい!",
       },
       "n2-l117-q2": {
         prompt: "Complete o dilema 50/50: 「転職しようか（　　）、半年も悩んでいる。」",
-        choices: [
-          "するまいか",
-          "しないまいか",
-          "したまいか",
-          "してまいか",
-        ],
+        choices: ["するまいか", "しないまいか", "したまいか", "してまいか"],
         explanation: "Vようか Vまいか expressa hesitação entre fazer e não fazer (しようかするまいか / すまいか).",
       },
       "n2-l117-q3": {
         prompt: "Preencha a lacuna: 「本番まであと十分だ。緊張して（　　）！」",
-        choices: [
-          "はいられない",
-          "はならない",
-          "まい",
-          "かねない",
-        ],
-        explanation: "Urgência ('não podemos nos dar ao luxo de ficar nervosos faltando dez minutos!') usa 〜てはいられない.",
+        choices: ["はいられない", "はならない", "まい", "かねない"],
+        explanation:
+          "Urgência ('não podemos nos dar ao luxo de ficar nervosos faltando dez minutos!') usa 〜てはいられない.",
       },
       "n2-l117-q4": {
         prompt: "Qual frase usa 〜てはならない em seu registro formal adequado?",
@@ -1089,7 +1102,8 @@ export const LESSONS_113_119 = {
         explanation: "〜てはならない expressa proibições éticas, legais ou institucionais sérias.",
       },
     },
-    takeaway: "Domine determinação e urgência no N2: faça juramentos solenes ou palpites negativos com 〜まい, expresse dilemas 50/50 com 〜ようか〜まいか, saia da inércia com 〜てはいられない / 〜てばかりはいられない e declare princípios solenes com 〜てはならない.",
+    takeaway:
+      "Domine determinação e urgência no N2: faça juramentos solenes ou palpites negativos com 〜まい, expresse dilemas 50/50 com 〜ようか〜まいか, saia da inércia com 〜てはいられない / 〜てばかりはいられない e declare princípios solenes com 〜てはならない.",
     practiceTools: [
       {
         action: "Praticar formas volitiva (〜よう) e de dicionário",
@@ -1105,7 +1119,8 @@ export const LESSONS_113_119 = {
   "cant-help-it-naranai-tamaranai": {
     status: "draft",
     hook: {
-      setting: "Segunda-feira, 9h58 · Atualizando o portal de resultados do JLPT no Kissaten Kohaku com os dedos tremendo",
+      setting:
+        "Segunda-feira, 9h58 · Atualizando o portal de resultados do JLPT no Kissaten Kohaku com os dedos tremendo",
       text: "Dois minutos para a página de resultados do JLPT entrar no ar! Leo está **morrendo de curiosidade** (**`気になってたまらない`**), **insuportavelmente ansioso** (**`不安でならない`**) e, no *segundo* em que a palavra **`合格`** ('Aprovado!') pisca na tela, ele **não consegue evitar abrir um sorrisão** (**`笑わないではいられない`**)! Depois de **aguentar firme até o fim** durante seis meses de estudo noturno (**`頑張り抜いた`**), essa sensação é pura magia. Hoje você vai dominar os quatro padrões poderosos do JLPT N2 para emoções avassaladoras, impulsos irresistíveis e garra inabalável: **`てならない`**, **`てたまらない`**, **`ないではいられない`** e **`〜抜く`**!",
     },
     sections: {
@@ -1212,7 +1227,8 @@ export const LESSONS_113_119 = {
                 en: "Lá vai… clique! …Quê?! 'APROVADO'?! ISSOOOO!! Estou tão feliz que literalmente não consigo parar de sorrir de orelha a orelha!",
               },
             ],
-            punchline: "Mochi deu um pulo de cinco centímetros da almofada com o grito de vitória do Leo, mas o perdoou imediatamente.",
+            punchline:
+              "Mochi deu um pulo de cinco centímetros da almofada com o grito de vitória do Leo, mas o perdoou imediatamente.",
           },
           {
             title: "Celebrando a Pura Garra",
@@ -1238,25 +1254,37 @@ export const LESSONS_113_119 = {
             right: {
               en: "Meu dente está doendo insuportavelmente desde ontem.",
             },
-            explanation: "Reserve 〜てならない para reações emocionais/mentais (心配でならない, 寂しくてならない, 残念でならない). Para dor física, fome, calor ou sono, use 〜てたまらない!",
+            explanation:
+              "Reserve 〜てならない para reações emocionais/mentais (心配でならない, 寂しくてならない, 残念でならない). Para dor física, fome, calor ou sono, use 〜てたまらない!",
           },
           {
             title: "Não Use 〜抜く Para Tarefas Banais Sem Esforço Nenhum!",
             wrong: {
-              literal: "A menos que escovar os dentes tenha sido uma batalha épica de 3 horas, 〜抜く é exagerado demais!",
+              literal:
+                "A menos que escovar os dentes tenha sido uma batalha épica de 3 horas, 〜抜く é exagerado demais!",
             },
             right: {
               en: "Aguentei o treino pesado até o finzinho.",
             },
-            explanation: "〜抜く destaca especificamente garra e resistência em algo genuinamente desafiador (やり抜く, 考え抜く, 頑張り抜く, 耐え抜く).",
+            explanation:
+              "〜抜く destaca especificamente garra e resistência em algo genuinamente desafiador (やり抜く, 考え抜く, 頑張り抜く, 耐え抜く).",
           },
         ],
       },
     },
     vocabulary: [
-      { meaning: "não conseguir evitar sentir ~ / avassaladoramente ~ (emocional)", note: "心配でならない, 残念でならない, 嬉しくてならない" },
-      { meaning: "insuportavelmente ~ / morrendo de ~ (físico ou desejo intenso)", note: "眠くてたまらない, 会いたくてたまらない" },
-      { meaning: "não conseguir deixar de fazer ~ / não conseguir evitar ~", note: "Gêmeo próximo de 〜ずにはいられない" },
+      {
+        meaning: "não conseguir evitar sentir ~ / avassaladoramente ~ (emocional)",
+        note: "心配でならない, 残念でならない, 嬉しくてならない",
+      },
+      {
+        meaning: "insuportavelmente ~ / morrendo de ~ (físico ou desejo intenso)",
+        note: "眠くてたまらない, 会いたくてたまらない",
+      },
+      {
+        meaning: "não conseguir deixar de fazer ~ / não conseguir evitar ~",
+        note: "Gêmeo próximo de 〜ずにはいられない",
+      },
       { meaning: "levar ~ até o fim com garra", note: "やり抜く, 頑張り抜く, 考え抜く, 耐え抜く" },
       { meaning: "divulgação / anúncio dos resultados", note: "試験の結果発表" },
       { meaning: "desanimar / perder o ânimo", note: "くじけそうになる = quase desanimar" },
@@ -1267,32 +1295,18 @@ export const LESSONS_113_119 = {
     miniChecks: {
       "n2-l118-q1": {
         prompt: "Qual expressão combina melhor com uma sensação puramente física: 「さっきから眠くて（　　）。」?",
-        choices: [
-          "たまらない",
-          "ならない",
-          "抜いた",
-          "いられない",
-        ],
+        choices: ["たまらない", "ならない", "抜いた", "いられない"],
         explanation: "Sensações físicas como sono, fome, calor ou dor exigem 〜てたまらない (não 〜てならない!).",
       },
       "n2-l118-q2": {
         prompt: "Complete a frase: 「そのお笑い番組は面白すぎて、大声で（　　）。」",
-        choices: [
-          "笑わないではいられない",
-          "笑って抜いた",
-          "笑わまい",
-          "笑いかねない",
-        ],
-        explanation: "Um impulso irresistível de realizar uma ação ('não consigo evitar rir alto') usa 〜ないではいられない.",
+        choices: ["笑わないではいられない", "笑って抜いた", "笑わまい", "笑いかねない"],
+        explanation:
+          "Um impulso irresistível de realizar uma ação ('não consigo evitar rir alto') usa 〜ないではいられない.",
       },
       "n2-l118-q3": {
         prompt: "Preencha a lacuna com garra: 「厳しい冬を乗り越え、チーム全員でプロジェクトを最後まで（　　）。」",
-        choices: [
-          "やり抜いた",
-          "やりかけた",
-          "やりかねた",
-          "やりっぱなしだ",
-        ],
+        choices: ["やり抜いた", "やりかけた", "やりかねた", "やりっぱなしだ"],
         explanation: "Superar um desafio difícil até a conclusão usa V(radical ます) + 抜く (やり抜く).",
       },
       "n2-l118-q4": {
@@ -1303,10 +1317,12 @@ export const LESSONS_113_119 = {
           "明日は早く起きてならない。",
           "このかばんは重くてならない。",
         ],
-        explanation: "Emoções internas profundas como frustração/arrependimento (悔しくてならない) são o lar exato de 〜てならない.",
+        explanation:
+          "Emoções internas profundas como frustração/arrependimento (悔しくてならない) são o lar exato de 〜てならない.",
       },
     },
-    takeaway: "Expresse emoções de alta intensidade e garra no N2 com precisão: 〜てたまらない para sensações físicas e vontades viscerais, 〜てならない para emoções reflexivas profundas, 〜ないではいられない para impulsos irresistíveis de agir e V(radical ます)+抜く para vencer desafios difíceis até o fim.",
+    takeaway:
+      "Expresse emoções de alta intensidade e garra no N2 com precisão: 〜てたまらない para sensações físicas e vontades viscerais, 〜てならない para emoções reflexivas profundas, 〜ないではいられない para impulsos irresistíveis de agir e V(radical ます)+抜く para vencer desafios difíceis até o fim.",
     practiceTools: [
       {
         action: "Treinar formas て e ない para padrões de emoção",
@@ -1322,7 +1338,8 @@ export const LESSONS_113_119 = {
   "getting-by-without-n2": {
     status: "draft",
     hook: {
-      setting: "Terça-feira de manhã · Impressora emperrada do escritório salva em noventa segundos, seguida de uma pausa rápida para café com Mochi",
+      setting:
+        "Terça-feira de manhã · Impressora emperrada do escritório salva em noventa segundos, seguida de uma pausa rápida para café com Mochi",
       text: "A impressora do escritório emperra cinco minutos antes de uma reunião com cliente — e, em vez de entrar em pânico, Leo abre a bandeja lateral, puxa uma folha amassada e **se vira sem precisar chamar a TI** (**`IT担当を呼ばずに済んだ`**)! De volta à mesa de reunião, o Gerente Takahashi sorri: 'Vamos direto ao ponto **sem apresentações formais** (**`堅苦しい挨拶は抜きにして`**)!' Mais tarde, no Kissaten Kohaku, Leo se admira de Kenji-san preparar café toda manhã há trinta anos **sem nunca tirar um único dia de folga** (**`一度も休むことなく`**) — enquanto Mochi cochila bem em cima do teclado do Leo **sem se importar nem um pouco** (**`人の迷惑もかまわず`**). Quatro ferramentas superafiadas de 'sem' do JLPT N2 em um dia agitado!",
     },
     sections: {
@@ -1444,7 +1461,8 @@ export const LESSONS_113_119 = {
                 en: "Sim, preto por favor! …Ei, Mochi! Não pode dormir bem em cima do meu teclado sem se importar nem um pouco que estou digitando anotações!",
               },
             ],
-            punchline: "A pata do Mochi contribuiu com 'jjjjjjjjjjjjj' para o resumo da reunião do Leo, e depois ele fechou os olhos em paz.",
+            punchline:
+              "A pata do Mochi contribuiu com 'jjjjjjjjjjjjj' para o resumo da reunião do Leo, e depois ele fechou os olhos em paz.",
           },
           {
             title: "Não Use 〜なくて済む / 〜ずに済む Para Algo Que Você QUERIA Fazer!",
@@ -1454,7 +1472,8 @@ export const LESSONS_113_119 = {
             right: {
               en: "Como meu resfriado sarou rápido, evitei ter que cancelar a viagem que eu tanto esperava!",
             },
-            explanation: "Combine sempre 〜なくて済む / 〜ずに済む com evitar uma tarefa, gasto ou contratempo indesejado (キャンセルせずに済む, 遅刻しなくて済む).",
+            explanation:
+              "Combine sempre 〜なくて済む / 〜ずに済む com evitar uma tarefa, gasto ou contratempo indesejado (キャンセルせずに済む, 遅刻しなくて済む).",
           },
           {
             title: "Use Forma de Dicionário (Nunca Forma ない!) Antes de ことなく!",
@@ -1464,7 +1483,8 @@ export const LESSONS_113_119 = {
             right: {
               en: "Ele continuou se esforçando sem nunca desistir.",
             },
-            explanation: "Ligue ことなく diretamente à forma de dicionário positiva: あきらめることなく, 休むことなく, 迷うことなく!",
+            explanation:
+              "Ligue ことなく diretamente à forma de dicionário positiva: あきらめることなく, 休むことなく, 迷うことなく!",
           },
         ],
       },
@@ -1483,23 +1503,14 @@ export const LESSONS_113_119 = {
     miniChecks: {
       "n2-l119-q1": {
         prompt: "Escolha a conclusão natural para alívio: 「友達が車で送ってくれたので、重い荷物を（　　）。」",
-        choices: [
-          "運ばずに済んだ",
-          "運ぶことなく",
-          "運び抜いた",
-          "運ぶまい",
-        ],
+        choices: ["運ばずに済んだ", "運ぶことなく", "運び抜いた", "運ぶまい"],
         explanation: "Virar-se sem precisar carregar bagagem pesada (alívio!) pede 〜ずに済む / 〜なくて済む.",
       },
       "n2-l119-q2": {
         prompt: "Preencha a lacuna: 「彼はどんな困難に出会っても、（　　）前に進み続けた。」",
-        choices: [
-          "迷うことなく",
-          "迷わないことなく",
-          "迷ったことなく",
-          "迷い抜きで",
-        ],
-        explanation: "V(dicionário) + ことなく significa 'sem nunca hesitar' (nunca use dupla negação antes de ことなく!).",
+        choices: ["迷うことなく", "迷わないことなく", "迷ったことなく", "迷い抜きで"],
+        explanation:
+          "V(dicionário) + ことなく significa 'sem nunca hesitar' (nunca use dupla negação antes de ことなく!).",
       },
       "n2-l119-q3": {
         prompt: "Como pedir educadamente um lámen sem cebolinha?",
@@ -1513,16 +1524,12 @@ export const LESSONS_113_119 = {
       },
       "n2-l119-q4": {
         prompt: "Complete a cena vívida: 「子どもたちは泥で（　　）、元気に走り回っている。」",
-        choices: [
-          "汚れるのもかまわず",
-          "汚れる抜きで",
-          "汚れずに済んで",
-          "汚れることなく",
-        ],
+        choices: ["汚れるのもかまわず", "汚れる抜きで", "汚れずに済んで", "汚れることなく"],
         explanation: "Agir sem se importar em se sujar de lama usa 〜もかまわず (汚れるのもかまわず).",
       },
     },
-    takeaway: "Domine quatro nuances de 'sem' no JLPT N2: respire aliviado com 〜なくて済む / 〜ずに済む, admire persistência ininterrupta com V(dicionário)+ことなく, pule formalidades ou ingredientes com 〜抜きで / 抜きにして e pinte descaso destemido com 〜もかまわず.",
+    takeaway:
+      "Domine quatro nuances de 'sem' no JLPT N2: respire aliviado com 〜なくて済む / 〜ずに済む, admire persistência ininterrupta com V(dicionário)+ことなく, pule formalidades ou ingredientes com 〜抜きで / 抜きにして e pinte descaso destemido com 〜もかまわず.",
     practiceTools: [
       {
         action: "Treinar expressões N2 de escritório e cotidiano",
@@ -1760,7 +1767,8 @@ export const META_113_119 = {
   },
   "cant-help-it-naranai-tamaranai": {
     title: "Não Consigo Evitar, Morrendo De e Até o Fim (てならない・てたまらない・ないではいられない)",
-    subtitle: "Sentimentos incontroláveis (てならない・てたまらない), impulsos irresistíveis (ないではいられない) e garra (抜く)",
+    subtitle:
+      "Sentimentos incontroláveis (てならない・てたまらない), impulsos irresistíveis (ないではいられない) e garra (抜く)",
     summary:
       "Esperando o resultado da prova — morrendo de curiosidade (気になってたまらない) e sem conseguir parar de sorrir (笑わないではいられない) após aguentar firme um mês difícil (頑張り抜く).",
     focusPoints: [
@@ -1771,7 +1779,8 @@ export const META_113_119 = {
   },
   "getting-by-without-n2": {
     title: "Virando-se Sem e Cortando Fora (なくて済む・ずに済む・ことなく・抜きで)",
-    subtitle: "Evitando incômodo (なくて済む・ずに済む), sem nunca fazer (ことなく), deixando de fora (抜きで) e sem ligar (もかまわず)",
+    subtitle:
+      "Evitando incômodo (なくて済む・ずに済む), sem nunca fazer (ことなく), deixando de fora (抜きで) e sem ligar (もかまわず)",
     summary:
       "Destravando uma impressora sem chamar a TI (呼ばずに済んだ), pulando apresentações formais (挨拶抜きで) e vendo o Mochi cochilar no teclado sem se importar nem um pouco (もかまわず).",
     focusPoints: [

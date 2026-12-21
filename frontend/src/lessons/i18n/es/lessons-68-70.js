@@ -33,7 +33,8 @@ export const LESSONS_68_70 = {
             items: [
               {
                 en: "Kichijōji tiene parque, hacer compras también es conveniente y de verdad es muy cómodo para vivir.",
-                literal: "Kichijōji parque-también hay-y, compras-también conveniente-es-y, de-verdad cómodo-para-vivir es.",
+                literal:
+                  "Kichijōji parque-también hay-y, compras-también conveniente-es-y, de-verdad cómodo-para-vivir es.",
                 note: "Conserva だ después de adjetivos な y sustantivos antes de し (便利だし).",
               },
               {
@@ -220,8 +221,7 @@ export const LESSONS_68_70 = {
         prompt:
           "Completa el espacio: この仕事はおもしろいです。___、給料もいいです！ («Este trabajo es interesante. ¡Además, el sueldo también es bueno!»)",
         choices: ["でも", "しかし", "それに", "または"],
-        explanation:
-          "それに («y además / es más») acumula un punto adicional en la misma dirección positiva.",
+        explanation: "それに («y además / es más») acumula un punto adicional en la misma dirección positiva.",
       },
       "l68-check-demo-invite": {
         prompt: "¿Cómo invitas de forma relajada y cálida a un amigo a ir a almorzar «o algo»?",
@@ -238,8 +238,7 @@ export const LESSONS_68_70 = {
         prompt:
           "¿Qué conector encaja mejor en un formulario formal de biblioteca: «Por favor pague en efectivo ___ con tarjeta de crédito»?",
         choices: ["とか", "または", "それに", "し"],
-        explanation:
-          "El «o» formal/escrito en formularios y avisos oficiales usa または: 現金またはクレジットカード.",
+        explanation: "El «o» formal/escrito en formularios y avisos oficiales usa または: 現金またはクレジットカード.",
       },
     },
     takeaway:
@@ -463,13 +462,9 @@ export const LESSONS_68_70 = {
         explanation: "«No hacer más que V» usa Vて + ばかりいます (ゲームをしてばかりいます).",
       },
       "l69-check-mo-emphasis": {
-        prompt: "¡Quieres enfatizar sorpresa por haber esperado TRES HORAS ENTERAS! ¿Qué partícula va después de 三時間?",
-        choices: [
-          "三時間に待ちました。",
-          "三時間も待ちました！",
-          "三時間を待ちました。",
-          "三時間だけ待ちました。",
-        ],
+        prompt:
+          "¡Quieres enfatizar sorpresa por haber esperado TRES HORAS ENTERAS! ¿Qué partícula va después de 三時間?",
+        choices: ["三時間に待ちました。", "三時間も待ちました！", "三時間を待ちました。", "三時間だけ待ちました。"],
         explanation:
           "[Número + Contador] + も expresa sorpresa por lo grande que es una cantidad o duración: 三時間も！",
       },
@@ -492,8 +487,7 @@ export const LESSONS_68_70 = {
           "その歌を聞いただけで元気になります。",
           "その歌を聞いてだけで元気になります。",
         ],
-        explanation:
-          "«Simplemente con hacer V» usa la forma de diccionario llana + だけで: 聞くだけで元気になります.",
+        explanation: "«Simplemente con hacer V» usa la forma de diccionario llana + だけで: 聞くだけで元気になります.",
       },
     },
     takeaway:
@@ -704,8 +698,7 @@ export const LESSONS_68_70 = {
     ],
     miniChecks: {
       "l70-check-yatto": {
-        prompt:
-          "Después de esperar cuarenta minutos el tren en el frío, ¡al fin llega! ¿Qué adverbio encaja mejor?",
+        prompt: "Después de esperar cuarenta minutos el tren en el frío, ¡al fin llega! ¿Qué adverbio encaja mejor?",
         choices: ["急に", "ぜひ", "やっと", "さすが"],
         explanation:
           "やっと expresa cálido alivio después de una larga espera o mucho esfuerzo: やっと電車が来ました！",
@@ -737,8 +730,7 @@ export const LESSONS_68_70 = {
         prompt:
           "Completa el espacio: 天気がよかったのに、___ 強い風が吹き始めました («Aunque hacía buen tiempo, de repente empezó a soplar un viento fuerte»).",
         choices: ["ぜひ", "さすが", "急に", "やっと"],
-        explanation:
-          "急に expresa un cambio repentino e inesperado: 急に強い風が吹き始めました.",
+        explanation: "急に expresa un cambio repentino e inesperado: 急に強い風が吹き始めました.",
       },
     },
     takeaway:
@@ -836,7 +828,8 @@ export const META_68_70 = {
   "stacking-reasons-shi-toka": {
     levelBadge: "JLPT N4",
     title: "Acumular razones, listas de ejemplos y opciones informales (し・それに・とか・でも)",
-    subtitle: "Construir listas persuasivas con し y それに, ejemplos informales con とか〜とか / など y «o algo» con でも",
+    subtitle:
+      "Construir listas persuasivas con し y それに, ejemplos informales con とか〜とか / など y «o algo» con でも",
     summary:
       "Convencer a Mika de visitar una nueva librería —«está cerca, es tranquila, ¡y además tienen café!»— muestra cómo し, それに, とか〜とか, など, または y el でも informal tejen una conversación natural.",
     focusPoints: [

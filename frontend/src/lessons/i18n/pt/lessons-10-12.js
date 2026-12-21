@@ -256,7 +256,8 @@ export const LESSONS_10_12 = {
     practiceTools: [
       {
         action: "Praticar palavras cotidianas de N5",
-        reason: "Reforce cumprimentos cotidianos de N5, palavras para pessoas e expressões educadas em rodadas rápidas de múltipla escolha.",
+        reason:
+          "Reforce cumprimentos cotidianos de N5, palavras para pessoas e expressões educadas em rodadas rápidas de múltipla escolha.",
       },
       {
         action: "Consultar expressões de cumprimento",
@@ -437,7 +438,8 @@ export const LESSONS_10_12 = {
           {
             title: "Como Não Dizer: Sobrecarga de Watashi, Erros de わ e o あなた Encarador",
             wrong: {
-              literal: "QUANTO A MIM [escrito errado], Leo! QUANTO A MIM, funcionário de empresa! VOCÊ-ESTRANHO também é funcionário de empresa?!",
+              literal:
+                "QUANTO A MIM [escrito errado], Leo! QUANTO A MIM, funcionário de empresa! VOCÊ-ESTRANHO também é funcionário de empresa?!",
             },
             right: {
               en: "Eu sou o Leo. Sou funcionário de empresa. Você também é funcionária de empresa, Mika?",
@@ -562,7 +564,8 @@ export const LESSONS_10_12 = {
     practiceTools: [
       {
         action: "Desmontar frases simples com は・の・です",
-        reason: "Observe como marcadores de tópico, modificadores de substantivo e terminações educadas se agrupam em frases reais.",
+        reason:
+          "Observe como marcadores de tópico, modificadores de substantivo e terminações educadas se agrupam em frases reais.",
       },
       {
         action: "Consultar substantivos do dia a dia para X は Y です",
@@ -570,7 +573,8 @@ export const LESSONS_10_12 = {
       },
       {
         action: "Encadear substantivos japoneses pela mora final",
-        reason: "Fortaleça tanto seu vocabulário de substantivos quanto seu ouvido para as batidas finais em kana (só tome cuidado com ん!).",
+        reason:
+          "Fortaleça tanto seu vocabulário de substantivos quanto seu ouvido para as batidas finais em kana (só tome cuidado com ん!).",
       },
     ],
   },
@@ -814,11 +818,13 @@ export const LESSONS_10_12 = {
       },
       {
         action: "Inspecionar palavras e exemplos",
-        reason: "Consulte qualquer palavra nova e veja como modificadores e partículas se alinham em frases de exemplo reais.",
+        reason:
+          "Consulte qualquer palavra nova e veja como modificadores e partículas se alinham em frases de exemplo reais.",
       },
       {
         action: "Explorar o guia rápido de Partículas",
-        reason: "Tenha uma visão panorâmica das principais partículas-crachá do japonês antes de mergulhar no Estágio 2 (N5).",
+        reason:
+          "Tenha uma visão panorâmica das principais partículas-crachá do japonês antes de mergulhar no Estágio 2 (N5).",
       },
     ],
   },

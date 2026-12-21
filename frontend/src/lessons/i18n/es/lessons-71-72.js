@@ -192,20 +192,17 @@ export const LESSONS_71_72 = {
       "l71-check-godan-pass": {
         prompt: "¿Cuál es la forma pasiva del verbo Godan 踏む (ふむ — «pisar»)?",
         choices: ["踏めれる", "踏まれる", "踏られる", "踏みれる"],
-        explanation:
-          "Los verbos Godan cambian la -u final a la columna -a + れる: 踏む (mu) → 踏まれる (mareru).",
+        explanation: "Los verbos Godan cambian la -u final a la columna -a + れる: 踏む (mu) → 踏まれる (mareru).",
       },
       "l71-check-rain": {
-        prompt:
-          "¿Cómo dices con naturalidad «De camino a casa me agarró la lluvia» usando la pasiva de sufrimiento?",
+        prompt: "¿Cómo dices con naturalidad «De camino a casa me agarró la lluvia» usando la pasiva de sufrimiento?",
         choices: [
           "帰り道、雨を降られました。",
           "帰り道、雨に降られました。",
           "帰り道、雨で降られました。",
           "帰り道、雨が降りましたられました。",
         ],
-        explanation:
-          "En las oraciones pasivas, el agente o causa (雨) siempre se marca con に: 雨に降られました.",
+        explanation: "En las oraciones pasivas, el agente o causa (雨) siempre se marca con に: 雨に降られました.",
       },
       "l71-check-suru-pass": {
         prompt: "¿Cómo dices «Me invitaron (招待する) a la fiesta»?",
@@ -215,8 +212,7 @@ export const LESSONS_71_72 = {
           "パーティーに招待すられました。",
           "パーティーに招待せられました。",
         ],
-        explanation:
-          "El verbo irregular する se convierte en される en voz pasiva: 招待されました.",
+        explanation: "El verbo irregular する se convierte en される en voz pasiva: 招待されました.",
       },
       "l71-check-possessed": {
         prompt: "¿Qué oración dice correctamente «Mi hermana menor se comió mi pastel»?",
@@ -296,7 +292,8 @@ export const LESSONS_71_72 = {
             ],
           },
           {
-            title: "No uses el causativo directamente con jefes como «hacer que usted haga» — ¡usa 〜させてください para «déjeme a MÍ hacer»!",
+            title:
+              "No uses el causativo directamente con jefes como «hacer que usted haga» — ¡usa 〜させてください para «déjeme a MÍ hacer»!",
             wrong: {
               literal: "¡Suena como «OBLIGARÉ al jefe de departamento a leer este folleto»!",
             },
@@ -447,23 +444,19 @@ export const LESSONS_71_72 = {
     ],
     miniChecks: {
       "l72-check-causative-godan": {
-        prompt:
-          "¿Cuál es la forma causativa («hacer/dejar beber») del verbo Godan 飲む (のむ)?",
+        prompt: "¿Cuál es la forma causativa («hacer/dejar beber») del verbo Godan 飲む (のむ)?",
         choices: ["飲ませる", "飲みさせる", "飲める", "飲まれる"],
-        explanation:
-          "Los verbos Godan cambian la -u final a la columna -a + せる: 飲む (mu) → 飲ませる (maseru).",
+        explanation: "Los verbos Godan cambian la -u final a la columna -a + せる: 飲む (mu) → 飲ませる (maseru).",
       },
       "l72-check-sasetekudasai": {
-        prompt:
-          "¿Cómo dices cortésmente «Por favor, déjeme pensarlo (考える — Ichidan) un momento»?",
+        prompt: "¿Cómo dices cortésmente «Por favor, déjeme pensarlo (考える — Ichidan) un momento»?",
         choices: [
           "少し考えらせてください。",
           "少し考えさせてください。",
           "少し考えせてください。",
           "少し考えられてください。",
         ],
-        explanation:
-          "Los verbos Ichidan quitan る y añaden させる → forma て: 考えさせてください.",
+        explanation: "Los verbos Ichidan quitan る y añaden させる → forma て: 考えさせてください.",
       },
       "l72-check-caus-pass": {
         prompt:
@@ -517,7 +510,8 @@ export const WRAP_UPS_71_72 = {
 export const MEDIA_71_72 = {
   "passive-voice-n4.hero": {
     alt: "Leo baja de un tren abarrotado en medio de un aguacero repentino y revisa su tenis empapado en el andén de la estación",
-    caption: "Alguien le pisó el zapato (踏まれた) y luego le cayó la lluvia encima (降られた): la voz pasiva desde la desafortunada perspectiva de Leo.",
+    caption:
+      "Alguien le pisó el zapato (踏まれた) y luego le cayó la lluvia encima (降られた): la voz pasiva desde la desafortunada perspectiva de Leo.",
   },
   "passive-voice-n4.section.passive-conjugation": {
     alt: "Una bicicleta junto a una cerca reparada y un taller",
@@ -562,7 +556,8 @@ export const META_71_72 = {
   "passive-voice-n4": {
     levelBadge: "JLPT N4",
     title: "Atrapado bajo la lluvia: introducción a la voz pasiva (受身形)",
-    subtitle: "Construir la forma pasiva (-られる / -される), la pasiva directa y la «pasiva de sufrimiento» cotidiana del japonés",
+    subtitle:
+      "Construir la forma pasiva (-られる / -される), la pasiva directa y la «pasiva de sufrimiento» cotidiana del japonés",
     summary:
       "Quedar bajo la lluvia sin paraguas (雨に降られた) y que le quiten el asiento en la línea Chūō le presentan a Leo los verbos pasivos en japonés y por qué el japonés los usa para contratiempos personales.",
     focusPoints: [
@@ -574,7 +569,8 @@ export const META_71_72 = {
   "causative-and-causative-passive-n4": {
     levelBadge: "JLPT N4",
     title: "Hacer que, dejar que y que te hagan hacerlo (させる・させてください・させられる)",
-    subtitle: "Conjugación causativa (hacer vs. dejar), permiso cortés (させてください) y causativa-pasiva (させられる)",
+    subtitle:
+      "Conjugación causativa (hacer vs. dejar), permiso cortés (させてください) y causativa-pasiva (させられる)",
     summary:
       "Ofrecerse de voluntario para organizar la barbacoa de verano de la oficina pone a Leo en ambos extremos del causativo: pedir cortésmente «déjeme encargarme» (させてください) y quejarse de que lo hicieran cargar carbón (運ばせられた).",
     focusPoints: [

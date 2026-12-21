@@ -207,30 +207,19 @@ export const LESSONS_47_49 = {
           "このスマホは使ってやすいです。",
           "このスマホは使わやすいです。",
         ],
-        explanation:
-          "Une やすい a la raíz de ます (使い + やすい → 使いやすいです).",
+        explanation: "Une やすい a la raíz de ます (使い + やすい → 使いやすいです).",
       },
       "l47-check-zurai": {
         prompt:
           "Quieres decirle a un amigo: «Es emocionalmente incómodo rechazar (断る) la invitación de un compañero amable». ¿Cuál encaja mejor?",
-        choices: [
-          "断りやすい",
-          "断りづらい",
-          "断るにくい",
-          "断らないやすい",
-        ],
+        choices: ["断りやすい", "断りづらい", "断るにくい", "断らないやすい"],
         explanation:
           "La duda emocional o la incomodidad («incómodo de rechazar») lleva V(raíz de ます) + づらい: 断りづらい.",
       },
       "l47-check-inanimate": {
         prompt:
           "¿Qué frase describe con naturalidad una taza de cerámica resistente que NO se rompe fácilmente (割れる)?",
-        choices: [
-          "割れにくいマグカップ",
-          "割れづらいマグカップ",
-          "割れるにくいマグカップ",
-          "割れやすいマグカップ",
-        ],
+        choices: ["割れにくいマグカップ", "割れづらいマグカップ", "割れるにくいマグカップ", "割れやすいマグカップ"],
         explanation:
           "Para objetos inanimados y resistencia objetiva («difícil de romper»), usa siempre にくい (割れにくい), nunca づらい.",
       },
@@ -252,14 +241,12 @@ export const LESSONS_47_49 = {
       {
         name: "活用練習 · Práctica de conjugación",
         action: "Practica raíces de ます y formas de adjetivos い",
-        reason:
-          "Recordar rápido la raíz de ます te permite formar やすい / にくい / づらい al instante.",
+        reason: "Recordar rápido la raíz de ます te permite formar やすい / にくい / づらい al instante.",
       },
       {
         name: "文解き · Fumitoki",
         action: "Compara やすい, にくい y づらい en contexto",
-        reason:
-          "Observa cómo los adjetivos い compuestos modifican sustantivos y se conjugan en texto real.",
+        reason: "Observa cómo los adjetivos い compuestos modifican sustantivos y se conjugan en texto real.",
       },
     ],
   },
@@ -476,12 +463,10 @@ export const LESSONS_47_49 = {
           "美容院で髪を切ってくれました。",
           "美容院で髪を切ってやりました。",
         ],
-        explanation:
-          "Cuando tú eres el tema que recibe un servicio o favor, usa 〜てもらう: 切ってもらいました.",
+        explanation: "Cuando tú eres el tema que recibe un servicio o favor, usa 〜てもらう: 切ってもらいました.",
       },
       "l48-check-boss-offer": {
-        prompt:
-          "Ves a tu jefe cargando cajas pesadas y quieres ofrecer ayuda cortésmente. ¿Qué oración es la MEJOR?",
+        prompt: "Ves a tu jefe cargando cajas pesadas y quieres ofrecer ayuda cortésmente. ¿Qué oración es la MEJOR?",
         choices: [
           "部長、手伝ってあげますよ！",
           "部長、手伝ってやりますよ！",
@@ -515,8 +500,7 @@ export const LESSONS_47_49 = {
       {
         name: "活用練習 · Práctica de conjugación",
         action: "Mantén tu forma て afiladísima",
-        reason:
-          "Cada favor direccional se construye directamente sobre el recuerdo instantáneo de la forma て.",
+        reason: "Cada favor direccional se construye directamente sobre el recuerdo instantáneo de la forma て.",
       },
     ],
   },
@@ -731,32 +715,27 @@ export const LESSONS_47_49 = {
           "〜ていただけませんか es el estándar de oro para pedir favores con cortesía a desconocidos, personal y superiores.",
       },
       "l49-check-tehoshii-neg": {
-        prompt:
-          "¿Cómo le dices a un amigo cercano «No quiero que olvides (忘れる) la promesa de mañana»?",
+        prompt: "¿Cómo le dices a un amigo cercano «No quiero que olvides (忘れる) la promesa de mañana»?",
         choices: [
           "明日の約束を忘れてほしくないで。",
           "明日の約束を忘れないでほしいよ。",
           "明日の約束を忘れたくないほしいよ。",
           "明日の約束を忘れなくほしいよ。",
         ],
-        explanation:
-          "«Querer que alguien NO haga X» usa V(forma ない) + でほしい: 忘れないでほしい.",
+        explanation: "«Querer que alguien NO haga X» usa V(forma ない) + でほしい: 忘れないでほしい.",
       },
       "l49-check-nakuteyokatta": {
-        prompt:
-          "¿Cómo dices «Menos mal que no llegué tarde (遅れる) al tren»?",
+        prompt: "¿Cómo dices «Menos mal que no llegué tarde (遅れる) al tren»?",
         choices: [
           "電車に遅れてよかったです。",
           "電車に遅れないでよかったです。",
           "電車に遅れなくてよかったです。",
           "電車に遅れませんでしたよかったです。",
         ],
-        explanation:
-          "El alivio emocional porque algo NO ocurrió usa 〜なくてよかった (遅れない → 遅れなくてよかった).",
+        explanation: "El alivio emocional porque algo NO ocurrió usa 〜なくてよかった (遅れない → 遅れなくてよかった).",
       },
       "l49-check-apology": {
-        prompt:
-          "Llegas cinco minutos tarde a reunirte con un compañero de trabajo. ¿Qué disculpa es la más natural?",
+        prompt: "Llegas cinco minutos tarde a reunirte con un compañero de trabajo. ¿Qué disculpa es la más natural?",
         choices: [
           "遅れてすみませんでした！",
           "遅れるすみませんでした！",
@@ -773,14 +752,12 @@ export const LESSONS_47_49 = {
       {
         name: "文解き · Fumitoki",
         action: "Inspecciona peticiones corteses y cláusulas emocionales en て",
-        reason:
-          "Observa cómo ていただけませんか y てよかった se conectan con fluidez en el japonés natural.",
+        reason: "Observa cómo ていただけませんか y てよかった se conectan con fluidez en el japonés natural.",
       },
       {
         name: "活用練習 · Práctica de conjugación",
         action: "Practica la velocidad con la forma て y la forma ない",
-        reason:
-          "Cambiar rápido de raíz impulsa てほしい, ないでほしい y なくてよかった.",
+        reason: "Cambiar rápido de raíz impulsa てほしい, ないでほしい y なくてよかった.",
       },
     ],
   },
@@ -798,8 +775,7 @@ export const WRAP_UPS_47_49 = {
 export const MEDIA_47_49 = {
   "easy-hard-yasui-nikui-zurai.hero": {
     alt: "Leo prueba una pluma fuente en el mostrador de una papelería de Kichijōji mientras Mika observa, con una maleta rosa cerca",
-    caption:
-      "Fácil de escribir (書きやすい), difícil de usar (使いにくい) e incómodo de cargar (持ちづらい).",
+    caption: "Fácil de escribir (書きやすい), difícil de usar (使いにくい) e incómodo de cargar (持ちづらい).",
   },
   "easy-hard-yasui-nikui-zurai.section.yasui-easy-and-prone": {
     alt: "Una pluma fuente traza líneas suaves sobre papel",
@@ -820,8 +796,7 @@ export const MEDIA_47_49 = {
 
   "umbrellas-favors-social-gravity.hero": {
     alt: "Mika comparte un paraguas transparente con Sato bajo la lluvia mientras Leo camina a su lado con su propio paraguas",
-    caption:
-      "Rastreando la gravedad social en los favores: 〜てあげる, 〜てくれる y 〜てもらう.",
+    caption: "Rastreando la gravedad social en los favores: 〜てあげる, 〜てくれる y 〜てもらう.",
   },
   "umbrellas-favors-social-gravity.section.te-kureru-receiving-kindness": {
     alt: "Una mujer comparte su paraguas con un amigo empapado por la lluvia",
@@ -893,8 +868,7 @@ export const META_47_49 = {
   "asking-favors-te-hoshii": {
     levelBadge: "JLPT N4",
     title: "Pedir favores, querer que otros actúen y expresar sentimientos",
-    subtitle:
-      "El cortés ていただけませんか, querer que otra persona haga X (てほしい), てすみません y てよかった",
+    subtitle: "El cortés ていただけませんか, querer que otra persona haga X (てほしい), てすみません y てよかった",
     summary:
       "Coordinar una mudanza de departamento con amigos muestra cómo pedir favores corteses (ていただけませんか), expresar lo que quieres que otra persona haga (てほしい), disculparte (てすみません) y expresar alivio (てよかった).",
     focusPoints: [

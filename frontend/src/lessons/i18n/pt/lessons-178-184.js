@@ -43,15 +43,18 @@ export const LESSONS_178_184 = {
               },
               {
                 en: "Deixando vitória ou derrota de lado, o fato de toda a equipe ter se divertido com sorrisos até o fim é o nosso maior ganho.",
-                literal: "Vitória-ou-derrota deixando-de-lado, equipe toda-com fim-até sorriso-com pôde-aproveitar coisa número-um colheita é.",
+                literal:
+                  "Vitória-ou-derrota deixando-de-lado, equipe toda-com fim-até sorriso-com pôde-aproveitar coisa número-um colheita é.",
               },
               {
                 en: "Leo ficou completamente viciado em um quebra-cabeça de 1.000 peças e continua montando enquanto negligencia totalmente o jantar.",
-                literal: "Leo 1000-peças quebra-cabeça em absorvido-ficando, jantar empurrando-para-o-lado continua-montando.",
+                literal:
+                  "Leo 1000-peças quebra-cabeça em absorvido-ficando, jantar empurrando-para-o-lado continua-montando.",
               },
               {
                 en: "Negligenciar completamente o estudo para a prova para começar uma faxina geral no quarto é um clássico pré-exame.",
-                literal: "Prova estudo empurrando-para-o-lado, quarto faxina-geral acabar-começando pré-prova clássico é.",
+                literal:
+                  "Prova estudo empurrando-para-o-lado, quarto faxina-geral acabar-começando pré-prova clássico é.",
               },
             ],
           },
@@ -74,11 +77,13 @@ export const LESSONS_178_184 = {
             items: [
               {
                 en: "Se você fosse um turista de primeira viagem eu até entenderia, mas se perder na estação depois de morar aqui três anos é bem raro!",
-                literal: "Primeira-vez veio turista se-desconhecido, três-anos-até morando estação em se-perder raro é.",
+                literal:
+                  "Primeira-vez veio turista se-desconhecido, três-anos-até morando estação em se-perder raro é.",
               },
               {
                 en: "Com um celular de dez anos atrás até vai, mas os smartphones de hoje tiram fotos tão nítidas quanto câmeras dedicadas.",
-                literal: "Dez-anos-atrás celular se-desconhecido, atual smartphone nível-câmera nitidamente pode-fotografar.",
+                literal:
+                  "Dez-anos-atrás celular se-desconhecido, atual smartphone nível-câmera nitidamente pode-fotografar.",
               },
               {
                 en: "Todo o meu esforço passando uma hora inteira lavando o carro com cuidado foi em vão — caiu um temporal à tarde!",
@@ -224,8 +229,7 @@ export const LESSONS_178_184 = {
       "n1-178-check-4": {
         prompt: "Escolha a continuação natural: 早朝から並んだ（　）、お目当てのチケットは完売してしまった。",
         choices: ["はさておき", "そっちのけで", "甲斐もなく", "ならいざしらず"],
-        explanation:
-          "**`並んだ甲斐もなく`** significa 'todo o esforço de pegar fila desde cedo foi em vão!'",
+        explanation: "**`並んだ甲斐もなく`** significa 'todo o esforço de pegar fila desde cedo foi em vão!'",
       },
     },
     takeaway:
@@ -233,7 +237,8 @@ export const LESSONS_178_184 = {
     practiceTools: [
       {
         action: "Compare はさておき vs. をそっちのけで",
-        reason: "Veja como ambos colocam X de lado, mas carregam tons completamente diferentes (construtivo vs. crítico).",
+        reason:
+          "Veja como ambos colocam X de lado, mas carregam tons completamente diferentes (construtivo vs. crítico).",
       },
       {
         action: "Treine expressões de escritório e cotidiano do N1",
@@ -271,7 +276,8 @@ export const LESSONS_178_184 = {
               },
               {
                 en: "Em contraste com a dura recessão do ano passado, o desempenho está se recuperando em muitos setores este ano.",
-                literal: "Ano-passado dura recessão em-contraste-a, este-ano muitos setores em desempenho está-se-recuperando.",
+                literal:
+                  "Ano-passado dura recessão em-contraste-a, este-ano muitos setores em desempenho está-se-recuperando.",
               },
               {
                 en: "Em uma reviravolta total em relação à chuva forte de ontem, hoje virou um dia ideal para trilha!",
@@ -279,7 +285,8 @@ export const LESSONS_178_184 = {
               },
               {
                 en: "Totalmente transformada em relação ao seu jeito alegre de falar de sempre, no momento em que sobe ao palco sua expressão é pura seriedade.",
-                literal: "Habitual alegre jeito-de-falar de completamente-mudando, palco em sobe-quando expressão-dela seriedade-em-si é.",
+                literal:
+                  "Habitual alegre jeito-de-falar de completamente-mudando, palco em sobe-quando expressão-dela seriedade-em-si é.",
               },
             ],
           },
@@ -302,7 +309,8 @@ export const LESSONS_178_184 = {
             items: [
               {
                 en: "Antes de ser esmagado em um trem lotado logo de manhã, prefiro acordar uma hora mais cedo e ir trabalhar de bicicleta!",
-                literal: "Manhã-de trem-lotado por ser-esmagado ponto-se, uma-hora cedo acordando bicicleta-de foi lado é-melhor.",
+                literal:
+                  "Manhã-de trem-lotado por ser-esmagado ponto-se, uma-hora cedo acordando bicicleta-de foi lado é-melhor.",
               },
               {
                 en: "Antes de pagar uma fortuna para comer comida ruim, prefiro muito mais comer arroz com natto em casa!",
@@ -310,7 +318,8 @@ export const LESSONS_178_184 = {
               },
               {
                 en: "O Mochi é uma figura por se esparramar bem na frente da porta, e os clientes habituais são igualmente peculiares por andar desviando dele!",
-                literal: "Loja frente em ousadamente esparramando Mochi-também-Mochi-se, ele desviando andando habituais-também-habituais são.",
+                literal:
+                  "Loja frente em ousadamente esparramando Mochi-também-Mochi-se, ele desviando andando habituais-também-habituais são.",
               },
               {
                 en: "Meu chefe foi louco por montar um cronograma impossível, e eu sou igualmente culpado por aceitar calado...",
@@ -435,8 +444,7 @@ export const LESSONS_178_184 = {
       "n1-179-check-2": {
         prompt: "Preencha a lacuna: いつも冷静な兄（　）、弟はすぐに感情的になる。",
         choices: ["とは打って変わって", "に引き換え", "くらいなら", "甲斐もなく"],
-        explanation:
-          "**`に引き換え`** contrasta **duas pessoas/itens diferentes** (`兄` vs. `弟`).",
+        explanation: "**`に引き換え`** contrasta **duas pessoas/itens diferentes** (`兄` vs. `弟`).",
       },
       "n1-179-check-3": {
         prompt: "Qual frase usa 〜くらいなら〜ほうがましだ de forma natural?",
@@ -466,7 +474,8 @@ export const LESSONS_178_184 = {
     practiceTools: [
       {
         action: "Compare に引き換え vs. とは打って変わって",
-        reason: "Veja como a identidade do sujeito (dois itens vs. um item se transformando) seleciona o contraste exato do N1.",
+        reason:
+          "Veja como a identidade do sujeito (dois itens vs. um item se transformando) seleciona o contraste exato do N1.",
       },
       {
         action: "Pratique palavras de contraste e trajeto do N1",
@@ -536,11 +545,13 @@ export const LESSONS_178_184 = {
             items: [
               {
                 en: "No instante em que Mochi avistou peixe grelhado sobre a mesa, ele se aproximou sorrateiramente sem fazer barulho.",
-                literal: "Mochi mesa topo em peixe-grelhado existe vendo-assim-que, som-sem se-aproximou-sorrateiramente.",
+                literal:
+                  "Mochi mesa topo em peixe-grelhado existe vendo-assim-que, som-sem se-aproximou-sorrateiramente.",
               },
               {
                 en: "No momento em que viram o céu escurecer de repente, as famílias no parque começaram todas a seguir juntas para a estação.",
-                literal: "Céu de-repente escureceu vendo-assim-que, parque famílias todas-juntas estação rumo começaram-a-ir.",
+                literal:
+                  "Céu de-repente escureceu vendo-assim-que, parque famílias todas-juntas estação rumo começaram-a-ir.",
               },
               {
                 en: "Ao ver que o time adversário havia fechado a defesa, o técnico imediatamente colocou um jogador ofensivo.",
@@ -700,7 +711,8 @@ export const LESSONS_178_184 = {
     practiceTools: [
       {
         action: "Compare todos os cinco gatilhos instantâneos do N1",
-        reason: "Inspecione frases literárias reais para identificar a regra do mesmo sujeito em なり e os sinais de percepção em と見るや.",
+        reason:
+          "Inspecione frases literárias reais para identificar a regra do mesmo sujeito em なり e os sinais de percepção em と見るや.",
       },
       {
         action: "Treine verbos de ação vívidos do N1",
@@ -712,8 +724,7 @@ export const LESSONS_178_184 = {
   "unintended-triggers-sobakara": {
     status: "draft",
     hook: {
-      setting:
-        "Sábado à tarde no apartamento do Leo; cartões de kanji espalhados como confete pelo chão",
+      setting: "Sábado à tarde no apartamento do Leo; cartões de kanji espalhados como confete pelo chão",
       text: "Leo está estudando kanji do N1 há três horas. Toda vez que ele memoriza um ideograma, o anterior faz as malas silenciosamente e vai embora do cérebro dele. Ele se levanta para se alongar, bate o cotovelo na caneca no impulso de se virar, pega a caneca por puro reflexo instantâneo, acha que está completamente a salvo — e então vê o Mochi jogar a pilha inteira de cartões para fora da mesa. Bem-vindo à gramática do N1 para coisas desfeitas na hora, reações em cadeia acidentais, reviravoltas enganosas e reflexos instantâneos.",
     },
     sections: {
@@ -798,8 +809,7 @@ export const LESSONS_178_184 = {
                 en: "Boa pegada! Você segurou com uma mão só por puro reflexo!",
               },
             ],
-            punchline:
-              "Os reflexos do Leo são nível JLPT N1; o lugar onde ele apoia a caneca ainda é JLPT N5.",
+            punchline: "Os reflexos do Leo são nível JLPT N1; o lugar onde ele apoia a caneca ainda é JLPT N5.",
           },
         ],
       },
@@ -822,7 +832,8 @@ export const LESSONS_178_184 = {
               },
               {
                 en: "Achei que ele fosse um chefe rígido, mas quando conversei com ele, acabou se mostrando alguém com um senso de humor surpreendente.",
-                literal: "Bem quando pensando 'chefe rígido?', ao tentar conversar, era inesperadamente uma pessoa bem-humorada.",
+                literal:
+                  "Bem quando pensando 'chefe rígido?', ao tentar conversar, era inesperadamente uma pessoa bem-humorada.",
               },
               {
                 en: "Uma bicicleta surgiu de repente, então eu desviei o volante por instinto.",
@@ -862,8 +873,7 @@ export const LESSONS_178_184 = {
                 en: "O Mochi está chutando para longe tão rápido quanto você junta. Vamos só tomar chá hoje.",
               },
             ],
-            punchline:
-              "Mochi dominou todos os quatro pontos gramaticais do N1 puramente através do caos.",
+            punchline: "Mochi dominou todos os quatro pontos gramaticais do N1 puramente através do caos.",
           },
         ],
       },
@@ -995,7 +1005,8 @@ export const LESSONS_178_184 = {
             items: [
               {
                 en: "Com aquele grande terremoto como divisor de águas, a consciência das pessoas sobre prevenção de desastres mudou drasticamente.",
-                literal: "Com aquele grande terremoto como fronteira, a consciência das pessoas sobre prevenção de desastres mudou muito.",
+                literal:
+                  "Com aquele grande terremoto como fronteira, a consciência das pessoas sobre prevenção de desastres mudou muito.",
               },
               {
                 en: "Tomando meu casamento como ponto de virada, decidi deixar Tóquio, onde morava há muitos anos.",
@@ -1003,7 +1014,8 @@ export const LESSONS_178_184 = {
               },
               {
                 en: "Além deste passo de montanha, tanto o clima quanto o dialeto local mudam completamente.",
-                literal: "Com este passo de montanha como fronteira, tanto o clima quanto a língua mudam completamente.",
+                literal:
+                  "Com este passo de montanha como fronteira, tanto o clima quanto a língua mudam completamente.",
               },
             ],
           },
@@ -1024,7 +1036,8 @@ export const LESSONS_178_184 = {
             items: [
               {
                 en: "Começando pelo show de Tóquio, será realizada uma turnê de concertos em vinte locais pelo país.",
-                literal: "Com a apresentação de Tóquio como pontapé inicial, uma turnê de concertos é realizada em 20 locais no país.",
+                literal:
+                  "Com a apresentação de Tóquio como pontapé inicial, uma turnê de concertos é realizada em 20 locais no país.",
               },
               {
                 en: "A partir do sucesso daquela loja, novos cafés abriram um após o outro ao longo da rua comercial.",
@@ -1117,8 +1130,7 @@ export const LESSONS_178_184 = {
                 en: "Não, isso não é porque eu fiz o cardápio em inglês — é puramente o efeito gato-mascote do Mochi!",
               },
             ],
-            punchline:
-              "Todo grande marco empresarial em Tóquio acaba remontando a um gato.",
+            punchline: "Todo grande marco empresarial em Tóquio acaba remontando a um gato.",
           },
         ],
       },
@@ -1187,8 +1199,7 @@ export const LESSONS_178_184 = {
           "今日を経てタバコをやめる。",
           "今日を境にタバコを始める。",
         ],
-        explanation:
-          "**`今日を限りに`** expressa um **ponto final absoluto** ('a partir de hoje, e nunca mais').",
+        explanation: "**`今日を限りに`** expressa um **ponto final absoluto** ('a partir de hoje, e nunca mais').",
       },
       "n1-182-check-3": {
         prompt: "Como 〜を機に difere de 〜を境に?",
@@ -1230,8 +1241,7 @@ export const LESSONS_178_184 = {
   "time-frames-ohikaete-katsute": {
     status: "draft",
     hook: {
-      setting:
-        "Uma noite tranquila no banco à beira do rio, duas semanas antes do exame JLPT N1 de dezembro",
+      setting: "Uma noite tranquila no banco à beira do rio, duas semanas antes do exame JLPT N1 de dezembro",
       text: "Com a grande prova logo à frente (`試験を控えて`), depois de meses de estudo madrugada adentro (`数か月の勉強を経て`), Leo olha para trás, para o dia em que outrora não conseguia ler uma única placa de trem (`かつて`). Aquele iniciante nervoso não está mais aqui (`もはや`). Seja escrevendo um e-mail formal, lendo um editorial de jornal ou refletindo sobre uma longa jornada, estas seis expressões temporais do N1 dão ao seu japonês uma gravidade narrativa sem esforço.",
     },
     sections: {
@@ -1250,7 +1260,8 @@ export const LESSONS_178_184 = {
             items: [
               {
                 en: "Com uma apresentação importante logo à frente, Leo ficou revisando o roteiro até tarde ontem à noite.",
-                literal: "Tendo uma apresentação importante logo à frente, Leo revisou o rascunho até tarde ontem à noite.",
+                literal:
+                  "Tendo uma apresentação importante logo à frente, Leo revisou o rascunho até tarde ontem à noite.",
               },
               {
                 en: "Após repetidos debates e um longo período de coordenação, eles finalmente chegaram a um acordo.",
@@ -1308,8 +1319,7 @@ export const LESSONS_178_184 = {
                 en: "Eu já não sou mais o meu eu de antigamente! ...Embora, se eu levar uma surra no simulado de amanhã, pode rir.",
               },
             ],
-            punchline:
-              "A confiança na gramática do N1 está sempre a um simulado de distância da humildade.",
+            punchline: "A confiança na gramática do N1 está sempre a um simulado de distância da humildade.",
           },
         ],
       },
@@ -1328,7 +1338,8 @@ export const LESSONS_178_184 = {
             items: [
               {
                 en: "Esta cidade, que outrora foi uma pequena vila de pescadores, hoje se tornou um destino turístico popular.",
-                literal: "Esta cidade que outrora era uma pequena vila de pescadores também, hoje se tornou um ponto turístico popular.",
+                literal:
+                  "Esta cidade que outrora era uma pequena vila de pescadores também, hoje se tornou um ponto turístico popular.",
               },
               {
                 en: "Com tantas provas reunidas, não há mais como arranjar desculpas.",
@@ -1336,7 +1347,8 @@ export const LESSONS_178_184 = {
               },
               {
                 en: "Após vários anos, os antigos rivais já haviam se tornado companheiros insubstituíveis.",
-                literal: "Passando por vários anos de tempo, os antigos rivais já haviam se tornado companheiros insubstituíveis.",
+                literal:
+                  "Passando por vários anos de tempo, os antigos rivais já haviam se tornado companheiros insubstituíveis.",
               },
             ],
           },
@@ -1431,8 +1443,7 @@ export const LESSONS_178_184 = {
       "n1-183-check-1": {
         prompt: "Preencha a lacuna: 大事な試合（　）、選手たちは緊張した面持ちで練習を続けている。",
         choices: ["を経て", "を控えて", "を限りに", "そばから"],
-        explanation:
-          "**`を控えて`** significa **'com (um evento próximo) logo à frente'** (`大事な試合を控えて`).",
+        explanation: "**`を控えて`** significa **'com (um evento próximo) logo à frente'** (`大事な試合を控えて`).",
       },
       "n1-183-check-2": {
         prompt: "Preencha a lacuna: 厳しい審査（　）、ついに新薬の承認が下りた。",
@@ -1524,11 +1535,13 @@ export const LESSONS_178_184 = {
               },
               {
                 en: "Vim oferecer cumprimentos de Ano-Novo e também agradecer pelo outro dia.",
-                literal: "Combinando com agradecimento pelo outro dia, humildemente visitei para cumprimentos de Ano-Novo.",
+                literal:
+                  "Combinando com agradecimento pelo outro dia, humildemente visitei para cumprimentos de Ano-Novo.",
               },
               {
                 en: "Todo o departamento saiu para almoçar, o que também serviu de festa de boas-vindas para o novo funcionário.",
-                literal: "Servindo também como festa de boas-vindas do novo funcionário, o departamento inteiro foi almoçar.",
+                literal:
+                  "Servindo também como festa de boas-vindas do novo funcionário, o departamento inteiro foi almoçar.",
               },
             ],
           },
@@ -1553,8 +1566,7 @@ export const LESSONS_178_184 = {
                 en: "Uau, sério?! Então é melhor eu levar uma lembrancinha também como forma de agradecimento!",
               },
             ],
-            punchline:
-              "Leo acabou de empilhar がてら, かたわら, を兼ねて e かたがた em trinta segundos sem nem suar.",
+            punchline: "Leo acabou de empilhar がてら, かたわら, を兼ねて e かたがた em trinta segundos sem nem suar.",
           },
         ],
       },
@@ -1617,8 +1629,7 @@ export const LESSONS_178_184 = {
                 en: "Sério, ele entrega paz e conforto sem nem sair do lugar.",
               },
             ],
-            punchline:
-              "Alguns talentos são estudados por anos; os do Mochi são estritamente 生まれながら.",
+            punchline: "Alguns talentos são estudados por anos; os do Mochi são estritamente 生まれながら.",
           },
         ],
       },
@@ -1747,19 +1758,23 @@ export const MEDIA_178_184 = {
   },
   "setting-aside-sateoki.section.sateoki-socchinokede": {
     alt: "Deixando o livro aberto intocado sob a luminária da mesa, Leo tira alegremente o pó da estante de seu apartamento com um espanador amarelo",
-    caption: "Ignorar completamente o estudo para a prova para fazer faxina na estante é uma distração pré-exame clássica (試験勉強をそっちのけで).",
+    caption:
+      "Ignorar completamente o estudo para a prova para fazer faxina na estante é uma distração pré-exame clássica (試験勉強をそっちのけで).",
   },
   "setting-aside-sateoki.section.naraizashirazu-kaimonaku": {
     alt: "Segurando uma toalha azul sob o telhado da varanda ao lado de um balde amarelo com espuma, Daiki olha com derrota cômica enquanto uma chuva forte encharca seu carro recém-lavado",
-    caption: "Uma hora lavando o carro com cuidado vai toda por água abaixo quando cai um temporal à tarde (丁寧に洗車した甲斐もなく).",
+    caption:
+      "Uma hora lavando o carro com cuidado vai toda por água abaixo quando cai um temporal à tarde (丁寧に洗車した甲斐もなく).",
   },
   "setting-aside-sateoki.section.puzzle-night-scene": {
     alt: "Rindo, Daiki aponta para o gato tricolor convencido Mochi escondendo a última peça azul do quebra-cabeça sob a pata no sofá enquanto Leo se espanta e Mika ri ao lado dos pratos de curry",
-    caption: "Assim que a peça escondida pelo Mochi é encontrada, Daiki sugere deixar as brincadeiras de lado e requentar o curry negligenciado (冗談はさておき).",
+    caption:
+      "Assim que a peça escondida pelo Mochi é encontrada, Daiki sugere deixar as brincadeiras de lado e requentar o curry negligenciado (冗談はさておき).",
   },
   "setting-aside-sateoki.section.office-priorities-scene": {
     alt: "Com amostras de cores pastel deixadas de lado no canto da mesa, Sato e Leo focam em barras verdes de desempenho de busca em um monitor largo de escritório",
-    caption: "Deixar os tons finos de cor de lado por enquanto permite que a equipe priorize primeiro a velocidade da busca (細かい色合いはさておき).",
+    caption:
+      "Deixar os tons finos de cor de lado por enquanto permite que a equipe priorize primeiro a velocidade da busca (細かい色合いはさておき).",
   },
 
   "striking-contrasts-hikikae.hero": {
@@ -1772,15 +1787,18 @@ export const MEDIA_178_184 = {
   },
   "striking-contrasts-hikikae.section.kurainara-hougamashida-nara-mo": {
     alt: "Usando capacete azul-marinho e terno de escritório, Leo pedala feliz uma bicicleta verde-menta por uma ciclovia ensolarada à beira do rio enquanto um trem distante cruza uma ponte",
-    caption: "Antes de ser esmagado em um trem expresso lotado, Leo prefere acordar cedo para pedalar ao sol (満員電車に乗るくらいなら).",
+    caption:
+      "Antes de ser esmagado em um trem expresso lotado, Leo prefere acordar cedo para pedalar ao sol (満員電車に乗るくらいなら).",
   },
   "striking-contrasts-hikikae.section.rush-hour-scene": {
     alt: "Sob um céu azul cristalino pós-tempestade, Mika e Leo caminham animados passando por poças brilhantes na calçada a caminho da estação de trem local",
-    caption: "Em reviravolta total em relação ao temporal de ontem (昨日の大雨とは打って変わって), a terça-feira amanhece clara e radiante.",
+    caption:
+      "Em reviravolta total em relação ao temporal de ontem (昨日の大雨とは打って変わって), a terça-feira amanhece clara e radiante.",
   },
   "striking-contrasts-hikikae.section.mochi-regulars-scene": {
     alt: "O gato tricolor Mochi dorme enrolado no cachecol xadrez do Leo no balcão do Kissaten Kohaku enquanto Leo toma café quietinho e Daiki e Kenji riem baixinho",
-    caption: "Mochi dorme sem cerimônia no cachecol de um cliente, e Leo é igualmente bonzinho por beber quieto para não acordá-lo (餅も餅ならレオもレオだ).",
+    caption:
+      "Mochi dorme sem cerimônia no cachecol de um cliente, e Leo é igualmente bonzinho por beber quieto para não acordá-lo (餅も餅ならレオもレオだ).",
   },
 
   "instant-triggers-yainaya.hero": {
@@ -1789,7 +1807,8 @@ export const MEDIA_178_184 = {
   },
   "instant-triggers-yainaya.section.yainaya-gahayaika-nari": {
     alt: "Entrando vindo do sol forte de verão, Daiki acena entusiasmado pedindo o café gelado mais frio do Kissaten Kohaku enquanto Kenji ri atrás de um copo gelado",
-    caption: "No exato segundo em que Daiki passa pela porta, ele já pede o café gelado mais frio do Kenji (店に入ってくるなり).",
+    caption:
+      "No exato segundo em que Daiki passa pela porta, ele já pede o café gelado mais frio do Kenji (店に入ってくるなり).",
   },
   "instant-triggers-yainaya.section.tomiruya-tomiruto": {
     alt: "O gato tricolor Mochi espia sorrateiramente pela borda de uma mesa de jantar ensolarada em direção a um prato fumegante de cavala grelhada enquanto Leo o flagra divertido",
@@ -1801,7 +1820,8 @@ export const MEDIA_178_184 = {
   },
   "instant-triggers-yainaya.section.mystery-novel-scene": {
     alt: "Em uma cabine aconchegante de café ao lado de um livro de mistério azul-marinho com uma lupa dourada, Leo ergue o dedo animado enquanto Mika sorri em suspense",
-    caption: "Romances policiais eletrizantes usam expressões de gatilho instantâneo para dramatizar entradas súbitas e viradas de enredo.",
+    caption:
+      "Romances policiais eletrizantes usam expressões de gatilho instantâneo para dramatizar entradas súbitas e viradas de enredo.",
   },
 
   "unintended-triggers-sobakara.hero": {
@@ -1814,11 +1834,13 @@ export const MEDIA_178_184 = {
   },
   "unintended-triggers-sobakara.section.n1-181-hazumi-hyoshi": {
     alt: "Em uma mesa ensolarada cheia de cartões em branco, Leo aliviado segura com uma mão só por reflexo uma xícara branca tombando enquanto Mika sorri ao lado",
-    caption: "Esbarrar na caneca ao se virar dispara uma defesa por reflexo em fração de segundo com uma só mão (振り向いた拍子に・とっさに).",
+    caption:
+      "Esbarrar na caneca ao se virar dispara uma defesa por reflexo em fração de segundo com uma só mão (振り向いた拍子に・とっさに).",
   },
   "unintended-triggers-sobakara.section.n1-181-katoomoikiya-tossani": {
     alt: "O gato tricolor Mochi salta sobre uma pilha de cartões em branco na mesa de centro fazendo os cartões voarem enquanto Leo se assusta e Mika ri ao lado de duas xícaras de chá",
-    caption: "Bem quando Leo acha que pode respirar aliviado (一息つけるかと思いきや), Mochi espalha a pilha de cartões.",
+    caption:
+      "Bem quando Leo acha que pode respirar aliviado (一息つけるかと思いきや), Mochi espalha a pilha de cartões.",
   },
   "unintended-triggers-sobakara.section.n1-181-comparison": {
     alt: "Parado seco sob a cobertura de uma passarela segurando um guarda-chuva azul-marinho fechado, Leo sorri ironicamente enquanto uma chuva forte cai sob um pedaço enganoso de céu azul",
@@ -1831,19 +1853,23 @@ export const MEDIA_178_184 = {
   },
   "milestones-osakaini-kawakiri.section.n1-182-sakai-kini": {
     alt: "De um mirante de madeira em um passo de montanha, Leo admira bordos dourados de outono no vale à esquerda encontrando pinheiros enevoados com neve à direita",
-    caption: "Atravessando o divisor de águas de um passo de montanha, tanto o clima quanto a paisagem mudam drasticamente (この峠を境に).",
+    caption:
+      "Atravessando o divisor de águas de um passo de montanha, tanto o clima quanto a paisagem mudam drasticamente (この峠を境に).",
   },
   "milestones-osakaini-kawakiri.section.n1-182-kawakiri": {
     alt: "Kenji coloca sua caneca de cerâmica aposentada de vinte anos com uma fina emenda dourada de reparo em uma prateleira de madeira enquanto Leo e Mika assistem com carinho",
-    caption: "Tomando a rachadura da semana passada como ponto de virada (ひびが入ったのを機に), Kenji dá à sua antiga caneca parceira um lugar de honra.",
+    caption:
+      "Tomando a rachadura da semana passada como ponto de virada (ひびが入ったのを機に), Kenji dá à sua antiga caneca parceira um lugar de honra.",
   },
   "milestones-osakaini-kawakiri.section.n1-182-kagiri-tekaratoiumono": {
     alt: "O gato tricolor Mochi relaxa na janela ensolarada do Kissaten Kohaku enquanto visitantes o admiram do lado de fora e Mika, Leo e Kenji sorriem ao lado de pacotes kraft de grãos de café",
-    caption: "A partir do evento do ano passado, os pedidos de grãos e novos visitantes cresceram continuamente junto ao charme de mascote do Mochi (イベントを機に・てからというもの).",
+    caption:
+      "A partir do evento do ano passado, os pedidos de grãos e novos visitantes cresceram continuamente junto ao charme de mascote do Mochi (イベントを機に・てからというもの).",
   },
   "milestones-osakaini-kawakiri.section.n1-182-comparison": {
     alt: "Leo e Mika passeiam felizes por uma rua comercial ensolarada de paralelepípedos repleta de cafés recém-inaugurados e guirlandas de flores",
-    caption: "Começando pelo sucesso de uma loja querida, novos cafés de bairro abriram um após o outro (成功を皮切りに).",
+    caption:
+      "Começando pelo sucesso de uma loja querida, novos cafés de bairro abriram um após o outro (成功を皮切りに).",
   },
 
   "time-frames-ohikaete-katsute.hero": {
@@ -1852,19 +1878,23 @@ export const MEDIA_178_184 = {
   },
   "time-frames-ohikaete-katsute.section.n1-183-hikaete-hete": {
     alt: "No saguão ensolarado de cipreste hinoki de um novo hotel boutique, uma gerente com prancheta e um funcionário inspecionam um arranjo de orquídeas brancas",
-    caption: "Com a grande inauguração logo à frente, a equipe do hotel conclui as inspeções finais do saguão (オープンを控えて).",
+    caption:
+      "Com a grande inauguração logo à frente, a equipe do hotel conclui as inspeções finais do saguão (オープンを控えて).",
   },
   "time-frames-ohikaete-katsute.section.n1-183-orini-arakajime": {
     alt: "Do lado de fora de um portão universitário de tijolos ensolarado cercado por ginkgos dourados, Leo confiante aponta o caminho enquanto Mika sorri orgulhosa ao seu lado",
-    caption: "Reconhecer o trajeto até o local de prova com antecedência (あらかじめ) mostra o quanto Leo evoluiu desde seu primeiro dia em Tóquio.",
+    caption:
+      "Reconhecer o trajeto até o local de prova com antecedência (あらかじめ) mostra o quanto Leo evoluiu desde seu primeiro dia em Tóquio.",
   },
   "time-frames-ohikaete-katsute.section.n1-183-katsute-mohaya": {
     alt: "Diante de uma tela de conferência mostrando três anéis verdes brilhantes de conclusão, o gerente Takahashi permanece confiante ladeado pelos sorridentes Sato e Leo",
-    caption: "Após seis meses de desenvolvimento (六ヶ月の開発を経て), ninguém mais duvida do lançamento iminente do serviço (もはや).",
+    caption:
+      "Após seis meses de desenvolvimento (六ヶ月の開発を経て), ninguém mais duvida do lançamento iminente do serviço (もはや).",
   },
   "time-frames-ohikaete-katsute.section.n1-183-comparison": {
     alt: "Um pescador mais velho de suéter de tricô sorri diante de um porto ensolarado onde barcos pesqueiros brancos de madeira balançam ao lado de um calçadão movimentado",
-    caption: "Outrora uma pacata vila de pescadores (かつて小さな漁村だった町), o porto agora recebe visitantes em seu calçadão ensolarado.",
+    caption:
+      "Outrora uma pacata vila de pescadores (かつて小さな漁村だった町), o porto agora recebe visitantes em seu calçadão ensolarado.",
   },
 
   "dual-actions-katawara-gatera.hero": {
@@ -1873,19 +1903,23 @@ export const MEDIA_178_184 = {
   },
   "dual-actions-katawara-gatera.section.n1-184-katawara": {
     alt: "Em um escritório universitário ensolarado cheio de livros, uma professora sorridente de óculos tartaruga segura uma caneta-tinteiro sobre um caderno aberto ao lado de volumes encadernados em tecido",
-    caption: "Paralelamente a lecionar na universidade, ela segue uma segunda vocação como tradutora literária (大学で教えるかたわら).",
+    caption:
+      "Paralelamente a lecionar na universidade, ela segue uma segunda vocação como tradutora literária (大学で教えるかたわら).",
   },
   "dual-actions-katawara-gatera.section.n1-184-gatera-katagata-kanete": {
     alt: "Leo chega ao Kissaten Kohaku carregando duas garrafas de vidro de leite em uma sacola de lona enquanto Mika sorri e Kenji está atrás de seu caderno de ensaios fechado",
-    caption: "Comprar leite aproveitando a caminhada matinal (散歩がてら) coincide com Kenji terminando o ensaio que escreve paralelamente à administração do café.",
+    caption:
+      "Comprar leite aproveitando a caminhada matinal (散歩がてら) coincide com Kenji terminando o ensaio que escreve paralelamente à administração do café.",
   },
   "dual-actions-katawara-gatera.section.n1-184-nagarani": {
     alt: "Mika sorri radiante com uma colher de prata sobre um pudim de caramelo à moda antiga no Kissaten Kohaku enquanto Leo e Kenji sorriem e o gato tricolor Mochi cochila em um raio de sol",
-    caption: "O pudim firme tradicional do Kenji (昔ながらの固めプリン) combina com o talento nato do Mochi para cochilar.",
+    caption:
+      "O pudim firme tradicional do Kenji (昔ながらの固めプリン) combina com o talento nato do Mochi para cochilar.",
   },
   "dual-actions-katawara-gatera.section.n1-184-comparison": {
     alt: "Ao redor de uma mesa de restaurante ensolarada com bentôs e flores amarelas, o gerente Takahashi ergue um copo de chá gelado com Leo e Sato para dar as boas-vindas a um novo contratado sorridente",
-    caption: "Um almoço de departamento que também serve como encontro de boas-vindas a um novato exemplifica 〜を兼ねて.",
+    caption:
+      "Um almoço de departamento que também serve como encontro de boas-vindas a um novato exemplifica 〜を兼ねて.",
   },
 };
 
@@ -1938,7 +1972,8 @@ export const META_178_184 = {
     ],
   },
   "milestones-osakaini-kawakiri": {
-    title: "Divisores de Águas, Pontapés Iniciais e Cortinas Finais (を境に・を皮切りに・を機に・を限りに・てからというもの)",
+    title:
+      "Divisores de Águas, Pontapés Iniciais e Cortinas Finais (を境に・を皮切りに・を機に・を限りに・てからというもの)",
     subtitle: "Marcando pontos de virada de antes e depois, lançamentos em cadeia e mudanças duradouras",
     summary:
       "De um tufão histórico que remodelou o rio (を境に) a um pop-up em Quioto que iniciou uma turnê nacional (を皮切りに) e Kenji-san aposentando uma caneca antiga (今日を限りに).",

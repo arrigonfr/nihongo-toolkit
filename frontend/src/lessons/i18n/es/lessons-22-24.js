@@ -13,7 +13,8 @@ export const LESSONS_22_24 = {
   "cat-on-the-counter-iru-aru": {
     status: "draft",
     hook: {
-      setting: "4:08 p. m. · Kissaten Kohaku, donde las llaves del departamento de Leo desaparecieron en otra dimensión",
+      setting:
+        "4:08 p. m. · Kissaten Kohaku, donde las llaves del departamento de Leo desaparecieron en otra dimensión",
       text: "Leo revisa su mochila, revisa los bolsillos de su abrigo y luego cae de rodillas junto a su taburete de la cafetería buscando debajo de la mesa. «¿Están aquí mis llaves? No, espera… hay un gato sobre el mostrador, un periódico debajo de la silla y un paraguas misterioso detrás de la puerta, ¡pero *ni rastro de las llaves*!». En español, «hay» sirve sin parpadear para gatos, llaves, cafeterías y conciertos. El japonés traza una línea clara y afectuosa a través de todo el universo: **los seres vivos que se mueven por sí mismos** llevan **`います`**, mientras que **los objetos, plantas, lugares y eventos** llevan **`あります`**. Si los mezclas, terminarás convirtiendo por accidente a Mochi en una estatua decorativa de cerámica.",
     },
     sections: {
@@ -400,7 +401,8 @@ export const LESSONS_22_24 = {
                 en: "Leo, ¡este plato azul o esta taza blanca podrían ser un lindo regalo para Kenji-san!",
               },
             ],
-            punchline: "Diez minutos después de decir «solo estoy mirando», Leo salió cargando una taza blanca de cerámica de todos modos.",
+            punchline:
+              "Diez minutos después de decir «solo estoy mirando», Leo salió cargando una taza blanca de cerámica de todos modos.",
           },
         ],
       },
@@ -472,7 +474,8 @@ export const LESSONS_22_24 = {
       "l23-check-dake": {
         prompt: "Un empleado amable te saluda en una tienda y quieres decir «Solo estoy mirando». ¿Qué frase encaja?",
         choices: ["見るなどです。", "見るかです。", "見るだけです。", "見るとです。"],
-        explanation: "Verbo en forma llana + だけです significa «solo [hacer algo]»: 見るだけです («Solo estoy mirando»).",
+        explanation:
+          "Verbo en forma llana + だけです significa «solo [hacer algo]»: 見るだけです («Solo estoy mirando»).",
       },
       "l23-check-hitoride": {
         prompt: "¿Cómo se dice «Vi una película solo»?",
@@ -719,7 +722,8 @@ export const LESSONS_22_24 = {
       "l24-check-sanbai": {
         prompt: "¿Cómo se pronuncia 三杯 («tres tazas / tazones»)?",
         choices: ["さんはい", "さんぱい", "さんばい", "みはい"],
-        explanation: "Los contadores con H (ほん, ひき, はい) se sonorizan a b- después de 3 (さん): さんぼん, さんびき, さんばい.",
+        explanation:
+          "Los contadores con H (ほん, ひき, はい) se sonorizan a b- después de 3 (さん): さんぼん, さんびき, さんばい.",
       },
     },
     takeaway:
@@ -749,7 +753,8 @@ export const WRAP_UPS_22_24 = {
 export const MEDIA_22_24 = {
   "cat-on-the-counter-iru-aru.hero": {
     alt: "Leo palpando sus bolsillos en busca de sus llaves perdidas dentro de Kissaten Kohaku mientras Mochi se sienta con aire satisfecho en el mostrador justo encima de las llaves de latón",
-    caption: "Las llaves llevan あります, los gatos llevan います, sobre todo cuando el gato está sentado encima de las llaves.",
+    caption:
+      "Las llaves llevan あります, los gatos llevan います, sobre todo cuando el gato está sentado encima de las llaves.",
   },
   "cat-on-the-counter-iru-aru.section.iru-vs-aru": {
     alt: "Mochi se sienta junto a las llaves de Leo mientras Mika contrasta al gato vivo con el objeto inanimado",
@@ -830,11 +835,7 @@ export const META_22_24 = {
     subtitle: "Conectar sustantivos con precisión usando と exhaustivo, や abierto, か〜か («o») y だけ («solo»)",
     summary:
       "Empacar botanas para un pícnic en el parque revela por qué el japonés usa distintos conectores para una lista completa (と), una lista de muestra (や〜など), una elección de uno u otro (か〜か) y un límite exacto (だけ).",
-    focusPoints: [
-      "Listas completas y «con»: と",
-      "Listas abiertas: や (〜など)",
-      "Opciones (か〜か) y límites (だけ)",
-    ],
+    focusPoints: ["Listas completas y «con»: と", "Listas abiertas: や (〜など)", "Opciones (か〜か) y límites (だけ)"],
   },
   "counters-without-tears": {
     levelBadge: "JLPT N5",

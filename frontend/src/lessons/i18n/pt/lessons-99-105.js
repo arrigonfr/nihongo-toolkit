@@ -17,7 +17,8 @@ export const LESSONS_99_105 = {
   "escalation-dakedenaku-mochiron": {
     status: "draft",
     hook: {
-      setting: "Sexta-feira à tarde · Fazendo o tour completo do Kissaten Kohaku em Kichijōji para um visitante de primeira viagem",
+      setting:
+        "Sexta-feira à tarde · Fazendo o tour completo do Kissaten Kohaku em Kichijōji para um visitante de primeira viagem",
       text: "Quando o amigo visitante do Leo pergunta o que torna o Kissaten Kohaku tão especial, Leo praticamente dispara um comercial cinco estrelas: '**Não só** o café é incrível (**`美味しいだけでなく`**), como a torrada com manteiga é bem grossa **e, além disso,** (**`厚い上に`**) o Kenji-san lembra a caneca favorita de todo mundo! **Nem precisa dizer** que os moradores locais adoram (**`地元の人はもちろん`**) — **além do mais** (**`さらに`**), **tem tanto** vinil de jazz **quanto** um gato residente (**`レコードもあれば、猫もいる`**)!' Bem-vindo às seis ferramentas poderosas do JLPT N3 para empilhar elogios, reclamações e argumentos persuasivos!",
     },
     sections: {
@@ -65,11 +66,13 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Nem precisa dizer que este parque fica movimentado na primavera, e na temporada de folhas de outono também enche de gente.",
-                literal: "Este parque primavera-claro, outono-de folhas-vermelhas temporada-também muitas pessoas-com agita-se.",
+                literal:
+                  "Este parque primavera-claro, outono-de folhas-vermelhas temporada-também muitas pessoas-com agita-se.",
               },
               {
                 en: "A nova equipe tem tanto pessoas experientes quanto novatos cheios de energia, então tem um ótimo equilíbrio.",
-                literal: "Nova equipe experiência-rica pessoas-também existem-se, cheios-de-energia novatos-também existem equilíbrio bom.",
+                literal:
+                  "Nova equipe experiência-rica pessoas-também existem-se, cheios-de-energia novatos-também existem equilíbrio bom.",
               },
             ],
           },
@@ -102,8 +105,7 @@ export const LESSONS_99_105 = {
                 en: "Na mosca! Nem precisa dizer nos fins de semana, e nas tardes de dias úteis também fica cheio de clientes fiéis. Além disso, se você tiver sorte, o gato da casa, o Mochi, pula direto no seu colo!",
               },
             ],
-            punchline:
-              "Bem na hora, Mochi atravessou o balcão e escolheu os joelhos de Daiki como seu trono da tarde.",
+            punchline: "Bem na hora, Mochi atravessou o balcão e escolheu os joelhos de Daiki como seu trono da tarde.",
           },
           {
             title: "A Sabedoria Equilibrada de Kenji-san",
@@ -243,7 +245,8 @@ export const LESSONS_99_105 = {
   "extent-hodo-kurai-kurabete": {
     status: "draft",
     hook: {
-      setting: "Jantar de domingo · Comparando curry caseiro, filmes de comédia e aluguel em Tóquio diante de tigelas fumegantes",
+      setting:
+        "Jantar de domingo · Comparando curry caseiro, filmes de comédia e aluguel em Tóquio diante de tigelas fumegantes",
       text: "Leo ri de um filme de comédia **a ponto de a barriga doer** (**`お腹が痛くなるほど笑った`**), dá uma garfada no curry caseiro da Mika e declara: '**Nada é tão delicioso quanto** curry caseiro!' (**`手作りカレーほど美味しいものはない`**). Comparado a comer fora toda noite (**`外食に比べて`**), cozinhar juntos é muito mais barato (**`ずっと安い`**) — e Leo come feliz **o quanto quiser** (**`食べたいだけ`**)! Bem-vindo à **Lição 100** — comemorando um grande marco com o kit completo de grau e comparação do JLPT N3: **`ほど`**, **`ほど〜ない`**, **`くらい / ぐらい`**, **`に比べて`**, **`よりも`** e **`だけ`**!",
     },
     sections: {
@@ -370,7 +373,8 @@ export const LESSONS_99_105 = {
                 en: "Que bom! Só não vai comer tanto a ponto de não conseguir se mexer e não poder voltar para casa, viu?",
               },
             ],
-            punchline: "Leo parou corajosamente na segunda tigela — e aceitou uma marmita para o almoço de segunda-feira.",
+            punchline:
+              "Leo parou corajosamente na segunda tigela — e aceitou uma marmita para o almoço de segunda-feira.",
           },
           {
             title: "Nunca Use 〜ほど para Minimizar Algo como 'Pelo Menos / Meramente'!",
@@ -442,14 +446,16 @@ export const LESSONS_99_105 = {
         explanation: "Xほど〜ものはない ('nada é tão [adj] quanto X') é a moldura superlativa clássica do japonês!",
       },
       "n3-l100-q2": {
-        prompt: "Escolha a continuação natural para minimizar: 「どんなに忙しくても、朝ごはん（　　）食べたほうがいいよ。」",
+        prompt:
+          "Escolha a continuação natural para minimizar: 「どんなに忙しくても、朝ごはん（　　）食べたほうがいいよ。」",
         choices: ["ほど", "くらい", "に比べて", "よりも"],
         explanation: "Para dizer 'pelo menos [o café da manhã]', use 〜くらい (nunca 〜ほど!).",
       },
       "n3-l100-q3": {
         prompt: "Preencha a lacuna: 「去年の夏（　　）、今年は雨の日が多い。」",
         choices: ["に比べて", "ほど", "くらい", "だけ"],
-        explanation: "Estabelecer uma referência objetiva lado a lado ('em comparação com o verão passado') pede N + に比べて.",
+        explanation:
+          "Estabelecer uma referência objetiva lado a lado ('em comparação com o verão passado') pede N + に比べて.",
       },
       "n3-l100-q4": {
         prompt: "O que significa 「できるだけのことはやった」?",
@@ -480,7 +486,8 @@ export const LESSONS_99_105 = {
   "scope-koso-kiri-seizei": {
     status: "draft",
     hook: {
-      setting: "Quarta-feira à noite · Organizando estantes e planejando o orçamento de um bate-volta de fim de semana no Kissaten Kohaku",
+      setting:
+        "Quarta-feira à noite · Organizando estantes e planejando o orçamento de um bate-volta de fim de semana no Kissaten Kohaku",
       text: "Leo ergue sua caneca de café em uma promessa solene de nova temporada: '**Este ano com certeza** eu passo no JLPT N3!' (**`今年こそ合格するぞ！`**). Aí Mika olha para a estante dele e sorri: 'Espera — você não emprestou aquele mangá para o Kenta lá em maio e, **desde que emprestou**, ele nunca mais voltou (**`貸したきり`**)?' Mudando para o orçamento do fim de semana em Hakone, Leo calcula: 'Só a passagem de trem vai custar **pelo menos** 3.000 ienes (**`三千円はかかる`**), e o almoço vai dar **no máximo** 2.000 (**`せいぜい二千円`**) — então vamos reservar cedo **o máximo possível** (**`なるべく早く`**)!' Cinco ferramentas afiadas de foco e estimativa do N3 em uma única noite!",
     },
     sections: {
@@ -498,7 +505,8 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Da última vez reprovei por pouco, então desta vez com certeza vou passar!",
-                literal: "Última-vez lamentavelmente reprovou-então, esta-vez-justamente definitivamente passar-mostrarei!",
+                literal:
+                  "Última-vez lamentavelmente reprovou-então, esta-vez-justamente definitivamente passar-mostrarei!",
               },
               {
                 en: "É justamente porque foi difícil que a sensação de conquista ao terminar é tão grande.",
@@ -522,7 +530,8 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Desde que meu irmão mais velho se mudou para Tóquio para a faculdade, ele só volta para a casa dos pais uma vez por ano.",
-                literal: "Irmão entrada-faculdade-por mudou-para-Tóquio-desde-inalterado, ano-em uma-vez-só casa-dos-pais volta-não.",
+                literal:
+                  "Irmão entrada-faculdade-por mudou-para-Tóquio-desde-inalterado, ano-em uma-vez-só casa-dos-pais volta-não.",
               },
               {
                 en: "Depois de muito tempo, fizemos uma refeição tranquila em família, só nós quatro.",
@@ -554,7 +563,8 @@ export const LESSONS_99_105 = {
               },
               {
                 en: "Amanhã acordamos cedo, então vamos terminar de arrumar as malas ainda hoje à noite se possível.",
-                literal: "Amanhã manhã cedo-então, o-máximo-possível hoje-à-noite-dentro arrumar-malas terminar-de-antemão-vamos.",
+                literal:
+                  "Amanhã manhã cedo-então, o-máximo-possível hoje-à-noite-dentro arrumar-malas terminar-de-antemão-vamos.",
               },
             ],
           },
@@ -604,7 +614,8 @@ export const LESSONS_99_105 = {
                 en: "Perfeito! Hakone nesta estação só acontece uma vez este ano, então vamos reservar o Romancecar o mais cedo possível de manhã!",
               },
             ],
-            punchline: "Cinco minutos depois, dois assentos na janela do Romancecar das 8h00 estavam oficialmente reservados.",
+            punchline:
+              "Cinco minutos depois, dois assentos na janela do Romancecar das 8h00 estavam oficialmente reservados.",
           },
           {
             title: "Não Use せいぜい ao Elogiar Algo Como Enorme ou Generoso!",
@@ -718,7 +729,8 @@ export const LESSONS_99_105 = {
   "framing-nitsuite-nitotte-taishite": {
     status: "draft",
     hook: {
-      setting: "Quinta-feira de manhã · Leo dando os retoques finais nos slides do workshop 'O Futuro do Trabalho Remoto' na empresa",
+      setting:
+        "Quinta-feira de manhã · Leo dando os retoques finais nos slides do workshop 'O Futuro do Trabalho Remoto' na empresa",
       text: "Bem-vindo à **espinha dorsal das redações, apresentações e reportagens do JLPT N3**! Sentado com o notebook aberto, Leo estrutura toda a sua apresentação usando cinco conectores nominais de precisão: ele vai fazer uma palestra **sobre** trabalho remoto (**`リモートワークについて`**), reunir dados **relativos à** comunicação em equipe (**`コミュニケーションに関する資料`**), perguntar o que isso significa **do ponto de vista dos** novos funcionários (**`新入社員にとって`**), contrastar dias presenciais **com** dias de home office (**`出社に対して`**) e falar **no papel de** coordenador do projeto (**`担当者として`**). Domine esses cinco marcadores de enquadramento e o japonês formal fica subitamente cristalino!",
     },
     sections: {
@@ -737,7 +749,8 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Na reunião de hoje, trocamos ideias sobre pontos de melhoria para o novo serviço.",
-                literal: "Hoje-de reunião-em, novo serviço-de pontos-de-melhoria sobre opiniões colocamos-para-fora-mutuamente.",
+                literal:
+                  "Hoje-de reunião-em, novo serviço-de pontos-de-melhoria sobre opiniões colocamos-para-fora-mutuamente.",
               },
               {
                 en: "Vamos confirmar mais uma vez com toda a equipe as regras relativas à gestão de segurança.",
@@ -790,7 +803,8 @@ export const LESSONS_99_105 = {
               },
               {
                 en: "Enquanto o irmão mais velho é caseiro, o irmão mais novo é do tipo que corre lá fora todo dia.",
-                literal: "Irmão-mais-velho tipo-caseiro-é em-contraste-a, irmão-mais-novo todo-dia fora corre-por-aí tipo-ao-ar-livre-é.",
+                literal:
+                  "Irmão-mais-velho tipo-caseiro-é em-contraste-a, irmão-mais-novo todo-dia fora corre-por-aí tipo-ao-ar-livre-é.",
               },
               {
                 en: "Ouvi dizer que este prédio costumava ser usado antigamente como biblioteca comunitária.",
@@ -852,7 +866,8 @@ export const LESSONS_99_105 = {
           {
             title: "Não Confunda 〜にとって ('Ponto de Vista') com 〜に対して ('Alvo')!",
             wrong: {
-              literal: "Falar educadamente é uma ação dirigida A um professor (に対して), não uma avaliação de ponto de vista (にとって).",
+              literal:
+                "Falar educadamente é uma ação dirigida A um professor (に対して), não uma avaliação de ponto de vista (にとって).",
             },
             right: {
               en: "Você deve falar em linguagem educada com o professor.",
@@ -916,7 +931,8 @@ export const LESSONS_99_105 = {
       "n3-l102-q1": {
         prompt: "Escolha o marcador de enquadramento correto: 「日本の伝統料理（　　）本を一冊買いました。」",
         choices: ["に関する", "にとって", "に対して", "として"],
-        explanation: "Modificar um substantivo ('um livro relativo à culinária tradicional japonesa') pede N + に関する.",
+        explanation:
+          "Modificar um substantivo ('um livro relativo à culinária tradicional japonesa') pede N + に関する.",
       },
       "n3-l102-q2": {
         prompt: "Preencha a lacuna: 「私（　　）、家族と囲む食卓が一番の幸せです。」",
@@ -971,7 +987,8 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Segundo a pesquisa mais recente, o número de pessoas que preparam café em casa vem aumentando ano após ano.",
-                literal: "Mais-recente-de pesquisa segundo, casa-em café preparam pessoas ano-a-ano aumentando-estão ouvi-dizer.",
+                literal:
+                  "Mais-recente-de pesquisa segundo, casa-em café preparam pessoas ano-a-ano aumentando-estão ouvi-dizer.",
               },
               {
                 en: "Segundo o que a Mika contou, a padaria em frente à estação aparentemente vai reabrir reformada na semana que vem.",
@@ -1161,7 +1178,8 @@ export const LESSONS_99_105 = {
       "n3-l103-q3": {
         prompt: "Qual modificador nominal se encaixa em 「現代（　　）働き方の変化について調べた」?",
         choices: ["における", "によると", "においての", "によっての"],
-        explanation: "Antes de um substantivo, 〜において se transforma de forma limpa em 〜における + N (現代における働き方).",
+        explanation:
+          "Antes de um substantivo, 〜において se transforma de forma limpa em 〜における + N (現代における働き方).",
       },
       "n3-l103-q4": {
         prompt: "O que significa 一年を通じて em 「この島は一年を通じて暖かい」?",
@@ -1208,7 +1226,8 @@ export const LESSONS_99_105 = {
               },
               {
                 en: "Começando por Kyoto, numerosos templos históricos permanecem nas antigas capitais do Japão.",
-                literal: "Kyoto começando-por, Japão-de antigas-capitais-em história-tendo templos numerosos permanecem.",
+                literal:
+                  "Kyoto começando-por, Japão-de antigas-capitais-em história-tendo templos numerosos permanecem.",
               },
             ],
           },
@@ -1416,7 +1435,8 @@ export const LESSONS_99_105 = {
   "manner-toorini-komete-furi": {
     status: "draft",
     hook: {
-      setting: "Terça-feira à noite · Dobrando tsurus de origami em uma oficina do bairro enquanto trocam histórias do metrô de Tóquio",
+      setting:
+        "Terça-feira à noite · Dobrando tsurus de origami em uma oficina do bairro enquanto trocam histórias do metrô de Tóquio",
       text: "Leo aperta os olhos olhando o diagrama de origami e dobra cada pontinha **exatamente como mostrado** (**`図のとおりに`**), colocando todo o coração em um tsuru de melhoras para a Sato-san (**`願いを込めて`**). Quando Kenji-san solta um trocadilho rápido da era Shōwa, Leo balança a cabeça e **finge que entendeu** (**`分かったふりをする`**) — sorrindo **bem como** um morador veterano de Tóquio (**`まるで地元の人のように`**)! Depois de um ano em Kichijōji, ele até **se acostumou com** as baldeações do horário de pico em Shinjuku (**`乗り換えに慣れた`**). Cinco joias expressivas de modo e adaptação do N3 em uma noite acolhedora!",
     },
     sections: {
@@ -1462,7 +1482,8 @@ export const LESSONS_99_105 = {
               },
               {
                 en: "Quando voltei para a casa dos meus pais depois de muito tempo, me senti à vontade como se tivesse morado lá até ontem.",
-                literal: "Depois-de-muito-tempo casa-dos-pais-a voltou-quando, bem-como ontem-até morava-como-se relaxou.",
+                literal:
+                  "Depois-de-muito-tempo casa-dos-pais-a voltou-quando, bem-como ontem-até morava-como-se relaxou.",
               },
             ],
           },
@@ -1523,7 +1544,8 @@ export const LESSONS_99_105 = {
                 en: "Uau, desta vez saíram asas bonitas conforme o previsto! Parece bem que vai levantar voo a qualquer segundo!",
               },
             ],
-            punchline: "Na terceira tentativa, o tsuru dourado do Leo ficou de pé orgulhosamente ao lado do pires de café.",
+            punchline:
+              "Na terceira tentativa, o tsuru dourado do Leo ficou de pé orgulhosamente ao lado do pires de café.",
           },
           {
             title: "Pego no Flagra Fingindo Entender o Trocadilho",
@@ -1613,7 +1635,8 @@ export const LESSONS_99_105 = {
       "n3-l105-q2": {
         prompt: "Qual frase usa corretamente どおり (sonorizado) diretamente em um substantivo?",
         choices: ["計画どおりに進んだ", "計画のどおりに進んだ", "計画たどおりに進んだ", "計画などおりに進んだ"],
-        explanation: "Sem の, とおり sonoriza para どおり logo após um substantivo: 計画どおり (ou 計画のとおり com の).",
+        explanation:
+          "Sem の, とおり sonoriza para どおり logo após um substantivo: 計画どおり (ou 計画のとおり com の).",
       },
       "n3-l105-q3": {
         prompt: "Preencha a lacuna: 「眠くないのに、恥ずかしくて（　　）ふりをした。」",
@@ -1816,36 +1839,48 @@ export const META_99_105 = {
   "escalation-dakedenaku-mochiron": {
     title: "Não Só A, Mas Também B (だけでなく・ばかりでなく・上に・はもちろん・も〜ば〜も)",
     subtitle: "Empilhando elogios ou reclamações com だけでなく, ばかりでなく, 上に, はもちろん, も〜ば〜も e さらに",
-    summary: "Elogiar sem parar o Kissaten Kohaku — 'não só o café é ótimo, como a torrada é grossa e, além disso, o Mochi recebe você na porta!' — coloca em ação todas as seis ferramentas de intensificação do N3.",
+    summary:
+      "Elogiar sem parar o Kissaten Kohaku — 'não só o café é ótimo, como a torrada é grossa e, além disso, o Mochi recebe você na porta!' — coloca em ação todas as seis ferramentas de intensificação do N3.",
   },
   "extent-hodo-kurai-kurabete": {
     title: "A Ponto De & Comparado A (ほど・ほど〜ない・くらい・に比べて・よりも)",
-    subtitle: "Grau dramático (ほど・くらい), comparações negativas (ほど〜ない), o formal に比べて, よりも e 'o quanto' だけ",
-    summary: "Rir tanto que a barriga dói (お腹が痛くなるほど) e admitir que nada supera o curry caseiro (母のカレーほどおいしいものはない) destrava grau e comparação em japonês.",
+    subtitle:
+      "Grau dramático (ほど・くらい), comparações negativas (ほど〜ない), o formal に比べて, よりも e 'o quanto' だけ",
+    summary:
+      "Rir tanto que a barriga dói (お腹が痛くなるほど) e admitir que nada supera o curry caseiro (母のカレーほどおいしいものはない) destrava grau e comparação em japonês.",
   },
   "scope-koso-kiri-seizei": {
     title: "Justamente, Desde Então e No Máximo (こそ・きり・数量+は・せいぜい・なるべく)",
     subtitle: "Ênfase precisa (こそ), 'desde que / apenas' (きり), mínimos (数量+は), tetos (せいぜい) e なるべく",
-    summary: "Dizer 'este ano com certeza!' (今年こそ), notar que um livro emprestado não volta desde maio (貸したきり) e estimar um orçamento de 'pelo menos 3.000 ienes, no máximo 5.000' (三千円は / せいぜい).",
+    summary:
+      "Dizer 'este ano com certeza!' (今年こそ), notar que um livro emprestado não volta desde maio (貸したきり) e estimar um orçamento de 'pelo menos 3.000 ienes, no máximo 5.000' (三千円は / せいぜい).",
   },
   "framing-nitsuite-nitotte-taishite": {
     title: "Sobre, Para e Em Relação A (について・に関して・にとって・に対して・として)",
-    subtitle: "Enquadrando tópicos (について・に関して), perspectivas (にとって), alvos/contrastes (に対して) e papéis (として)",
-    summary: "Preparar uma apresentação 'sobre trabalho remoto' (について / に関して) do ponto de vista dos novos funcionários (にとって) no papel de coordenador do projeto (として).",
+    subtitle:
+      "Enquadrando tópicos (について・に関して), perspectivas (にとって), alvos/contrastes (に対して) e papéis (として)",
+    summary:
+      "Preparar uma apresentação 'sobre trabalho remoto' (について / に関して) do ponto de vista dos novos funcionários (にとって) no papel de coordenador do projeto (として).",
   },
   "sources-niyoruto-niyotte-tsujite": {
     title: "Segundo, Por Meio De e Através De (によると・によって・を通じて・において)",
-    subtitle: "Citando fontes (によると / によれば), causa/meio/variação (によって / による), canais (を通じて / を通して) e contextos formais (において)",
-    summary: "Ler uma matéria sobre a cultura japonesa do café ('segundo a pesquisa…' — によると, 'variando por região' — 地域によって, 'por meio das cafeterias locais' — を通じて) desmistifica quatro coringas do N3.",
+    subtitle:
+      "Citando fontes (によると / によれば), causa/meio/variação (によって / による), canais (を通じて / を通して) e contextos formais (において)",
+    summary:
+      "Ler uma matéria sobre a cultura japonesa do café ('segundo a pesquisa…' — によると, 'variando por região' — 地域によって, 'por meio das cafeterias locais' — を通じて) desmistifica quatro coringas do N3.",
   },
   "focus-chuushin-hajime-betsu": {
     title: "Centrado Em, Começando Por e À Parte (を中心に・をはじめ・は別として・にかけて)",
-    subtitle: "Destacando pontos focais (を中心に), exemplos representativos (をはじめ), exceções (は別として), fama (は〜で有名) e intervalos (から〜にかけて)",
-    summary: "Planejar uma página de guia de Tóquio — 'centrada em Kichijōji' (を中心に), 'começando pelo Parque Inokashira' (をはじめ), 'famosa por cafés' (で有名) e 'de março a abril' (から〜にかけて).",
+    subtitle:
+      "Destacando pontos focais (を中心に), exemplos representativos (をはじめ), exceções (は別として), fama (は〜で有名) e intervalos (から〜にかけて)",
+    summary:
+      "Planejar uma página de guia de Tóquio — 'centrada em Kichijōji' (を中心に), 'começando pelo Parque Inokashira' (をはじめ), 'famosa por cafés' (で有名) e 'de março a abril' (から〜にかけて).",
   },
   "manner-toorini-komete-furi": {
     title: "Exatamente Como Mostrado, Com Carinho e Fingindo (とおりに・を込めて・ふりをする・まるで・に慣れる)",
-    subtitle: "Seguindo modelos (とおりに), colocando sentimento (を込めて), fingindo (ふりをする), comparações vívidas (まるで) e acostumando-se (に慣れる)",
-    summary: "Dobrar origami 'exatamente como mostrado no diagrama' (図のとおりに), fingir que entendeu uma piada rápida (わかったふりをする) e finalmente se acostumar às baldeações no horário de pico (に慣れる).",
+    subtitle:
+      "Seguindo modelos (とおりに), colocando sentimento (を込めて), fingindo (ふりをする), comparações vívidas (まるで) e acostumando-se (に慣れる)",
+    summary:
+      "Dobrar origami 'exatamente como mostrado no diagrama' (図のとおりに), fingir que entendeu uma piada rápida (わかったふりをする) e finalmente se acostumar às baldeações no horário de pico (に慣れる).",
   },
 };

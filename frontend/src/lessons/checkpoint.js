@@ -164,22 +164,26 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       lessonsRange: (a, b) => `Lessons ${a}–${b}`,
       lessonNum: (n) => `Lesson ${n}`,
       coreVocab: "Core vocabulary & expressions",
-      coreVocabNote: "Lesson vocabulary and related dictionary words. JLPT levels are community study estimates, not official classifications.",
+      coreVocabNote:
+        "Lesson vocabulary and related dictionary words. JLPT levels are community study estimates, not official classifications.",
       supplemental: "Related dictionary word",
       supplementalFallback: "Related dictionary definitions are in English.",
       kanjiExampleCue: (word) => `Remember this character in ${word}.`,
       kanjiCues: "Kanji memory cues",
-      kanjiCuesNote: "Readings vary by word. These original memory cues are imagined associations, not character histories.",
+      kanjiCuesNote:
+        "Readings vary by word. These original memory cues are imagined associations, not character histories.",
       meanings: "Meanings:",
       noneListed: "None listed",
       memoryCue: "Memory cue:",
       englishFallback: "Review content is in English.",
       readingFallback: "Translations are in English.",
       readingNotes: "Vocabulary and kanji notes",
-      readingNotesSource: "These selected words and individual kanji have higher study estimates than this stage. Estimates are not official JLPT levels, and word and kanji levels can differ.",
+      readingNotesSource:
+        "These selected words and individual kanji have higher study estimates than this stage. Estimates are not official JLPT levels, and word and kanji levels can differ.",
       readingWords: "Words",
       readingKanji: "Individual kanji",
-      sourcesNote: "Lesson vocabulary is supplemented by OpenJLPT dictionary words and study estimates; kanji data is from KANJIDIC.",
+      sourcesNote:
+        "Lesson vocabulary is supplemented by OpenJLPT dictionary words and study estimates; kanji data is from KANJIDIC.",
       sourcesLink: "Sources and licenses",
       practiceAndReview: "Practice and review",
       correct: "Correct!",
@@ -198,7 +202,8 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       lessonsRange: (a, b) => `Lecciones ${a}–${b}`,
       lessonNum: (n) => `Lección ${n}`,
       coreVocab: "Vocabulario y expresiones clave",
-      coreVocabNote: "Vocabulario de las lecciones y palabras relacionadas del diccionario. Los niveles JLPT son estimaciones de estudio, no clasificaciones oficiales.",
+      coreVocabNote:
+        "Vocabulario de las lecciones y palabras relacionadas del diccionario. Los niveles JLPT son estimaciones de estudio, no clasificaciones oficiales.",
       supplemental: "Palabra relacionada del diccionario",
       supplementalFallback: "Las definiciones del diccionario están en inglés.",
       kanjiExampleCue: (word) => `Recuerda este carácter en ${word}.`,
@@ -210,10 +215,12 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       englishFallback: "El contenido del repaso está en inglés.",
       readingFallback: "Las traducciones están en inglés.",
       readingNotes: "Notas de vocabulario y kanji",
-      readingNotesSource: "Estas palabras y kanji individuales tienen estimaciones de estudio superiores a esta etapa. No son niveles oficiales del JLPT y el nivel de una palabra puede diferir del de sus kanji.",
+      readingNotesSource:
+        "Estas palabras y kanji individuales tienen estimaciones de estudio superiores a esta etapa. No son niveles oficiales del JLPT y el nivel de una palabra puede diferir del de sus kanji.",
       readingWords: "Palabras",
       readingKanji: "Kanji individuales",
-      sourcesNote: "El vocabulario de las lecciones se complementa con palabras y estimaciones de OpenJLPT; los datos de kanji provienen de KANJIDIC.",
+      sourcesNote:
+        "El vocabulario de las lecciones se complementa con palabras y estimaciones de OpenJLPT; los datos de kanji provienen de KANJIDIC.",
       sourcesLink: "Fuentes y licencias",
       practiceAndReview: "Práctica y repaso",
       correct: "¡Correcto!",
@@ -232,7 +239,8 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       lessonsRange: (a, b) => `Lições ${a}–${b}`,
       lessonNum: (n) => `Lição ${n}`,
       coreVocab: "Vocabulário e expressões essenciais",
-      coreVocabNote: "Vocabulário das lições e palavras relacionadas do dicionário. Os níveis JLPT são estimativas de estudo, não classificações oficiais.",
+      coreVocabNote:
+        "Vocabulário das lições e palavras relacionadas do dicionário. Os níveis JLPT são estimativas de estudo, não classificações oficiais.",
       supplemental: "Palavra relacionada do dicionário",
       supplementalFallback: "As definições do dicionário estão em inglês.",
       kanjiExampleCue: (word) => `Lembre este caractere em ${word}.`,
@@ -244,10 +252,12 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       englishFallback: "O conteúdo da revisão está em inglês.",
       readingFallback: "As traduções estão em inglês.",
       readingNotes: "Notas de vocabulário e kanji",
-      readingNotesSource: "Estas palavras e kanji individuais têm estimativas de estudo superiores a esta etapa. Não são níveis oficiais do JLPT e o nível de uma palavra pode ser diferente do de seus kanji.",
+      readingNotesSource:
+        "Estas palavras e kanji individuais têm estimativas de estudo superiores a esta etapa. Não são níveis oficiais do JLPT e o nível de uma palavra pode ser diferente do de seus kanji.",
       readingWords: "Palavras",
       readingKanji: "Kanji individuais",
-      sourcesNote: "O vocabulário das lições é complementado com palavras e estimativas do OpenJLPT; os dados de kanji vêm do KANJIDIC.",
+      sourcesNote:
+        "O vocabulário das lições é complementado com palavras e estimativas do OpenJLPT; os dados de kanji vêm do KANJIDIC.",
       sourcesLink: "Fontes e licenças",
       practiceAndReview: "Prática e revisão",
       correct: "Correto!",
@@ -283,8 +293,7 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
     const title = type === "study" ? ui.studyTitle : type === "quiz" ? ui.quizTitle : ui.readingTitle;
     const hasLocalizedReading = Boolean(bundle?.readingPractices?.[group.id]);
     const hasLocalizedLessons = locale === "en" || group.end <= 210;
-    const showFallbackNote =
-      locale !== "en" && (type === "reading" ? !hasLocalizedReading : !hasLocalizedLessons);
+    const showFallbackNote = locale !== "en" && (type === "reading" ? !hasLocalizedReading : !hasLocalizedLessons);
     setHTML(
       container,
       `<header class="koza-article-header">

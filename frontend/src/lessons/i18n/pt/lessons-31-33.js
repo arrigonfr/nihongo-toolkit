@@ -159,8 +159,7 @@ export const LESSONS_31_33 = {
                 en: "Que ótimo. Se tiver tempo, vale dar uma passada em um kissaten antigo por lá também.",
               },
             ],
-            punchline:
-              "É claro que a recomendação de viagem nº 1 do Kenji-san em Kamakura era outro kissaten.",
+            punchline: "É claro que a recomendação de viagem nº 1 do Kenji-san em Kamakura era outro kissaten.",
           },
         ],
       },
@@ -216,8 +215,7 @@ export const LESSONS_31_33 = {
           "明日は働かないたいです。",
           "明日は働きたいじゃないです。",
         ],
-        explanation:
-          "Anexe たい ao radical ます (働き + たい) e conjugue como um adjetivo い: 働きたくないです.",
+        explanation: "Anexe たい ao radical ます (働き + たい) e conjugue como um adjetivo い: 働きたくないです.",
       },
       "l31-check-hoshii": {
         prompt: "Qual frase diz corretamente 'Quero uma bicicleta nova'?",
@@ -227,8 +225,7 @@ export const LESSONS_31_33 = {
           "新しい自転車にほしいです。",
           "新しい自転車がほしたいです。",
         ],
-        explanation:
-          "Querer um substantivo/objeto usa [Substantivo] がほしいです: 新しい自転車がほしいです.",
+        explanation: "Querer um substantivo/objeto usa [Substantivo] がほしいです: 新しい自転車がほしいです.",
       },
       "l31-check-tsumori-neg": {
         prompt: "Como se diz 'Pretendo NÃO comer doces esta semana' (甘いものを食べる)?",
@@ -238,11 +235,11 @@ export const LESSONS_31_33 = {
           "今週は甘いものを食べてないつもりです。",
           "今週は甘いものを食べたくないつもりです。",
         ],
-        explanation:
-          "Use a forma negativa simples ない diretamente antes de つもりです: 食べないつもりです.",
+        explanation: "Use a forma negativa simples ない diretamente antes de つもりです: 食べないつもりです.",
       },
       "l31-check-third-person": {
-        prompt: "Você percebe Mochi arranhando a porta porque quer sair. Qual forma descreve melhor o desejo visível de uma terceira pessoa ou animal?",
+        prompt:
+          "Você percebe Mochi arranhando a porta porque quer sair. Qual forma descreve melhor o desejo visível de uma terceira pessoa ou animal?",
         choices: [
           "もちは外に出たいです。",
           "もちは外に出たがっています。",
@@ -270,7 +267,8 @@ export const LESSONS_31_33 = {
   "going-out-purpose-nagara": {
     status: "draft",
     hook: {
-      setting: "16h10 · Atravessando o Parque Inokashira a pé rumo a um cinema independente do bairro, com chá gelado na mão",
+      setting:
+        "16h10 · Atravessando o Parque Inokashira a pé rumo a um cinema independente do bairro, com chá gelado na mão",
       text: "Leo está cruzando a cidade *para ver um filme*, tomando chá gelado *enquanto caminha* e cortando caminho *pelo parque* antes de descer do ônibus. Repare nesses três padrões de movimento supercompactos reunidos em um único passeio casual de tarde! Hoje dominamos os três: indicar o **propósito de ir/vir** com **`V(radical ます) + に行く`**, fazer duas ações ao mesmo tempo com **`V(radical ます) + ながら`** e destravar a sorrateira **partícula de movimento `を`**, que permite caminhar *pelo* parque, atravessar *uma ponte* e descer *de* um trem.",
     },
     sections: {
@@ -496,8 +494,7 @@ export const LESSONS_31_33 = {
           "図書館へ本を借りに行きます。",
           "図書館へ本を借りてに行きます。",
         ],
-        explanation:
-          "Use o radical ます do verbo de propósito + に行く: 借ります → 借りに行きます.",
+        explanation: "Use o radical ます do verbo de propósito + に行く: 借ります → 借りに行きます.",
       },
       "l32-check-nagara-main": {
         prompt: "Qual frase significa 'Estudo japonês enquanto ouço música' (estudar é a ação principal)?",
@@ -513,8 +510,7 @@ export const LESSONS_31_33 = {
       "l32-check-oriru": {
         prompt: "Escolha as partículas corretas: 新宿で電車 ___ 乗って、吉祥寺で電車 ___ 降りました。",
         choices: ["を / に", "に / を", "で / を", "に / に"],
-        explanation:
-          "Subir no trem leva に (電車に乗る), enquanto descer do trem leva を (電車を降りる).",
+        explanation: "Subir no trem leva に (電車に乗る), enquanto descer do trem leva を (電車を降りる).",
       },
       "l32-check-park-wo": {
         prompt: "Qual frase diz corretamente 'Caminho pelo parque todas as manhãs'?",
@@ -545,7 +541,8 @@ export const LESSONS_31_33 = {
   "comparing-everything-kichijoji": {
     status: "draft",
     hook: {
-      setting: "12h40 · Mesa de canto no Kissaten Kohaku, onde um debate amigável sobre o almoço virou uma audiência da Suprema Corte de Kichijōji",
+      setting:
+        "12h40 · Mesa de canto no Kissaten Kohaku, onde um debate amigável sobre o almoço virou uma audiência da Suprema Corte de Kichijōji",
       text: "Tudo começou com uma pergunta inocente de Leo: 'Vamos comer soba ou udon no almoço?' Dez minutos depois, Mika e Kenji-san estão debatendo apaixonadamente se soba é mais gostoso que udon, se o Parque Inokashira é mais bonito na primavera ou no outono e qual casa de lámen de toda a zona oeste de Tóquio merece a coroa de nº 1. Veja a melhor notícia sobre comparações em japonês: você **nunca** precisa alterar o final dos adjetivos nem decorar formas irregulares! Em vez disso, o japonês mantém todo adjetivo intacto e deixa quatro palavrinhas limpas — **`より`**, **`ほうが`**, **`どちら`** e **`一番`** — fazerem todo o ranking por você.",
     },
     sections: {
@@ -752,19 +749,12 @@ export const LESSONS_31_33 = {
           "電車はバスほど速いです。",
           "バスは電車より速いです。",
         ],
-        explanation:
-          "O vencedor leva のほうが (電車のほうが), e aquilo que ele supera leva より (バスより).",
+        explanation: "O vencedor leva のほうが (電車のほうが), e aquilo que ele supera leva より (バスより).",
       },
       "l33-check-superlative": {
         prompt: "Preencha as lacunas: 日本の食べ物 ___、すし ___ 一番好きです。",
-        choices: [
-          "の中に / を",
-          "の中で / が",
-          "より / のほうが",
-          "の間で / は",
-        ],
-        explanation:
-          "Superlativos usam [Categoria] の中で + [Vencedor] が + 一番〜です.",
+        choices: ["の中に / を", "の中で / が", "より / のほうが", "の間で / は"],
+        explanation: "Superlativos usam [Categoria] の中で + [Vencedor] が + 一番〜です.",
       },
       "l33-check-verb-hou": {
         prompt: "Como se diz 'Caminhar é mais saudável do que pegar ônibus' usando 歩く (verbo simples)?",
@@ -785,8 +775,7 @@ export const LESSONS_31_33 = {
           "Hoje não está tão frio quanto ontem.",
           "Hoje é o dia mais frio do ano.",
         ],
-        explanation:
-          "A は B ほど [adjetivo negativo] significa 'A não é tão [adj] quanto B'.",
+        explanation: "A は B ほど [adjetivo negativo] significa 'A não é tão [adj] quanto B'.",
       },
     },
     takeaway:

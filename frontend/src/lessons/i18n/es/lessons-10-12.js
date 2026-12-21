@@ -228,7 +228,8 @@ export const LESSONS_10_12 = {
           "¡Nunca agregues 〜さん ni otros sufijos honoríficos a tu propio nombre! Usa tu nombre solo seguido de です y よろしくお願いします.",
       },
       "l6-q2": {
-        prompt: "Te cruzas con un compañero en el pasillo de la oficina a las 2:00 p. m. ¿Cuál es el saludo más natural?",
+        prompt:
+          "Te cruzas con un compañero en el pasillo de la oficina a las 2:00 p. m. ¿Cuál es el saludo más natural?",
         choices: ["さようなら！", "おやすみなさい！", "お疲れ様です！", "いただきます！"],
         explanation:
           "お疲れ様です (otsukaresama desu) es el saludo laboral cotidiano para saludar a tus compañeros durante todo el día.",
@@ -256,7 +257,8 @@ export const LESSONS_10_12 = {
     practiceTools: [
       {
         action: "Practicar palabras cotidianas N5",
-        reason: "Refuerza saludos cotidianos N5, palabras de personas y frases corteses en rondas rápidas de opción múltiple.",
+        reason:
+          "Refuerza saludos cotidianos N5, palabras de personas y frases corteses en rondas rápidas de opción múltiple.",
       },
       {
         action: "Consultar expresiones de saludo",
@@ -437,7 +439,8 @@ export const LESSONS_10_12 = {
           {
             title: "Cómo NO decirlo: Sobrecarga de Watashi, errores con わ y el あなた intimidante",
             wrong: {
-              literal: "EN CUANTO A MÍ [mal escrito], ¡Leo! EN CUANTO A MÍ, ¡empleado de oficina! ¿TÚ-DESCONOCIDO también eres empleado de oficina?!",
+              literal:
+                "EN CUANTO A MÍ [mal escrito], ¡Leo! EN CUANTO A MÍ, ¡empleado de oficina! ¿TÚ-DESCONOCIDO también eres empleado de oficina?!",
             },
             right: {
               en: "Soy Leo. Soy empleado de oficina. ¿Tú también eres empleada de oficina, Mika?",
@@ -562,15 +565,18 @@ export const LESSONS_10_12 = {
     practiceTools: [
       {
         action: "Desglosar oraciones simples con は・の・です",
-        reason: "Inspecciona cómo los marcadores de tema, modificadores de sustantivo y terminaciones corteses se agrupan en oraciones reales.",
+        reason:
+          "Inspecciona cómo los marcadores de tema, modificadores de sustantivo y terminaciones corteses se agrupan en oraciones reales.",
       },
       {
         action: "Buscar sustantivos cotidianos para X は Y です",
-        reason: "Toma ocupaciones, artículos de cafetería y pertenencias personales para construir tus propias oraciones de tema.",
+        reason:
+          "Toma ocupaciones, artículos de cafetería y pertenencias personales para construir tus propias oraciones de tema.",
       },
       {
         action: "Encadenar sustantivos japoneses por su mora final",
-        reason: "Fortalece tanto tu vocabulario de sustantivos como tu oído para los tiempos finales de kana (¡solo ten cuidado con ん!).",
+        reason:
+          "Fortalece tanto tu vocabulario de sustantivos como tu oído para los tiempos finales de kana (¡solo ten cuidado con ん!).",
       },
     ],
   },
@@ -656,7 +662,8 @@ export const LESSONS_10_12 = {
               },
               {
                 en: "¡Guau! Como tienen puestos los gafetes, ¡el pescado nunca se come accidentalmente a Mochi!",
-                literal: "¡Oh! Gafetes puestos-están porque, pescado[sujeto] Mochi[objeto] comer-etc no hace [¿verdad?]!",
+                literal:
+                  "¡Oh! Gafetes puestos-están porque, pescado[sujeto] Mochi[objeto] comer-etc no hace [¿verdad?]!",
               },
               {
                 role: "mirando de reojo a Mochi",
@@ -826,11 +833,13 @@ export const LESSONS_10_12 = {
       },
       {
         action: "Inspeccionar palabras y ejemplos",
-        reason: "Busca cualquier palabra nueva y observa cómo se alinean modificadores y partículas en oraciones de ejemplo reales.",
+        reason:
+          "Busca cualquier palabra nueva y observa cómo se alinean modificadores y partículas en oraciones de ejemplo reales.",
       },
       {
         action: "Explorar la hoja de referencia de Partículas",
-        reason: "Obtén una vista panorámica de las partículas-gafete esenciales del japonés antes de sumergirte en la Etapa 2 (N5).",
+        reason:
+          "Obtén una vista panorámica de las partículas-gafete esenciales del japonés antes de sumergirte en la Etapa 2 (N5).",
       },
     ],
   },

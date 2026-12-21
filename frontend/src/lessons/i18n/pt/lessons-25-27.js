@@ -501,7 +501,8 @@ export const LESSONS_25_27 = {
   "requests-permission-and-rules": {
     status: "draft",
     hook: {
-      setting: "10h40 · Um tranquilo santuário xintoísta de madeira e um pequeno museu de artesanato popular nos arredores de Tóquio",
+      setting:
+        "10h40 · Um tranquilo santuário xintoísta de madeira e um pequeno museu de artesanato popular nos arredores de Tóquio",
       text: "No instante em que Leo passa pelo portão torii vermelho, as placas começam a falar com ele na forma `て`. 'Por favor, lave as mãos aqui.' 'Por favor, não use fotografia com flash.' 'Posso tirar uma foto deste jardim?' 'Você não deve tocar nas peças antigas de laca!' Cada um desses pedidos polidos, pedidos negativos gentis, pedidos de permissão e regras rígidas é construído diretamente sobre a forma `て` (e sua parceira, a forma negativa simples `ない`) que você acabou de destravar. Aprenda hoje essas quatro estruturas — mais a contração falada supercomum **`ちゃいけない`** — e você vai transitar por museus, cafés, trens e escritórios como um veterano.",
     },
     sections: {
@@ -737,7 +738,8 @@ export const LESSONS_25_27 = {
           "それを買わないでください。",
           "それを買ってないでください。",
         ],
-        explanation: "Verbos Godan terminados em う puro mudam para わ antes de ない: 買う → 買わない → 買わないでください.",
+        explanation:
+          "Verbos Godan terminados em う puro mudam para わ antes de ない: 買う → 買わない → 買わないでください.",
       },
     },
     takeaway:

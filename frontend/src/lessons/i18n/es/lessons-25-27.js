@@ -253,7 +253,8 @@ export const LESSONS_25_27 = {
   "swiss-army-knife-te-form": {
     status: "draft",
     hook: {
-      setting: "9:30 a. m. · La pequeña mesa de cocina de Leo, frente a una lista de mandados de sábado de siete puntos",
+      setting:
+        "9:30 a. m. · La pequeña mesa de cocina de Leo, frente a una lista de mandados de sábado de siete puntos",
       text: "Leo tiene un gran sábado por delante: despertarse, tomar café, ir al banco, hacer las compras, encontrarse con Mika en la estación y almorzar. Intentar narrar eso con oraciones de principiante suena como un robot descompuesto: «Me despierto. Tomo café. Voy al banco. Hago las compras». Aquí entra el MVP indiscutible de la gramática japonesa: la **forma `て`**. Es la navaja suiza que encadena acciones en historias fluidas, desbloquea peticiones corteses (`てください`), impulsa el «estar haciendo» (`ている`), concede permiso (`てもいい`) y conecta más de una docena de patrones de N5 a N3. Aprende su ritmo sonoro una sola vez hoy, y la mitad de la gramática japonesa encajará de la noche a la mañana.",
     },
     sections: {
@@ -268,7 +269,8 @@ export const LESSONS_25_27 = {
             ],
           },
           {
-            title: "Canta la canción de la forma て (con la melodía de «Frère Jacques» o «Santa Claus llegó a la ciudad»)",
+            title:
+              "Canta la canción de la forma て (con la melodía de «Frère Jacques» o «Santa Claus llegó a la ciudad»)",
             body: "Dilo en voz alta tres veces con ritmo:\n**う・つ・る → って！** (`かって・まって・かえって`)\n**む・ぶ・ぬ → んで！** (`のんで・あそんで・しんで`)\n**く → いて、ぐ → いで、す → して！** (`かいて・およいで・はなして`)\n**¡Y `行く` es `行って`!** Premio extra: la misma regla exacta construye la **forma `た`** del pasado llano: solo cambia `て/で` por `た/だ` (`買った`, `飲んだ`, `書いた`, `行った`).",
           },
           {
@@ -495,7 +497,8 @@ export const LESSONS_25_27 = {
   "requests-permission-and-rules": {
     status: "draft",
     hook: {
-      setting: "10:40 a. m. · Un tranquilo santuario sintoísta de madera y un pequeño museo de artesanía popular en las afueras de Tokio",
+      setting:
+        "10:40 a. m. · Un tranquilo santuario sintoísta de madera y un pequeño museo de artesanía popular en las afueras de Tokio",
       text: "En el instante en que Leo cruza la puerta torii bermellón, los letreros empiezan a hablarle en forma `て`. «Por favor, lávese las manos aquí». «Por favor, no use fotografía con flash». «¿Puedo tomar una foto de este jardín?». «¡No debe tocar la laca antigua!». Cada una de esas peticiones corteses, peticiones negativas suaves, preguntas de permiso y reglas estrictas se construye directamente sobre la forma `て` (y su compañera, la forma negativa llana `ない`) que acabas de desbloquear. Aprende hoy estas cuatro estructuras —más la supercomún contracción hablada **`ちゃいけない`**— y te moverás por museos, cafeterías, trenes y oficinas como todo un experto.",
     },
     sections: {
@@ -819,7 +822,8 @@ export const META_25_27 = {
   "polite-prefixes-and-how-to": {
     levelBadge: "JLPT N5",
     title: "Prefijos corteses y cómo hacer cosas (お/ご y 〜方)",
-    subtitle: "Cuándo agregar お o ご a los sustantivos y cómo convertir cualquier verbo en «cómo hacer X» con 方 (かた)",
+    subtitle:
+      "Cuándo agregar お o ご a los sustantivos y cómo convertir cualquier verbo en «cómo hacer X» con 方 (かた)",
     summary:
       "¿Por qué el té es お茶 y la familia es ご家族, y cómo preguntas «¿cómo se lee este kanji?» sin una oración larga? Kenji-san le enseña a Leo dos atajos superútiles para formar palabras.",
     focusPoints: [

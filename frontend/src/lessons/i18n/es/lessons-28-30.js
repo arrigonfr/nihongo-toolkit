@@ -13,7 +13,8 @@ export const LESSONS_28_30 = {
   "still-eating-or-already-married": {
     status: "draft",
     hook: {
-      setting: "6:15 p. m. · Kissaten Kohaku, donde Leo acaba de felicitar por accidente a Kenji-san por una boda imaginaria",
+      setting:
+        "6:15 p. m. · Kissaten Kohaku, donde Leo acaba de felicitar por accidente a Kenji-san por una boda imaginaria",
       text: "Cuando Mika mencionó de paso **`健司さんは結婚しています`** («Kenji-san está casado»), el cerebro de Leo tradujo `〜ています` directamente como un gerundio («está haciendo») e imaginó a Kenji-san intercambiando votos frenéticamente detrás de la barra de espresso *en ese mismísimo segundo*. ¿Por qué diablos **`結婚している`** significa «está casado» en lugar de «está caminando hacia el altar en este momento»? Bienvenido a uno de los mayores momentos de revelación de todo el japonés: **`〜ている`** no solo describe acciones en curso; también describe **hábitos** y **estados resultantes que permanecen después de un cambio instantáneo**. Combínalo con **`もう`** («ya») y **`まだ〜ていません`** («todavía no»), y el tiempo en japonés cobrará nitidez de golpe.",
     },
     sections: {
@@ -191,7 +192,8 @@ export const LESSONS_28_30 = {
     ],
     miniChecks: {
       "l28-check-shiranai": {
-        prompt: "Alguien te pregunta この漢字を知っていますか («¿Conoces este kanji?»). ¿Cómo dices cortésmente «No, no lo conozco»?",
+        prompt:
+          "Alguien te pregunta この漢字を知っていますか («¿Conoces este kanji?»). ¿Cómo dices cortésmente «No, no lo conozco»?",
         choices: [
           "いいえ、知っていません。",
           "いいえ、知りません。",
@@ -202,7 +204,8 @@ export const LESSONS_28_30 = {
           "En afirmativo «lo sé» es 知っています, mientras que en negativo «no lo sé» pierde ている y usa 知りません.",
       },
       "l28-check-mada": {
-        prompt: "Mika pregunta もう宿題をしましたか («¿Ya hiciste tu tarea?»). ¿Cómo dices «No, todavía no la he hecho»?",
+        prompt:
+          "Mika pregunta もう宿題をしましたか («¿Ya hiciste tu tarea?»). ¿Cómo dices «No, todavía no la he hecho»?",
         choices: [
           "いいえ、もうしませんでした。",
           "いいえ、まだしていません。",
@@ -225,14 +228,8 @@ export const LESSONS_28_30 = {
       },
       "l28-check-mou-neg": {
         prompt: "¿Qué significa もう雨は降っていません?",
-        choices: [
-          "Ya está lloviendo.",
-          "Todavía no ha llovido.",
-          "Todavía está lloviendo.",
-          "Ya no está lloviendo.",
-        ],
-        explanation:
-          "もう + negativo significa «ya no» (en contraste con まだ + afirmativo = «todavía»).",
+        choices: ["Ya está lloviendo.", "Todavía no ha llovido.", "Todavía está lloviendo.", "Ya no está lloviendo."],
+        explanation: "もう + negativo significa «ya no» (en contraste con まだ + afirmativo = «todavía»).",
       },
     },
     takeaway:
@@ -254,7 +251,8 @@ export const LESSONS_28_30 = {
   "prepared-states-and-without-doing": {
     status: "draft",
     hook: {
-      setting: "6:50 p. m. · Un Kissaten Kohaku decorado en secreto diez minutos antes de la fiesta sorpresa de cumpleaños de Kenji-san",
+      setting:
+        "6:50 p. m. · Un Kissaten Kohaku decorado en secreto diez minutos antes de la fiesta sorpresa de cumpleaños de Kenji-san",
       text: "Leo empuja la puerta de la cafetería y se queda helado de alegría: las mesas de madera están prolijamente juntadas, hay farolillos de papel colgados de la viga, las bebidas frías ya están helándose en el refrigerador y un letrero escrito a mano de «¡Feliz cumpleaños!» está pegado con cuidado sobre la barra de espresso. Nadie está colgando letreros en este momento: todo fue *preparado deliberadamente con anticipación*. En japonés, esa sensación exacta de «alguien preparó esto con esmero» tiene su propio motor gramatical dedicado: **`〜てある`**. Mientras tanto, Mika irrumpe por la puerta completamente empapada porque salió corriendo *sin* llevar paraguas, desbloqueando la segunda herramienta elegante de N5 de hoy: **`〜ないで`** («sin hacer X»).",
     },
     sections: {
@@ -447,7 +445,8 @@ export const LESSONS_28_30 = {
     ],
     miniChecks: {
       "l29-check-tearu": {
-        prompt: "Quieres decirle a un invitado «El té frío ya está enfriándose en el refrigerador para ti». ¿Qué oración usa 〜てある correctamente?",
+        prompt:
+          "Quieres decirle a un invitado «El té frío ya está enfriándose en el refrigerador para ti». ¿Qué oración usa 〜てある correctamente?",
         choices: [
           "冷蔵庫に冷たいお茶が冷やしてあります。",
           "冷蔵庫に冷たいお茶を冷やしています。",
@@ -465,8 +464,7 @@ export const LESSONS_28_30 = {
           "朝ご飯を食べなくで学校へ行きました。",
           "朝ご飯を食べませんで学校へ行きました。",
         ],
-        explanation:
-          "Une で directamente a la forma negativa llana ない: 食べない + で → 食べないで.",
+        explanation: "Une で directamente a la forma negativa llana ない: 食べない + で → 食べないで.",
       },
       "l29-check-contrast": {
         prompt: "¿Cuál es la diferencia de matiz entre 窓が開いています y 窓が開けてあります?",
@@ -487,8 +485,7 @@ export const LESSONS_28_30 = {
           "En lugar de tomar un taxi, volví caminando a casa.",
           "Por favor no tomes un taxi a casa.",
         ],
-        explanation:
-          "V1 ないで + V2 expresa hacer V2 sin hacer (o en lugar de hacer) V1.",
+        explanation: "V1 ないで + V2 expresa hacer V2 sin hacer (o en lugar de hacer) V1.",
       },
     },
     takeaway:
@@ -510,7 +507,8 @@ export const LESSONS_28_30 = {
   "likes-skills-and-nominalizing": {
     status: "draft",
     hook: {
-      setting: "7:20 p. m. · Un animado izakaya de Kichijōji, donde el equipo de Leo organiza su cena oficial de bienvenida a la oficina",
+      setting:
+        "7:20 p. m. · Un animado izakaya de Kichijōji, donde el equipo de Leo organiza su cena oficial de bienvenida a la oficina",
       text: "Sentado frente al jefe Takahashi y tres compañeros sonrientes, Leo recibe la pregunta clásica para romper el hielo: «¿Cuáles son tus pasatiempos? ¿En qué eres bueno?». Ya sabe decir `コーヒーが好きです` («Me gusta el café»). ¡Fácil! Eso es un sustantivo. Espera: ¿cómo diablos se dice «Me gusta *cocinar*», «Soy bueno *tomando fotos*» o «Soy pésimo *cantando*»? No puedes pegar `が好き` directamente a un verbo (`料理を作るが好き` se estrella de inmediato). Hoy aprendes el truco de magia más elegante del japonés: envolver cualquier verbo en forma llana dentro de la pequeña burbuja **`の`** (o **`こと`**) para convertir toda una acción en un sustantivo, desbloqueando **`〜のが好き`**, **`〜のが上手`** y **`〜のが下手`**.",
     },
     sections: {
@@ -707,8 +705,7 @@ export const LESSONS_28_30 = {
           "映画を見てのが好きです。",
           "映画を見るを好きです。",
         ],
-        explanation:
-          "Usa la forma llana de diccionario + の + が好きです: 映画を見るのが好きです.",
+        explanation: "Usa la forma llana de diccionario + の + が好きです: 映画を見るのが好きです.",
       },
       "l30-check-shumi": {
         prompt: "¿Cómo se dice «Mi pasatiempo es hornear pan» (パンを焼く)?",
@@ -735,8 +732,7 @@ export const LESSONS_28_30 = {
       "l30-check-wakaru": {
         prompt: "Elige la partícula correcta: 私は英語 ___ 少しわかります。",
         choices: ["を", "に", "が", "で"],
-        explanation:
-          "わかる («entender») pertenece al escuadrón de が y siempre marca lo que entiendes con が.",
+        explanation: "わかる («entender») pertenece al escuadrón de が y siempre marca lo que entiendes con が.",
       },
     },
     takeaway:
@@ -810,7 +806,8 @@ export const MEDIA_28_30 = {
 
   "likes-skills-and-nominalizing.hero": {
     alt: "Leo sosteniendo un garabato chueco de un gato en una servilleta durante una cena de bienvenida en un izakaya mientras Mika y el jefe Takahashi ríen con calidez",
-    caption: "Envolver verbos en の te permite hablar de lo que te encanta, lo que se te da bien o lo que arruinas de forma graciosa.",
+    caption:
+      "Envolver verbos en の te permite hablar de lo que te encanta, lo que se te da bien o lo que arruinas de forma graciosa.",
   },
   "likes-skills-and-nominalizing.section.ga-family-predicates": {
     alt: "Leo habla sobre que le gustan el café y cocinar en una cena de bienvenida",
@@ -826,7 +823,8 @@ export const MEDIA_28_30 = {
   },
   "likes-skills-and-nominalizing.section.office-welcome-dinner": {
     alt: "Leo conversa sobre sus pasatiempos y puntos fuertes con sus nuevos compañeros durante la cena",
-    caption: "Las preguntas para romper el hielo en una cena de bienvenida son un espacio natural para hablar de lo que te gusta.",
+    caption:
+      "Las preguntas para romper el hielo en una cena de bienvenida son un espacio natural para hablar de lo que te gusta.",
   },
 };
 

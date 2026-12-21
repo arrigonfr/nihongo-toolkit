@@ -224,7 +224,8 @@ export const LESSONS_50_52 = {
       "l50-check-ba-form": {
         prompt: "¿Cuál es la forma ば del adjetivo い 高い («caro») y del irregular いい («bueno»)?",
         choices: ["高えば / いけば", "高ければ / よければ", "高いれば / いいば", "高くれば / よくば"],
-        explanation: "Los adjetivos い quitan い y añaden ければ (高ければ); el irregular いい usa la raíz よ- (よければ).",
+        explanation:
+          "Los adjetivos い quitan い y añaden ければ (高ければ); el irregular いい usa la raíz よ- (よければ).",
       },
       "l50-check-baai": {
         prompt: "¿Cómo se dice «En caso de lluvia (雨), el partido se cancela» usando 場合は?",
@@ -237,7 +238,8 @@ export const LESSONS_50_52 = {
         explanation: "場合 es un sustantivo, así que otro sustantivo se conecta a él con の: 雨の場合は.",
       },
       "l50-check-baiidesuka": {
-        prompt: "Quieres preguntarle a un empleado «¿A qué hora debería venir?». ¿Qué frase usa 〜ばいいですか con precisión?",
+        prompt:
+          "Quieres preguntarle a un empleado «¿A qué hora debería venir?». ¿Qué frase usa 〜ばいいですか con precisión?",
         choices: [
           "何時に来ればいいですか。",
           "何時に来るばいいですか。",
@@ -266,7 +268,8 @@ export const LESSONS_50_52 = {
   "conditionals-tara-and-nara": {
     status: "draft",
     hook: {
-      setting: "6:05 p. m. · Esperando en la estación de Kichijōji con Mika, decidiendo la cena y planes de viaje del fin de semana",
+      setting:
+        "6:05 p. m. · Esperando en la estación de Kichijōji con Mika, decidiendo la cena y planes de viaje del fin de semana",
       text: "Si `と` y `ば` de la Lección 50 son llaves de precisión especializadas, el **`〜たら`** de hoy es la **navaja suiza multiusos de los condicionales en japonés**. ¿Quieres decir «Si llueve, quedémonos en casa»? ¡`たら`! ¿«Cuando llegues a la estación, llámame»? ¡`たら`! ¿«Cuando abrí el refrigerador, el pudín había desaparecido»? ¡`たら`! Y justo a su lado está **`〜なら`**, el ágil giro conversacional que reacciona directamente a lo que tu amigo *acaba* de decir («¡Ah, si vas a Kioto, deberías visitar esta cafetería!»). Además, desbloquearás dos herramientas instantáneas para consejos: **`〜たらどう`** («¿Por qué no…?» ) y **`〜たらいいですか`** («¿Qué debería hacer?»).",
     },
     sections: {
@@ -755,7 +758,8 @@ export const WRAP_UPS_50_52 = {
 export const MEDIA_50_52 = {
   "conditionals-to-and-ba.hero": {
     alt: "Leo presiona un botón de una máquina expendedora mientras sale sopa caliente de maíz y Mika señala el lector de tarjetas de la estación",
-    caption: "Presiona el botón y sale sopa (と), imagina más práctica (ば) o sigue el procedimiento de emergencia (場合は).",
+    caption:
+      "Presiona el botón y sale sopa (と), imagina más práctica (ば) o sigue el procedimiento de emergencia (場合は).",
   },
   "conditionals-to-and-ba.section.automatic-to": {
     alt: "Una máquina expendedora sirve un vaso de sopa",

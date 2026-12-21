@@ -1,7 +1,8 @@
 export const MEDIA_STAGE_1 = {
   "three-scripts-convenience-store.hero": {
     alt: "Leo de pie con los ojos muy abiertos frente al mostrador de una tienda de conveniencia iluminada en Tokio sosteniendo un onigiri mientras un empleado sonriente señala hacia un microondas",
-    caption: "Primer día en Tokio: el momento en que una sola pregunta amable en la caja del konbini detiene el tiempo.",
+    caption:
+      "Primer día en Tokio: el momento en que una sola pregunta amable en la caja del konbini detiene el tiempo.",
   },
   "three-scripts-convenience-store.scene.The 7:08 a.m. Register Speed-Run": {
     alt: "Leo y Mika riendo juntos afuera de una tienda de conveniencia iluminada en Tokio al anochecer con onigiri y cafés",
@@ -157,7 +158,8 @@ export const MEDIA_STAGE_1 = {
   },
   "how-kanji-actually-work.section.okurigana-and-furigana": {
     alt: "Leo usa una lupa para inspeccionar una guía de lectura de kanji desenfocada",
-    caption: "El okurigana marca las terminaciones de las palabras, mientras que el furigana ayuda con la pronunciación.",
+    caption:
+      "El okurigana marca las terminaciones de las palabras, mientras que el furigana ayuda con la pronunciación.",
   },
   "how-kanji-actually-work.section.stroke-order-and-lookup": {
     alt: "Leo practica escribir 木 con un pincel mientras sostiene su teléfono y Mika observa",
@@ -225,7 +227,8 @@ export const MEDIA_STAGE_1 = {
   },
   "japanese-sentence-architecture.hero": {
     alt: "Mika usando dos plumas de colores para dibujar diagramas de etiquetas conectadas en un mantel individual de Kissaten Kohaku mientras Leo se inclina con una sonrisa de comprensión",
-    caption: "Las partículas como etiquetas móviles: en cuanto el verbo cae al final, el orden de las palabras cobra sentido.",
+    caption:
+      "Las partículas como etiquetas móviles: en cuanto el verbo cae al final, el orden de las palabras cobra sentido.",
   },
   "japanese-sentence-architecture.section.verb-at-the-end": {
     alt: "Leo y Mika acomodan tarjetas de ideas de oración a lo largo de un camino con la acción al final",

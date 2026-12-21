@@ -146,7 +146,8 @@ import { bindToolBucket } from "./study-store.js";
       scrollForms: "Scroll horizontally to see all forms.",
       typeAndExample: "Type and example",
       progressSummary: (done, total) => `${done} of ${total} ready lessons completed`,
-      progressAllDone: (ready, full) => `All ${ready} ready lessons completed · ${full}-lesson Zero → JLPT N1 curriculum.`,
+      progressAllDone: (ready, full) =>
+        `All ${ready} ready lessons completed · ${full}-lesson Zero → JLPT N1 curriculum.`,
       progressOrdered: (full, ready) => `${full}-lesson ordered curriculum from Zero to JLPT N1 (${ready} ready now).`,
       progressUpNext: (stageLabel, full) => `Up next: ${stageLabel} · ${full} lessons total`,
       startLessonOne: "Start Lesson 1 →",
@@ -178,7 +179,8 @@ import { bindToolBucket } from "./study-store.js";
       scrollForms: "Desliza horizontalmente para ver todas las formas.",
       typeAndExample: "Tipo y ejemplo",
       progressSummary: (done, total) => `${done} de ${total} lecciones listas completadas`,
-      progressAllDone: (ready, full) => `Las ${ready} lecciones listas completadas · Plan de ${full} lecciones de Cero a JLPT N1.`,
+      progressAllDone: (ready, full) =>
+        `Las ${ready} lecciones listas completadas · Plan de ${full} lecciones de Cero a JLPT N1.`,
       progressOrdered: (full, ready) => `Plan ordenado de ${full} lecciones de Cero a JLPT N1 (${ready} listas ahora).`,
       progressUpNext: (stageLabel, full) => `Siguiente: ${stageLabel} · ${full} lecciones en total`,
       startLessonOne: "Comenzar Lección 1 →",
@@ -210,8 +212,10 @@ import { bindToolBucket } from "./study-store.js";
       scrollForms: "Role horizontalmente para ver todas as formas.",
       typeAndExample: "Tipo e exemplo",
       progressSummary: (done, total) => `${done} de ${total} lições prontas concluídas`,
-      progressAllDone: (ready, full) => `Todas as ${ready} lições prontas concluídas · Trilha de ${full} lições do Zero ao JLPT N1.`,
-      progressOrdered: (full, ready) => `Trilha ordenada de ${full} lições do Zero ao JLPT N1 (${ready} prontas agora).`,
+      progressAllDone: (ready, full) =>
+        `Todas as ${ready} lições prontas concluídas · Trilha de ${full} lições do Zero ao JLPT N1.`,
+      progressOrdered: (full, ready) =>
+        `Trilha ordenada de ${full} lições do Zero ao JLPT N1 (${ready} prontas agora).`,
       progressUpNext: (stageLabel, full) => `A seguir: ${stageLabel} · ${full} lições no total`,
       startLessonOne: "Começar Lição 1 →",
       continueLesson: (n) => `Continuar Lição ${n} →`,
@@ -831,7 +835,12 @@ import { bindToolBucket } from "./study-store.js";
               .map((block, bIdx) => {
                 const rawMedia = getSectionMedia(meta.slug, section.id, bIdx);
                 const media = rawMedia
-                  ? localizeMedia(rawMedia, `${meta.slug}.section.${section.id}:${bIdx}`, activeLocaleBundle, activeLocale)
+                  ? localizeMedia(
+                      rawMedia,
+                      `${meta.slug}.section.${section.id}:${bIdx}`,
+                      activeLocaleBundle,
+                      activeLocale,
+                    )
                   : null;
                 const banner = media
                   ? `<figure class="koza-scene-banner koza-section-banner">

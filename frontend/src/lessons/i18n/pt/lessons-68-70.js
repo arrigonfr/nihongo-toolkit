@@ -62,7 +62,8 @@ export const LESSONS_68_70 = {
           {
             title: "Não Use それに para Contrastes (Guarde でも / しかし para Direções Opostas!)",
             wrong: {
-              literal: "Misturar um ponto positivo ('barato') com um ponto negativo ('não muito gostoso') usando それに.",
+              literal:
+                "Misturar um ponto positivo ('barato') com um ponto negativo ('não muito gostoso') usando それに.",
             },
             right: {
               en: "Esta loja é barata. Porém, não é muito gostosa. (Ou: É barata. E além disso, é deliciosa!)",
@@ -136,7 +137,8 @@ export const LESSONS_68_70 = {
                 en: "Espera, sofás E cheesecake?! Então não temos escolha a não ser ir! Vamos relaxar lá tomando um chá gelado ou algo assim!",
               },
             ],
-            punchline: "Três motivos empilhados com し + um bônus de cheesecake com それに = 100% de sucesso na persuasão.",
+            punchline:
+              "Três motivos empilhados com し + um bônus de cheesecake com それに = 100% de sucesso na persuasão.",
           },
           {
             title: "Lendo o Cartão de Fidelidade da Livraria",
@@ -229,10 +231,12 @@ export const LESSONS_68_70 = {
           "今度、ランチにでも食べに行こうよ！",
           "今度、ランチし食べに行こうよ！",
         ],
-        explanation: "[Substantivo] + でも substitui を de forma limpa para criar um convite sem pressão: ランチでも食べに行こうよ!",
+        explanation:
+          "[Substantivo] + でも substitui を de forma limpa para criar um convite sem pressão: ランチでも食べに行こうよ!",
       },
       "l68-check-matawa": {
-        prompt: "Qual conector se encaixa melhor em um formulário formal de biblioteca: 'Pague em dinheiro ___ cartão de crédito'?",
+        prompt:
+          "Qual conector se encaixa melhor em um formulário formal de biblioteca: 'Pague em dinheiro ___ cartão de crédito'?",
         choices: ["とか", "または", "それに", "し"],
         explanation: "O 'ou' formal/escrito em formulários e avisos oficiais usa または: 現金またはクレジットカード.",
       },
@@ -456,14 +460,11 @@ export const LESSONS_68_70 = {
         explanation: "'Não fazer nada além de V' usa Vて + ばかりいます (ゲームをしてばかりいます).",
       },
       "l69-check-mo-emphasis": {
-        prompt: "Você quer enfatizar surpresa por ter esperado três horas INTEIRAS! Qual partícula vai depois de 三時間?",
-        choices: [
-          "三時間に待ちました。",
-          "三時間も待ちました！",
-          "三時間を待ちました。",
-          "三時間だけ待ちました。",
-        ],
-        explanation: "[Número + Contador] + も expressa surpresa com o quão grande é uma quantidade ou duração: 三時間も！",
+        prompt:
+          "Você quer enfatizar surpresa por ter esperado três horas INTEIRAS! Qual partícula vai depois de 三時間?",
+        choices: ["三時間に待ちました。", "三時間も待ちました！", "三時間を待ちました。", "三時間だけ待ちました。"],
+        explanation:
+          "[Número + Contador] + も expressa surpresa com o quão grande é uma quantidade ou duração: 三時間も！",
       },
       "l69-check-nakanaka": {
         prompt: "Qual frase significa 'Simplesmente não consigo pegar no sono (眠れる) facilmente hoje à noite'?",
@@ -473,7 +474,8 @@ export const LESSONS_68_70 = {
           "今夜はそんなに眠ります。",
           "今夜は眠ってばかりです。",
         ],
-        explanation: "なかなか + verbo negativo significa 'simplesmente não / não facilmente apesar de tentar': なかなか眠れません.",
+        explanation:
+          "なかなか + verbo negativo significa 'simplesmente não / não facilmente apesar de tentar': なかなか眠れません.",
       },
       "l69-check-dakede": {
         prompt: "Como se diz 'Só de ouvir aquela música, eu fico animado (元気になる)'?",
@@ -503,8 +505,7 @@ export const LESSONS_68_70 = {
   "expressive-adverbs-yatto-sasuga": {
     status: "draft",
     hook: {
-      setting:
-        "17h25 · Kissaten Kohaku, logo depois que Leo abre o e-mail avisando que PASSOU no simulado do N4",
+      setting: "17h25 · Kissaten Kohaku, logo depois que Leo abre o e-mail avisando que PASSOU no simulado do N4",
       text: "Leo ergue os dois punhos para o alto: depois de três meses de flashcards tarde da noite, ele **finalmente** passou (**`やっと合格した！`**)! Lá fora, o céu de primavera **de repente** se abre com um sol dourado (**`急に晴れた`**), Kenji-san passa um café etíope especial de comemoração que faz Mika suspirar **'Como era de se esperar do Kenji-san!'** (**`さすが健司さん！`**), e Leo convida a turma toda para seu novo apartamento **'com certeza / sem falta!'** (**`ぜひ来てください！`**). Os quatro advérbios compactos e de alto impacto do N4 de hoje — **`やっと`**, **`急に`**, **`さすが`** e **`ぜひ`** — injetam puro alívio, surpresa, elogio genuíno e entusiasmo caloroso em qualquer frase em japonês.",
     },
     sections: {
@@ -692,7 +693,8 @@ export const LESSONS_68_70 = {
     ],
     miniChecks: {
       "l70-check-yatto": {
-        prompt: "Depois de esperar quarenta minutos pelo trem no frio, ele finalmente chega! Qual advérbio se encaixa melhor?",
+        prompt:
+          "Depois de esperar quarenta minutos pelo trem no frio, ele finalmente chega! Qual advérbio se encaixa melhor?",
         choices: ["急に", "ぜひ", "やっと", "さすが"],
         explanation: "やっと expressa alívio caloroso após longa espera ou grande esforço: やっと電車が来ました！",
       },
@@ -817,7 +819,8 @@ export const MEDIA_68_70 = {
 export const META_68_70 = {
   "stacking-reasons-shi-toka": {
     title: "Empilhando Motivos, Listas de Exemplos e Opções Informais (し・それに・とか・でも)",
-    subtitle: "Montando listas persuasivas com し e それに, exemplos informais com とか〜とか / など e o 'ou algo assim' でも",
+    subtitle:
+      "Montando listas persuasivas com し e それに, exemplos informais com とか〜とか / など e o 'ou algo assim' でも",
     summary:
       "Convencer Mika a visitar uma nova livraria — 'é perto, é silenciosa e, além disso, tem café!' — mostra como し, それに, とか〜とか, など, または e o でも informal tecem conversas naturais.",
     focusPoints: [

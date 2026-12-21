@@ -215,8 +215,7 @@ export const LESSONS_31_33 = {
           "明日は働かないたいです。",
           "明日は働きたいじゃないです。",
         ],
-        explanation:
-          "Une たい a la raíz ます (働き + たい) y conjúgalo como un adjetivo い: 働きたくないです.",
+        explanation: "Une たい a la raíz ます (働き + たい) y conjúgalo como un adjetivo い: 働きたくないです.",
       },
       "l31-check-hoshii": {
         prompt: "¿Qué oración dice correctamente «Quiero una bicicleta nueva»?",
@@ -270,7 +269,8 @@ export const LESSONS_31_33 = {
   "going-out-purpose-nagara": {
     status: "draft",
     hook: {
-      setting: "4:10 p. m. · Caminando por el parque Inokashira hacia un cine independiente del barrio, té helado en mano",
+      setting:
+        "4:10 p. m. · Caminando por el parque Inokashira hacia un cine independiente del barrio, té helado en mano",
       text: "Leo cruza la ciudad *para ver una película*, tomando té helado *mientras camina*, y atajando *por el parque* antes de bajarse del autobús. ¡Fíjate en esos tres patrones de movimiento supercompactos metidos en un solo paseo de tarde! Hoy dominamos los tres: indicar el **propósito de ir/venir** con **`V(raíz ます) + に行く`**, hacer dos acciones a la vez con **`V(raíz ます) + ながら`**, y desbloquear la astuta **partícula de movimiento `を`** que te permite caminar *por* un parque, cruzar *un puente* y bajar *de* un tren.",
     },
     sections: {
@@ -512,7 +512,8 @@ export const LESSONS_31_33 = {
       "l32-check-oriru": {
         prompt: "Elige las partículas correctas: 新宿で電車 ___ 乗って、吉祥寺で電車 ___ 降りました。",
         choices: ["を / に", "に / を", "で / を", "に / に"],
-        explanation: "Subirse a un tren lleva に (電車に乗る), mientras que bajarse de un tren lleva を (電車を降りる).",
+        explanation:
+          "Subirse a un tren lleva に (電車に乗る), mientras que bajarse de un tren lleva を (電車を降りる).",
       },
       "l32-check-park-wo": {
         prompt: "¿Qué oración dice correctamente «Camino por el parque todas las mañanas»?",

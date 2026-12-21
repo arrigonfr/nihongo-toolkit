@@ -288,8 +288,7 @@ export const LESSONS_A = {
           "Tanto a pausa silenciosa っ quanto o ん nasal final ocupam uma batida inteira própria: き (1) ・ っ (2) ・ さ (3) ・ て (4) ・ ん (5).",
       },
       "l1-check-long-vowel": {
-        prompt:
-          "Leo quer pedir ao garçom uma cerveja gelada em vez de um imóvel. De qual grafia e ritmo ele precisa?",
+        prompt: "Leo quer pedir ao garçom uma cerveja gelada em vez de um imóvel. De qual grafia e ritmo ele precisa?",
         choices: [
           "ビルをください (2 batidas em ビル)",
           "ビールをください (3 batidas, segurando ビー por duas batidas)",
@@ -317,11 +316,13 @@ export const LESSONS_A = {
     practiceTools: [
       {
         action: "Treinar reconhecimento de hiragana e katakana",
-        reason: "Fixe as 46 formas básicas, os sons com dakuten e os pares parecidos de katakana enquanto a Lição 1 está fresca.",
+        reason:
+          "Fixe as 46 formas básicas, os sons com dakuten e os pares parecidos de katakana enquanto a Lição 1 está fresca.",
       },
       {
         action: "Jogar uma rodada de memória de kana",
-        reason: "Combine equivalentes de hiragana e katakana visualmente para que os estrangeirismos nos cardápios parem de atrasar sua leitura.",
+        reason:
+          "Combine equivalentes de hiragana e katakana visualmente para que os estrangeirismos nos cardápios parem de atrasar sua leitura.",
       },
       {
         action: "Abrir ou imprimir a folha de referência de kana",
@@ -569,7 +570,8 @@ export const LESSONS_A = {
       },
       {
         action: "Combinar pares de hiragana e katakana",
-        reason: "Jogue uma rodada rápida de memória pareando equivalentes de hiragana e katakana para que ambos os sistemas fiquem automáticos.",
+        reason:
+          "Jogue uma rodada rápida de memória pareando equivalentes de hiragana e katakana para que ambos os sistemas fiquem automáticos.",
       },
       {
         action: "Revisar a tabela completa de kana",

@@ -541,7 +541,12 @@ export function localizeLessonMeta(meta, bundle, locale) {
   const title = resolveText(meta.title, /** @type {any} */ (entry.title), locale, bundle.defaultStatus);
   const subtitle = resolveText(meta.subtitle, /** @type {any} */ (entry.subtitle), locale, bundle.defaultStatus);
   const summary = resolveText(meta.summary, /** @type {any} */ (entry.summary), locale, bundle.defaultStatus);
-  const focusPoints = resolveList(meta.focusPoints, /** @type {any} */ (entry.focusPoints), locale, bundle.defaultStatus);
+  const focusPoints = resolveList(
+    meta.focusPoints,
+    /** @type {any} */ (entry.focusPoints),
+    locale,
+    bundle.defaultStatus,
+  );
   const levelBadge = resolveText(meta.levelBadge, /** @type {any} */ (entry.levelBadge), locale, bundle.defaultStatus);
   return {
     ...meta,
@@ -608,9 +613,7 @@ export function localizeWrapUp(slug, enText, bundle, locale) {
  */
 export function localizeMedia(media, key, bundle, locale) {
   if (!media || !bundle || locale === "en") return media;
-  const entry =
-    bundle.media[key] ||
-    (key.endsWith(":0") ? bundle.media[key.slice(0, -2)] : bundle.media[`${key}:0`]);
+  const entry = bundle.media[key] || (key.endsWith(":0") ? bundle.media[key.slice(0, -2)] : bundle.media[`${key}:0`]);
   if (!entry) return media;
   const alt = media.alt ? resolveText(media.alt, entry.alt, locale, bundle.defaultStatus).text : media.alt;
   const caption = media.caption

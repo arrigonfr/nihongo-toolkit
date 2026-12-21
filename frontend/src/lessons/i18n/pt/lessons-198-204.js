@@ -70,7 +70,8 @@ export const LESSONS_198_204 = {
               },
               {
                 en: "Depois de ler apenas um livro sobre vinhos, ele começou a discursar totalmente posando de especialista.",
-                literal: "Apenas por ler um livro de vinho, ele começou a falar totalmente assumindo ares de conhecedor.",
+                literal:
+                  "Apenas por ler um livro de vinho, ele começou a falar totalmente assumindo ares de conhecedor.",
               },
             ],
           },
@@ -110,7 +111,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Mesmo que sua intenção seja gentileza, se for invasivo demais, a outra pessoa acaba se sentindo sobrecarregada.",
-                literal: "Mesmo pretendendo gentileza, se for impositivo demais, a outra pessoa sente isso como um peso.",
+                literal:
+                  "Mesmo pretendendo gentileza, se for impositivo demais, a outra pessoa sente isso como um peso.",
               },
               {
                 en: "Ele é talentoso, mas seu único defeito é a tendência a pular verificações detalhadas.",
@@ -209,8 +211,7 @@ export const LESSONS_198_204 = {
       "n1-198-check-2": {
         prompt: "Qual expressão significa 'posar de conhecedor / bancar o especialista'?",
         choices: ["通びる", "通ぶる", "通めく", "通がましい"],
-        explanation:
-          "**`通ぶる`** (`〜ぶる`) significa **posar deliberadamente de especialista ou conhecedor**.",
+        explanation: "**`通ぶる`** (`〜ぶる`) significa **posar deliberadamente de especialista ou conhecedor**.",
       },
       "n1-198-check-3": {
         prompt: "O que significa 「彼は少し楽観的すぎる嫌いがある」?",
@@ -276,7 +277,8 @@ export const LESSONS_198_204 = {
               },
               {
                 en: "Como este restaurante oferece guioza deliciosa à vontade por 2.000 ienes, faz enorme sucesso entre os estudantes.",
-                literal: "Como guioza deliciosa é comer-ilimitado por 2.000 ienes, esta loja é muito popular entre estudantes.",
+                literal:
+                  "Como guioza deliciosa é comer-ilimitado por 2.000 ienes, esta loja é muito popular entre estudantes.",
               },
             ],
           },
@@ -340,11 +342,13 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Somando protótipo sobre protótipo, a equipe de desenvolvimento finalmente concluiu sua cafeteira ideal.",
-                literal: "A equipe de desenvolvimento, empilhando protótipo sobre protótipo, finalmente concluiu a cafeteira ideal.",
+                literal:
+                  "A equipe de desenvolvimento, empilhando protótipo sobre protótipo, finalmente concluiu a cafeteira ideal.",
               },
               {
                 en: "Como resultado de somar treino sobre treino, ela conquistou o campeonato nacional.",
-                literal: "Como resultado de ter empilhado prática sobre prática, ela alcançou a vitória no torneio nacional.",
+                literal:
+                  "Como resultado de ter empilhado prática sobre prática, ela alcançou a vitória no torneio nacional.",
               },
             ],
           },
@@ -493,7 +497,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "No Kissaten Kohaku, tanto o aroma do café quanto o clima da loja são incríveis não importa quantas vezes eu venha.",
-                literal: "O Kissaten Kohaku, dizendo aroma de café e dizendo clima da loja, é o melhor quantas vezes eu venha.",
+                literal:
+                  "O Kissaten Kohaku, dizendo aroma de café e dizendo clima da loja, é o melhor quantas vezes eu venha.",
               },
               {
                 en: "Antes da prova, ela estudava na biblioteca tanto de dia quanto de noite.",
@@ -561,7 +566,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Os dois corredores travaram uma disputa acirrada cabeça a cabeça, alternando a liderança até o final.",
-                literal: "Os dois corredores desenrolaram uma disputa feroz de ultrapassar-e-ser-ultrapassado até o fim.",
+                literal:
+                  "Os dois corredores desenrolaram uma disputa feroz de ultrapassar-e-ser-ultrapassado até o fim.",
               },
               {
                 en: "Toda nova tecnologia vem acompanhada, em maior ou menor grau, de algum risco.",
@@ -729,7 +735,8 @@ export const LESSONS_198_204 = {
               },
               {
                 en: "No fim do ano — ora faxina geral, ora cartões de Ano Novo — tem uma montanha de coisas para fazer.",
-                literal: "No fim do ano, ora grande faxina, ora cartões de Ano Novo, coisas a fazer estão empilhadas como montanha.",
+                literal:
+                  "No fim do ano, ora grande faxina, ora cartões de Ano Novo, coisas a fazer estão empilhadas como montanha.",
               },
             ],
           },
@@ -749,7 +756,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Com a chuva caindo sem parar desse jeito, quem sabe se a gincana de amanhã vai sequer acontecer.",
-                literal: "A chuva continuando a cair assim, se a gincana de amanhã poderá abrir com segurança, quem sabe.",
+                literal:
+                  "A chuva continuando a cair assim, se a gincana de amanhã poderá abrir com segurança, quem sabe.",
               },
               {
                 en: "Não faço a menor ideia se o comentário dele é sério ou brincadeira.",
@@ -774,7 +782,8 @@ export const LESSONS_198_204 = {
                 en: "Calma, calma, hoje vamos esquecer o trabalho e brindar!",
               },
             ],
-            punchline: "Nada cura uma semana de やれ会議だ、やれ締切だ mais rápido do que um yakitori na sexta à noite.",
+            punchline:
+              "Nada cura uma semana de やれ会議だ、やれ締切だ mais rápido do que um yakitori na sexta à noite.",
           },
         ],
       },
@@ -792,7 +801,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Dando uma resposta vaga que não soava nem como concordância nem como oposição, ele saiu da sala.",
-                literal: "Fazendo uma resposta vaga que não se encaixava nem em concordância nem em oposição, ele saiu da sala.",
+                literal:
+                  "Fazendo uma resposta vaga que não se encaixava nem em concordância nem em oposição, ele saiu da sala.",
               },
               {
                 en: "Aquele quadro tinha uma atmosfera única que não dava para chamar bem nem de arte abstrata nem de paisagem.",
@@ -884,20 +894,17 @@ export const LESSONS_198_204 = {
       "n1-201-check-1": {
         prompt: "Preencha a lacuna: 今日は道が混む（　）車がパンクする（　）で、本当に大変だった。",
         choices: ["わ / わ", "だの / だの", "とも / とも", "やら / やら"],
-        explanation:
-          "**`〜わ〜わで`** empilha dois **contratempos avassaladores** (`道が混むわ車がパンクするわで`).",
+        explanation: "**`〜わ〜わで`** empilha dois **contratempos avassaladores** (`道が混むわ車がパンクするわで`).",
       },
       "n1-201-check-2": {
         prompt: "Preencha a lacuna: 彼は頭が痛い（　）眠い（　）と文句ばかり言っている。",
         choices: ["わ / わ", "だの / だの", "とも / とも", "やれ / やれ"],
-        explanation:
-          "**`〜だの〜だの`** lista **reclamações ou desculpas irritantes** (`頭が痛いだの眠いだの`).",
+        explanation: "**`〜だの〜だの`** lista **reclamações ou desculpas irritantes** (`頭が痛いだの眠いだの`).",
       },
       "n1-201-check-3": {
         prompt: "Preencha a lacuna: 彼女は喜んでいる（　）驚いている（　）、不思議な表情をしていた。",
         choices: ["とも / ともつかない", "わ / わで", "だの / だの", "やれ / やれ"],
-        explanation:
-          "**`A とも B ともつかない`** expressa **não conseguir dizer se é A ou B**.",
+        explanation: "**`A とも B ともつかない`** expressa **não conseguir dizer se é A ou B**.",
       },
       "n1-201-check-4": {
         prompt: "Que nuance carrega 「この仕事はいつ終わることやら」?",
@@ -907,8 +914,7 @@ export const LESSONS_198_204 = {
           "Um prazo oficial de contrato",
           "Um pedido educado para terminar cedo",
         ],
-        explanation:
-          "**`〜ことやら`** expressa **incerteza e um suspiro cansado** ('quem sabe quando...').",
+        explanation: "**`〜ことやら`** expressa **incerteza e um suspiro cansado** ('quem sabe quando...').",
       },
     },
     takeaway:
@@ -971,11 +977,13 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "O jeito dele de falar é único — ou melhor, no próprio ritmo — e ouvi-lo acalma de um jeito curioso.",
-                literal: "O jeito de falar dele, dizer único ou dizer ritmo próprio, ouvir faz ficar estranhamente calmo.",
+                literal:
+                  "O jeito de falar dele, dizer único ou dizer ritmo próprio, ouvir faz ficar estranhamente calmo.",
               },
               {
                 en: "Para terminar esta tarefa, por mais que a gente corra, vai levar mais ou menos duas horas.",
-                literal: "Para terminar este trabalho, por mais que corramos, provavelmente é um ponto chamado duas horas.",
+                literal:
+                  "Para terminar este trabalho, por mais que corramos, provavelmente é um ponto chamado duas horas.",
               },
             ],
           },
@@ -1200,11 +1208,13 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "No terreno do santuário ergue-se um cedro de mil anos com mais de trinta metros de altura.",
-                literal: "No terreno do santuário, um cedro de 1.000 anos tendo a partir de 30 metros de altura se ergue.",
+                literal:
+                  "No terreno do santuário, um cedro de 1.000 anos tendo a partir de 30 metros de altura se ergue.",
               },
               {
                 en: "Parece que naquele restaurante chinês há até pratos de luxo que custam mais de dez mil ienes cada.",
-                literal: "Naquele restaurante chinês, parece haver um cardápio de luxo custando a partir de 10.000 ienes o prato.",
+                literal:
+                  "Naquele restaurante chinês, parece haver um cardápio de luxo custando a partir de 10.000 ienes o prato.",
               },
             ],
           },
@@ -1242,18 +1252,21 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Sei que você está ocupado, mas ficaria aliviado se pudesse mandar nem que seja uma única palavra.",
-                literal: "Embora eu ache que está ocupado, se receber nem que seja uma palavra de contato fico aliviado.",
+                literal:
+                  "Embora eu ache que está ocupado, se receber nem que seja uma palavra de contato fico aliviado.",
               },
               {
                 en: "Praticamente a única vez em que conseguimos conversar com calma ultimamente foi quando nos encontramos no café do Kenji-san no fim de semana.",
-                literal: "Recentemente poder conversar com calma é praticamente-a-única-coisa de quando nos encontramos na loja do Kenji-san.",
+                literal:
+                  "Recentemente poder conversar com calma é praticamente-a-única-coisa de quando nos encontramos na loja do Kenji-san.",
               },
             ],
           },
           {
             title: "Não Use 〜からある para Números Pequenos e Comuns!",
             wrong: {
-              literal: "Uma máquina de vendas impressionantemente alta com mais de 2 metros perto da estação (comum demais!).",
+              literal:
+                "Uma máquina de vendas impressionantemente alta com mais de 2 metros perto da estação (comum demais!).",
             },
             right: {
               en: "Uma árvore gigante com mais de trinta metros de altura no sopé da montanha.",
@@ -1398,7 +1411,8 @@ export const LESSONS_198_204 = {
               },
               {
                 en: "Esta proposta é estritamente um rascunho provisório, então gostaria muito de ouvir a opinião franca de todos.",
-                literal: "Como esta proposta é estritamente um plano provisório, quero humildemente ouvir opiniões francas.",
+                literal:
+                  "Como esta proposta é estritamente um plano provisório, quero humildemente ouvir opiniões francas.",
               },
             ],
           },
@@ -1420,7 +1434,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Como fiquei acordado até tarde na noite anterior, dito e feito, perdi a hora na manhã seguinte.",
-                literal: "Porque fiquei acordado tarde na noite anterior, exatamente-como-esperado dormi demais na manhã seguinte.",
+                literal:
+                  "Porque fiquei acordado tarde na noite anterior, exatamente-como-esperado dormi demais na manhã seguinte.",
               },
               {
                 en: "Como é a sua primeira transferência para o exterior, imagino como você deve se sentir inseguro.",
@@ -1428,7 +1443,8 @@ export const LESSONS_198_204 = {
               },
               {
                 en: "Todas as palestras foram fascinantes, e acima de tudo a apresentação sobre questões ambientais marcou minha memória.",
-                literal: "Toda palestra foi interessante, e especialmente a apresentação sobre questões ambientais ficou na memória.",
+                literal:
+                  "Toda palestra foi interessante, e especialmente a apresentação sobre questões ambientais ficou na memória.",
               },
             ],
           },
@@ -1466,7 +1482,8 @@ export const LESSONS_198_204 = {
           {
             title: "Não Use さぞ para os Seus Próprios Sentimentos!",
             wrong: {
-              literal: "Tendo passado na prova, eu certamente devo estar feliz (adivinhando seus próprios sentimentos!).",
+              literal:
+                "Tendo passado na prova, eu certamente devo estar feliz (adivinhando seus próprios sentimentos!).",
             },
             right: {
               en: "Tendo passado na prova, seus pais certamente devem estar radiantes!",
@@ -1775,7 +1792,8 @@ export const META_198_204 = {
   },
   "paired-patterns-toii-tsutsu": {
     title: "Simetria e Ritmo: Padrões Pareados (といい〜といい・といわず〜といわず・なり〜なり・つ〜つ・かれ〜かれ)",
-    subtitle: "Retórica japonesa equilibrada para elogiar múltiplos ângulos, abrangência total e movimento de vai e vem",
+    subtitle:
+      "Retórica japonesa equilibrada para elogiar múltiplos ângulos, abrangência total e movimento de vai e vem",
     summary:
       "Elogiando o Kissaten Kohaku ('tanto o aroma quanto a música!' — 香りといい音楽といい), uma disputa cabeça a cabeça (抜きつ抜かれつ) e 'mais cedo ou mais tarde' (遅かれ早かれ).",
     focusPoints: [
@@ -1808,7 +1826,8 @@ export const META_198_204 = {
     ],
   },
   "measure-narini-nami-karaaru": {
-    title: "Do Próprio Jeito, No Mesmo Nível e Escala Impressionante (なりに・並み・ぶり・からある・なりとも・くらいのものだ)",
+    title:
+      "Do Próprio Jeito, No Mesmo Nível e Escala Impressionante (なりに・並み・ぶり・からある・なりとも・くらいのものだ)",
     subtitle:
       "Medindo qualidade, estilo e escala — do modesto 'do meu jeito' (なりに) ao imenso 'mais de 10 metros!' (からある)",
     summary:
@@ -1821,7 +1840,8 @@ export const META_198_204 = {
   },
   "stance-adverbs-aete-annojou": {
     title: "Ousar, Até o Fim e Dito e Feito (敢えて・あくまでも・案の定・さぞ・とりわけ)",
-    subtitle: "Cinco advérbios de alto impacto do N1 para escolhas ousadas, persistência, previsões, empatia e destaque",
+    subtitle:
+      "Cinco advérbios de alto impacto do N1 para escolhas ousadas, persistência, previsões, empatia e destaque",
     summary:
       "Ousando pedir o especial misterioso do chef (敢えて), insistindo em pagar a conta até o fim (あくまでも), vendo chover exatamente como temiam (案の定) e sentindo empatia por uma colega cansada (さぞ).",
     focusPoints: [

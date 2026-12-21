@@ -733,8 +733,7 @@ export const LESSONS_41_43 = {
           "明日、レオさんが暇なかどうかわかりません。",
           "明日、レオさんが暇ですかどうかわかりません。",
         ],
-        explanation:
-          "Antes de かどうか, los sustantivos y adjetivos な QUITAN だ: 暇かどうかわかりません.",
+        explanation: "Antes de かどうか, los sustantivos y adjetivos な QUITAN だ: 暇かどうかわかりません.",
       },
       "l43-check-wh-ka": {
         prompt:
@@ -766,7 +765,8 @@ export const LESSONS_41_43 = {
       {
         name: "文解き · Fumitoki",
         action: "Analiza cláusulas anidadas con と思う y かどうか",
-        reason: "Visualiza cómo las cláusulas llanas internas se anidan limpiamente dentro de oraciones corteses externas.",
+        reason:
+          "Visualiza cómo las cláusulas llanas internas se anidan limpiamente dentro de oraciones corteses externas.",
       },
       {
         name: "語彙 · Goi",

@@ -206,23 +206,19 @@ export const LESSONS_73_74 = {
     ],
     miniChecks: {
       "l73-check-irassharu": {
-        prompt:
-          "¿Qué único verbo honorífico reemplaza a LOS TRES: いる (estar), 行く (ir) y 来る (venir)?",
+        prompt: "¿Qué único verbo honorífico reemplaza a LOS TRES: いる (estar), 行く (ir) y 来る (venir)?",
         choices: ["なさる", "いらっしゃる", "召し上がる", "おっしゃる"],
-        explanation:
-          "いらっしゃる (cortés: いらっしゃいます) es el verbo honorífico para いる, 行く y 来る.",
+        explanation: "いらっしゃる (cortés: いらっしゃいます) es el verbo honorífico para いる, 行く y 来る.",
       },
       "l73-check-oninaru": {
-        prompt:
-          "¿Cómo le preguntas honoríficamente a un profesor respetado «¿Ya leyó (読む) este libro?»?",
+        prompt: "¿Cómo le preguntas honoríficamente a un profesor respetado «¿Ya leyó (読む) este libro?»?",
         choices: [
           "先生、もうこの本をお読みになりましたか。",
           "先生、もうこの本をお読むになりましたか。",
           "先生、もうこの本をご読みになりましたか。",
           "先生、もうこの本を読んでになりましたか。",
         ],
-        explanation:
-          "Coloca la raíz ます del verbo dentro de お〜になる: お読みになりましたか.",
+        explanation: "Coloca la raíz ます del verbo dentro de お〜になる: お読みになりましたか.",
       },
       "l73-check-self-ban": {
         prompt: "¿Por qué 私は明日、大阪へいらっしゃいます es INCORRECTA?",
@@ -232,20 +228,12 @@ export const LESSONS_73_74 = {
           "大阪 requiere に en lugar de へ.",
           "いらっしゃいます solo significa «comer».",
         ],
-        explanation:
-          "El keigo honorífico eleva a otros (clientes, invitados, jefes), ¡nunca a ti mismo!",
+        explanation: "El keigo honorífico eleva a otros (clientes, invitados, jefes), ¡nunca a ti mismo!",
       },
       "l73-check-okudasai": {
-        prompt:
-          "¿Cómo invitas cortésmente a un invitado a esperar un momento usando お〜ください?",
-        choices: [
-          "少々お待ちください。",
-          "少々お待つください。",
-          "少々お待ちになるください。",
-          "少々ご待ちください。",
-        ],
-        explanation:
-          "Envuelve la raíz ます del verbo entre お y ください: 少々お待ちください.",
+        prompt: "¿Cómo invitas cortésmente a un invitado a esperar un momento usando お〜ください?",
+        choices: ["少々お待ちください。", "少々お待つください。", "少々お待ちになるください。", "少々ご待ちください。"],
+        explanation: "Envuelve la raíz ます del verbo entre お y ください: 少々お待ちください.",
       },
     },
     takeaway:
@@ -445,8 +433,7 @@ export const LESSONS_73_74 = {
     ],
     miniChecks: {
       "l74-check-degozaimasu": {
-        prompt:
-          "¿Qué frase es el equivalente ultracortés de こちらが今日のメニューです («Este es el menú de hoy»)?",
+        prompt: "¿Qué frase es el equivalente ultracortés de こちらが今日のメニューです («Este es el menú de hoy»)?",
         choices: [
           "こちらが今日のメニューにございます。",
           "こちらが今日のメニューでございます。",
@@ -471,26 +458,18 @@ export const LESSONS_73_74 = {
       "l74-check-moushimasu": {
         prompt:
           "¿Cómo presentas humildemente tu nombre («Me llamo Leo») ante el anfitrión de un ryokan de Kioto o un cliente de negocios?",
-        choices: [
-          "レオとおっしゃいます。",
-          "レオと申します。",
-          "レオとなさいます。",
-          "レオとございます。",
-        ],
-        explanation:
-          "申します es la forma humilde de 言う usada para tu propio nombre: レオと申します.",
+        choices: ["レオとおっしゃいます。", "レオと申します。", "レオとなさいます。", "レオとございます。"],
+        explanation: "申します es la forma humilde de 言う usada para tu propio nombre: レオと申します.",
       },
       "l74-check-gozaimasu-aru": {
-        prompt:
-          "Un empleado de hotel te dice «El elevador está por allá». ¿Qué verbo reemplaza a あります?",
+        prompt: "Un empleado de hotel te dice «El elevador está por allá». ¿Qué verbo reemplaza a あります?",
         choices: [
           "エレベーターはあちらにいたします。",
           "エレベーターはあちらにございます。",
           "エレベーターはあちらになさいます。",
           "エレベーターはあちらに申します。",
         ],
-        explanation:
-          "ございます es el equivalente ultracortés de あります para objetos inanimados y ubicaciones.",
+        explanation: "ございます es el equivalente ultracortés de あります para objetos inanimados y ubicaciones.",
       },
     },
     takeaway:

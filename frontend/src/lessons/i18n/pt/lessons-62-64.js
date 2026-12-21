@@ -224,7 +224,8 @@ export const LESSONS_62_64 = {
           "心配する必要はありません。",
           "心配した必要はありません。",
         ],
-        explanation: "Conecte a forma simples de dicionário diretamente antes de 必要はありません: 心配する必要はありません.",
+        explanation:
+          "Conecte a forma simples de dicionário diretamente antes de 必要はありません: 心配する必要はありません.",
       },
       "l62-check-nakereba": {
         prompt: "Qual forma é o equivalente formal/oficial de 返さないといけません ('deve devolver')?",
@@ -309,7 +310,8 @@ export const LESSONS_62_64 = {
           {
             title: "Nunca Use 〜なさい nem V(dic) + な Com Iguais em Situação Polida, Atendentes ou Chefes!",
             wrong: {
-              literal: "Dando bronca no chefe como se fosse criança e latindo uma placa de perigo para um atendente de loja!",
+              literal:
+                "Dando bronca no chefe como se fosse criança e latindo uma placa de perigo para um atendente de loja!",
             },
             right: {
               en: "Buchō, por favor, sente-se aqui. Com licença, por favor não se esqueça, tá bom?",
@@ -870,7 +872,8 @@ export const META_62_64 = {
   },
   "possibility-certainty-hazu": {
     title: "Possibilidade, Certeza e Expectativas (かもしれない・きっと・はず)",
-    subtitle: "Medindo a confiança de 'talvez' (かもしれない) a 'com certeza' (きっと) e o lógico 'deve ser' (はずだ / はずがない)",
+    subtitle:
+      "Medindo a confiança de 'talvez' (かもしれない) a 'com certeza' (きっと) e o lógico 'deve ser' (はずだ / はずがない)",
     summary:
       "Tentar adivinhar se Buchō Takahashi gostou do rascunho dos slides de Leo percorre todo o medidor japonês de certeza — do cauteloso かもしれない ao lógico はずだ e ao confiante はずがない.",
     focusPoints: [

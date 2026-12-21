@@ -27,17 +27,30 @@ const note = (word, reading, level, en, es, pt) => ({ word, reading, level, en, 
 const vocabularyNotes = {
   "18-19": [[], [note("たいてい", "たいてい", 4, "usually", "normalmente", "geralmente")]],
   "20-21": [[], [note("ゆっくり", "ゆっくり", 3, "slowly", "despacio", "devagar")]],
-  "26-29": [[], [
-    note("メニュー", "メニュー", 2, "menu", "menú", "cardápio"),
-    note("注文", "ちゅうもん", 3, "order", "pedido", "pedido"),
-    note("あわてる", "あわてる", 2, "to rush or become flustered", "apresurarse o ponerse nervioso", "apressar-se ou ficar nervoso"),
-    note("選ぶ", "えらぶ", 4, "to choose", "elegir", "escolher"),
-  ]],
+  "26-29": [
+    [],
+    [
+      note("メニュー", "メニュー", 2, "menu", "menú", "cardápio"),
+      note("注文", "ちゅうもん", 3, "order", "pedido", "pedido"),
+      note(
+        "あわてる",
+        "あわてる",
+        2,
+        "to rush or become flustered",
+        "apresurarse o ponerse nervioso",
+        "apressar-se ou ficar nervoso",
+      ),
+      note("選ぶ", "えらぶ", 4, "to choose", "elegir", "escolher"),
+    ],
+  ],
   "35-37": [[], [note("試験", "しけん", 4, "exam", "examen", "prova")]],
-  "38-40": [[], [
-    note("すてき", "すてき", 3, "lovely", "precioso", "adorável"),
-    note("くれる", "くれる", 4, "to give to me or us", "darme o darnos", "dar para mim ou para nós"),
-  ]],
+  "38-40": [
+    [],
+    [
+      note("すてき", "すてき", 3, "lovely", "precioso", "adorável"),
+      note("くれる", "くれる", 4, "to give to me or us", "darme o darnos", "dar para mim ou para nós"),
+    ],
+  ],
   "45-47": [[], [note("弁当", "べんとう", 3, "packed lunch", "almuerzo preparado", "marmita")]],
   "53-54": [[], [note("焦がす", "こがす", 2, "to burn or scorch", "quemar", "queimar")]],
   "55-56": [
@@ -53,15 +66,27 @@ const vocabularyNotes = {
   "87-89": [[], [note("混む", "こむ", 1, "to be crowded", "estar congestionado", "estar congestionado")]],
   "90-92": [[note("冷める", "さめる", 2, "to cool down", "enfriarse", "esfriar")], []],
   "99-101": [[], [note("感想", "かんそう", 2, "impressions", "impresiones", "impressões")]],
-  "105-107": [[note("込める", "こめる", 1, "to put feeling into", "poner sentimiento en", "colocar sentimento em")], []],
-  "108-109": [[], [note("企画", "きかく", 1, "planning or proposal", "planificación o propuesta", "planejamento ou proposta")]],
-  "110-112": [[], [note("わざわざ", "わざわざ", 1, "going out of one's way", "tomarse la molestia", "fazer questão de ir")]],
+  "105-107": [
+    [note("込める", "こめる", 1, "to put feeling into", "poner sentimiento en", "colocar sentimento em")],
+    [],
+  ],
+  "108-109": [
+    [],
+    [note("企画", "きかく", 1, "planning or proposal", "planificación o propuesta", "planejamento ou proposta")],
+  ],
+  "110-112": [
+    [],
+    [note("わざわざ", "わざわざ", 1, "going out of one's way", "tomarse la molestia", "fazer questão de ir")],
+  ],
   "123-125": [[], [note("挑戦", "ちょうせん", 1, "challenge or attempt", "desafío o intento", "desafio ou tentativa")]],
   "130-132": [[note("自信", "じしん", 1, "confidence", "confianza en uno mismo", "autoconfiança")], []],
-  "149-151": [[], [
-    note("予想", "よそう", 1, "expectation", "expectativa", "expectativa"),
-    note("混む", "こむ", 1, "to be crowded", "estar lleno de gente", "estar lotado"),
-  ]],
+  "149-151": [
+    [],
+    [
+      note("予想", "よそう", 1, "expectation", "expectativa", "expectativa"),
+      note("混む", "こむ", 1, "to be crowded", "estar lleno de gente", "estar lotado"),
+    ],
+  ],
 };
 
 const kanjiLevels = new Map(

@@ -66,9 +66,11 @@ export const LESSONS_53_55 = {
             ],
           },
           {
-            title: "¡No uses la forma llana de diccionario antes de と思う cuando quieras decir «Pienso / planeo hacer X»!",
+            title:
+              "¡No uses la forma llana de diccionario antes de と思う cuando quieras decir «Pienso / planeo hacer X»!",
             wrong: {
-              literal: "Forma de diccionario + と思う suena como predecir la acción de otra persona, no tu propia intención.",
+              literal:
+                "Forma de diccionario + と思う suena como predecir la acción de otra persona, no tu propia intención.",
             },
             right: {
               en: "Estoy pensando en subir el monte Takao este fin de semana.",
@@ -155,7 +157,8 @@ export const LESSONS_53_55 = {
                 en: "¡Buenísima idea! Está programado que volvamos a Kichijōji alrededor de las tres, ¡así que se los podemos entregar todavía calientitos!",
               },
             ],
-            punchline: "Kenji-san recibió sus dango de sésamo calientitos a las 3:04 p. m., justo a tiempo según lo programado.",
+            punchline:
+              "Kenji-san recibió sus dango de sésamo calientitos a las 3:04 p. m., justo a tiempo según lo programado.",
           },
         ],
       },
@@ -231,7 +234,8 @@ export const LESSONS_53_55 = {
           "会議は十時に始まって予定です。",
           "会議は十時に始まりの予定です。",
         ],
-        explanation: "Los verbos se unen a 予定です en forma llana de diccionario (始まる予定です); los sustantivos usan の予定です.",
+        explanation:
+          "Los verbos se unen a 予定です en forma llana de diccionario (始まる予定です); los sustantivos usan の予定です.",
       },
     },
     takeaway:
@@ -329,7 +333,8 @@ export const LESSONS_53_55 = {
             ],
           },
           {
-            title: "¡Reserva てしまう / ちゃう para lamentos o finalización total, no para acciones cotidianas neutras!",
+            title:
+              "¡Reserva てしまう / ちゃう para lamentos o finalización total, no para acciones cotidianas neutras!",
             wrong: {
               literal: "Suena como «¡Todas las mañanas me despierto a las siete sin querer / lamentablemente!»",
             },
@@ -704,7 +709,8 @@ export const LESSONS_53_55 = {
         explanation: "Los verbos terminados en -す (壊す, 消す, 落とす, 直す) son siempre transitivos y llevan を.",
       },
       "l55-check-keys": {
-        prompt: "¡Por fin aparecieron tus llaves perdidas! ¿Qué oración dice de forma natural «¡Aparecieron mis llaves!»?",
+        prompt:
+          "¡Por fin aparecieron tus llaves perdidas! ¿Qué oración dice de forma natural «¡Aparecieron mis llaves!»?",
         choices: ["鍵を見つけました！", "鍵が見つかりました！", "鍵を見つかりました！", "鍵が見つけました！"],
         explanation:
           "鍵が見つかりました (intransitivo 見つかる + が) significa «¡Aparecieron / se encontraron mis llaves!» (mientras que 鍵を見つけました significa «¡Encontré las llaves!»).",
@@ -732,7 +738,8 @@ export const LESSONS_53_55 = {
       {
         name: "文解き · Fumitoki",
         action: "Inspecciona を vs. が en oraciones reales con pares",
-        reason: "Practica identificar la agencia frente a los estados resultantes dentro de oraciones japonesas completas.",
+        reason:
+          "Practica identificar la agencia frente a los estados resultantes dentro de oraciones japonesas completas.",
       },
     ],
   },
@@ -815,7 +822,8 @@ export const MEDIA_53_55 = {
 export const META_53_55 = {
   "volitional-and-plans": {
     title: "Forma volitiva y pensar en hacer algo (意向形・ようと思う・予定だ)",
-    subtitle: "Construir la forma volitiva (行こう・食べよう), expresar intenciones (ようと思う) y horarios firmes (予定だ)",
+    subtitle:
+      "Construir la forma volitiva (行こう・食べよう), expresar intenciones (ようと思う) y horarios firmes (予定だ)",
     summary:
       "Planear una caminata de fin de semana al monte Takao muestra cómo el coloquial «¡vamos!» (行こう) también impulsa «estoy pensando en ir» (行こうと思う), frente a un itinerario confirmado (予定だ).",
     focusPoints: [

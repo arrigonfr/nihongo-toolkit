@@ -13,7 +13,8 @@ export const LESSONS_65_67 = {
   "two-faces-of-souda": {
     status: "draft",
     hook: {
-      setting: "10:15 a. m. · Pegando la nariz al tibio escaparate de cristal de una panadería recién inaugurada en Kichijōji",
+      setting:
+        "10:15 a. m. · Pegando la nariz al tibio escaparate de cristal de una panadería recién inaugurada en Kichijōji",
       text: "Leo señala un melon-pan dorado y cubierto de azúcar que brilla bajo las luces de la panadería y quiere decir: «¡Guau, eso **se ve delicioso**!». Un solo carácter de hiragana —**`い`**— marca la diferencia entre sonar súper natural y sonar un poco gracioso: **`おいしそう`** (quitando la `い`) significa *«¡Se ve delicioso!»* (¡juzgando con tus propios ojos!). Deja esa `い` ahí —**`おいしいそうだ`**— y de repente significa *«¡Escuché que es delicioso!»* (¡un rumor o comentario de alguien más!). Hoy desenredamos lado a lado las **dos caras de `そうだ`**, además de las dos trampas famosas **`いい → よさそう`** y **`ない → なさそう`**, para que nunca vuelvas a mezclar lo que ves con lo que escuchaste.",
     },
     sections: {
@@ -218,18 +219,19 @@ export const LESSONS_65_67 = {
           "このチーズケーキはおいしいだそうです！",
           "このチーズケーキはおいしくそうです！",
         ],
-        explanation:
-          "La apariencia visual quita la い final de los adjetivos い: おいしそうです («se ve delicioso»).",
+        explanation: "La apariencia visual quita la い final de los adjetivos い: おいしそうです («se ve delicioso»).",
       },
       "l65-check-hearsay": {
-        prompt: "Leíste en una guía turística que Kioto está muy concurrido en noviembre. ¿Cómo reportas esa información?",
+        prompt:
+          "Leíste en una guía turística que Kioto está muy concurrido en noviembre. ¿Cómo reportas esa información?",
         choices: [
           "十一月の京都はとても混みそうです。",
           "十一月の京都はとても混んでいるそうです。",
           "十一月の京都はとても混みだそうです。",
           "十一月の京都はとても混んでなさそうです。",
         ],
-        explanation: "El reporte de terceros («escuché/leí que…») mantiene la forma llana completa: 混んでいるそうです.",
+        explanation:
+          "El reporte de terceros («escuché/leí que…») mantiene la forma llana completa: 混んでいるそうです.",
       },
       "l65-check-yosasou": {
         prompt: "¿Cómo se dice «Este hotel se ve bueno (いい)» usando el そうだ visual?",
@@ -243,15 +245,15 @@ export const LESSONS_65_67 = {
           "El irregular いい inserta さ antes del そうだ visual → よさそうです (mientras que いいそうです significa «escuché que es bueno»).",
       },
       "l65-check-imminent": {
-        prompt: "¡Mira la taza de café rebosante de Leo! ¿Cómo se dice «Parece que está a punto de derramarse (こぼれる)»?",
+        prompt:
+          "¡Mira la taza de café rebosante de Leo! ¿Cómo se dice «Parece que está a punto de derramarse (こぼれる)»?",
         choices: [
           "コーヒーがこぼれるそうです！",
           "コーヒーがこぼれそうです！",
           "コーヒーがこぼれたそうです！",
           "コーヒーがこぼれなさそうです！",
         ],
-        explanation:
-          "«Parece a punto de pasar en cualquier segundo» usa V(raíz ます) + そうです: こぼれそうです！",
+        explanation: "«Parece a punto de pasar en cualquier segundo» usa V(raíz ます) + そうです: こぼれそうです！",
       },
     },
     takeaway:
@@ -460,8 +462,7 @@ export const LESSONS_65_67 = {
           "もう閉まったのみたいです。",
           "もう閉まっただみたいです。",
         ],
-        explanation:
-          "La deducción sensorial directa usa forma llana + みたいです (o ようです): 閉まったみたいです.",
+        explanation: "La deducción sensorial directa usa forma llana + みたいです (o ようです): 閉まったみたいです.",
       },
       "l66-check-harurashii": {
         prompt:
@@ -472,8 +473,7 @@ export const LESSONS_65_67 = {
           "やっと春のみたい天気になりましたね！",
           "やっと春そう天気になりましたね！",
         ],
-        explanation:
-          "[Sustantivo] + らしい expresa «verdaderamente típico / propio de [Sustantivo]»: 春らしい天気.",
+        explanation: "[Sustantivo] + らしい expresa «verdaderamente típico / propio de [Sustantivo]»: 春らしい天気.",
       },
       "l66-check-simile": {
         prompt: "¿Qué oración construye correctamente un símil: «Ella canta como una profesional (プロ)»?",
@@ -495,8 +495,7 @@ export const LESSONS_65_67 = {
           "あの新しいラーメン屋、すごく人気のらしいよ。",
           "あの新しいラーメン屋、すごく人気らしいだ。",
         ],
-        explanation:
-          "らしい se une directamente a sustantivos y raíces de adjetivos な (sin だ ni の): 人気らしいよ.",
+        explanation: "らしい se une directamente a sustantivos y raíces de adjetivos な (sin だ ni の): 人気らしいよ.",
       },
     },
     takeaway:
@@ -716,7 +715,8 @@ export const LESSONS_65_67 = {
           "カレーのにおいにします！",
           "カレーのにおいでします！",
         ],
-        explanation: "Las sensaciones (olor, sonido, voz, sabor, presentimiento) siempre usan がする: カレーのにおいがします！",
+        explanation:
+          "Las sensaciones (olor, sonido, voz, sabor, presentimiento) siempre usan がする: カレーのにおいがします！",
       },
       "l67-check-nimieru": {
         prompt: "¿Cómo dices «Con paredes blancas, la habitación se ve amplia (広い)»?",
@@ -753,7 +753,8 @@ export const LESSONS_65_67 = {
       {
         name: "文解き · Fumitoki",
         action: "Inspeccionar がする, に見える y 〜がる en texto real",
-        reason: "Observa cómo los verbos sensoriales y los sentimientos de tercera persona enmarcan relatos cotidianos.",
+        reason:
+          "Observa cómo los verbos sensoriales y los sentimientos de tercera persona enmarcan relatos cotidianos.",
       },
       {
         name: "言葉 · Kotoba",
@@ -854,7 +855,8 @@ export const META_65_67 = {
   "seems-like-youda-mitai-rashii": {
     levelBadge: "JLPT N4",
     title: "Parece que, se parece y al parecer (ようだ・みたいだ・らしい)",
-    subtitle: "Deducción por evidencia directa (ようだ / みたいだ), símiles (ような / みたいな) e información externa/tipicidad (らしい)",
+    subtitle:
+      "Deducción por evidencia directa (ようだ / みたいだ), símiles (ような / みたいな) e información externa/tipicidad (らしい)",
     summary:
       "Ver paraguas mojados afuera de Kissaten Kohaku (雨が降っているみたいだ) frente a leer un aviso meteorológico (台風が来るらしい) hace que ようだ, みたいだ y らしい encajen de forma intuitiva.",
     focusPoints: [
@@ -866,7 +868,8 @@ export const META_65_67 = {
   "senses-noticing-and-garu": {
     levelBadge: "JLPT N4",
     title: "Sentidos, darse cuenta y leer a los demás (がする・に見える・に気がつく・がる)",
-    subtitle: "Reportar olores/sonidos (がする), impresiones visuales (に見える), darse cuenta (に気がつく) y sentimientos de terceros (がる・がり)",
+    subtitle:
+      "Reportar olores/sonidos (がする), impresiones visuales (に見える), darse cuenta (に気がつく) y sentimientos de terceros (がる・がり)",
     summary:
       "Oler café recién hecho a media cuadra (いいにおいがする), notar la mirada de Mochi (に気がつく) y hablar de alguien más que tiene frío (寒がっている / 寒がり) desbloquea el kit sensorial del japonés.",
     focusPoints: [

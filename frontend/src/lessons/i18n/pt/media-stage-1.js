@@ -3,7 +3,8 @@
 export const MEDIA_STAGE_1 = {
   "three-scripts-convenience-store.hero": {
     alt: "Leo de olhos arregalados no balcão iluminado de uma loja de conveniência em Tóquio segurando um onigiri enquanto o atendente sorridente aponta para um micro-ondas",
-    caption: "Primeiro dia em Tóquio: o instante em que uma única pergunta educada no caixa do konbini faz o tempo parar.",
+    caption:
+      "Primeiro dia em Tóquio: o instante em que uma única pergunta educada no caixa do konbini faz o tempo parar.",
   },
   "three-scripts-convenience-store.scene.The 7:08 a.m. Register Speed-Run": {
     alt: "Leo e Mika rindo juntos do lado de fora de uma loja de conveniência iluminada em Tóquio ao entardecer com onigiris e cafés",

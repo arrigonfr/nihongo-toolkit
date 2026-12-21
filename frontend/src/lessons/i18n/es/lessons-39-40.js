@@ -213,7 +213,12 @@ export const LESSONS_39_40 = {
       "l39-check-nandesu": {
         prompt:
           "Alguien pregunta por qué la tienda está cerrada hoy. ¿Cómo explicas «Porque hoy es día de cierre habitual (定休日)» usando んです?",
-        choices: ["今日は定休日だんです。", "今日は定休日なんです。", "今日は定休日のんです。", "今日は定休日ですんです。"],
+        choices: [
+          "今日は定休日だんです。",
+          "今日は定休日なんです。",
+          "今日は定休日のんです。",
+          "今日は定休日ですんです。",
+        ],
         explanation:
           "Los sustantivos y los adjetivos な en presente afirmativo siempre llevan なんです (nunca だんです ni ですんです).",
       },
@@ -225,23 +230,19 @@ export const LESSONS_39_40 = {
           "どうしたんですか («¡¿Qué pasó?!») conecta directamente con la escena sorprendente que tienes delante.",
       },
       "l39-check-ndesuga": {
-        prompt:
-          "¿Qué apertura ofrece contexto con cortesía antes de pedirle ayuda a un empleado de la estación?",
+        prompt: "¿Qué apertura ofrece contexto con cortesía antes de pedirle ayuda a un empleado de la estación?",
         choices: [
           "すみません、渋谷へ行きたいんですが、何番線ですか。",
           "すみません、渋谷へ行きますんですが、何番線ですか。",
           "すみません、渋谷へ行きたいだんですが、何番線ですか。",
           "すみません、渋谷へ行きたいのですから、何番線ですか。",
         ],
-        explanation:
-          "Forma llana (行きたい) + んですが presenta con suavidad tu situación antes de la pregunta.",
+        explanation: "Forma llana (行きたい) + んですが presenta con suavidad tu situación antes de la pregunta.",
       },
       "l39-check-formal": {
-        prompt:
-          "En un ensayo formal o artículo de noticias, ¿en qué se convierte el んです hablado?",
+        prompt: "En un ensayo formal o artículo de noticias, ¿en qué se convierte el んです hablado?",
         choices: ["んます", "のです", "んだす", "なです"],
-        explanation:
-          "El んです hablado es una contracción del のです formal/escrito (llano: のだ).",
+        explanation: "El んです hablado es una contracción del のです formal/escrito (llano: のだ).",
       },
     },
     takeaway:
@@ -443,8 +444,7 @@ export const LESSONS_39_40 = {
     ],
     miniChecks: {
       "l40-check-kureru": {
-        prompt:
-          "Kenji-san TE dio una bolsa de granos de café. ¿Qué verbo DEBES usar si Kenji-san es el tema?",
+        prompt: "Kenji-san TE dio una bolsa de granos de café. ¿Qué verbo DEBES usar si Kenji-san es el tema?",
         choices: [
           "健司さんはコーヒー豆をあげました。",
           "健司さんはコーヒー豆をくれました。",
@@ -467,20 +467,17 @@ export const LESSONS_39_40 = {
           "Cuando quien recibe es el tema, usa もらう y marca a quien da con に o から: 健司さんにもらいました.",
       },
       "l40-check-ageru": {
-        prompt:
-          "¿Qué oración dice correctamente «Le di un regalo de cumpleaños a mi amigo»?",
+        prompt: "¿Qué oración dice correctamente «Le di un regalo de cumpleaños a mi amigo»?",
         choices: [
           "私は友達に誕生日プレゼントをくれました。",
           "私は友達に誕生日プレゼントをあげました。",
           "私は友達に誕生日プレゼントをもらいました。",
           "私は友達から誕生日プレゼントをあげました。",
         ],
-        explanation:
-          "Dar hacia afuera desde ti hacia otra persona usa あげる con el destinatario marcado por に.",
+        explanation: "Dar hacia afuera desde ti hacia otra persona usa あげる con el destinatario marcado por に.",
       },
       "l40-check-org-kara": {
-        prompt:
-          "Recibiste un certificado de tu escuela (学校). ¿Qué partícula es mejor después de 学校?",
+        prompt: "Recibiste un certificado de tu escuela (学校). ¿Qué partícula es mejor después de 学校?",
         choices: [
           "学校から証明書をもらいました。",
           "学校を証明書をもらいました。",

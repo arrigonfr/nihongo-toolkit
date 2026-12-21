@@ -13,8 +13,7 @@ export const LESSONS_59_61 = {
   "starting-continuing-finishing": {
     status: "draft",
     hook: {
-      setting:
-        "16h50 · Caminhando pela Nakamichi-dōri em Kichijōji quando o céu desaba de repente sem aviso",
+      setting: "16h50 · Caminhando pela Nakamichi-dōri em Kichijōji quando o céu desaba de repente sem aviso",
       text: "Em um segundo Leo está admirando uma caneca de cerâmica na vitrine de uma loja; no segundo seguinte, pingos grossos de chuva *irrompem do nada* (**`雨が降り出した！`**). De volta ao Kissaten Kohaku, ele abre sua apostila de N4 (**`勉強し始める`**), continua lendo com firmeza por uma hora (**`読み続ける`**) e finalmente termina o capítulo inteiro (**`読み終わる`**)! O japonês acompanha o **ciclo de vida exato de qualquer ação** — início gradual, irrupção súbita, persistência contínua e conclusão completa — simplesmente encaixando **quatro verbos auxiliares curtinhos** direto na **raiz de `ます`** de qualquer verbo: **`始める`**, **`出す`**, **`続ける`** e **`終わる`**.",
     },
     sections: {
@@ -66,7 +65,8 @@ export const LESSONS_59_61 = {
           {
             title: "Não Coloque Forma て nem Forma de Dicionário Antes de 始める・続ける・終わる・出す!",
             wrong: {
-              literal: "Os auxiliares de fase se ligam APENAS à raiz de ます (nunca à forma て nem à forma de dicionário).",
+              literal:
+                "Os auxiliares de fase se ligam APENAS à raiz de ます (nunca à forma て nem à forma de dicionário).",
             },
             right: {
               en: "Terminei de ler o livro. Começou a chover de repente.",
@@ -223,26 +223,18 @@ export const LESSONS_59_61 = {
       "l59-check-dasu": {
         prompt:
           "Enquanto caminha na rua, pingos grossos de chuva começam a cair de repente do nada. Qual verbo captura melhor essa irrupção súbita?",
-        choices: [
-          "雨が降り終わりました。",
-          "雨が降り出しました！",
-          "雨が降る出しました！",
-          "雨が降って出しました！",
-        ],
-        explanation:
-          "Inícios súbitos e inesperados usam V(raiz de ます) + 出す → 降り出しました!",
+        choices: ["雨が降り終わりました。", "雨が降り出しました！", "雨が降る出しました！", "雨が降って出しました！"],
+        explanation: "Inícios súbitos e inesperados usam V(raiz de ます) + 出す → 降り出しました!",
       },
       "l59-check-hajimeru": {
-        prompt:
-          "Você começou intencionalmente a estudar japonês há seis meses. Qual frase é a mais natural?",
+        prompt: "Você começou intencionalmente a estudar japonês há seis meses. Qual frase é a mais natural?",
         choices: [
           "半年前に日本語を勉強し出しました。",
           "半年前に日本語を勉強し始めました。",
           "半年前に日本語を勉強して始めました。",
           "半年前に日本語を勉強する始めました。",
         ],
-        explanation:
-          "Inícios intencionais e planejados usam V(raiz de ます) + 始める → 勉強し始めました.",
+        explanation: "Inícios intencionais e planejados usam V(raiz de ます) + 始める → 勉強し始めました.",
       },
       "l59-check-tsuzukeru": {
         prompt: "Como se diz 'Continuei andando (歩く) por duas horas'?",
@@ -252,20 +244,17 @@ export const LESSONS_59_61 = {
           "二時間歩き続けました。",
           "二時間歩いた続けました。",
         ],
-        explanation:
-          "Encaixe 続ける diretamente na raiz de ます (歩き + 続ける → 歩き続けました).",
+        explanation: "Encaixe 続ける diretamente na raiz de ます (歩き + 続ける → 歩き続けました).",
       },
       "l59-check-owaru": {
-        prompt:
-          "Como se diz 'Assim que eu terminar de escrever (書く) este e-mail, vou para casa'?",
+        prompt: "Como se diz 'Assim que eu terminar de escrever (書く) este e-mail, vou para casa'?",
         choices: [
           "このメールを書き終わったら、帰ります。",
           "このメールを書いて終わったら、帰ります。",
           "このメールを書く終わったら、帰ります。",
           "このメールを書いた終わったら、帰ります。",
         ],
-        explanation:
-          "Encaixe 終わる diretamente na raiz de ます (書き + 終わる → 書き終わったら).",
+        explanation: "Encaixe 終わる diretamente na raiz de ます (書き + 終わる → 書き終わったら).",
       },
     },
     takeaway:
@@ -273,8 +262,7 @@ export const LESSONS_59_61 = {
     practiceTools: [
       {
         action: "Treine raízes de ます para verbos compostos",
-        reason:
-          "Lembrar a raiz de ます na hora permite encaixar 始める, 出す, 続ける e 終わる sem esforço.",
+        reason: "Lembrar a raiz de ます na hora permite encaixar 始める, 出す, 続ける e 終わる sem esforço.",
       },
       {
         action: "Inspecione verbos compostos de fase em textos",
@@ -491,8 +479,7 @@ export const LESSONS_59_61 = {
           "今、電車に乗ったところです。",
           "今、電車に乗ったばかりです。",
         ],
-        explanation:
-          "'Prestes a fazer V' usa V(forma de dicionário) + ところです: 乗るところです.",
+        explanation: "'Prestes a fazer V' usa V(forma de dicionário) + ところです: 乗るところです.",
       },
       "l60-check-bakari-vs-tokoro": {
         prompt:
@@ -514,8 +501,7 @@ export const LESSONS_59_61 = {
           "Uma entrega pontual antes de um prazo-limite exige までに ('no máximo até'), não まで ('continuamente até').",
       },
       "l60-check-made-continuous": {
-        prompt:
-          "Escolha a partícula certa: 図書館で六時 ___ 勉強します ('Vou estudar na biblioteca até as 18h').",
+        prompt: "Escolha a partícula certa: 図書館で六時 ___ 勉強します ('Vou estudar na biblioteca até as 18h').",
         choices: ["までに", "まで", "ばかり", "ところ"],
         explanation: "Estudar continuamente até as 18h usa まで (sem に).",
       },
@@ -586,7 +572,8 @@ export const LESSONS_59_61 = {
           {
             title: "Use 間に (Não 間 Sozinho!) Para Um Evento Pontual Dentro de Um Período!",
             wrong: {
-              literal: "Soa como se o telefone tivesse tocado sem parar durante os 20 minutos inteiros em que você tomou café!",
+              literal:
+                "Soa como se o telefone tivesse tocado sem parar durante os 20 minutos inteiros em que você tomou café!",
             },
             right: {
               en: "Enquanto eu estava tomando café, o telefone tocou.",
@@ -737,12 +724,10 @@ export const LESSONS_59_61 = {
           "赤ちゃんが寝ているおきに、ずっとテレビを見ていました。",
           "赤ちゃんが寝た間、ずっとテレビを見ていました。",
         ],
-        explanation:
-          "Quando a Ação B continua durante TODA a duração do Estado A (ずっと), use 間 sozinho (sem に).",
+        explanation: "Quando a Ação B continua durante TODA a duração do Estado A (ずっと), use 間 sozinho (sem に).",
       },
       "l61-check-aidani-punctuated": {
-        prompt:
-          "Como se diz 'Enquanto eu estava fora de casa (留守), um amigo passou lá'?",
+        prompt: "Como se diz 'Enquanto eu estava fora de casa (留守), um amigo passou lá'?",
         choices: [
           "留守の間、友達が来ました。",
           "留守の間に、友達が来ました。",
@@ -760,8 +745,7 @@ export const LESSONS_59_61 = {
           "このバスは十五分おきに来ます。",
           "このバスは十五分までに来ます。",
         ],
-        explanation:
-          "Intervalos regulares repetitivos usam [Duração] + おきに: 十五分おきに来ます.",
+        explanation: "Intervalos regulares repetitivos usam [Duração] + おきに: 十五分おきに来ます.",
       },
       "l61-check-ichinichi-okini": {
         prompt: "O que significa 一日おきにジムへ行きます?",
@@ -882,8 +866,7 @@ export const META_59_61 = {
   },
   "timing-tokoro-bakari-madeni": {
     title: "Agora Mesmo, Recém-Terminado e Prazos (ところ・たばかり・までに)",
-    subtitle:
-      "Marcando momentos exatos com ところ, conclusões recentes com たばかり / さっき e prazos com までに",
+    subtitle: "Marcando momentos exatos com ところ, conclusões recentes com たばかり / さっき e prazos com までに",
     summary:
       "Tentar vencer o horário-limite das 17h nos correios (五時までに) enquanto Mika liga bem na hora em que ele está saindo pela porta (出るところ) torna inesquecíveis os marcadores de tempo de precisão do N4.",
     focusPoints: [
@@ -894,8 +877,7 @@ export const META_59_61 = {
   },
   "while-during-aida-okini": {
     title: "Enquanto, Durante e Repetindo em Intervalos (間・間に・おきに)",
-    subtitle:
-      "Distinguindo 間 contínuo de 間に pontual, além de intervalos recorrentes com おきに",
+    subtitle: "Distinguindo 間 contínuo de 間に pontual, além de intervalos recorrentes com おきに",
     summary:
       "Pegar um trem que passa a cada dez minutos (十分おきに) e cochilar enquanto Mika lê (寝ている間に) esclarece por que uma única partícula に transforma 間.",
     focusPoints: [

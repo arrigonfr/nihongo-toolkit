@@ -206,23 +206,19 @@ export const LESSONS_73_74 = {
     ],
     miniChecks: {
       "l73-check-irassharu": {
-        prompt:
-          "Qual único verbo honorífico substitui TODOS OS TRÊS: いる (estar), 行く (ir) e 来る (vir)?",
+        prompt: "Qual único verbo honorífico substitui TODOS OS TRÊS: いる (estar), 行く (ir) e 来る (vir)?",
         choices: ["なさる", "いらっしゃる", "召し上がる", "おっしゃる"],
-        explanation:
-          "いらっしゃる (polido: いらっしゃいます) é o verbo honorífico para いる, 行く e 来る.",
+        explanation: "いらっしゃる (polido: いらっしゃいます) é o verbo honorífico para いる, 行く e 来る.",
       },
       "l73-check-oninaru": {
-        prompt:
-          "Como você pergunta de forma honorífica a um professor respeitado 'O senhor já leu (読む) este livro?'",
+        prompt: "Como você pergunta de forma honorífica a um professor respeitado 'O senhor já leu (読む) este livro?'",
         choices: [
           "先生、もうこの本をお読みになりましたか。",
           "先生、もうこの本をお読むになりましたか。",
           "先生、もうこの本をご読みになりましたか。",
           "先生、もうこの本を読んでになりましたか。",
         ],
-        explanation:
-          "Coloque o radical ます do verbo dentro de お〜になる: お読みになりましたか.",
+        explanation: "Coloque o radical ます do verbo dentro de お〜になる: お読みになりましたか.",
       },
       "l73-check-self-ban": {
         prompt: "Por que 私は明日、大阪へいらっしゃいます está ERRADO?",
@@ -232,20 +228,12 @@ export const LESSONS_73_74 = {
           "大阪 exige に em vez de へ.",
           "いらっしゃいます significa apenas 'comer'.",
         ],
-        explanation:
-          "O keigo honorífico eleva os outros (clientes, convidados, chefes) — nunca a si mesmo!",
+        explanation: "O keigo honorífico eleva os outros (clientes, convidados, chefes) — nunca a si mesmo!",
       },
       "l73-check-okudasai": {
-        prompt:
-          "Como você convida polidamente um convidado a aguardar um momento usando お〜ください?",
-        choices: [
-          "少々お待ちください。",
-          "少々お待つください。",
-          "少々お待ちになるください。",
-          "少々ご待ちください。",
-        ],
-        explanation:
-          "Encaixe お e ください ao redor do radical ます do verbo: 少々お待ちください.",
+        prompt: "Como você convida polidamente um convidado a aguardar um momento usando お〜ください?",
+        choices: ["少々お待ちください。", "少々お待つください。", "少々お待ちになるください。", "少々ご待ちください。"],
+        explanation: "Encaixe お e ください ao redor do radical ます do verbo: 少々お待ちください.",
       },
     },
     takeaway:
@@ -443,16 +431,14 @@ export const LESSONS_73_74 = {
     ],
     miniChecks: {
       "l74-check-degozaimasu": {
-        prompt:
-          "Qual frase é o equivalente ultrapolido de こちらが今日のメニューです ('Este é o cardápio de hoje')?",
+        prompt: "Qual frase é o equivalente ultrapolido de こちらが今日のメニューです ('Este é o cardápio de hoje')?",
         choices: [
           "こちらが今日のメニューにございます。",
           "こちらが今日のメニューでございます。",
           "こちらが今日のメニューいたします。",
           "こちらが今日のメニューいらっしゃいます。",
         ],
-        explanation:
-          "でございます é o equivalente ultrapolido de です (enquanto ございます substitui あります).",
+        explanation: "でございます é o equivalente ultrapolido de です (enquanto ございます substitui あります).",
       },
       "l74-check-itashimasu": {
         prompt:
@@ -469,26 +455,18 @@ export const LESSONS_73_74 = {
       "l74-check-moushimasu": {
         prompt:
           "Como você apresenta humildemente seu nome ('Meu nome é Leo') a uma hospedeira de ryokan em Quioto ou a um cliente?",
-        choices: [
-          "レオとおっしゃいます。",
-          "レオと申します。",
-          "レオとなさいます。",
-          "レオとございます。",
-        ],
-        explanation:
-          "申します é a forma humilde de 言う usada para o seu próprio nome: レオと申します.",
+        choices: ["レオとおっしゃいます。", "レオと申します。", "レオとなさいます。", "レオとございます。"],
+        explanation: "申します é a forma humilde de 言う usada para o seu próprio nome: レオと申します.",
       },
       "l74-check-gozaimasu-aru": {
-        prompt:
-          "Um recepcionista de hotel diz 'O elevador fica ali'. Qual verbo substitui あります?",
+        prompt: "Um recepcionista de hotel diz 'O elevador fica ali'. Qual verbo substitui あります?",
         choices: [
           "エレベーターはあちらにいたします。",
           "エレベーターはあちらにございます。",
           "エレベーターはあちらになさいます。",
           "エレベーターはあちらに申します。",
         ],
-        explanation:
-          "ございます é o equivalente ultrapolido de あります para objetos inanimados e locais.",
+        explanation: "ございます é o equivalente ultrapolido de あります para objetos inanimados e locais.",
       },
     },
     takeaway:
@@ -570,7 +548,8 @@ export const META_73_74 = {
   },
   "first-steps-humble-keigo": {
     title: "Primeiros Passos no Keigo: Fala Polida e Humilde (ございます・いたします)",
-    subtitle: "Reconhecendo ございます, でございます e o humilde いたします em lojas, hotéis e cumprimentos de trabalho",
+    subtitle:
+      "Reconhecendo ございます, でございます e o humilde いたします em lojas, hotéis e cumprimentos de trabalho",
     summary:
       "Fazer check-in em um ryokan de Quioto e apresentar-se a um cliente revela por que os atendentes dizem ございます e いたします — dando ao Leo uma ponte suave do N4 para o N3 e o keigo completo do N2.",
     focusPoints: [

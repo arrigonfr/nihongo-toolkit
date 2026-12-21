@@ -36,11 +36,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Tomando en cuenta los resultados de la encuesta a clientes, redactamos un plan de mejora del servicio.",
-                literal: "Pisando firmemente los resultados de la encuesta a clientes, creamos una propuesta de mejora del servicio.",
+                literal:
+                  "Pisando firmemente los resultados de la encuesta a clientes, creamos una propuesta de mejora del servicio.",
               },
               {
                 en: "Esta propuesta de presupuesto está armada bajo la premisa de que las ventas del próximo año fiscal aumentarán.",
-                literal: "Este plan de presupuesto está ensamblado con el aumento de las ventas del próximo año como premisa.",
+                literal:
+                  "Este plan de presupuesto está ensamblado con el aumento de las ventas del próximo año como premisa.",
               },
             ],
           },
@@ -62,11 +64,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "En lugar de teorías de escritorio, se necesitan medidas acordes con la realidad del lugar de trabajo.",
-                literal: "No teorías de escritorio, se buscan medidas que se ajusten estrechamente al estado real del sitio.",
+                literal:
+                  "No teorías de escritorio, se buscan medidas que se ajusten estrechamente al estado real del sitio.",
               },
               {
                 en: "Todos los procedimientos se llevaron a cabo estrictamente de acuerdo con los estándares internacionales.",
-                literal: "Todos los procedimientos se avanzaron estrictamente siguiendo los estándares internacionales.",
+                literal:
+                  "Todos los procedimientos se avanzaron estrictamente siguiendo los estándares internacionales.",
               },
               {
                 en: "Verificamos cuidadosamente el contenido del nuevo contrato a la luz de las leyes vigentes.",
@@ -95,7 +99,8 @@ export const LESSONS_191_197 = {
                 en: "Buena idea. Avancemos de acuerdo con las reglas y pongámoslo en marcha el mes que viene bajo la premisa del acuerdo de todo el personal.",
               },
             ],
-            punchline: "Cuatro patrones de políticas del N1 en sesenta segundos: Leo ya habla con fluidez el idioma de las juntas de Tokio.",
+            punchline:
+              "Cuatro patrones de políticas del N1 en sesenta segundos: Leo ya habla con fluidez el idioma de las juntas de Tokio.",
           },
         ],
       },
@@ -117,14 +122,16 @@ export const LESSONS_191_197 = {
               },
               {
                 en: "En el programa se presentaron «recuerdos en torno al primer amor» enviados por los espectadores.",
-                literal: "En el programa se presentaron recuerdos enredados en torno al primer amor enviados por la audiencia.",
+                literal:
+                  "En el programa se presentaron recuerdos enredados en torno al primer amor enviados por la audiencia.",
               },
             ],
           },
           {
             title: "¡No uses 〜に則って para adaptarse a la realidad!",
             wrong: {
-              literal: "Obedeciendo estrictamente las reglas de la realidad del terreno, cambiamos el horario con flexibilidad.",
+              literal:
+                "Obedeciendo estrictamente las reglas de la realidad del terreno, cambiamos el horario con flexibilidad.",
             },
             right: {
               en: "Acorde con la realidad del terreno, ajustamos el horario con flexibilidad.",
@@ -153,7 +160,8 @@ export const LESSONS_191_197 = {
                 en: "¡Ya veo! Entonces sigamos la etiqueta tradicional y recemos con ganas para aprobar el N1 antes de volver a casa.",
               },
             ],
-            punchline: "Entre Mochi y la leyenda del santuario, la suerte de Leo en el N1 está oficialmente respaldada por gatos.",
+            punchline:
+              "Entre Mochi y la leyenda del santuario, la suerte de Leo en el N1 está oficialmente respaldada por gatos.",
           },
         ],
       },
@@ -238,7 +246,8 @@ export const LESSONS_191_197 = {
     practiceTools: [
       {
         action: "Compara に即して, に則って y に照らして",
-        reason: "Observa cómo la elección sutil del kanji cambia el sentido analítico de las oraciones formales en japonés.",
+        reason:
+          "Observa cómo la elección sutil del kanji cambia el sentido analítico de las oraciones formales en japonés.",
       },
       {
         action: "Practica vocabulario político y legal del N1 (実態・規定・判例)",
@@ -269,11 +278,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "El desafío de una pequeña librería independiente acabó desatando un gran movimiento que llevó a la revitalización de toda la calle comercial.",
-                literal: "El reto de una pequeña librería independiente generó un gran movimiento que llega a la revitalización de toda la calle comercial.",
+                literal:
+                  "El reto de una pequeña librería independiente generó un gran movimiento que llega a la revitalización de toda la calle comercial.",
               },
               {
                 en: "En este ryokan, desde la presentación de la comida hasta los arreglos florales de las habitaciones, la atención al detalle es maravillosa.",
-                literal: "Este ryokan, desde el emplatado de la comida hasta llegar al ikebana de la habitación, el cuidado de los detalles es maravilloso.",
+                literal:
+                  "Este ryokan, desde el emplatado de la comida hasta llegar al ikebana de la habitación, el cuidado de los detalles es maravilloso.",
               },
             ],
           },
@@ -294,11 +305,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Incluso ahora, más de diez años después, la emoción de aquel día no se ha desvanecido.",
-                literal: "Incluso llegando al ahora tras pasar más de diez años, la emoción de ese día no se ha desteñido.",
+                literal:
+                  "Incluso llegando al ahora tras pasar más de diez años, la emoción de ese día no se ha desteñido.",
               },
               {
                 en: "Todo en esta tienda es delicioso, y en cuanto a la tarta de temporada, se agota a los diez minutos de abrir.",
-                literal: "Todo en esta tienda es rico, y llegando a la tarta de temporada, se agota en diez minutos tras abrir.",
+                literal:
+                  "Todo en esta tienda es rico, y llegando a la tarta de temporada, se agota en diez minutos tras abrir.",
               },
             ],
           },
@@ -342,11 +355,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Adelantándose a otras empresas del sector, nuestra compañía impulsó la adopción de energías renovables.",
-                literal: "Nuestra empresa, galopando delante de rivales del sector, avanzó la introducción de energía renovable.",
+                literal:
+                  "Nuestra empresa, galopando delante de rivales del sector, avanzó la introducción de energía renovable.",
               },
               {
                 en: "En la sociedad moderna que cambia rápidamente, una actitud de aprendizaje continuo es más importante que nunca.",
-                literal: "Estando dentro de la sociedad moderna que cambia rápido, la postura de seguir aprendiendo es más importante que antes.",
+                literal:
+                  "Estando dentro de la sociedad moderna que cambia rápido, la postura de seguir aprendiendo es más importante que antes.",
               },
             ],
           },
@@ -498,7 +513,8 @@ export const LESSONS_191_197 = {
               },
               {
                 en: "Los resultados de aprobación se comunicarán por correo electrónico en una fecha posterior.",
-                literal: "Los resultados de aprobar/reprobar, en fecha posterior mediante correo electrónico, le contactamos humildemente.",
+                literal:
+                  "Los resultados de aprobar/reprobar, en fecha posterior mediante correo electrónico, le contactamos humildemente.",
               },
               {
                 en: "A partir de finales de marzo, el servicio actual llegará a su fin.",
@@ -552,7 +568,8 @@ export const LESSONS_191_197 = {
                 en: "Aun así, dar todo el discurso sin equivocarse en una sola palabra… ¡eso es muy propio de usted, jefe!",
               },
             ],
-            punchline: "Olvidar los lentes (`私としたことが`) parece pura genialidad cuando te memorizaste el discurso.",
+            punchline:
+              "Olvidar los lentes (`私としたことが`) parece pura genialidad cuando te memorizaste el discurso.",
           },
         ],
       },
@@ -737,7 +754,8 @@ export const LESSONS_191_197 = {
               },
               {
                 en: "Realizamos un simulacro de evacuación asumiendo que había ocurrido un accidente.",
-                literal: "Tratándolo como que un accidente había ocurrido en un caso de uno en diez mil, hicimos un simulacro.",
+                literal:
+                  "Tratándolo como que un accidente había ocurrido en un caso de uno en diez mil, hicimos un simulacro.",
               },
             ],
           },
@@ -757,11 +775,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Con la apertura de la nueva línea ferroviaria, se espera que los turistas locales aumenten aún más.",
-                literal: "Debido a la apertura de la nueva línea, se estima que los turistas de la región aumentarán más.",
+                literal:
+                  "Debido a la apertura de la nueva línea, se estima que los turistas de la región aumentarán más.",
               },
               {
                 en: "Se dice que las artesanías tradicionales de esta región comenzaron hace unos trescientos años.",
-                literal: "La artesanía tradicional de esta región es considerada como haber comenzado hace unos 300 años.",
+                literal:
+                  "La artesanía tradicional de esta región es considerada como haber comenzado hace unos 300 años.",
               },
             ],
           },
@@ -840,7 +860,8 @@ export const LESSONS_191_197 = {
                 en: "¡¿En serio?! Preguntarle a un profesional siempre te enseña algo nuevo.",
               },
             ],
-            punchline: "El consenso de internet (`とされる`) se encuentra con la realidad del tostador (`焙煎士に言わせれば`).",
+            punchline:
+              "El consenso de internet (`とされる`) se encuentra con la realidad del tostador (`焙煎士に言わせれば`).",
           },
         ],
       },
@@ -904,8 +925,7 @@ export const LESSONS_191_197 = {
       "n1-194-check-2": {
         prompt: "Completa el espacio en blanco: 事故の原因は運転手の不注意による（　）。",
         choices: ["ものと見られる", "に言わせれば", "ものとして", "ときたら"],
-        explanation:
-          "**`ものと見られる`** expresa un **análisis periodístico objetivo** («se estima que se debe a…»).",
+        explanation: "**`ものと見られる`** expresa un **análisis periodístico objetivo** («se estima que se debe a…»).",
       },
       "n1-194-check-3": {
         prompt: "Completa el espacio en blanco: この城は戦国時代に築かれた（　）。",
@@ -921,8 +941,7 @@ export const LESSONS_191_197 = {
           "Un consenso histórico de enciclopedia",
           "Un cierre ceremonial cortés",
         ],
-        explanation:
-          "**`私に言わせれば`** introduce un **punto de vista directo, personal y a menudo crítico**.",
+        explanation: "**`私に言わせれば`** introduce un **punto de vista directo, personal y a menudo crítico**.",
       },
     },
     takeaway:
@@ -961,11 +980,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Estaba tan increíblemente ocupado que no tenía tiempo ni de beber agua, ni hablar de almorzar.",
-                literal: "Por el exceso de ocupación, ni hablar del almuerzo, no había tiempo ni siquiera para beber agua.",
+                literal:
+                  "Por el exceso de ocupación, ni hablar del almuerzo, no había tiempo ni siquiera para beber agua.",
               },
               {
                 en: "En esa región hay lugares donde ni siquiera llega la electricidad, ni hablar de señal de celular.",
-                literal: "En esa región, ni hablar de teléfonos móviles, hay lugares donde ni siquiera pasa la electricidad.",
+                literal:
+                  "En esa región, ni hablar de teléfonos móviles, hay lugares donde ni siquiera pasa la electricidad.",
               },
             ],
           },
@@ -986,7 +1007,8 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Su actividad no se limita al campo de la música; se extiende también al cine y a la escritura.",
-                literal: "Su actividad, sin detenerse en el campo de la música, se extiende también al cine y la escritura.",
+                literal:
+                  "Su actividad, sin detenerse en el campo de la música, se extiende también al cine y la escritura.",
               },
               {
                 en: "El movimiento para replantear las formas de trabajo no se limita a las grandes corporaciones.",
@@ -1033,11 +1055,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "De ese atleta no solo impresiona su técnica, sino aún más su fortaleza mental ante cualquier adversidad.",
-                literal: "Ese atleta, ni hablar de su técnica, su fuerza mental que no cede ante ninguna adversidad es fascinante.",
+                literal:
+                  "Ese atleta, ni hablar de su técnica, su fuerza mental que no cede ante ninguna adversidad es fascinante.",
               },
               {
                 en: "Esta biblioteca es tanto un lugar local de aprendizaje como un centro de intercambio intergeneracional.",
-                literal: "Esta biblioteca es también un lugar de aprendizaje local y es también un punto de intercambio entre generaciones.",
+                literal:
+                  "Esta biblioteca es también un lugar de aprendizaje local y es también un punto de intercambio entre generaciones.",
               },
             ],
           },
@@ -1356,20 +1380,17 @@ export const LESSONS_191_197 = {
       "n1-196-check-1": {
         prompt: "Completa el espacio en blanco: 大雪の朝、街の（　）が真っ白に染まっていた。",
         choices: ["屋根という屋根", "屋根ぐるみ", "屋根ずくめ", "屋根まみれ"],
-        explanation:
-          "**`屋根という屋根`** significa **«cada tejado sin excepción»**.",
+        explanation: "**`屋根という屋根`** significa **«cada tejado sin excepción»**.",
       },
       "n1-196-check-2": {
         prompt: "Completa el espacio en blanco: あの村は（　）で観光振興に取り組んでいる。",
         choices: ["村まみれ", "村ずくめ", "村ぐるみ", "ことごとく"],
-        explanation:
-          "**`村ぐるみ`** significa **«todo el pueblo unido como un solo bloque»**.",
+        explanation: "**`村ぐるみ`** significa **«todo el pueblo unido como un solo bloque»**.",
       },
       "n1-196-check-3": {
         prompt: "Completa el espacio en blanco: 倉庫の奥から（　）になった古いアルバムが出てきた。",
         choices: ["ほこりずくめ", "ほこりまみれ", "ほこりぐるみ", "ほこりというほこり"],
-        explanation:
-          "**`ほこりまみれ`** significa **«cubierto físicamente de polvo»**: uso clásico de `〜まみれ`.",
+        explanation: "**`ほこりまみれ`** significa **«cubierto físicamente de polvo»**: uso clásico de `〜まみれ`.",
       },
       "n1-196-check-4": {
         prompt: "¿Qué frase significa «vestido completamente de negro»?",
@@ -1492,7 +1513,8 @@ export const LESSONS_191_197 = {
               },
               {
                 en: "Esa antigua cafetería tenía una atmósfera inconfundiblemente sacada de una película de la era Shōwa.",
-                literal: "Esa antigua cafetería tenía verdaderamente una atmósfera que parecía salir en una película Shōwa.",
+                literal:
+                  "Esa antigua cafetería tenía verdaderamente una atmósfera que parecía salir en una película Shōwa.",
               },
             ],
           },
@@ -1594,8 +1616,7 @@ export const LESSONS_191_197 = {
       "n1-197-check-3": {
         prompt: "Completa el espacio en blanco: こんなに安く買えたなんて、ただ（　）だね。",
         choices: ["も同然", "んばかり", "とばかり", "いかにも"],
-        explanation:
-          "**`ただも同然`** significa **«prácticamente gratis / casi regalado»**.",
+        explanation: "**`ただも同然`** significa **«prácticamente gratis / casi regalado»**.",
       },
       "n1-197-check-4": {
         prompt: "¿Qué oración usa いかにも con mayor naturalidad?",
@@ -1818,7 +1839,8 @@ export const META_191_197 = {
   "status-and-means-omotte": {
     levelBadge: "JLPT N1",
     title: "Mediante, incluso para un experto y justo yo (をもって・にして・ときたら・ともあろうものが・としたことが)",
-    subtitle: "El ceremonial をもって, umbrales notables (にして) e incredulidad exasperada (ときたら・ともあろうものが・としたことが)",
+    subtitle:
+      "El ceremonial をもって, umbrales notables (にして) e incredulidad exasperada (ときたら・ともあろうものが・としたことが)",
     summary:
       "El jefe Takahashi clausura una ceremonia («con esto, concluimos» — 以上をもちまして) y luego se ríe de sí mismo por olvidar sus lentes («¡justo yo!» — 私としたことが / ともあろうものが).",
     focusPoints: [
@@ -1830,7 +1852,8 @@ export const META_191_197 = {
   "formal-assumptions-monotosuru": {
     levelBadge: "JLPT N1",
     title: "Reglas formales, consenso y opinión experta (ものとする・ものと思われる・とされる・に言わせれば)",
-    subtitle: "Estipulaciones oficiales (ものとする・ものとして), consenso periodístico (ものと思われる・とされる) y «si le preguntas a X» (に言わせれば)",
+    subtitle:
+      "Estipulaciones oficiales (ものとする・ものとして), consenso periodístico (ものと思われる・とされる) y «si le preguntas a X» (に言わせれば)",
     summary:
       "Comparar cláusulas de contrato («se estipula que…» — ものとする), noticieros («se estima que…» — ものと見られる / とされる) y la opinión directa de Mika («si me preguntas a mí…» — 私に言わせれば).",
     focusPoints: [

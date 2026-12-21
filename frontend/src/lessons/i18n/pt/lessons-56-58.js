@@ -228,8 +228,7 @@ export const LESSONS_56_58 = {
           "音楽の音を小さくなってください。",
           "音楽の音を小さくてしてください。",
         ],
-        explanation:
-          "Mudar algo deliberadamente com um adjetivo い usa tirar い + くする: 小さくしてください.",
+        explanation: "Mudar algo deliberadamente com um adjetivo い usa tirar い + くする: 小さくしてください.",
       },
       "l56-check-mama": {
         prompt: "Qual frase diz corretamente 'Saí deixando o ar-condicionado ligado (つける)'?",
@@ -258,8 +257,7 @@ export const LESSONS_56_58 = {
           "それにまま大丈夫です！",
           "そのままにしてはいけません！",
         ],
-        explanation:
-          "そのままで大丈夫です ('Está ótimo assim mesmo!') é a expressão idiomática do dia a dia.",
+        explanation: "そのままで大丈夫です ('Está ótimo assim mesmo!') é a expressão idiomática do dia a dia.",
       },
     },
     takeaway:
@@ -500,8 +498,7 @@ export const LESSONS_56_58 = {
           "夜遅く食べないように来ます。",
           "夜遅く食べてようにしています。",
         ],
-        explanation:
-          "Hábitos pessoais conscientes usam V(dicionário / ない) + ようにしています.",
+        explanation: "Hábitos pessoais conscientes usam V(dicionário / ない) + ようにしています.",
       },
       "l57-check-tekuru": {
         prompt:
@@ -512,8 +509,7 @@ export const LESSONS_56_58 = {
           "最近、だんだん寒くするようにしましたね。",
           "最近、だんだん寒くなくなりましたね。",
         ],
-        explanation:
-          "Mudanças que chegam do passado até o AGORA usam 〜てくる / 〜てきた: 寒くなってきましたね.",
+        explanation: "Mudanças que chegam do passado até o AGORA usam 〜てくる / 〜てきた: 寒くなってきましたね.",
       },
       "l57-check-teiku": {
         prompt: "Qual frase significa 'Daqui para frente também vou continuar estudando japonês'?",
@@ -523,8 +519,7 @@ export const LESSONS_56_58 = {
           "これからも日本語を勉強していきました。",
           "これからも日本語を勉強できるようになりました。",
         ],
-        explanation:
-          "Continuar uma ação do AGORA em diante rumo ao futuro usa 〜ていく: 勉強していきます.",
+        explanation: "Continuar uma ação do AGORA em diante rumo ao futuro usa 〜ていく: 勉強していきます.",
       },
     },
     takeaway:
@@ -743,8 +738,7 @@ export const LESSONS_56_58 = {
           "今月はジュースをあまり飲まなかったことにしました。",
           "今月はジュースをあまり飲まないことがあります。",
         ],
-        explanation:
-          "Uma escolha pessoal feita por você mesmo usa V(dicionário / ない) + ことにしました.",
+        explanation: "Uma escolha pessoal feita por você mesmo usa V(dicionário / ない) + ことにしました.",
       },
       "l58-check-rule": {
         prompt:
@@ -755,8 +749,7 @@ export const LESSONS_56_58 = {
           "この会社ではIDカードをつけたことがあります。",
           "この会社ではIDカードをつけるつもりです。",
         ],
-        explanation:
-          "Regras institucionais e políticas definidas sempre usam 〜ことになっています.",
+        explanation: "Regras institucionais e políticas definidas sempre usam 〜ことになっています.",
       },
       "l58-check-kotogaaru-dict": {
         prompt: "O que significa このバスは雨の日に遅れることがあります?",
@@ -777,8 +770,7 @@ export const LESSONS_56_58 = {
           "来年の春、名古屋へ転勤したことがあります。",
           "来年の春、名古屋へ転勤するようにしました。",
         ],
-        explanation:
-          "Decisões externas tomadas por uma empresa ou organização usam 〜ことになりました.",
+        explanation: "Decisões externas tomadas por uma empresa ou organização usam 〜ことになりました.",
       },
     },
     takeaway:

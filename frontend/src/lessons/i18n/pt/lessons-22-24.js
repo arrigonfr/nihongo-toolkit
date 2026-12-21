@@ -219,8 +219,7 @@ export const LESSONS_22_24 = {
           "公園に犬が二匹います。",
           "公園で犬が二匹います。",
         ],
-        explanation:
-          "Localização estática usa に (e não で), e seres vivos como cachorros sempre usam います.",
+        explanation: "Localização estática usa に (e não で), e seres vivos como cachorros sempre usam います.",
       },
       "l22-check-event": {
         prompt: "Como se diz 'Há uma prova de japonês amanhã'?",
@@ -230,27 +229,16 @@ export const LESSONS_22_24 = {
           "明日に、日本語のテストがあります。",
           "明日、日本語のテストをあります。",
         ],
-        explanation:
-          "Eventos como provas, festas e reuniões usam があります, e 明日 não leva に.",
+        explanation: "Eventos como provas, festas e reuniões usam があります, e 明日 não leva に.",
       },
       "l22-check-between": {
         prompt: "Como se diz 'entre o café e a padaria'?",
-        choices: [
-          "喫茶店やパン屋の間",
-          "喫茶店とパン屋の間",
-          "喫茶店にパン屋の間",
-          "喫茶店のパン屋の間",
-        ],
+        choices: ["喫茶店やパン屋の間", "喫茶店とパン屋の間", "喫茶店にパン屋の間", "喫茶店のパン屋の間"],
         explanation: "Sempre ligue os dois pontos de referência com と antes de の間: A と B の間.",
       },
       "l22-check-have": {
         prompt: "Como se diz 'Tenho um irmão mais velho em Osaka'?",
-        choices: [
-          "大阪に兄があります。",
-          "大阪で兄がいます。",
-          "大阪に兄がいます。",
-          "大阪に兄をいます。",
-        ],
+        choices: ["大阪に兄があります。", "大阪で兄がいます。", "大阪に兄がいます。", "大阪に兄をいます。"],
         explanation:
           "Familiares são pessoas vivas, portanto 'ter' ou localizá-los usa がいます com a partícula de localização に.",
       },
@@ -739,8 +727,7 @@ export const LESSONS_22_24 = {
       "l24-check-people": {
         prompt: "Como se pronunciam 'duas pessoas' (二人) e 'quatro pessoas' (四人)?",
         choices: ["ににん / しにん", "ふたり / よにん", "ふたり / よんにん", "ににん / よにん"],
-        explanation:
-          "Duas pessoas é ふたり (leitura nativa irregular) e quatro pessoas é よにん (perde o ん de よん).",
+        explanation: "Duas pessoas é ふたり (leitura nativa irregular) e quatro pessoas é よにん (perde o ん de よん).",
       },
       "l24-check-order": {
         prompt: "Qual frase usa o posicionamento mais natural do contador para 'Comprei duas camisas'?",
@@ -756,8 +743,7 @@ export const LESSONS_22_24 = {
       "l24-check-sanbai": {
         prompt: "Como se pronuncia 三杯 ('três xícaras / tigelas')?",
         choices: ["さんはい", "さんぱい", "さんばい", "みはい"],
-        explanation:
-          "Contadores com H (ほん, ひき, はい) viram b- depois de 3 (さん): さんぼん, さんびき, さんばい.",
+        explanation: "Contadores com H (ほん, ひき, はい) viram b- depois de 3 (さん): さんぼん, さんびき, さんばい.",
       },
     },
     takeaway:
@@ -807,7 +793,8 @@ export const MEDIA_22_24 = {
   },
   "lists-choices-and-limits.hero": {
     alt: "Leo e Mika desempacotando onigiri, morangos, tamagoyaki e chá verde sobre uma toalha xadrez de piquenique no Parque Inokashira",
-    caption: "Preparando um piquenique no parque: listas completas com と, listas de exemplos com や e limites com だけ.",
+    caption:
+      "Preparando um piquenique no parque: listas completas com と, listas de exemplos com や e limites com だけ.",
   },
   "lists-choices-and-limits.section.exhaustive-to": {
     alt: "Leo e Mika dispõem todas as comidas e bebidas que trouxeram para um piquenique",
@@ -866,11 +853,7 @@ export const META_22_24 = {
     subtitle: "Conectando substantivos com clareza usando と exaustivo, や aberto, 'ou' か〜か e 'apenas' だけ",
     summary:
       "Arrumar lanches para um piquenique no parque revela por que o japonês usa conectores diferentes para uma lista completa (と), uma lista de exemplos (や〜など), uma escolha de um ou outro (か〜か) e um limite exato (だけ).",
-    focusPoints: [
-      "Listas completas e 'com': と",
-      "Listas abertas: や (〜など)",
-      "Escolhas (か〜か) e limites (だけ)",
-    ],
+    focusPoints: ["Listas completas e 'com': と", "Listas abertas: や (〜など)", "Escolhas (か〜か) e limites (だけ)"],
   },
   "counters-without-tears": {
     levelBadge: "JLPT N5",

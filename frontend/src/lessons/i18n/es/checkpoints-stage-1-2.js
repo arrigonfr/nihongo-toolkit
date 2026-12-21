@@ -71,12 +71,7 @@ export const READING_PRACTICES_STAGE_1_2 = {
       ],
     },
     {
-      lines: [
-        "Kenji: Aquí está tu café.",
-        "Leo: Muchas gracias.",
-        "Mika: Es tu café, Leo.",
-        "Leo: ¡Muchas gracias!",
-      ],
+      lines: ["Kenji: Aquí está tu café.", "Leo: Muchas gracias.", "Mika: Es tu café, Leo.", "Leo: ¡Muchas gracias!"],
     },
   ],
   "13-14": [

@@ -66,11 +66,13 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Por supuesto este parque está lleno de vida en primavera, y también se llena de gente en la temporada de hojas de otoño.",
-                literal: "Este parque primavera-por-supuesto, otoño-de follaje temporada-también mucha gente-con bulle.",
+                literal:
+                  "Este parque primavera-por-supuesto, otoño-de follaje temporada-también mucha gente-con bulle.",
               },
               {
                 en: "El nuevo equipo tiene tanto personas con mucha experiencia como novatos llenos de energía, así que tiene un gran equilibrio.",
-                literal: "Nuevo equipo experiencia-rica gente-también hay-si, enérgicos novatos-también hay equilibrio bueno.",
+                literal:
+                  "Nuevo equipo experiencia-rica gente-también hay-si, enérgicos novatos-también hay equilibrio bueno.",
               },
             ],
           },
@@ -224,7 +226,8 @@ export const LESSONS_99_105 = {
           "この店はおいしい上に、値段がとても高い。",
           "彼女はピアノが上手な上に、歌もプロ並みだ。",
         ],
-        explanation: "¡Mezclar algo positivo (おいしい) con algo negativo (値段が高い) rompe la regla de misma dirección de 〜上に!",
+        explanation:
+          "¡Mezclar algo positivo (おいしい) con algo negativo (値段が高い) rompe la regla de misma dirección de 〜上に!",
       },
     },
     takeaway:
@@ -244,7 +247,8 @@ export const LESSONS_99_105 = {
   "extent-hodo-kurai-kurabete": {
     status: "draft",
     hook: {
-      setting: "Cena de domingo · Comparando curry casero, películas de comedia y alquileres en Tokio frente a tazones humeantes",
+      setting:
+        "Cena de domingo · Comparando curry casero, películas de comedia y alquileres en Tokio frente a tazones humeantes",
       text: "Leo se ríe con una comedia **hasta el punto de que le duele el estómago** (**`お腹が痛くなるほど笑った`**), prueba un bocado del curry casero de Mika y declara: «¡**Nada es tan delicioso como** el curry casero!» (**`手作りカレーほど美味しいものはない`**). En comparación con comer fuera todas las noches (**`外食に比べて`**), cocinar juntos es muchísimo más barato (**`ずっと安い`**), ¡y Leo come felizmente **tanto como quiere** (**`食べたいだけ`**)! Bienvenido a la **Lección 100**: celebramos un gran hito con el kit completo de grado y comparación del JLPT N3: **`ほど`**, **`ほど〜ない`**, **`くらい / ぐらい`**, **`に比べて`**, **`よりも`** y **`だけ`**.",
     },
     sections: {
@@ -371,7 +375,8 @@ export const LESSONS_99_105 = {
                 en: "¡Qué bueno! Eso sí, no comas tanto que no te puedas mover y no alcances a volver a casa, ¿eh?",
               },
             ],
-            punchline: "Leo se detuvo valientemente en dos platos… y aceptó un recipiente con curry para el almuerzo del lunes.",
+            punchline:
+              "Leo se detuvo valientemente en dos platos… y aceptó un recipiente con curry para el almuerzo del lunes.",
           },
           {
             title: "¡Nunca uses 〜ほど para minimizar algo como «al menos / apenas»!",
@@ -450,7 +455,8 @@ export const LESSONS_99_105 = {
       "n3-l100-q3": {
         prompt: "Llena el espacio: 「去年の夏（　　）、今年は雨の日が多い。」",
         choices: ["に比べて", "ほど", "くらい", "だけ"],
-        explanation: "Establecer una comparación objetiva lado a lado («en comparación con el verano pasado») lleva N + に比べて.",
+        explanation:
+          "Establecer una comparación objetiva lado a lado («en comparación con el verano pasado») lleva N + に比べて.",
       },
       "n3-l100-q4": {
         prompt: "¿Qué significa 「できるだけのことはやった」?",
@@ -460,7 +466,8 @@ export const LESSONS_99_105 = {
           "Solo hice una pequeña cosa.",
           "Todavía no he empezado.",
         ],
-        explanation: "Verbo potencial + だけ significa «tanto como uno puede», así que できるだけのことはやった = «¡Hice todo lo que pude!».",
+        explanation:
+          "Verbo potencial + だけ significa «tanto como uno puede», así que できるだけのことはやった = «¡Hice todo lo que pude!».",
       },
     },
     takeaway:
@@ -499,7 +506,8 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "La vez pasada reprobé por muy poco, ¡así que esta vez sí que sí voy a demostrar que apruebo!",
-                literal: "Vez-pasada lamentablemente reprobé-así-que, esta-vez-precisamente definitivamente aprobaré-mostraré!",
+                literal:
+                  "Vez-pasada lamentablemente reprobé-así-que, esta-vez-precisamente definitivamente aprobaré-mostraré!",
               },
               {
                 en: "Es precisamente porque fue difícil que la sensación de logro al terminar es tan grande.",
@@ -523,7 +531,8 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Desde que mi hermano mayor se mudó a Tokio para la universidad, solo vuelve a casa de nuestros padres una vez al año.",
-                literal: "Hermano ingreso-universidad-por se-mudó-a-Tokio-desde-entonces, año-en una-vez-solo casa-paterna vuelve-no.",
+                literal:
+                  "Hermano ingreso-universidad-por se-mudó-a-Tokio-desde-entonces, año-en una-vez-solo casa-paterna vuelve-no.",
               },
               {
                 en: "Por primera vez en mucho tiempo, solo los cuatro en familia disfrutamos de una comida tranquila juntos.",
@@ -555,7 +564,8 @@ export const LESSONS_99_105 = {
               },
               {
                 en: "Mañana toca madrugar, así que terminemos de empacar esta noche en lo posible.",
-                literal: "Mañana mañana temprana-porque, lo-más-posible esta-noche-dentro equipaje terminemos-de-antemano.",
+                literal:
+                  "Mañana mañana temprana-porque, lo-más-posible esta-noche-dentro equipaje terminemos-de-antemano.",
               },
             ],
           },
@@ -605,7 +615,8 @@ export const LESSONS_99_105 = {
                 en: "¡Perfecto! Hakone en esta estación solo ocurre una vez este año, ¡así que reservemos un Romancecar lo más temprano posible por la mañana!",
               },
             ],
-            punchline: "Cinco minutos después, dos asientos junto a la ventana en el Romancecar de las 8:00 a. m. quedaron oficialmente reservados.",
+            punchline:
+              "Cinco minutos después, dos asientos junto a la ventana en el Romancecar de las 8:00 a. m. quedaron oficialmente reservados.",
           },
           {
             title: "¡No uses せいぜい para elogiar algo enorme o generoso!",
@@ -719,7 +730,8 @@ export const LESSONS_99_105 = {
   "framing-nitsuite-nitotte-taishite": {
     status: "draft",
     hook: {
-      setting: "Jueves por la mañana · Leo puliendo diapositivas para el taller «El futuro del trabajo remoto» de su empresa",
+      setting:
+        "Jueves por la mañana · Leo puliendo diapositivas para el taller «El futuro del trabajo remoto» de su empresa",
       text: "¡Bienvenido a la **columna vertebral de los ensayos, presentaciones y noticias del JLPT N3**! Sentado frente a su laptop abierta, Leo enmarca toda su presentación usando cinco conectores nominales de precisión: dará una charla **sobre** el trabajo remoto (**`リモートワークについて`**), reunió datos **relativos a** la comunicación del equipo (**`コミュニケーションに関する資料`**), se pregunta qué significa **desde el punto de vista de** los nuevos ingresos (**`新入社員にとって`**), contrasta los días de oficina **frente a** los días de trabajo en casa (**`出社に対して`**) y habla **en su rol como** coordinador del proyecto (**`担当者として`**). ¡Domina estos cinco marcadores de encuadre y el japonés formal se volverá cristalino de repente!",
     },
     sections: {
@@ -791,7 +803,8 @@ export const LESSONS_99_105 = {
               },
               {
                 en: "Mientras que el hermano mayor es de estar en casa, el hermano menor es de actividades al aire libre y corre afuera todos los días.",
-                literal: "Hermano-mayor tipo-interior-es en-contraste-con, hermano-menor cada-día afuera corre tipo-exterior-es.",
+                literal:
+                  "Hermano-mayor tipo-interior-es en-contraste-con, hermano-menor cada-día afuera corre tipo-exterior-es.",
               },
               {
                 en: "Escuché que antiguamente este edificio se usaba como biblioteca local.",
@@ -918,7 +931,8 @@ export const LESSONS_99_105 = {
       "n3-l102-q1": {
         prompt: "Elige el marcador de encuadre correcto: 「日本の伝統料理（　　）本を一冊買いました。」",
         choices: ["に関する", "にとって", "に対して", "として"],
-        explanation: "Modificar un sustantivo («un libro relativo a la cocina tradicional japonesa») lleva N + に関する.",
+        explanation:
+          "Modificar un sustantivo («un libro relativo a la cocina tradicional japonesa») lleva N + に関する.",
       },
       "n3-l102-q2": {
         prompt: "Llena el espacio: 「私（　　）、家族と囲む食卓が一番の幸せです。」",
@@ -973,11 +987,13 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Según la encuesta más reciente, el número de personas que preparan café en casa aumenta año tras año.",
-                literal: "Más-reciente encuesta según, casa-en café preparan personas año-tras-año aumentando-están se-dice.",
+                literal:
+                  "Más-reciente encuesta según, casa-en café preparan personas año-tras-año aumentando-están se-dice.",
               },
               {
                 en: "Según lo que contó Mika, al parecer la panadería frente a la estación reabrirá renovada la próxima semana.",
-                literal: "Mika-de charla según, frente-estación panadería próxima-semana reapertura-renovada-hace parece.",
+                literal:
+                  "Mika-de charla según, frente-estación panadería próxima-semana reapertura-renovada-hace parece.",
               },
             ],
           },
@@ -1153,7 +1169,8 @@ export const LESSONS_99_105 = {
       "n3-l103-q1": {
         prompt: "Elige el conector correcto: 「ニュース（　　）、今年の桜は例年より早く咲くそうだ。」",
         choices: ["によると", "によって", "において", "を通じて"],
-        explanation: "Citar una fuente de información combinada con información referida (〜そうだ) requiere 〜によると / 〜によれば.",
+        explanation:
+          "Citar una fuente de información combinada con información referida (〜そうだ) requiere 〜によると / 〜によれば.",
       },
       "n3-l103-q2": {
         prompt: "Llena el espacio: 「同じ言葉でも、国や文化（　　）受け取り方が違うことがある。」",
@@ -1163,7 +1180,8 @@ export const LESSONS_99_105 = {
       "n3-l103-q3": {
         prompt: "¿Qué modificador nominal encaja en 「現代（　　）働き方の変化について調べた」?",
         choices: ["における", "によると", "においての", "によっての"],
-        explanation: "Antes de un sustantivo, 〜において se transforma limpiamente en 〜における + N (現代における働き方).",
+        explanation:
+          "Antes de un sustantivo, 〜において se transforma limpiamente en 〜における + N (現代における働き方).",
       },
       "n3-l103-q4": {
         prompt: "¿Qué significa 一年を通じて en 「この島は一年を通じて暖かい」?",
@@ -1188,7 +1206,8 @@ export const LESSONS_99_105 = {
   "focus-chuushin-hajime-betsu": {
     status: "draft",
     hook: {
-      setting: "Domingo por la tarde · Dibujando una página de miniguía del barrio de Kichijōji para amigos que vienen de visita",
+      setting:
+        "Domingo por la tarde · Dibujando una página de miniguía del barrio de Kichijōji para amigos que vienen de visita",
       text: "Leo y Mika están diseñando una miniguía de una página sobre Kichijōji para amigos de fuera de la ciudad. «**Centrada en** la estación de Kichijōji (**`吉祥寺駅を中心に`**), esta zona es **famosa por** sus cafés acogedores y tiendas independientes (**`カフェや雑貨屋で有名`**). **Empezando por** el Parque Inokashira (**`井の頭公園をはじめ`**), hay muchísimo por explorar; y **dejando aparte** los días de lluvia (**`雨の日は別として`**), **desde fines de marzo hasta principios de abril** (**`三月下旬から四月上旬にかけて`**) los cerezos en flor son insuperables». ¡Cinco patrones nítidos del N3 para destacar puntos focales, ejemplos, excepciones e intervalos!",
     },
     sections: {
@@ -1210,7 +1229,8 @@ export const LESSONS_99_105 = {
               },
               {
                 en: "Empezando por Kioto, en las antiguas capitales de Japón quedan numerosos templos históricos.",
-                literal: "Kioto empezando-por, Japón-de antiguas-capitales-en historia-con templos numerosamente quedan.",
+                literal:
+                  "Kioto empezando-por, Japón-de antiguas-capitales-en historia-con templos numerosamente quedan.",
               },
             ],
           },
@@ -1398,7 +1418,8 @@ export const LESSONS_99_105 = {
       "n3-l104-q4": {
         prompt: "Completa la oración: 「この企画は若手社員（　　）進められている。」",
         choices: ["を中心に", "にかけて", "で有名", "は別として"],
-        explanation: "Mostrar quién conforma el grupo impulsor central («centrado en los empleados jóvenes») usa 〜を中心に.",
+        explanation:
+          "Mostrar quién conforma el grupo impulsor central («centrado en los empleados jóvenes») usa 〜を中心に.",
       },
     },
     takeaway:
@@ -1437,7 +1458,8 @@ export const LESSONS_99_105 = {
             items: [
               {
                 en: "Cuando lo preparé exactamente según la receta, incluso en mi primer intento quedó tan delicioso como en un restaurante.",
-                literal: "Receta-de exacta-manera-en hice-cuando, primera-vez-incluso restaurante-como deliciosamente quedó.",
+                literal:
+                  "Receta-de exacta-manera-en hice-cuando, primera-vez-incluso restaurante-como deliciosamente quedó.",
               },
               {
                 en: "El tren llegó justo a horario, así que llegué a la reunión con tiempo de sobra.",
@@ -1465,7 +1487,8 @@ export const LESSONS_99_105 = {
               },
               {
                 en: "Cuando volví a casa de mis padres por primera vez en mucho tiempo, me sentí tan tranquilo como si hubiera vivido allí hasta ayer.",
-                literal: "Después-de-tiempo casa-paterna-a volví-cuando, tal-como ayer-hasta hubiera-vivido-como me-relajé.",
+                literal:
+                  "Después-de-tiempo casa-paterna-a volví-cuando, tal-como ayer-hasta hubiera-vivido-como me-relajé.",
               },
             ],
           },
@@ -1526,7 +1549,8 @@ export const LESSONS_99_105 = {
                 en: "¡Uau, esta vez salieron alas bien prolijas tal como estaba previsto! ¡Parece tal como si estuviera a punto de echar a volar en cualquier segundo!",
               },
             ],
-            punchline: "En su tercer intento, la grulla de papel dorada de Leo se posó orgullosa junto al platito de su café.",
+            punchline:
+              "En su tercer intento, la grulla de papel dorada de Leo se posó orgullosa junto al platito de su café.",
           },
           {
             title: "Atrapado fingiendo entender el chiste de papá",
@@ -1616,7 +1640,8 @@ export const LESSONS_99_105 = {
       "n3-l105-q2": {
         prompt: "¿Qué frase usa correctamente どおり (sonorizado) directamente sobre un sustantivo?",
         choices: ["計画どおりに進んだ", "計画のどおりに進んだ", "計画たどおりに進んだ", "計画などおりに進んだ"],
-        explanation: "Sin の, とおり se sonoriza a どおり directamente tras un sustantivo: 計画どおり (o 計画のとおり con の).",
+        explanation:
+          "Sin の, とおり se sonoriza a どおり directamente tras un sustantivo: 計画どおり (o 計画のとおり con の).",
       },
       "n3-l105-q3": {
         prompt: "Llena el espacio: 「眠くないのに、恥ずかしくて（　　）ふりをした。」",
@@ -1643,7 +1668,8 @@ export const LESSONS_99_105 = {
       },
       {
         action: "Inspecciona とおりに, ふりをする y まるで〜ようだ",
-        reason: "Observa cómo los modificadores nominales y adverbios de concordancia funcionan con fluidez en oraciones completas.",
+        reason:
+          "Observa cómo los modificadores nominales y adverbios de concordancia funcionan con fluidez en oraciones completas.",
       },
     ],
   },
@@ -1831,7 +1857,8 @@ export const META_99_105 = {
   "extent-hodo-kurai-kurabete": {
     levelBadge: "JLPT N3",
     title: "Al punto de que y en comparación con (ほど・ほど〜ない・くらい・に比べて・よりも)",
-    subtitle: "Grado dramático (ほど・くらい), comparaciones negativas (ほど〜ない), formal に比べて, よりも y «tanto como» だけ",
+    subtitle:
+      "Grado dramático (ほど・くらい), comparaciones negativas (ほど〜ない), formal に比べて, よりも y «tanto como» だけ",
     summary:
       "Reírse tanto que le duele el estómago (お腹が痛くなるほど) y admitir que nada supera al curry casero (母のカレーほどおいしいものはない) desbloquea el grado y la comparación en japonés.",
     focusPoints: [
@@ -1855,7 +1882,8 @@ export const META_99_105 = {
   "framing-nitsuite-nitotte-taishite": {
     levelBadge: "JLPT N3",
     title: "Sobre, para y hacia (について・に関して・にとって・に対して・として)",
-    subtitle: "Enmarcar temas (について・に関して), perspectivas (にとって), destinatarios/contrastes (に対して) y roles (として)",
+    subtitle:
+      "Enmarcar temas (について・に関して), perspectivas (にとって), destinatarios/contrastes (に対して) y roles (として)",
     summary:
       "Preparar una presentación «sobre el trabajo remoto» (について / に関して) desde el punto de vista de los nuevos ingresos (にとって) en su rol como coordinador del proyecto (として).",
     focusPoints: [
@@ -1867,7 +1895,8 @@ export const META_99_105 = {
   "sources-niyoruto-niyotte-tsujite": {
     levelBadge: "JLPT N3",
     title: "Según, mediante y a través de (によると・によって・を通じて・において)",
-    subtitle: "Citar fuentes (によると / によれば), causa/medio/variación (によって / による), medios (を通じて / を通して) y entornos formales (において)",
+    subtitle:
+      "Citar fuentes (によると / によれば), causa/medio/variación (によって / による), medios (を通じて / を通して) y entornos formales (において)",
     summary:
       "Leer un reportaje sobre la cultura japonesa del café («según la encuesta…» — によると, «varía según la región» — 地域によって, «a través de cafés locales» — を通じて) desmitifica cuatro pilares del N3.",
     focusPoints: [
@@ -1879,7 +1908,8 @@ export const META_99_105 = {
   "focus-chuushin-hajime-betsu": {
     levelBadge: "JLPT N3",
     title: "Centrado en, empezando por y dejando aparte (を中心に・をはじめ・は別として・にかけて)",
-    subtitle: "Destacar puntos focales (を中心に), ejemplos representativos (をはじめ), excepciones (は別として), fama (は〜で有名) y lapsos (から〜にかけて)",
+    subtitle:
+      "Destacar puntos focales (を中心に), ejemplos representativos (をはじめ), excepciones (は別として), fama (は〜で有名) y lapsos (から〜にかけて)",
     summary:
       "Planear una página de guía de Tokio —«centrada en Kichijōji» (を中心に), «empezando por el Parque Inokashira» (をはじめ), «famosa por sus cafés» (で有名) y «de marzo a abril» (から〜にかけて).",
     focusPoints: [
@@ -1891,7 +1921,8 @@ export const META_99_105 = {
   "manner-toorini-komete-furi": {
     levelBadge: "JLPT N3",
     title: "Tal como se muestra, de corazón y fingir (とおりに・を込めて・ふりをする・まるで・に慣れる)",
-    subtitle: "Seguir modelos (とおりに), poner sentimiento (を込めて), fingir (ふりをする), símiles vívidos (まるで) y acostumbrarse (に慣れる)",
+    subtitle:
+      "Seguir modelos (とおりに), poner sentimiento (を込めて), fingir (ふりをする), símiles vívidos (まるで) y acostumbrarse (に慣れる)",
     summary:
       "Doblar origami «exactamente como muestra el diagrama» (図のとおりに), fingir que entiende perfectamente un chiste rápido (わかったふりをする) y por fin acostumbrarse a los transbordos en hora pico (に慣れる).",
     focusPoints: [

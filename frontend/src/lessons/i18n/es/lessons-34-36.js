@@ -289,7 +289,8 @@ export const LESSONS_34_36 = {
   "before-after-when-toki": {
     status: "draft",
     hook: {
-      setting: "7:50 a. m. · Andén 14 de la estación de Tokio, contemplando un elegante Shinkansen blanco rumbo a Kioto",
+      setting:
+        "7:50 a. m. · Andén 14 de la estación de Tokio, contemplando un elegante Shinkansen blanco rumbo a Kioto",
       text: "Leo tiene un pequeño dilema logístico: ¿debería comprar un bentō de matcha *antes* de subir al tren bala, o comprar recuerdos *después* de llegar a Kioto? Espera… ¿y por qué le advirtió Mika que **`京都へ行くとき、お土産を買いました`** y **`京都へ行ったとき、お土産を買いました`** lo ubican en dos *ciudades completamente distintas* en el momento de pasar la tarjeta?! Hoy dominamos los tres puentes temporales esenciales del JLPT N5: **`前に`** («antes»), **`あとで`** («después») y la ingeniosa cámara viajera en el tiempo llamada **`とき`** («cuando»).",
     },
     sections: {
@@ -341,7 +342,8 @@ export const LESSONS_34_36 = {
           {
             title: "¡Fija la forma de diccionario con 前に y la forma た con あとで!",
             wrong: {
-              literal: "Tiempos intercambiados: la forma た no puede ir antes de 前に, y la forma de diccionario no puede ir antes de あとで.",
+              literal:
+                "Tiempos intercambiados: la forma た no puede ir antes de 前に, y la forma de diccionario no puede ir antes de あとで.",
             },
             right: {
               en: "Estudié antes de venir a Japón. Voy a salir a divertirme después de que termine el trabajo.",
@@ -497,8 +499,7 @@ export const LESSONS_34_36 = {
           "Incluso en una oración en futuro, el verbo antes de あとで SIEMPRE usa la forma た en pasado llano: 終わったあとで.",
       },
       "l35-check-toki-tense": {
-        prompt:
-          "¿Cuál es la diferencia entre 日本へ行くときカメラを買いました y 日本へ行ったときカメラを買いました?",
+        prompt: "¿Cuál es la diferencia entre 日本へ行くときカメラを買いました y 日本へ行ったときカメラを買いました?",
         choices: [
           "Significan exactamente lo mismo.",
           "行くとき = la compré ANTES de llegar a Japón; 行ったとき = la compré DESPUÉS de llegar / estando EN Japón.",
@@ -516,7 +517,8 @@ export const LESSONS_34_36 = {
           "暇なとき、音楽を聞きます。",
           "暇だとき、音楽を聞きます。",
         ],
-        explanation: "Los adjetivos な conservan な directamente antes de とき (暇なとき), mientras que los sustantivos usan の (子供のとき).",
+        explanation:
+          "Los adjetivos な conservan な directamente antes de とき (暇なとき), mientras que los sustantivos usan の (子供のとき).",
       },
     },
     takeaway:
@@ -525,12 +527,14 @@ export const LESSONS_34_36 = {
       {
         name: "文解き · Fumitoki",
         action: "Comparar cláusulas con 前に, あとで y とき",
-        reason: "Inspecciona oraciones temporales reales de varias cláusulas para ver cómo el tiempo verbal cambia el significado.",
+        reason:
+          "Inspecciona oraciones temporales reales de varias cláusulas para ver cómo el tiempo verbal cambia el significado.",
       },
       {
         name: "活用練習 · Práctica de conjugación",
         action: "Practicar forma de diccionario vs. forma た",
-        reason: "Alternar al instante entre forma de diccionario y forma た vuelve automáticas las cláusulas de tiempo.",
+        reason:
+          "Alternar al instante entre forma de diccionario y forma た vuelve automáticas las cláusulas de tiempo.",
       },
     ],
   },
@@ -802,7 +806,8 @@ export const WRAP_UPS_34_36 = {
 export const MEDIA_34_36 = {
   "experiences-abilities-tari.hero": {
     alt: "Leo contando historias de viaje en Kissaten Kohaku con postales de montañas nevadas extendidas sobre la barra mientras Mika y Kenji-san escuchan",
-    caption: "Compartir experiencias pasadas (〜たことがある), habilidades (ことができる) y listas de fin de semana (〜たり〜たり).",
+    caption:
+      "Compartir experiencias pasadas (〜たことがある), habilidades (ことができる) y listas de fin de semana (〜たり〜たり).",
   },
   "experiences-abilities-tari.section.ta-form-and-experience": {
     alt: "Leo comparte con Mika el recuerdo de haber visitado una montaña nevada",

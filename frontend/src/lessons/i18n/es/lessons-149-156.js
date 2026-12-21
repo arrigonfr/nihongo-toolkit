@@ -48,11 +48,13 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Incluso la lluvia intensa amainó por la tarde y, al poco tiempo, se dejó ver el cielo azul entre las nubes.",
-                literal: "Feroz lluvia también tarde en se-debilitó-y, al-poco-tiempo nubes hueco desde cielo-azul se-vio.",
+                literal:
+                  "Feroz lluvia también tarde en se-debilitó-y, al-poco-tiempo nubes hueco desde cielo-azul se-vio.",
               },
               {
                 en: "¡El festival de otoño que llevamos meses preparando por fin se inaugura este fin de semana!",
-                literal: "Cuántos-meses preparando-vinimos festival-de-otoño, por-fin este-fin-de-semana en abre-telón.",
+                literal:
+                  "Cuántos-meses preparando-vinimos festival-de-otoño, por-fin este-fin-de-semana en abre-telón.",
               },
             ],
           },
@@ -74,11 +76,13 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "Regresé a mi país al terminar mi intercambio, pero tres años después volví una vez más a Tokio por trabajo.",
-                literal: "Intercambio terminando volví-al-país pero, tres-años-después trabajo-por una-vez-más Tokio a regresé.",
+                literal:
+                  "Intercambio terminando volví-al-país pero, tres-años-después trabajo-por una-vez-más Tokio a regresé.",
               },
               {
                 en: "La novela de misterio que me prestó Mika era tan atrapante que me la leí de un tirón en una sola noche.",
-                literal: "Mika de prestada misterio novela demasiado-interesante-y, una-noche en de-un-aliento terminé-leyendo.",
+                literal:
+                  "Mika de prestada misterio novela demasiado-interesante-y, una-noche en de-un-aliento terminé-leyendo.",
               },
               {
                 en: "Como la puerta se abrió de golpe sin siquiera tocar, pensé que se me iba a parar el corazón.",
@@ -86,14 +90,16 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Si sales corriendo a toda velocidad de golpe sin siquiera calentar, es fácil lastimarse las piernas.",
-                literal: "Ejercicios-de-calentamiento siquiera-sin de-golpe toda-fuerza con corres-si, piernas fácil-de-lastimar.",
+                literal:
+                  "Ejercicios-de-calentamiento siquiera-sin de-golpe toda-fuerza con corres-si, piernas fácil-de-lastimar.",
               },
             ],
           },
           {
             title: "¡No confundas いよいよ con やっと!",
             wrong: {
-              literal: "¡Haciendo fila durante tres horas, llegó el redoble de que pude comer el ramen de edición limitada!",
+              literal:
+                "¡Haciendo fila durante tres horas, llegó el redoble de que pude comer el ramen de edición limitada!",
             },
             right: {
               en: "¡Después de hacer fila tres horas enteras, por fin pude comer el ramen de edición limitada!",
@@ -202,11 +208,13 @@ export const LESSONS_149_156 = {
     practiceTools: [
       {
         action: "Practicar adverbios de tiempo y ritmo del N2",
-        reason: "Reconocer rápido とっくに, やがて, いよいよ y 一気に acelera enormemente la comprensión lectora del JLPT N2.",
+        reason:
+          "Reconocer rápido とっくに, やがて, いよいよ y 一気に acelera enormemente la comprensión lectora del JLPT N2.",
       },
       {
         action: "Detectar adverbios en relatos en japonés",
-        reason: "Observa cómo los adverbios narrativos se combinan con tiempos verbales (pasado, en curso y futuro) en oraciones reales.",
+        reason:
+          "Observa cómo los adverbios narrativos se combinan con tiempos verbales (pasado, en curso y futuro) en oraciones reales.",
       },
     ],
   },
@@ -235,7 +243,8 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "El sendero 6 del monte Takao tenía muchas más escaleras empinadas de lo que habíamos esperado al leer la guía.",
-                literal: "Monte-Takao de sendero-6, guía en leída expectativa-más-allá empinadas escaleras eran-muchas.",
+                literal:
+                  "Monte-Takao de sendero-6, guía en leída expectativa-más-allá empinadas escaleras eran-muchas.",
               },
               {
                 en: "Para que este proyecto tenga éxito, colaboremos en equipo aún más que antes.",
@@ -254,7 +263,8 @@ export const LESSONS_149_156 = {
         ],
       },
       "sukunakutomo-wazukani-bakari": {
-        heading: "2. Fijar mínimos, márgenes milimétricos y «aproximadamente» formal: 少なくとも, わずかに y [Número] ばかり",
+        heading:
+          "2. Fijar mínimos, márgenes milimétricos y «aproximadamente» formal: 少なくとも, わずかに y [Número] ばかり",
         blocks: [
           {
             paragraphs: [
@@ -399,7 +409,8 @@ export const LESSONS_149_156 = {
     practiceTools: [
       {
         action: "Comparar todos los patrones con ばかり",
-        reason: "Inspecciona lado a lado oraciones con [Número]ばかり, ばかりに y ばかりだ para distinguirlos de un vistazo.",
+        reason:
+          "Inspecciona lado a lado oraciones con [Número]ばかり, ばかりに y ばかりだ para distinguirlos de un vistazo.",
       },
       {
         action: "Repasar vocabulario de grado del N2",
@@ -431,11 +442,13 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "El pronóstico dice soleado, pero por precaución metamos un paraguas plegable en la mochila por si acaso.",
-                literal: "Pronóstico soleado es pero, por-precaución por-si-acaso paraguas-plegable mochila en metamos.",
+                literal:
+                  "Pronóstico soleado es pero, por-precaución por-si-acaso paraguas-plegable mochila en metamos.",
               },
               {
                 en: "Las diapositivas para la presentación están más o menos listas, pero volveré a revisar las cifras en detalle una vez más.",
-                literal: "Presentación-para diapositivas provisionalmente completé pero, una-vez-más finos números revisaré.",
+                literal:
+                  "Presentación-para diapositivas provisionalmente completé pero, una-vez-más finos números revisaré.",
               },
               {
                 en: "No nos rindamos pensando «si total voy a llegar tarde, apurarse es inútil»; ¡corramos hasta el final!",
@@ -443,7 +456,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Ya que vamos hasta Kioto de todos modos, ¡me gustaría quedarme una noche y recorrer también los templos tranquilos de madrugada!",
-                literal: "De-todos-modos Kioto hasta vamos si, una-noche-quedando madrugada tranquilos templos también quiero-recorrer.",
+                literal:
+                  "De-todos-modos Kioto hasta vamos si, una-noche-quedando madrugada tranquilos templos también quiero-recorrer.",
               },
             ],
           },
@@ -470,7 +484,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Tuve un mal presentimiento, revisé y, efectivamente, se encontró un error en el archivo de configuración.",
-                literal: "Mal presentimiento sintiendo revisé-cuando, efectivamente configuración archivo en error se-encontró.",
+                literal:
+                  "Mal presentimiento sintiendo revisé-cuando, efectivamente configuración archivo en error se-encontró.",
               },
               {
                 en: "Kichijōji figura siempre entre los primeros lugares del llamado «Ranking de barrios donde la gente quiere vivir».",
@@ -478,7 +493,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "La cafetería de Kenji-san tiene lo que suele llamarse un ambiente retro de la era Shōwa y es popular incluso entre las generaciones jóvenes.",
-                literal: "Kenji-san de tienda, llamado Shōwa-retro ambiente con joven generación entre-también popularidad tiene.",
+                literal:
+                  "Kenji-san de tienda, llamado Shōwa-retro ambiente con joven generación entre-también popularidad tiene.",
               },
             ],
           },
@@ -547,7 +563,10 @@ export const LESSONS_149_156 = {
     vocabulary: [
       { meaning: "provisionalmente; más o menos; por si acaso", note: "Adverbio estrella de oficina en Japón" },
       { meaning: "total; de todas formas; en cualquier caso", note: "どうせ〜なら = ya que de todos modos…" },
-      { meaning: "¿de verdad? (suspenso) / ¡efectivamente! (pasado)", note: "Revisa el final de la oración para saber el sentido" },
+      {
+        meaning: "¿de verdad? (suspenso) / ¡efectivamente! (pasado)",
+        note: "Revisa el final de la oración para saber el sentido",
+      },
       { meaning: "el llamado; lo que comúnmente se llama", note: "Modificador prenomimal (solo antes de sustantivos)" },
       { meaning: "entorno de producción (TI)", note: "Compáralo con テスト環境" },
       { meaning: "impulsor de ánimo; levantar los ánimos", note: "Sustantivo cálido de oficina y eventos" },
@@ -563,17 +582,11 @@ export const LESSONS_149_156 = {
           "一応、どうせ遅刻するから走らない。",
           "彼は一応の「デジタルノマド」だ。",
         ],
-        explanation:
-          "**`一応`** expresa con naturalidad «por si acaso / como precaución» (`一応傘を持っていこう`).",
+        explanation: "**`一応`** expresa con naturalidad «por si acaso / como precaución» (`一応傘を持っていこう`).",
       },
       "n2-151-check-2": {
         prompt: "En 「嫌な予感がして外を見たら、果たして雨が降り出していた」, ¿qué significa 果たして?",
-        choices: [
-          "Por si acaso",
-          "Efectivamente / tal como me temía",
-          "Total / para qué molestarse",
-          "El llamado",
-        ],
+        choices: ["Por si acaso", "Efectivamente / tal como me temía", "Total / para qué molestarse", "El llamado"],
         explanation:
           "Cuando se combina con una confirmación en pasado (`降り出していた`), **`果たして`** significa «¡efectivamente / tal como se esperaba!».",
       },
@@ -600,7 +613,8 @@ export const LESSONS_149_156 = {
     practiceTools: [
       {
         action: "Comparar ambas caras de 果たして",
-        reason: "Observa cómo los finales de oración (`だろうか` frente a `た`) cambian 果たして entre suspenso y confirmación.",
+        reason:
+          "Observa cómo los finales de oración (`だろうか` frente a `た`) cambian 果たして entre suspenso y confirmación.",
       },
       {
         action: "Practicar adverbios de actitud del N2",
@@ -631,7 +645,8 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "Surgieron muchas ideas, pero en resumen, el punto es que la facilidad de uso es lo más importante, ¿verdad?",
-                literal: "Varias opiniones salieron pero, en-resumen «facilidad-de-uso» número-uno importante es eso-es ¿verdad?",
+                literal:
+                  "Varias opiniones salieron pero, en-resumen «facilidad-de-uso» número-uno importante es eso-es ¿verdad?",
               },
               {
                 en: "Mi explicación se alargó un poco, pero en pocas palabras, la preparación previa lo es todo.",
@@ -639,11 +654,13 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "¿A tres minutos caminando de la estación nueva? ¡Lo que significa que tu trayecto se acortará veinte minutos!",
-                literal: "Nueva estación hasta caminando tres-minutos? Eso-significa, tiempo-de-traslado 20-minutos-hasta se-acorta!",
+                literal:
+                  "Nueva estación hasta caminando tres-minutos? Eso-significa, tiempo-de-traslado 20-minutos-hasta se-acorta!",
               },
               {
                 en: "¿Buchō también participará en la próxima reunión? Eso significa que probablemente avancemos hasta la decisión final ahí mismo.",
-                literal: "Próxima reunión en jefe-de-departamento también participa? Eso-significa, decisión-final hasta en-el-lugar parece-avanzar.",
+                literal:
+                  "Próxima reunión en jefe-de-departamento también participa? Eso-significa, decisión-final hasta en-el-lugar parece-avanzar.",
               },
             ],
           },
@@ -665,15 +682,18 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "La nueva cafetería abre la próxima semana. ¡Por cierto, escuché que el primer día el café estará a mitad de precio!",
-                literal: "Nueva cafetería próxima-semana abre. Por-cierto, primer-día café mitad-de-precio se-vuelve escuché.",
+                literal:
+                  "Nueva cafetería próxima-semana abre. Por-cierto, primer-día café mitad-de-precio se-vuelve escuché.",
               },
               {
                 en: "Ahora que lo pienso, hace un rato llegó un mensaje de Mika preguntando «¿Cenamos juntos esta noche?».",
-                literal: "Ahora-que-lo-pienso, hace-un-rato Mika de «esta-noche juntos cena no-comemos?» mensaje había-llegado.",
+                literal:
+                  "Ahora-que-lo-pienso, hace-un-rato Mika de «esta-noche juntos cena no-comemos?» mensaje había-llegado.",
               },
               {
                 en: "Por favor doble a la derecha en la esquina frente a la estación. Entonces verá a su izquierda una cafetería con un letrero rojo.",
-                literal: "Frente-a-estación esquina derecha doble por-favor. Si-hace-eso, mano-izquierda en rojo letrero cafetería se-ve.",
+                literal:
+                  "Frente-a-estación esquina derecha doble por-favor. Si-hace-eso, mano-izquierda en rojo letrero cafetería se-ve.",
               },
             ],
           },
@@ -814,7 +834,8 @@ export const LESSONS_149_156 = {
       },
       {
         action: "Practicar formas volitivas de verbos",
-        reason: "Recordar al instante las formas volitivas (`始めよう`, `実現しよう`) vuelve natural usar 〜ようではないか.",
+        reason:
+          "Recordar al instante las formas volitivas (`始めよう`, `実現しよう`) vuelve natural usar 〜ようではないか.",
       },
     ],
   },
@@ -843,11 +864,13 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "Por favor ingrese con precisión su nombre completo y dirección actual en el formulario de solicitud.",
-                literal: "Formulario-de-solicitud en, honorable nombre-completo y dirección-actual con-precisión por-favor-ingrese.",
+                literal:
+                  "Formulario-de-solicitud en, honorable nombre-completo y dirección-actual con-precisión por-favor-ingrese.",
               },
               {
                 en: "Le pedimos que se abstenga de tomar fotografías y realizar llamadas telefónicas dentro del edificio.",
-                literal: "Dentro-del-edificio en toma-de-fotos y llamadas-telefónicas honorable-abstención estamos-recibiendo.",
+                literal:
+                  "Dentro-del-edificio en toma-de-fotos y llamadas-telefónicas honorable-abstención estamos-recibiendo.",
               },
               {
                 en: "Recibimos consultas a través de nuestro formulario dedicado o por teléfono.",
@@ -878,7 +901,8 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "La empresa de mudanzas cargó con cuidado los electrodomésticos grandes tales como el refrigerador y la lavadora.",
-                literal: "Refrigerador y lavadora tales-como grandes-electrodomésticos, mudanza empresa cortésmente cargó-para-mí.",
+                literal:
+                  "Refrigerador y lavadora tales-como grandes-electrodomésticos, mudanza empresa cortésmente cargó-para-mí.",
               },
               {
                 en: "Kichijōji tiene muchos lugares encantadores tales como parques y cafeterías tradicionales.",
@@ -890,14 +914,16 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Cuando Buchō me elogió delante de todos, me sentí mitad feliz y mitad avergonzado, y me puse rojo como un tomate.",
-                literal: "Jefe-de-departamento por todos-de frente en siendo-elogiado, feliz-y avergonzado-y-con cara rojo-intenso se-volvió.",
+                literal:
+                  "Jefe-de-departamento por todos-de frente en siendo-elogiado, feliz-y avergonzado-y-con cara rojo-intenso se-volvió.",
               },
             ],
           },
           {
             title: "¡No uses 及び en charlas informales y nunca uses un solo やら!",
             wrong: {
-              literal: "Para el almuerzo de hoy consumí curry Y-LEGALMENTE ensalada. ¡Cansado del trabajo-y-(falta pareja)!",
+              literal:
+                "Para el almuerzo de hoy consumí curry Y-LEGALMENTE ensalada. ¡Cansado del trabajo-y-(falta pareja)!",
             },
             right: {
               en: "Hoy almorcé curry y ensalada. ¡Estoy agotado del trabajo y el estudio y mil cosas más!",
@@ -1007,7 +1033,8 @@ export const LESSONS_149_156 = {
     practiceTools: [
       {
         action: "Inspeccionar cláusulas formales con 及び y あるいは",
-        reason: "Pega términos de servicio o avisos reales en japonés para ver cómo los conectores formales estructuran oraciones largas.",
+        reason:
+          "Pega términos de servicio o avisos reales en japonés para ver cómo los conectores formales estructuran oraciones largas.",
       },
       {
         action: "Practicar vocabulario de mudanzas y contratos",
@@ -1043,15 +1070,18 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Favorecidas por el buen clima este año, las manzanas locales ganaron dulzura y el volumen de cosecha alcanzó un máximo histórico.",
-                literal: "Este-año clima por favorecido(raíz), locales manzanas dulzura aumentar(raíz), volumen-de-cosecha también máximo-histórico se-volvió.",
+                literal:
+                  "Este-año clima por favorecido(raíz), locales manzanas dulzura aumentar(raíz), volumen-de-cosecha también máximo-histórico se-volvió.",
               },
               {
                 en: "Esta biblioteca cuenta con una gran colección de libros y ofrece un espacio de estudio tranquilo y sereno.",
-                literal: "Esta biblioteca colección-de-libros numerosa(raíz-く), tranquilo-y sereno espacio-de-estudio ofrece.",
+                literal:
+                  "Esta biblioteca colección-de-libros numerosa(raíz-く), tranquilo-y sereno espacio-de-estudio ofrece.",
               },
               {
                 en: "El equipo de investigación visitó el lugar, escuchó atentamente las voces de los vecinos y redactó un informe.",
-                literal: "Investigación equipo lugar visitar(raíz), vecinos-de voces atentamente escuchar-recoger(raíz), informe compiló.",
+                literal:
+                  "Investigación equipo lugar visitar(raíz), vecinos-de voces atentamente escuchar-recoger(raíz), informe compiló.",
               },
             ],
           },
@@ -1072,11 +1102,13 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "Kissaten Kohaku es un lugar de encuentro local y, para los viajeros, también es una joya escondida.",
-                literal: "Kissaten Kohaku local lugar-de-descanso es-y, viajeros para escondido lugar-famoso también-es.",
+                literal:
+                  "Kissaten Kohaku local lugar-de-descanso es-y, viajeros para escondido lugar-famoso también-es.",
               },
               {
                 en: "El idioma no es una mera materia de memorización; es una herramienta viva que conecta a las personas y es la cultura misma.",
-                literal: "Idioma mera materia-de-memorización no-es-y, persona-y-persona conectando viva herramienta es-y, cultura misma es.",
+                literal:
+                  "Idioma mera materia-de-memorización no-es-y, persona-y-persona conectando viva herramienta es-y, cultura misma es.",
               },
               {
                 en: "Esta es estrictamente una propuesta provisional y NO una decisión final.",
@@ -1100,7 +1132,8 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "[Titular] Plaza de la estación prevista para renovación la próxima primavera → Está programado renovar la plaza frente a la estación la próxima primavera.",
-                literal: "Titular: Plaza frente-a-estación, próxima-primavera renovación hacia → programada para ser renovada.",
+                literal:
+                  "Titular: Plaza frente-a-estación, próxima-primavera renovación hacia → programada para ser renovada.",
               },
               {
                 en: "[Titular] Festival local de otoño bate récord histórico de asistencia → La asistencia al festival local de otoño marcó un nuevo récord.",
@@ -1115,7 +1148,8 @@ export const LESSONS_149_156 = {
           {
             title: "¡No hables con 連用形 de periódico ni titulares en la cena!",
             wrong: {
-              literal: "Ayer, llegando(periodístico) a la estación, reuniéndome(periodístico) con un amigo, consumí ramen.",
+              literal:
+                "Ayer, llegando(periodístico) a la estación, reuniéndome(periodístico) con un amigo, consumí ramen.",
             },
             right: {
               en: "¡Ayer llegué a la estación, me encontré con mi amigo y comí ramen!",
@@ -1230,11 +1264,13 @@ export const LESSONS_149_156 = {
     practiceTools: [
       {
         action: "Analizar oraciones reales de NHK y noticias",
-        reason: "Pega un párrafo breve de noticias japonesas para detectar cada puente 連用形 y cópula formal en acción.",
+        reason:
+          "Pega un párrafo breve de noticias japonesas para detectar cada puente 連用形 y cópula formal en acción.",
       },
       {
         action: "Repasar raíces de ます de verbos",
-        reason: "Reconocer al instante las raíces verbales hace que leer japonés periodístico se sienta tan fluido como leer en español.",
+        reason:
+          "Reconocer al instante las raíces verbales hace que leer japonés periodístico se sienta tan fluido como leer en español.",
       },
     ],
   },
@@ -1263,7 +1299,8 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "Cuando cambié a un champú nuevo el cabello me quedó sedoso, pero en invierno siento las manos ásperas y secas.",
-                literal: "Nuevo champú a cambié-cuando, cabello sedoso se-volvió aunque, invierno manos ásperas sienten.",
+                literal:
+                  "Nuevo champú a cambié-cuando, cabello sedoso se-volvió aunque, invierno manos ásperas sienten.",
               },
               {
                 en: "Pensaba pasar mi día libre holgazaneando en casa, pero como hacía tan buen tiempo salí a caminar.",
@@ -1275,7 +1312,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Gracias a que ayer pude dormir profundamente diez horas enteras, esta mañana tengo la cabeza completamente despejada.",
-                literal: "Ayer diez-horas-hasta profundamente pude-dormir gracias-a, esta-mañana cabeza despejada está.",
+                literal:
+                  "Ayer diez-horas-hasta profundamente pude-dormir gracias-a, esta-mañana cabeza despejada está.",
               },
             ],
           },
@@ -1297,11 +1335,13 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "Hace un momento, mientras caminaba por la calle comercial, ¡me topé de frente con un amigo de la universidad!",
-                literal: "Hace-un-rato calle-comercial caminando-estaba-cuando, época-universitaria amigo con de-golpe me-encontré!",
+                literal:
+                  "Hace-un-rato calle-comercial caminando-estaba-cuando, época-universitaria amigo con de-golpe me-encontré!",
               },
               {
                 en: "Llevaba mucho tiempo con la mente nublada e inquieta, pero al consultarlo con Mika me sentí completamente despejado.",
-                literal: "Continuamente corazón-dentro nublado-inquieto estaba pero, Mika con consultando sentimiento se-despejó.",
+                literal:
+                  "Continuamente corazón-dentro nublado-inquieto estaba pero, Mika con consultando sentimiento se-despejó.",
               },
               {
                 en: "Por descuido dejé olvidado el paraguas en el tren y volví corriendo a casa desde la estación.",
@@ -1309,7 +1349,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Como es una decisión importante sobre tu futuro, es mejor pensarlo a fondo sin apresurarte antes de decidir.",
-                literal: "Importante camino-futuro asunto porque, sin-apurarse a-fondo pensando-después decidir es-mejor.",
+                literal:
+                  "Importante camino-futuro asunto porque, sin-apurarse a-fondo pensando-después decidir es-mejor.",
               },
             ],
           },
@@ -1376,7 +1417,10 @@ export const LESSONS_149_156 = {
       },
     },
     vocabulary: [
-      { meaning: "palabra mimética (estados, texturas, ánimos)", note: "Compáralo con 擬音語 (ぎおんご = efectos de sonido)" },
+      {
+        meaning: "palabra mimética (estados, texturas, ánimos)",
+        note: "Compáralo con 擬音語 (ぎおんご = efectos de sonido)",
+      },
       { meaning: "despejado; fresco; ordenado", note: "すっきりする = sentirse despejado/aliviado" },
       { meaning: "nebuloso; mentalmente nublado; vagamente inquieto", note: "気持ち／頭がもやもやする" },
       { meaning: "por descuido; accidentalmente; sin pensar", note: "うっかり忘れる = olvidar por descuido" },
@@ -1387,7 +1431,8 @@ export const LESSONS_149_156 = {
     ],
     miniChecks: {
       "n2-155-check-1": {
-        prompt: "¿Cómo suele cambiar una palabra mimética japonesa al sonorizarla (añadir dakuten ゛), como さらさら → ざらざら?",
+        prompt:
+          "¿Cómo suele cambiar una palabra mimética japonesa al sonorizarla (añadir dakuten ゛), como さらさら → ざらざら?",
         choices: [
           "Hace que el significado sea más ligero, pequeño y suave.",
           "Hace que el significado sea más pesado, áspero, grande o intenso.",
@@ -1404,7 +1449,8 @@ export const LESSONS_149_156 = {
           "**`ばったり`** (`ばったり会う`) captura específicamente el toparse cara a cara con alguien de forma inesperada.",
       },
       "n2-155-check-3": {
-        prompt: "¿Qué palabra mimética describe sentirse vagamente inquieto o mentalmente nublado por un asunto sin resolver?",
+        prompt:
+          "¿Qué palabra mimética describe sentirse vagamente inquieto o mentalmente nublado por un asunto sin resolver?",
         choices: ["すっきり", "もやもや", "うっかり", "ぴったり"],
         explanation:
           "**`もやもや`** pinta una sensación neblinosa, confusa y sin resolver en la mente o el pecho (`心がもやもやする`).",
@@ -1425,7 +1471,8 @@ export const LESSONS_149_156 = {
       },
       {
         action: "Practicar adverbios miméticos del N2",
-        reason: "Repasa pares miméticos de alta frecuencia para que sus matices te vengan a la mente al instante al conversar.",
+        reason:
+          "Repasa pares miméticos de alta frecuencia para que sus matices te vengan a la mente al instante al conversar.",
       },
     ],
   },
@@ -1453,7 +1500,8 @@ export const LESSONS_149_156 = {
             items: [
               {
                 en: "¡Anoche parecía que se estaba divirtiendo muchísimo tocando la guitarra! (Subtexto: Estaba un poco fuerte.)",
-                literal: "Ayer noche, bastante alegremente guitarra estaba-tocando ¿verdad? (→ Un poco sonido estaba fuerte.)",
+                literal:
+                  "Ayer noche, bastante alegremente guitarra estaba-tocando ¿verdad? (→ Un poco sonido estaba fuerte.)",
               },
               {
                 en: "Gracias por la amable invitación, pero esta semana tengo la agenda un poco apretada… (Negativa cortés)",
@@ -1465,7 +1513,8 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "¡Ah, se estaba filtrando el sonido? ¡Lo siento muchísimo, tendré cuidado de ahora en adelante!",
-                literal: "Ah, sonido estaba-resonando-lamentablemente? Muy inexcusable, de-ahora-en-adelante tendré-cuidado!",
+                literal:
+                  "Ah, sonido estaba-resonando-lamentablemente? Muy inexcusable, de-ahora-en-adelante tendré-cuidado!",
               },
             ],
           },
@@ -1491,22 +1540,26 @@ export const LESSONS_149_156 = {
               },
               {
                 en: "Más que oponerme, ¿no daría más tranquilidad probarlo primero a pequeña escala y luego ampliarlo?",
-                literal: "Oposición o-más-bien, primero pequeña-escala en probando-después ampliar lado tranquilizador ¿no-es-así?",
+                literal:
+                  "Oposición o-más-bien, primero pequeña-escala en probando-después ampliar lado tranquilizador ¿no-es-así?",
               },
               {
                 en: "La nueva cafetería frente a la estación es elegante si lo ves así, claro, pero donde de verdad me relajo sigue siendo Kohaku.",
-                literal: "Frente-a-estación nueva cafetería, elegante si-se-dice elegante es pero, relajarse lugar al-fin-y-al-cabo Kohaku es.",
+                literal:
+                  "Frente-a-estación nueva cafetería, elegante si-se-dice elegante es pero, relajarse lugar al-fin-y-al-cabo Kohaku es.",
               },
               {
                 en: "No es por apurarlo, pero nos ayudaría mucho si pudiera darle una revisada antes de mañana al mediodía.",
-                literal: "Apurar razón-no-es pero, mañana mañana antes-de una-vez honorable-revisión si-recibimos ayuda.",
+                literal:
+                  "Apurar razón-no-es pero, mañana mañana antes-de una-vez honorable-revisión si-recibimos ayuda.",
               },
             ],
           },
           {
             title: "¡Nunca pases por alto una advertencia para guardar las apariencias!",
             wrong: {
-              literal: "(Vecina: ¡Qué enérgico hasta tarde!) → ¡Gracias! ¡Esta noche también tocaré hasta la medianoche!",
+              literal:
+                "(Vecina: ¡Qué enérgico hasta tarde!) → ¡Gracias! ¡Esta noche también tocaré hasta la medianoche!",
             },
             right: {
               en: "(Vecina: ¡Qué enérgico hasta tarde!) → ¡Ah, se filtró el sonido? ¡Disculpe, después de las 9:00 p. m. lo evitaré!",
@@ -1580,7 +1633,8 @@ export const LESSONS_149_156 = {
     ],
     miniChecks: {
       "n2-156-check-1": {
-        prompt: "Si un vecino en Tokio sonríe y dice 「昨夜は遅くまでお元気でしたね」 después de que pusiste música a las 11 p. m., ¿cuál es el subtexto más probable?",
+        prompt:
+          "Si un vecino en Tokio sonríe y dice 「昨夜は遅くまでお元気でしたね」 después de que pusiste música a las 11 p. m., ¿cuál es el subtexto más probable?",
         choices: [
           "Le encantó tu lista de reproducción y quiere que subas más el volumen.",
           "Es una advertencia cortés para guardar las apariencias de que la música estaba un poco fuerte tarde en la noche.",
@@ -1613,7 +1667,8 @@ export const LESSONS_149_156 = {
           "**`A といえば A だけど`** reconoce primero la perspectiva de la otra persona antes de introducir con suavidad una salvedad.",
       },
       "n2-156-check-4": {
-        prompt: "En correos laborales japoneses, ¿qué logra 「急かすわけじゃないんですが、明日までにご確認いただけますか」?",
+        prompt:
+          "En correos laborales japoneses, ¿qué logra 「急かすわけじゃないんですが、明日までにご確認いただけますか」?",
         choices: [
           "Cancela por completo la fecha límite.",
           "Fija cortésmente una fecha límite clara eliminando cualquier tono duro o insistente.",
@@ -1633,7 +1688,8 @@ export const LESSONS_149_156 = {
       },
       {
         action: "Repasar todo el vocabulario del JLPT N2",
-        reason: "¡Celebra terminar la Etapa 5 con un repaso rápido de vocabulario N2 antes de entrar a la Etapa 6 (JLPT N1)!",
+        reason:
+          "¡Celebra terminar la Etapa 5 con un repaso rápido de vocabulario N2 antes de entrar a la Etapa 6 (JLPT N1)!",
       },
     ],
   },
@@ -1705,11 +1761,13 @@ export const MEDIA_149_156 = {
   },
   "stance-ichiou-douse-hatashite.section.ichiou-douse": {
     alt: "Leo guarda un compacto paraguas plegable azul marino en el bolsillo lateral de su mochila en la entrada soleada de su apartamento",
-    caption: "Empacar un paraguas plegable incluso bajo un cielo despejado por la mañana te mantiene cubierto por si acaso.",
+    caption:
+      "Empacar un paraguas plegable incluso bajo un cielo despejado por la mañana te mantiene cubierto por si acaso.",
   },
   "stance-ichiou-douse-hatashite.section.hatashite-iwayuru": {
     alt: "Mika y Leo sonríen frente a refrescos cremosos de melón color esmeralda en una clásica cafetería retro con paneles de madera y lámparas de vitral",
-    caption: "El cálido encanto retro de la era Shōwa atrae a una nueva generación de clientes habituales a las cafeterías clásicas del barrio.",
+    caption:
+      "El cálido encanto retro de la era Shōwa atrae a una nueva generación de clientes habituales a las cafeterías clásicas del barrio.",
   },
   "stance-ichiou-douse-hatashite.section.launch-day-scene": {
     alt: "El gerente Takahashi, Sato y Leo levantan tazas de cerámica de té en un brindis optimista junto a la laptop de Leo",
@@ -1765,7 +1823,8 @@ export const MEDIA_149_156 = {
   },
   "written-conjunctions-news.section.renyoukei-chaining": {
     alt: "Leo, Mika y Kenji con sombreros de paja sonríen junto a cajas de madera rebosantes de manzanas rojas brillantes en un huerto otoñal soleado",
-    caption: "El encadenamiento escrito por raíz verbal enlaza con fluidez el clima soleado, la fruta dulce y una cosecha abundante.",
+    caption:
+      "El encadenamiento escrito por raíz verbal enlaza con fluidez el clima soleado, la fruta dulce y una cosecha abundante.",
   },
   "written-conjunctions-news.section.deari-deatte": {
     alt: "Clientes habituales leen tranquilos en los reservados de Kissaten Kohaku mientras dos viajeros con mochilas admiran la barra de café de sifón de Kenji",
@@ -1773,7 +1832,8 @@ export const MEDIA_149_156 = {
   },
   "written-conjunctions-news.section.taigendome-headlines": {
     alt: "Visitantes vespertinos caminan por senderos de piedra iluminados hacia una biblioteca pública moderna de madera y vidrio que brilla cálidamente entre árboles",
-    caption: "Los titulares compactos terminados en sustantivo anuncian grandes inauguraciones cívicas en unas pocas palabras nítidas.",
+    caption:
+      "Los titulares compactos terminados en sustantivo anuncian grandes inauguraciones cívicas en unas pocas palabras nítidas.",
   },
   "written-conjunctions-news.section.chuo-line-news-scene": {
     alt: "El gerente Takahashi y Sato sonríen con aprobación mientras Leo sostiene abierta una carpeta azul marino con un informe bien estructurado en una oficina soleada",
@@ -1797,7 +1857,8 @@ export const MEDIA_149_156 = {
   },
   "onomatopoeia-mimetic-precision.section.pancake-scene": {
     alt: "Mika y Leo sonríen radiantes frente a gruesos panqueques dorados con mantequilla derritiéndose mientras Kenji sirve café de tueste oscuro",
-    caption: "Unos hotcakes crujientes por fuera y esponjosos por dentro combinan de maravilla con el tueste oscuro de Kenji.",
+    caption:
+      "Unos hotcakes crujientes por fuera y esponjosos por dentro combinan de maravilla con el tueste oscuro de Kenji.",
   },
   "pragmatics-indirectness-irony.hero": {
     alt: "Leo escucha a una vecina en la puerta de su apartamento con una guitarra detrás de él",
@@ -1837,7 +1898,8 @@ export const META_149_156 = {
   "degree-ijouni-wazukani-yohodo": {
     levelBadge: "JLPT N2",
     title: "Más allá, al menos, apenas y tremendamente (以上に・少なくとも・わずかに・よほど・ばかり)",
-    subtitle: "Calibrar cantidad e intensidad con 以上に, 少なくとも, わずかに, よほど / よっぽど y el aproximativo ばかり",
+    subtitle:
+      "Calibrar cantidad e intensidad con 以上に, 少なくとも, わずかに, よほど / よっぽど y el aproximativo ばかり",
     summary:
       "Descubrir que una caminata fue mucho más dura de lo esperado (予想以上に / よほど), con apenas cinco minutos de margen (わずかに) y al menos diez ampollas (少なくとも).",
     focusPoints: [
@@ -1849,7 +1911,8 @@ export const META_149_156 = {
   "stance-ichiou-douse-hatashite": {
     levelBadge: "JLPT N2",
     title: "Más o menos, total y efectivamente (一応・どうせ・果たして・いわゆる)",
-    subtitle: "Cuatro adverbios de actitud del N2 para preparación cautelosa (一応), resignación (どうせ), suspenso (果たして) y etiquetas (いわゆる)",
+    subtitle:
+      "Cuatro adverbios de actitud del N2 para preparación cautelosa (一応), resignación (どうせ), suspenso (果たして) y etiquetas (いわゆる)",
     summary:
       "Llevar una chaqueta extra «por si acaso» (一応), combatir el pesimismo de «total, para qué» (どうせ) y preguntarse «¿de verdad funcionará?» (果たして) el día del lanzamiento.",
     focusPoints: [
@@ -1861,7 +1924,8 @@ export const META_149_156 = {
   "discourse-yousuruni-chinamini": {
     levelBadge: "JLPT N2",
     title: "En resumen, por cierto y ahora que lo pienso (要するに・ということは・ちなみに・そう言えば)",
-    subtitle: "Dirigir conversaciones y presentaciones con 要するに, ということは, ちなみに, そう言えば, そうすると y ようではないか",
+    subtitle:
+      "Dirigir conversaciones y presentaciones con 要するに, ということは, ちなみに, そう言えば, そうすると y ようではないか",
     summary:
       "Guiar el cierre de una reunión donde Leo destila un debate de 40 minutos («en resumen…» — 要するに), agrega un aporte útil (ちなみに) y anima al equipo con el formal ようではないか.",
     focusPoints: [
@@ -1885,7 +1949,8 @@ export const META_149_156 = {
   "written-conjunctions-news": {
     levelBadge: "JLPT N2",
     title: "Conjunciones escritas y descifrando noticias japonesas",
-    subtitle: "Encadenamiento con 連用形 (raíz de ます), 〜であり / 〜であって y titulares terminados en sustantivo (体言止め)",
+    subtitle:
+      "Encadenamiento con 連用形 (raíz de ます), 〜であり / 〜であって y titulares terminados en sustantivo (体言止め)",
     summary:
       "Leo abre un periódico japonés en la línea Chūō y descubre por qué el japonés escrito cambia formas て por nítidas raíces de ます y condensa historias enteras en titulares de doce kanjis.",
     focusPoints: [

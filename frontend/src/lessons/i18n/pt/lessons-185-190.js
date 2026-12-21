@@ -248,11 +248,13 @@ export const LESSONS_185_190 = {
     practiceTools: [
       {
         action: "Compare たら最後, ばそれまでだ e たら〜ところだった",
-        reason: "Veja como as condicionais do N1 sinalizam caráter definitivo, avisos e escapadas por pouco em textos reais.",
+        reason:
+          "Veja como as condicionais do N1 sinalizam caráter definitivo, avisos e escapadas por pouco em textos reais.",
       },
       {
         action: "Revise expressões idiomáticas do N1 como 水の泡 e 台無し",
-        reason: "Combine essas expressões clássicas com gramática de ponto sem volta para se expressar com naturalidade.",
+        reason:
+          "Combine essas expressões clássicas com gramática de ponto sem volta para se expressar com naturalidade.",
       },
     ],
   },
@@ -316,7 +318,8 @@ export const LESSONS_185_190 = {
               },
               {
                 en: "Não importa o quão difícil seja o problema, uma vez nas mãos daquele engenheiro veterano, ele é resolvido num piscar de olhos.",
-                literal: "Qualquer problema difícil, ao cair nas mãos daquele engenheiro veterano, se resolve num instante.",
+                literal:
+                  "Qualquer problema difícil, ao cair nas mãos daquele engenheiro veterano, se resolve num instante.",
               },
               {
                 en: "Diante de um grande tufão, até uma placa resistente não tem a menor chance.",
@@ -554,7 +557,8 @@ export const LESSONS_185_190 = {
               },
               {
                 en: "Qualquer pessoa pode participar deste curso independentemente de nacionalidade ou experiência prévia.",
-                literal: "Este curso, não dependendo de nacionalidade ou presença de experiência, qualquer um pode participar.",
+                literal:
+                  "Este curso, não dependendo de nacionalidade ou presença de experiência, qualquer um pode participar.",
               },
             ],
           },
@@ -598,11 +602,13 @@ export const LESSONS_185_190 = {
             items: [
               {
                 en: "Mesmo com exatamente o mesmo conselho, dependendo de como você o formula, ele pode tanto encorajar quanto magoar a outra pessoa.",
-                literal: "Mesmo o mesmo conselho, dependendo do jeito de dizer, pode encorajar ou magoar o interlocutor.",
+                literal:
+                  "Mesmo o mesmo conselho, dependendo do jeito de dizer, pode encorajar ou magoar o interlocutor.",
               },
               {
                 en: "Até o fracasso, dependendo de como você o encara, se torna uma experiência valiosa para a próxima vez.",
-                literal: "Mesmo o fracasso, dependendo do jeito de pensar, torna-se experiência preciosa que leva à próxima.",
+                literal:
+                  "Mesmo o fracasso, dependendo do jeito de pensar, torna-se experiência preciosa que leva à próxima.",
               },
             ],
           },
@@ -634,7 +640,8 @@ export const LESSONS_185_190 = {
                 en: "Isso mesmo! Dependendo de como você encarar, o tropeço de hoje pode ser sua maior sorte.",
               },
             ],
-            punchline: "Lição de gramática N1 nº 187: até uma nota ruim no simulado soa inspiradora com 受け止めようによっては.",
+            punchline:
+              "Lição de gramática N1 nº 187: até uma nota ruim no simulado soa inspiradora com 受け止めようによっては.",
           },
         ],
       },
@@ -698,7 +705,8 @@ export const LESSONS_185_190 = {
       "n1-187-check-2": {
         prompt: "Preencha a lacuna: 理由の（　）、無断欠勤は認められません。",
         choices: ["いかんによっては", "いかんを問わず", "ようによっては", "いかんだ"],
-        explanation: "**`理由のいかんを問わず`** significa **'independentemente do motivo'** em regras e políticas oficiais.",
+        explanation:
+          "**`理由のいかんを問わず`** significa **'independentemente do motivo'** em regras e políticas oficiais.",
       },
       "n1-187-check-3": {
         prompt: "Preencha a lacuna: 同じ事実でも、見（　）全く違う意味になる。",
@@ -758,7 +766,8 @@ export const LESSONS_185_190 = {
               },
               {
                 en: "Por sermos bastante inexperientes nisso, pode haver falhas, portanto pedimos gentilmente sua compreensão.",
-                literal: "Sendo uma questão de inexperiência, humildemente penso haver pontos imperfeitos; por favor perdoe.",
+                literal:
+                  "Sendo uma questão de inexperiência, humildemente penso haver pontos imperfeitos; por favor perdoe.",
               },
             ],
           },
@@ -783,7 +792,8 @@ export const LESSONS_185_190 = {
               },
               {
                 en: "Por se tratar da grande liquidação anual, formou-se uma longa fila antes mesmo de a loja abrir.",
-                literal: "Com sendo uma grande liquidação de uma vez por ano, uma longa fila se formou antes da abertura.",
+                literal:
+                  "Com sendo uma grande liquidação de uma vez por ano, uma longa fila se formou antes da abertura.",
               },
             ],
           },
@@ -1018,7 +1028,8 @@ export const LESSONS_185_190 = {
             items: [
               {
                 en: "Parece que ele se hospedou em uma pousada famosa de águas termais sob o pretexto de fazer uma entrevista.",
-                literal: "Usando apuração jornalística como pretexto, parece que se hospedou em um ryokan famoso de onsen.",
+                literal:
+                  "Usando apuração jornalística como pretexto, parece que se hospedou em um ryokan famoso de onsen.",
               },
               {
                 en: "Envolvido na correria do dia a dia, esqueci completamente de entrar em contato com meus pais.",
@@ -1065,7 +1076,8 @@ export const LESSONS_185_190 = {
             items: [
               {
                 en: "Não está certo se aproveitar da gentileza dele e empurrar todo o trabalho chato para cima dele.",
-                literal: "Tornando uma coisa boa o fato de ele ser gentil, empurrar todo o trabalho trabalhoso para ele não é bom.",
+                literal:
+                  "Tornando uma coisa boa o fato de ele ser gentil, empurrar todo o trabalho trabalhoso para ele não é bom.",
               },
               {
                 en: "Há pessoas que se aproveitam de ninguém estar olhando para jogar lixo no chão.",
@@ -1457,15 +1469,18 @@ export const MEDIA_185_190 = {
   },
   "point-of-no-return-tarasaigo.section.n1-185-samonaito-temoshiranai": {
     alt: "Ao lado de uma caixa de presente embrulhada, Mika aponta atenta para os ícones de destinatários na tela do notebook do Leo enquanto ele, aliviado, recua antes de clicar em enviar",
-    caption: "Impedir a tempo uma mensagem de 'Responder a todos' salva a festa surpresa antes que o gerente Takahashi a veja (見られたら最後).",
+    caption:
+      "Impedir a tempo uma mensagem de 'Responder a todos' salva a festa surpresa antes que o gerente Takahashi a veja (見られたら最後).",
   },
   "point-of-no-return-tarasaigo.section.n1-185-tara-tade-tokoroda": {
     alt: "Do outro lado do balcão do Kissaten Kohaku, Mika ergue um dedo provocador e brincalhão para um Leo sem graça enquanto Kenji ri calorosamente",
-    caption: "Mesmo que Leo ganhasse um mês inteiro de folga, Kenji brinca que ter tempo livre traz sua própria inquietação já no terceiro dia (休めたら休めたで).",
+    caption:
+      "Mesmo que Leo ganhasse um mês inteiro de folga, Kenji brinca que ter tempo livre traz sua própria inquietação já no terceiro dia (休めたら休めたで).",
   },
   "point-of-no-return-tarasaigo.section.n1-185-summary-map": {
     alt: "Em uma porta aberta enquanto folhas de outono rodopiam lá fora, Mika estende uma jaqueta fleece azul-cobalto quentinha para Daiki, que está de camiseta fina de manga curta",
-    caption: "Sair no vento frio de outono de manga curta convida um aviso carinhoso: não me culpe se pegar um resfriado (風邪を引いても知らないよ).",
+    caption:
+      "Sair no vento frio de outono de manga curta convida um aviso carinhoso: não me culpe se pegar um resfriado (風邪を引いても知らないよ).",
   },
 
   "thresholds-tonaruto-toareba.hero": {
@@ -1478,11 +1493,13 @@ export const MEDIA_185_190 = {
   },
   "thresholds-tonaruto-toareba.section.n1-186-nikakattewa": {
     alt: "Ao lado de um saco de papel pardo simples de supermercado e uma chaleira de cobre no Kissaten Kohaku, Mika toma seu café maravilhada enquanto Leo sorri e Kenji brilha de orgulho",
-    caption: "Nas mãos habilidosas de Kenji, até grãos comuns de supermercado têm gosto de café coado especial (健二さんにかかっては).",
+    caption:
+      "Nas mãos habilidosas de Kenji, até grãos comuns de supermercado têm gosto de café coado especial (健二さんにかかっては).",
   },
   "thresholds-tonaruto-toareba.section.n1-186-nikakatteiru": {
     alt: "Diante de uma tela de apresentação mostrando o mapa em silhueta verde de Hokkaido, o gerente Takahashi e Sato sorriem enquanto Leo ergue o punho determinado",
-    caption: "Com o sucesso do projeto conjunto dependendo da apresentação inicial (プレゼンにかかっている), o lámen de Hokkaido acende a determinação do Leo.",
+    caption:
+      "Com o sucesso do projeto conjunto dependendo da apresentação inicial (プレゼンにかかっている), o lámen de Hokkaido acende a determinação do Leo.",
   },
   "thresholds-tonaruto-toareba.section.n1-186-comparison": {
     alt: "Do lado de fora de uma passarela ensolarada de apartamento ao lado de caixas de mudança empilhadas, Leo sorri agradecido enquanto um Daiki animado faz um joinha entusiasmado",
@@ -1495,19 +1512,23 @@ export const MEDIA_185_190 = {
   },
   "depending-on-ikan-n1.section.n1-187-ikanda": {
     alt: "Em uma mesa de conferência de nogueira iluminada pelo sol com vista para o horizonte de Tóquio, o gerente Takahashi e um executivo parceiro conversam com calma sobre pastas de couro fechadas",
-    caption: "Dependendo de como as negociações avançarem, um acordo pode ser fechado ainda no mês que vem (交渉の進み具合いかんでは).",
+    caption:
+      "Dependendo de como as negociações avançarem, um acordo pode ser fechado ainda no mês que vem (交渉の進み具合いかんでは).",
   },
   "depending-on-ikan-n1.section.n1-187-ikannikakawarazu-niyorazu": {
     alt: "Em uma entrada iluminada pelo sol, o curioso gato tricolor Mochi olha para Leo e Mika segurando um leque de verão com peixinhos dourados pintados antes de irem ao festival",
-    caption: "Como o local do festival proíbe animais independentemente do motivo (理由のいかんにかかわらず), Mochi fica aconchegado em casa.",
+    caption:
+      "Como o local do festival proíbe animais independentemente do motivo (理由のいかんにかかわらず), Mochi fica aconchegado em casa.",
   },
   "depending-on-ikan-n1.section.n1-187-youniyottewa": {
     alt: "Ao lado de um caderno de exercícios fechado e um latte com espuma em formato de coração no Kissaten Kohaku, Leo sorri com otimismo renovado enquanto Mika e Kenji o encorajam",
-    caption: "Dependendo de como se encara um simulado difícil (受け止めようによっては), identificar pontos fracos cedo vira boa sorte.",
+    caption:
+      "Dependendo de como se encara um simulado difícil (受け止めようによっては), identificar pontos fracos cedo vira boa sorte.",
   },
   "depending-on-ikan-n1.section.n1-187-comparison": {
     alt: "Em uma oficina comunitária ensolarada, uma instrutora de túnica índigo ergue uma trouxinha floral de furoshiki amarrada para três alunos sorridentes de idades e origens diversas",
-    caption: "Aberto independentemente de nacionalidade ou experiência (国籍や経験のいかんを問わず), o curso comunitário acolhe a todos.",
+    caption:
+      "Aberto independentemente de nacionalidade ou experiência (国籍や経験のいかんを問わず), o curso comunitário acolhe a todos.",
   },
 
   "formal-cause-yueni-toatte.hero": {
@@ -1516,19 +1537,23 @@ export const MEDIA_185_190 = {
   },
   "formal-cause-yueni-toatte.section.n1-188-yueni-kototote": {
     alt: "Do lado de fora do Kissaten Kohaku em uma rua de paralelepípedos ensolarada, Kenji sorri calorosamente de avental de barista enquanto uma avó mais velha e um jovem vizinho o cumprimentam",
-    caption: "Por causa de sua sinceridade constante, Kenji goza de profunda confiança por todo o bairro (誠実さゆえに).",
+    caption:
+      "Por causa de sua sinceridade constante, Kenji goza de profunda confiança por todo o bairro (誠実さゆえに).",
   },
   "formal-cause-yueni-toatte.section.n1-188-toatte": {
     alt: "Do lado de fora de uma padaria de tijolos com prateleiras de pão completamente vazias na vitrine matinal, Leo sem graça sorri enquanto Mika gesticula alegremente rua abaixo",
-    caption: "Como a loja apareceu na TV ontem (テレビで紹介されたとあって), todos os pães esgotaram cedo — levando-os ao Kohaku para comer torrada.",
+    caption:
+      "Como a loja apareceu na TV ontem (テレビで紹介されたとあって), todos os pães esgotaram cedo — levando-os ao Kohaku para comer torrada.",
   },
   "formal-cause-yueni-toatte.section.n1-188-bakoso-monode": {
     alt: "Do outro lado do balcão noturno do Kissaten Kohaku, Kenji segura uma caneta vermelha ao lado de uma folha de rascunho de discurso anotada enquanto Leo de terno sorri agradecido",
-    caption: "Precisamente porque Kenji acredita na capacidade do Leo (実力を信じていればこそ), ele oferece um feedback detalhado antes do discurso.",
+    caption:
+      "Precisamente porque Kenji acredita na capacidade do Leo (実力を信じていればこそ), ele oferece um feedback detalhado antes do discurso.",
   },
   "formal-cause-yueni-toatte.section.n1-188-comparison": {
     alt: "Em um saguão envidraçado e ensolarado de aeroporto com um jato branco lá fora e viajantes de feriado passando atrás, Leo e Mika sorriem ao lado de malas de mão com rodinhas",
-    caption: "Por ser a manhã de abertura de um feriado prolongado de três dias (三連休の初日とあって), o terminal fervilha de viajantes.",
+    caption:
+      "Por ser a manhã de abertura de um feriado prolongado de três dias (三連休の初日とあって), o terminal fervilha de viajantes.",
   },
 
   "pretexts-and-layered-causes.hero": {
@@ -1537,19 +1562,23 @@ export const MEDIA_185_190 = {
   },
   "pretexts-and-layered-causes.section.n1-189-combined-causes": {
     alt: "De uma varanda de madeira de um templo em Quioto ao entardecer, Leo e Mika admiram bordos vermelho-vivo refletidos em um lago com lanterna de pedra",
-    caption: "Combinado com o auge da folhagem de outono (紅葉の美しさとも相まって), o jardim silencioso do templo parece magicamente de tirar o fôlego.",
+    caption:
+      "Combinado com o auge da folhagem de outono (紅葉の美しさとも相まって), o jardim silencioso do templo parece magicamente de tirar o fôlego.",
   },
   "pretexts-and-layered-causes.section.n1-189-kakotsukete-kamakete": {
     alt: "Em uma copa de escritório ensolarada ao lado de caixas de lembrancinhas de matchá e um livrinho de carimbos vermelhos de tigelas de lámen, Daiki sem graça levanta a mão enquanto Mika o provoca e Leo dá risada",
-    caption: "Um caderno cheio de carimbos de lámen entrega o uso de uma viagem de negócios a Quioto como pretexto para tour gastronômico (出張にかこつけて).",
+    caption:
+      "Um caderno cheio de carimbos de lámen entrega o uso de uma viagem de negócios a Quioto como pretexto para tour gastronômico (出張にかこつけて).",
   },
   "pretexts-and-layered-causes.section.n1-189-oiikotoni": {
     alt: "O gato tricolor Mochi dorme enroscado no topo de um monte ensolarado de roupas quentinhas sem dobrar em um cesto de vime enquanto Leo sorri sem jeito e Mika ri",
-    caption: "Aproveitando-se das toalhas quentinhas sem dobrar (畳んでいないのをいいことに), Mochi reivindica o cesto de roupa como sua cama.",
+    caption:
+      "Aproveitando-se das toalhas quentinhas sem dobrar (畳んでいないのをいいことに), Mochi reivindica o cesto de roupa como sua cama.",
   },
   "pretexts-and-layered-causes.section.n1-189-comparison": {
     alt: "Em uma barraca ensolarada de quitanda do bairro cheia de vegetais frescos, Leo segura um repolho verde crocante com uma cesta de mercado trançada no braço",
-    caption: "Com o pagamento ainda longe e despesas extras se acumulando, Leo escolhe ingredientes econômicos para cozinhar em casa.",
+    caption:
+      "Com o pagamento ainda longe e despesas extras se acumulando, Leo escolhe ingredientes econômicos para cozinhar em casa.",
   },
 
   "appearances-and-regret-temae.hero": {
@@ -1558,19 +1587,23 @@ export const MEDIA_185_190 = {
   },
   "appearances-and-regret-temae.section.n1-190-temae": {
     alt: "Em uma mesa de izakaya iluminada por lanternas quentes sobre yakitori e chá gelado, Leo faz um joinha ousado enquanto Sato e Daiki sorriem do outro lado da mesa",
-    caption: "Tendo se gabado na frente de todos no jantar da empresa de que 10 km é fácil (大口を叩いた手前), Leo não pode recuar agora.",
+    caption:
+      "Tendo se gabado na frente de todos no jantar da empresa de que 10 km é fácil (大口を叩いた手前), Leo não pode recuar agora.",
   },
   "appearances-and-regret-temae.section.n1-190-darouni-monoo": {
     alt: "Ao longo de uma trilha ensolarada à beira do lago no Parque Inokashira, Leo ofegante e suado corre arrependido ao lado de uma Mika que sorri sem esforço",
-    caption: "Aos três quilômetros, Leo ofegante deseja ter ficado dormindo em vez de se gabar (寝ていればよかったものを).",
+    caption:
+      "Aos três quilômetros, Leo ofegante deseja ter ficado dormindo em vez de se gabar (寝ていればよかったものを).",
   },
   "appearances-and-regret-temae.section.n1-190-tsumoriwanai-kotonisuru": {
     alt: "Com uma toalha esportiva branca no pescoço ao lado de um café gelado bem fresco no Kissaten Kohaku, Leo sem graça ergue um dedo brincalhão enquanto Kenji dá risada",
-    caption: "Depois de caminhar dois quilômetros no meio da corrida, Leo pede a Kenji que finja não ter visto (見なかったことにしてください).",
+    caption:
+      "Depois de caminhar dois quilômetros no meio da corrida, Leo pede a Kenji que finja não ter visto (見なかったことにしてください).",
   },
   "appearances-and-regret-temae.section.n1-190-comparison": {
     alt: "Em uma porta de apartamento iluminada por uma lanterna quente em uma noite chuvosa, Mika sorridente estende uma toalha creme fofa para um Leo encharcado",
-    caption: "Chegar encharcado sem guarda-chuva desperta um caloroso e melancólico 'se ao menos você tivesse ligado antes' (連絡してくれれば迎えに行ったものを).",
+    caption:
+      "Chegar encharcado sem guarda-chuva desperta um caloroso e melancólico 'se ao menos você tivesse ligado antes' (連絡してくれれば迎えに行ったものを).",
   },
 };
 
@@ -1600,7 +1633,8 @@ export const META_185_190 = {
     ],
   },
   "depending-on-ikan-n1": {
-    title: "Dependendo De e Independentemente De — Estilo Formal (いかんだ・いかんにかかわらず・によらず・ようによっては)",
+    title:
+      "Dependendo De e Independentemente De — Estilo Formal (いかんだ・いかんにかかわらず・によらず・ようによっては)",
     subtitle: "Dependência e neutralidade de registro elevado usando いかん, によらず e ようによっては",
     summary:
       "Decifrando avisos oficiais: 'dependendo das condições climáticas' (天候いかんによっては), 'independentemente do resultado' (結果のいかんを問わず / によらず) e 'dependendo de como você formula' (言いようによっては).",
@@ -1623,7 +1657,8 @@ export const META_185_190 = {
     ],
   },
   "pretexts-and-layered-causes": {
-    title: "Causas em Camadas, Pretextos e Oportunismo (こともあって・と相まって・にかこつけて・にかまけて・をいいことに)",
+    title:
+      "Causas em Camadas, Pretextos e Oportunismo (こともあって・と相まって・にかこつけて・にかまけて・をいいことに)",
     subtitle:
       "Fatores combinados (こともあって・と相まって・ときている) vs. desculpas sorrateiras (にかこつけて・にかまけて・をいいことに)",
     summary:

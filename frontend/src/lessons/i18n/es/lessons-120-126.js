@@ -41,7 +41,8 @@ export const LESSONS_120_126 = {
               },
               {
                 en: "Que desaparezcan documentos que verificamos ayer debería ser imposible desde el punto de vista del sistema.",
-                literal: "Ayer-dentro-de confirmados documentos desaparecen-tal-cosa, sistema-en-cuanto-a no-puede-existir debería.",
+                literal:
+                  "Ayer-dentro-de confirmados documentos desaparecen-tal-cosa, sistema-en-cuanto-a no-puede-existir debería.",
               },
             ],
           },
@@ -89,7 +90,8 @@ export const LESSONS_120_126 = {
               },
               {
                 en: "No es que no pueda entender lo que quiere decir, pero creo que hay una mejor manera de expresarlo.",
-                literal: "Él quiere-decir-cosa-también, no-entender-no-es-pero, un-poco-más forma-de-decir existe creo.",
+                literal:
+                  "Él quiere-decir-cosa-también, no-entender-no-es-pero, un-poco-más forma-de-decir existe creo.",
               },
             ],
           },
@@ -159,7 +161,8 @@ export const LESSONS_120_126 = {
           {
             title: "¡Une 〜っこない a la raíz ます (y mantenlo fuera de los correos formales)!",
             wrong: {
-              literal: "Primero, usa la raíz ます (終わりっこない); segundo, ¡っこない es demasiado informal para tu jefe!",
+              literal:
+                "Primero, usa la raíz ます (終わりっこない); segundo, ¡っこない es demasiado informal para tu jefe!",
             },
             right: {
               en: "(A un amigo) ¡Ni de chiste se termina para mañana! / (A tu jefe) Creo que completarlo para mañana será difícil.",
@@ -228,8 +231,7 @@ export const LESSONS_120_126 = {
           "No es completamente imposible (un «sí con un pero» atenuado).",
           "Me niego a hacerlo.",
         ],
-        explanation:
-          "La doble negación 〜なくはない suaviza un «sí» en «no es imposible, aunque no es lo ideal».",
+        explanation: "La doble negación 〜なくはない suaviza un «sí» en «no es imposible, aunque no es lo ideal».",
       },
       "n2-l120-q4": {
         prompt: "Completa el espacio: 「どんなに優れたシステムでも、予期せぬエラーは（　　）。」",
@@ -243,7 +245,8 @@ export const LESSONS_120_126 = {
     practiceTools: [
       {
         action: "Practicar la raíz ます para 得る y っこない",
-        reason: "Tanto los formales 得る/得ない como el informal っこない se acoplan directamente a la raíz ます del verbo.",
+        reason:
+          "Tanto los formales 得る/得ない como el informal っこない se acoplan directamente a la raíz ます del verbo.",
       },
       {
         action: "Repasar vocabulario N2 de noticias y transporte",
@@ -477,7 +480,8 @@ export const LESSONS_120_126 = {
           "昨日はろくに勉強したので、テストは満点だった。",
           "会場には一人として騒ぐ人はいなかった。",
         ],
-        explanation: "ろくに SIEMPRE requiere una terminación negativa: ¡emparejarlo con el positivo 勉強した es agramatical!",
+        explanation:
+          "ろくに SIEMPRE requiere una terminación negativa: ¡emparejarlo con el positivo 勉強した es agramatical!",
       },
     },
     takeaway:
@@ -489,7 +493,8 @@ export const LESSONS_120_126 = {
       },
       {
         action: "Inspeccionar oraciones con concordancia negativa",
-        reason: "Observa cómo los adverbios negativos se enlazan a través de cláusulas largas con sus terminaciones negativas.",
+        reason:
+          "Observa cómo los adverbios negativos se enlazan a través de cláusulas largas con sus terminaciones negativas.",
       },
     ],
   },
@@ -608,7 +613,8 @@ export const LESSONS_120_126 = {
                 en: "¡Qué modesto! En el momento en que puedes responder con tanta cortesía, lejos de ser un principiante, ¡eres todo un profesional!",
               },
             ],
-            punchline: "Leo hizo una profunda reverencia, radiante en secreto todo el camino de vuelta al séptimo piso.",
+            punchline:
+              "Leo hizo una profunda reverencia, radiante en secreto todo el camino de vuelta al séptimo piso.",
           },
           {
             title: "Sin tiempo para vacaciones en la playa",
@@ -735,7 +741,8 @@ export const LESSONS_120_126 = {
   "mono-family-part-1": {
     status: "draft",
     hook: {
-      setting: "Jueves entrada la noche · Hora tranquila de cierre en Kissaten Kohaku, con vapor saliendo de dos cafeteras de sifón",
+      setting:
+        "Jueves entrada la noche · Hora tranquila de cierre en Kissaten Kohaku, con vapor saliendo de dos cafeteras de sifón",
       text: "¡Espera a ver cuánta sabiduría japonesa vive dentro de una humilde palabra de dos sílabas: **`もの`** (`物` / «cosa»)! Frente a un café de sifón nocturno, Kenji-san mira el reloj de la pared y suspira con calidez: «¡El tiempo sí que **vuela, ¿verdad?**!» (**`月日が経つのは早いものだ`**), y luego le recuerda suavemente a Leo: «Uno **no debería** tomarse a la ligera las pequeñas promesas» (**`小さな約束を軽く見るものではない`**). Leo asiente, admirando que las palabras de Kenji-san tienen **algo verdaderamente conmovedor** (**`心に響くものがある`**), y luego admite avergonzado que llegó tarde **porque, bueno**, perdió su transbordo (**`乗り換えに失敗したものだから`**). ¡Te damos la bienvenida a **La familia de `もの`, parte 1**!",
     },
     sections: {
@@ -778,7 +785,8 @@ export const LESSONS_120_126 = {
             items: [
               {
                 en: "Las herramientas usadas a fondo durante décadas tienen un encanto profundo que las nuevas no poseen.",
-                literal: "Muchas-décadas-incluso usadas-a-fondo herramientas-en, nuevas-en-no-existe sabor-profundo cosa-existe.",
+                literal:
+                  "Muchas-décadas-incluso usadas-a-fondo herramientas-en, nuevas-en-no-existe sabor-profundo cosa-existe.",
               },
               {
                 en: "La escena final de esa película tiene algo verdaderamente conmovedor por más veces que la vea.",
@@ -977,7 +985,8 @@ export const LESSONS_120_126 = {
   "mono-family-part-2": {
     status: "draft",
     hook: {
-      setting: "Viernes por la noche · Recuperándose de un reto de ramen infernal de chile fantasma en un local de Kichijōji",
+      setting:
+        "Viernes por la noche · Recuperándose de un reto de ramen infernal de chile fantasma en un local de Kichijōji",
       text: "Secándose lágrimas de fuego tras sobrevivir a un reto de ramen de chile fantasma «Nivel Infierno 5», Leo golpea su vaso de agua sobre la mesa y jura: «**¡Como si volviera a comer** eso alguna vez!» (**`二度と食べるものか！`**). Mika se ríe: «Bueno, **si pudieras** retroceder el tiempo (**`時間を戻せるものなら`**), igual lo pedirías solo para presumir». Caminando de vuelta a Kissaten Kohaku, también desempacan los tres elegantes patrones de **`もの`** propios de ensayos que impulsan las lecturas del JLPT N2: el formal «aunque» (**`ものの`**), «eso es lo que realmente es X» (**`というものだ`**) y el equilibrado «no se trata simplemente de que» (**`というものではない`**).",
     },
     sections: {
@@ -999,7 +1008,8 @@ export const LESSONS_120_126 = {
               },
               {
                 en: "Si pudiera volver una vez más a mis días de estudiante, querría viajar más al extranjero.",
-                literal: "Una-vez-más días-de-estudiante-a poder-volver si-fuera-posible, más viaje-al-extranjero hacer-de-antemano-quiero.",
+                literal:
+                  "Una-vez-más días-de-estudiante-a poder-volver si-fuera-posible, más viaje-al-extranjero hacer-de-antemano-quiero.",
               },
             ],
           },
@@ -1019,7 +1029,8 @@ export const LESSONS_120_126 = {
             items: [
               {
                 en: "Aunque me preparé con todas mis fuerzas, me puse nervioso en el momento real y solo pude decir la mitad.",
-                literal: "Con-todas-mis-fuerzas preparé aunque, presentación-real-en nervioso-y mitad-solo pude-hablar-no.",
+                literal:
+                  "Con-todas-mis-fuerzas preparé aunque, presentación-real-en nervioso-y mitad-solo pude-hablar-no.",
               },
               {
                 en: "Aunque ese restaurante es un poco caro, tanto su sabor como su servicio son impecables.",
@@ -1103,7 +1114,8 @@ export const LESSONS_120_126 = {
           {
             title: "¡No uses 〜ものの para charlas informales entre amistades cercanas!",
             wrong: {
-              literal: "ものの es formal/escrito Y requiere un contraste claro, ¡no una invitación informal a merendar!",
+              literal:
+                "ものの es formal/escrito Y requiere un contraste claro, ¡no una invitación informal a merendar!",
             },
             right: {
               en: "Aunque empecé a correr todos los días por mi salud, a los tres días terminé adolorido.",
@@ -1112,7 +1124,8 @@ export const LESSONS_120_126 = {
               "〜ものの introduce un contraste genuino entre A y un resultado B inesperado o insatisfactorio, con un tono ligeramente pulido o escrito.",
           },
           {
-            title: "¡No confundas 〜ものではない («no se debe») con 〜というものではない («no se trata simplemente de»)!",
+            title:
+              "¡No confundas 〜ものではない («no se debe») con 〜というものではない («no se trata simplemente de»)!",
             wrong: {
               literal:
                 "Rebatir una afirmación demasiado simplificada («memorizar palabras por sí solo no basta») necesita というものではない.",
@@ -1235,7 +1248,8 @@ export const LESSONS_120_126 = {
               },
               {
                 en: "Tratándose del puntual jefe Takahashi, seguro que ya llegó al recinto diez minutos antes.",
-                literal: "Tiempo-con estricto Jefe-Takahashi-de cosa-porque, seguro 10-minutos-antes recinto-en llegado-está.",
+                literal:
+                  "Tiempo-con estricto Jefe-Takahashi-de cosa-porque, seguro 10-minutos-antes recinto-en llegado-está.",
               },
             ],
           },
@@ -1335,7 +1349,8 @@ export const LESSONS_120_126 = {
                 en: "¡Ya entiendo! Si con esto logro aprobar el N2 a la primera este año, ¡qué feliz estaré! ¡Listo, voy a leer un artículo todos los días!",
               },
             ],
-            punchline: "Para el mediodía, Leo ya había liquidado dos columnas enteras de periódico sin pánico de diccionario.",
+            punchline:
+              "Para el mediodía, Leo ya había liquidado dos columnas enteras de periódico sin pánico de diccionario.",
           },
           {
             title: "¡No uses 〜ことだから para objetos inanimados o el clima!",
@@ -1410,7 +1425,8 @@ export const LESSONS_120_126 = {
       "n2-l125-q2": {
         prompt: "Completa el espacio: 「（　　）、事故に遭った乗客は全員無事だったそうだ。」",
         choices: ["幸いなことに", "食べたことに", "走ったことに", "読んだことに"],
-        explanation: "幸いなことに («Afortunadamente…») encuadra la oración con un titular emocional o de buena suerte.",
+        explanation:
+          "幸いなことに («Afortunadamente…») encuadra la oración con un titular emocional o de buena suerte.",
       },
       "n2-l125-q3": {
         prompt: "Completa la comprobación lógica: 「ただ高い教材を買っただけでは、英語が話せるようになった（　　）。」",
@@ -1445,7 +1461,8 @@ export const LESSONS_120_126 = {
   "certainty-and-natural-touzen": {
     status: "draft",
     hook: {
-      setting: "Domingo por la mañana · Encontrándose en la estación de Kichijōji cuando el celular descargado de Leo se niega a encender",
+      setting:
+        "Domingo por la mañana · Encontrándose en la estación de Kichijōji cuando el celular descargado de Leo se niega a encender",
       text: "Leo olvidó enchufar su celular todo el fin de semana, y cuando la pantalla sigue completamente negra en la estación de Kichijōji, Mika ni parpadea: «Si no lo cargaste en dos días, **por supuesto** que se le acabó la batería (**`切れるに決まっている / 切れて当然だ`**). Sinceramente, es **totalmente comprensible** que te hayas perdido sin GPS (**`迷うのももっともだ`**): esto **no es otra cosa que** tu propio descuido (**`不注意にほかならない`**)». ¡Te damos la bienvenida a los seis poderosos marcos de certeza y sentido común del JLPT N2: **`に決まっている`**, **`に相違ない`**, **`にほかならない`**, **`も当然だ`**, **`て当然だ`** y **`のももっともだ`**!",
     },
     sections: {
@@ -1511,7 +1528,8 @@ export const LESSONS_120_126 = {
             items: [
               {
                 en: "Ya que el plan volvió de repente a cero, es completamente comprensible que el equipo en terreno esté confundido.",
-                literal: "De-repente plan hoja-en-blanco se-volvió-porque, terreno confundido-cosa-también razonable-es.",
+                literal:
+                  "De-repente plan hoja-en-blanco se-volvió-porque, terreno confundido-cosa-también razonable-es.",
               },
               {
                 en: "Al separarse de una mascota a la que quisieron durante tantos años, es completamente comprensible que estén desanimados.",
@@ -1554,7 +1572,8 @@ export const LESSONS_120_126 = {
                 en: "¡Toma, te presto la mía! Bueno, como normalmente dependemos por completo de los mapas del celular, es totalmente comprensible que te pusieras nervioso cuando la pantalla quedó completamente negra.",
               },
             ],
-            punchline: "Cinco minutos con la batería portátil de Mika devolvieron a la vida el celular —y la dignidad— de Leo.",
+            punchline:
+              "Cinco minutos con la batería portátil de Mika devolvieron a la vida el celular —y la dignidad— de Leo.",
           },
           {
             title: "Convertir un tropiezo en sabiduría",
@@ -1570,7 +1589,8 @@ export const LESSONS_120_126 = {
                 en: "Sí, ¡y ya que estamos, que Leo nos invite el almuerzo de hoy también es natural, ¿no?!",
               },
             ],
-            punchline: "Leo se rió y pagó ambos menús de almuerzo, enchufando ya su celular en el tomacorriente de la barra.",
+            punchline:
+              "Leo se rió y pagó ambos menús de almuerzo, enchufando ya su celular en el tomacorriente de la barra.",
           },
           {
             title: "¡Nunca uses 〜にほかならない después de un verbo suelto sin nominalizarlo!",
@@ -1757,7 +1777,8 @@ export const MEDIA_120_126 = {
   },
   "merely-and-far-from-dokoroka.section.launch-crunch-scene": {
     alt: "Sato se ríe apenado junto a un minirrefrigerador de oficina abierto con vasitos de helado en tonos pastel mientras Leo mira hacia escritorios ocupados",
-    caption: "Durante la semana de lanzamiento, una escapada de fin de semana a la playa debe esperar hasta que terminen las pruebas finales.",
+    caption:
+      "Durante la semana de lanzamiento, una escapada de fin de semana a la playa debe esperar hasta que terminen las pruebas finales.",
   },
   "mono-family-part-1.hero": {
     alt: "Kenji comparte una conversación con Leo frente a un café de sifón por la noche",
@@ -1769,7 +1790,8 @@ export const MEDIA_120_126 = {
   },
   "mono-family-part-1.section.monogaaru-deep-impression": {
     alt: "Una tetera de latón curtida, un molinillo manual de café de madera y globos de sifón de vidrio brillan suavemente sobre la barra de Kissaten Kohaku",
-    caption: "Las herramientas cuidadas durante décadas guardan una profundidad serena que las nuevas no pueden igualar.",
+    caption:
+      "Las herramientas cuidadas durante décadas guardan una profundidad serena que las nuevas no pueden igualar.",
   },
   "mono-family-part-1.section.mono-monodakara-excuses": {
     alt: "Leo mira apenado hacia flechas de dirección de transporte de colores afuera de la salida de una estación concurrida al anochecer",
@@ -1793,7 +1815,8 @@ export const MEDIA_120_126 = {
   },
   "mono-family-part-2.section.toiumonoda-and-dewanai": {
     alt: "Leo se sienta tranquilamente en un escritorio de estudio soleado sosteniendo una regla de madera y un lápiz junto a tarjetas de diseño ordenadas en tonos pastel",
-    caption: "El trabajo de calidad no es simplemente una carrera por la velocidad: la precisión constante importa igual.",
+    caption:
+      "El trabajo de calidad no es simplemente una carrera por la velocidad: la precisión constante importa igual.",
   },
   "mono-family-part-2.section.ghost-pepper-ramen-scene": {
     alt: "Un Leo de mejillas sonrojadas bebe con alivio un vaso frío de leche en Kissaten Kohaku mientras Kenji se ríe entre dientes y Mika sonríe en tono burlón",
@@ -1833,7 +1856,8 @@ export const MEDIA_120_126 = {
   },
   "certainty-and-natural-touzen.section.nomo-mottomoda": {
     alt: "Tres compañeros de trabajo se miran con empatía junto a una pizarra de oficina recién borrada y en blanco",
-    caption: "Cuando un plan se reinicia de golpe, es completamente comprensible que el equipo se sienta desconcertado.",
+    caption:
+      "Cuando un plan se reinicia de golpe, es completamente comprensible que el equipo se sienta desconcertado.",
   },
   "certainty-and-natural-touzen.section.dead-phone-station-scene": {
     alt: "Mika entrega sonriendo una batería portátil blanca y un cable a un Leo agradecido que sostiene su celular con pantalla apagada afuera de una estación",
@@ -1870,7 +1894,8 @@ export const META_120_126 = {
   "merely-and-far-from-dokoroka": {
     levelBadge: "JLPT N2",
     title: "Nada más que y lejos de eso (に過ぎない・でしかない・のみ・どころか)",
-    subtitle: "Minimizar afirmaciones (に過ぎない・でしかない・のみ) vs. contraste dramático (どころか・どころではない)",
+    subtitle:
+      "Minimizar afirmaciones (に過ぎない・でしかない・のみ) vs. contraste dramático (どころか・どころではない)",
     summary:
       "Corregir el rumor de que Leo habla con fluidez («no soy más que un principiante» — 初心者に過ぎない) y reírse de un plan de vacaciones cuando está tapado de entregas («¡lejos de viajar, ni dormir puedo!» — どころではない).",
     focusPoints: [

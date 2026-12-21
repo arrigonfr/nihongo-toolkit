@@ -14,7 +14,18 @@
  *   replay?: () => void
  * }} config
  */
-export function createSessionView({ settings, play, results, start, setup = [], keepResults = [], footer = false, openOnSetup = true, setupContainer = settings, replay }) {
+export function createSessionView({
+  settings,
+  play,
+  results,
+  start,
+  setup = [],
+  keepResults = [],
+  footer = false,
+  openOnSetup = true,
+  setupContainer = settings,
+  replay,
+}) {
   const startLine = document.createElement("div");
   startLine.className = "start-line";
   /** @type {Element} */
@@ -53,10 +64,14 @@ export function createSessionView({ settings, play, results, start, setup = [], 
       again.className = start.className;
       again.dataset.playAgain = "";
       again.textContent = replay ? "Play again" : "Practice again";
-      again.addEventListener("click", replay || (() => {
-        show("setup");
-        start.focus();
-      }));
+      again.addEventListener(
+        "click",
+        replay ||
+          (() => {
+            show("setup");
+            start.focus();
+          }),
+      );
       actions.append(again);
       if (replay) {
         const change = document.createElement("button");

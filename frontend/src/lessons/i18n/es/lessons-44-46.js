@@ -230,8 +230,7 @@ export const LESSONS_44_46 = {
           "緑茶は体にいいということですか。",
           "緑茶は体にいいかどうかわかりません。",
         ],
-        explanation:
-          "〜と言われている / 〜と言われています expresa creencias o dichos generales («Se dice que ~»).",
+        explanation: "〜と言われている / 〜と言われています expresa creencias o dichos generales («Se dice que ~»).",
       },
       "l44-check-tte": {
         prompt: "Mika dice 明日の会議、中止だって！ ¿Qué significa って al final de la oración aquí?",
@@ -699,8 +698,7 @@ export const LESSONS_44_46 = {
       "l46-check-godan-pot": {
         prompt: "¿Cuál es la forma potencial del verbo Godan 泳ぐ (およぐ — «nadar»)?",
         choices: ["泳ぐられる", "泳げる", "泳がる", "泳ぎる"],
-        explanation:
-          "Los verbos Godan cambian su sílaba -u final a la columna -e + る: 泳ぐ (gu) → 泳げる (geru).",
+        explanation: "Los verbos Godan cambian su sílaba -u final a la columna -e + る: 泳ぐ (gu) → 泳げる (geru).",
       },
       "l46-check-ga": {
         prompt: "Elige la partícula más natural: 私は日本語の新聞 ___ 読めます。",
@@ -708,8 +706,7 @@ export const LESSONS_44_46 = {
         explanation: "Los verbos potenciales normalmente marcan el objeto de capacidad con が: 新聞が読めます.",
       },
       "l46-check-mieru": {
-        prompt:
-          "Abres las cortinas de tu hotel y el monte Fuji está justo frente a tus ojos. ¿Qué verbo queda mejor?",
+        prompt: "Abres las cortinas de tu hotel y el monte Fuji está justo frente a tus ojos. ¿Qué verbo queda mejor?",
         choices: [
           "窓から富士山が見えます！",
           "窓から富士山を見られます！",
@@ -722,8 +719,7 @@ export const LESSONS_44_46 = {
         prompt:
           "La conexión telefónica se entrecorta y quieres decir «¡No te escucho bien!». ¿Qué oración es correcta?",
         choices: ["声がよく聞けません。", "声がよく聞こえません。", "声をよく見えます。", "声が見られません。"],
-        explanation:
-          "Si un sonido llega o no naturalmente a tus oídos usa 聞こえる / 聞こえません («¡No te oigo!»).",
+        explanation: "Si un sonido llega o no naturalmente a tus oídos usa 聞こえる / 聞こえません («¡No te oigo!»).",
       },
     },
     takeaway:
@@ -833,7 +829,8 @@ export const META_44_46 = {
   "noun-modifiers-relative-clauses": {
     levelBadge: "JLPT N4",
     title: "Modificadores nominales: describir antes del sustantivo",
-    subtitle: "Cláusulas relativas en forma llana (昨日買った本), materiales con から作る y adjetivo a sustantivo con さ",
+    subtitle:
+      "Cláusulas relativas en forma llana (昨日買った本), materiales con から作る y adjetivo a sustantivo con さ",
     summary:
       "Leo intenta decir «el paraguas que olvidé ayer en la estación» y descubre que el japonés apila minioraciones enteras directamente delante del sustantivo, además de cómo さ convierte adjetivos como 高い en sustantivos como 高さ.",
     focusPoints: [

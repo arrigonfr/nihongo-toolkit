@@ -12,8 +12,7 @@ export const LESSONS_71_72 = {
   "passive-voice-n4": {
     status: "draft",
     hook: {
-      setting:
-        "18h20 · Descendo de um trem lotado da Linha Chūō direto para um temporal repentino sem guarda-chuva",
+      setting: "18h20 · Descendo de um trem lotado da Linha Chūō direto para um temporal repentino sem guarda-chuva",
       text: "Leo acabou de sobreviver à dobradinha definitiva de azar em Tóquio: no trem lotado, alguém pisou no tênis dele (`足を踏まれた`), e no segundo em que saiu da Estação de Kichijōji, tomou chuva (`雨に降られた`)! Espere — em português dá para dizer 'Meu pé foi pisado', mas você NUNCA diria 'Eu fui chovido pela chuva'! Bem-vindo à **Voz Passiva Japonesa (`受身形`)**: além de lidar com passivas diretas limpas ('fui elogiado pelo meu chefe' — `部長にほめられた`, 'é feito no Japão' — `日本で作られている`), ela também move a famosa **passiva adversativa ('de sofrimento')** do Japão para desabafar sempre que a vida lhe causa um pequeno contratempo!",
     },
     sections: {
@@ -283,7 +282,8 @@ export const LESSONS_71_72 = {
             ],
           },
           {
-            title: "Não Use Causativa Diretamente com Chefes como 'Fazer Você Fazer' — Use 〜させてください para 'Deixe-ME Fazer'!",
+            title:
+              "Não Use Causativa Diretamente com Chefes como 'Fazer Você Fazer' — Use 〜させてください para 'Deixe-ME Fazer'!",
             wrong: {
               literal: "Soa como 'Eu vou FORÇAR o gerente de departamento a ler este material!'",
             },
@@ -449,7 +449,8 @@ export const LESSONS_71_72 = {
           "二時間も待たれました！",
           "二時間も待てられました！",
         ],
-        explanation: "A causativa-passiva curta de Godan muda para a coluna -a + される: 待つ → 待たされる → 待たされました!",
+        explanation:
+          "A causativa-passiva curta de Godan muda para a coluna -a + される: 待つ → 待たされる → 待たされました!",
       },
       "l72-check-make-vs-let": {
         prompt:
@@ -510,8 +511,7 @@ export const MEDIA_71_72 = {
 
   "causative-and-causative-passive-n4.hero": {
     alt: "Leo carrega um saco pesado de carvão subindo uma encosta gramada enquanto colegas montam um churrasco de verão à beira do rio",
-    caption:
-      "Leo se voluntaria para ajudar (させてください), e depois é obrigado a carregar o carvão (させられる).",
+    caption: "Leo se voluntaria para ajudar (させてください), e depois é obrigado a carregar o carvão (させられる).",
   },
   "causative-and-causative-passive-n4.section.causative-conjugation": {
     alt: "Um supervisor conversa com um colega que prepara legumes",
@@ -534,7 +534,8 @@ export const MEDIA_71_72 = {
 export const META_71_72 = {
   "passive-voice-n4": {
     title: "Pego pela Chuva: Introdução à Voz Passiva (受身形)",
-    subtitle: "Construindo a forma passiva (-られる / -される), passiva direta e a 'passiva de sofrimento' do dia a dia em japonês",
+    subtitle:
+      "Construindo a forma passiva (-られる / -される), passiva direta e a 'passiva de sofrimento' do dia a dia em japonês",
     summary:
       "Tomar chuva sem guarda-chuva (雨に降られた) e perder o assento na Linha Chūō apresentam a Leo os verbos passivos em japonês e por que o idioma os usa para contratempos pessoais.",
     focusPoints: [
@@ -545,7 +546,8 @@ export const META_71_72 = {
   },
   "causative-and-causative-passive-n4": {
     title: "Fazer, Deixar e Ser Obrigado a Fazer (させる・させてください・させられる)",
-    subtitle: "Conjugação causativa (fazer vs. deixar), permissão polida (させてください) e causativa-passiva (させられる)",
+    subtitle:
+      "Conjugação causativa (fazer vs. deixar), permissão polida (させてください) e causativa-passiva (させられる)",
     summary:
       "Se voluntariar para organizar o churrasco de verão da empresa coloca Leo nos dois lados da causativa — pedindo educadamente 'deixe comigo' (させてください) e resmungando por ter sido obrigado a carregar carvão (運ばせられた).",
     focusPoints: [

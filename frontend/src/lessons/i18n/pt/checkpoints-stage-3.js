@@ -53,11 +53,7 @@ export const READING_PRACTICES_STAGE_3 = {
       ],
     },
     {
-      lines: [
-        "Leo: Como se chama esta loja?",
-        "Mika: É uma cafeteria chamada Kohaku.",
-        "Leo: É um nome bonito.",
-      ],
+      lines: ["Leo: Como se chama esta loja?", "Mika: É uma cafeteria chamada Kohaku.", "Leo: É um nome bonito."],
     },
   ],
   "45-47": [
@@ -117,11 +113,7 @@ export const READING_PRACTICES_STAGE_3 = {
       ],
     },
     {
-      lines: [
-        "Leo: Tentei torrar o pão.",
-        "Kenji: Ah, você queimou.",
-        "Leo: Vou tentar de novo.",
-      ],
+      lines: ["Leo: Tentei torrar o pão.", "Kenji: Ah, você queimou.", "Leo: Vou tentar de novo."],
     },
   ],
   "55-56": [

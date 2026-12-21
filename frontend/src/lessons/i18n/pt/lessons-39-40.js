@@ -217,26 +217,19 @@ export const LESSONS_39_40 = {
       "l39-check-doushita": {
         prompt:
           "Seu amigo chega ao café completamente encharcado em uma tarde ensolarada. Qual é a pergunta mais natural para fazer?",
-        choices: [
-          "どうしますか。",
-          "どうしたんですか。",
-          "どうですか。",
-          "どうしてですか。",
-        ],
+        choices: ["どうしますか。", "どうしたんですか。", "どうですか。", "どうしてですか。"],
         explanation:
           "どうしたんですか ('O que aconteceu?!') conecta-se diretamente à cena surpreendente bem na sua frente.",
       },
       "l39-check-ndesuga": {
-        prompt:
-          "Qual abertura fornece o contexto com polidez antes de pedir ajuda a um funcionário da estação?",
+        prompt: "Qual abertura fornece o contexto com polidez antes de pedir ajuda a um funcionário da estação?",
         choices: [
           "すみません、渋谷へ行きたいんですが、何番線ですか。",
           "すみません、渋谷へ行きますんですが、何番線ですか。",
           "すみません、渋谷へ行きたいだんですが、何番線ですか。",
           "すみません、渋谷へ行きたいのですから、何番線ですか。",
         ],
-        explanation:
-          "Forma simples (行きたい) + んですが introduz sua situação suavemente antes da pergunta.",
+        explanation: "Forma simples (行きたい) + んですが introduz sua situação suavemente antes da pergunta.",
       },
       "l39-check-formal": {
         prompt: "Em uma redação formal ou artigo de jornal, no que o んです falado se transforma?",
@@ -465,8 +458,7 @@ export const LESSONS_39_40 = {
           "私は友達に誕生日プレゼントをもらいました。",
           "私は友達から誕生日プレゼントをあげました。",
         ],
-        explanation:
-          "Dar para fora, de você para outra pessoa, usa あげる com o destinatário marcado por に.",
+        explanation: "Dar para fora, de você para outra pessoa, usa あげる com o destinatário marcado por に.",
       },
       "l40-check-org-kara": {
         prompt: "Você recebeu um certificado da sua escola (学校). Qual partícula é a melhor depois de 学校?",

@@ -129,7 +129,8 @@ export const LESSONS_134_141 = {
                 en: "¡Guau, típico de usted, Sato-san! Ya sea que comamos afuera o en la cafetería, mientras podamos reunirnos todos será genial.",
               },
             ],
-            punchline: "Una buena reserva de cafetería de respaldo curó de inmediato la ansiedad por el clima de todos.",
+            punchline:
+              "Una buena reserva de cafetería de respaldo curó de inmediato la ansiedad por el clima de todos.",
           },
           {
             title: "Recordatorio de confirmación y espíritu imparable",
@@ -162,7 +163,8 @@ export const LESSONS_134_141 = {
           {
             title: "¡Usa la forma volitiva (〜よう) o adjetivo い (〜く) antes del literario 〜とも!",
             wrong: {
-              literal: "¡Los verbos usan la forma VOLITIVA (かかろうとも), mientras que solo los adjetivos い llevan くとも (遅くとも)!",
+              literal:
+                "¡Los verbos usan la forma VOLITIVA (かかろうとも), mientras que solo los adjetivos い llevan くとも (遅くとも)!",
             },
             right: {
               en: "Por más tiempo que tome, lo sacaré adelante hasta el final.",
@@ -281,7 +283,8 @@ export const LESSONS_134_141 = {
             items: [
               {
                 en: "Cualquier persona puede participar en esta actividad de voluntariado sin importar su nacionalidad o edad.",
-                literal: "Esta actividad-de-voluntariado, nacionalidad-o edad sin-preguntar cualquiera puede-participar.",
+                literal:
+                  "Esta actividad-de-voluntariado, nacionalidad-o edad sin-preguntar cualquiera puede-participar.",
               },
               {
                 en: "A pesar de ser una tarde de día laboral, se había formado una larga fila en el nuevo museo de arte.",
@@ -402,7 +405,8 @@ export const LESSONS_134_141 = {
           {
             title: "¡Nunca unas 〜を問わず a una cláusula verbal!",
             wrong: {
-              literal: "を問わず SOLO se une a SUSTANTIVOS (天候を問わず); para cláusulas con 〜かどうか, ¡usa に関わらず!",
+              literal:
+                "を問わず SOLO se une a SUSTANTIVOS (天候を問わず); para cláusulas con 〜かどうか, ¡usa に関わらず!",
             },
             right: {
               en: "Sin importar el clima, el partido se jugará. / Sin importar si llueve o no, el partido se jugará.",
@@ -564,12 +568,12 @@ export const LESSONS_134_141 = {
             items: [
               {
                 en: "Sin limitarse al estudio de idiomas, continuar poco a poco cada día es el atajo para mejorar.",
-                literal:
-                  "Idiomas-de estudio-a limitado-no, cada-día poco-a-poco continuar mejora-de atajo-es.",
+                literal: "Idiomas-de estudio-a limitado-no, cada-día poco-a-poco continuar mejora-de atajo-es.",
               },
               {
                 en: "Sin limitarse a la primavera, en este parque se puede disfrutar de hermosos paisajes durante las cuatro estaciones.",
-                literal: "Este parque primavera-a limitado-no, cuatro-estaciones a-través hermoso paisaje se-puede-disfrutar.",
+                literal:
+                  "Este parque primavera-a limitado-no, cuatro-estaciones a-través hermoso paisaje se-puede-disfrutar.",
               },
             ],
           },
@@ -623,7 +627,8 @@ export const LESSONS_134_141 = {
                 en: "¡Totalmente de acuerdo! Sin limitarse a los paraguas, ¡tampoco está de más tener listos una toallita de mano y calcetines de repuesto!",
               },
             ],
-            punchline: "Para el martes por la mañana, el casillero de la oficina de Leo era oficialmente a prueba de tifones.",
+            punchline:
+              "Para el martes por la mañana, el casillero de la oficina de Leo era oficialmente a prueba de tifones.",
           },
           {
             title: "¡No uses 〜に限って para coincidencias felices!",
@@ -644,7 +649,8 @@ export const LESSONS_134_141 = {
             right: {
               en: "Sin limitarse a comer, también me encanta cocinar.",
             },
-            explanation: "Coloca siempre un sustantivo (o Vこと) justo antes de 〜に限らず (日本に限らず, 食べることに限らず).",
+            explanation:
+              "Coloca siempre un sustantivo (o Vこと) justo antes de 〜に限らず (日本に限らず, 食べることに限らず).",
           },
         ],
       },
@@ -708,7 +714,8 @@ export const LESSONS_134_141 = {
       "n2-l136-q4": {
         prompt: "Completa el espacio: 「このスポーツは男性（　　）、女性にも広く親しまれている。」",
         choices: ["に限らず", "に限って", "に限る", "に越したことはない"],
-        explanation: "Ampliar el alcance («sin limitarse a los hombres, también muy querido por las mujeres») usa N + に限らず.",
+        explanation:
+          "Ampliar el alcance («sin limitarse a los hombres, también muy querido por las mujeres») usa N + に限らず.",
       },
     },
     takeaway:
@@ -728,7 +735,8 @@ export const LESSONS_134_141 = {
   "just-because-and-tedemo": {
     status: "draft",
     hook: {
-      setting: "Miércoles por la noche · Debatiendo sobre una figura de anime de edición limitada en un restaurante de curry de Kichijōji",
+      setting:
+        "Miércoles por la noche · Debatiendo sobre una figura de anime de edición limitada en un restaurante de curry de Kichijōji",
       text: "Kenta, el compañero de trabajo de Leo, anuncia orgulloso que **llegó al extremo de saltarse la cena durante una semana** (**`一週間も食事を抜いてまで`**) solo para conseguir una rara figura de edición limitada. Mika responde al instante: «**Solo porque** sea rara no significa que esté bien que te mueras de hambre (**`珍しいからと言って、体を壊していいわけじゃない`**)». Kenta se encoge de hombros: «**Es que** la quería **aunque tuviera que** ahorrar al máximo (**`だって、節約してでも欲しかったんだもん`**)», y Mika entrecierra los ojos: «¡Das sermones sobre salud **a pesar de que** te saltaste la cena (**`健康オタクのくせして`**)!». ¡Cinco contundentes patrones del JLPT N2 para cuestionar suposiciones, mostrar determinación extrema y bromear con filo!",
     },
     sections: {
@@ -775,7 +783,8 @@ export const LESSONS_134_141 = {
               },
               {
                 en: "A pesar de que en realidad estás súper nervioso, pones una cara de lo más tranquila, ¿no?",
-                literal: "Verdad-es muy nervioso-estando a-pesar-del-descaro, tranquilo-pareciendo cara haciendo-estás.",
+                literal:
+                  "Verdad-es muy nervioso-estando a-pesar-del-descaro, tranquilo-pareciendo cara haciendo-estás.",
               },
             ],
           },
@@ -796,7 +805,8 @@ export const LESSONS_134_141 = {
             items: [
               {
                 en: "¡Aunque tenga que comprar un boleto carísimo, de verdad quiero ir a ver el concierto de despedida de esa banda!",
-                literal: "Por-más-que caro boleto comprando-aunque, esa banda-de concierto-de-despedida-solo quiero-ir-a-ver!",
+                literal:
+                  "Por-más-que caro boleto comprando-aunque, esa banda-de concierto-de-despedida-solo quiero-ir-a-ver!",
               },
               {
                 en: "No deberías seguir haciendo horas extra al punto de esforzarte de más y arruinar tu salud.",
@@ -869,7 +879,8 @@ export const LESSONS_134_141 = {
           {
             title: "¡No termines 〜からと言って con una simple conclusión positiva!",
             wrong: {
-              literal: "からと言って cuestiona una conclusión apresurada y necesita un cierre negativo o parcialmente negativo.",
+              literal:
+                "からと言って cuestiona una conclusión apresurada y necesita un cierre negativo o parcialmente negativo.",
             },
             right: {
               en: "Solo porque sea barato no significa que debas comprar cosas que ni siquiera necesitas.",
@@ -926,12 +937,14 @@ export const LESSONS_134_141 = {
           "Expresar tu propia fuerza de voluntad («¡aunque tenga que esforzarme un poco de más, quiero aprovechar esta oportunidad!») usa 〜てでも.",
       },
       "n2-l137-q2": {
-        prompt: "Completa el espacio para una crítica sorprendida: 「他人に迷惑をかけて（　　）目立ちたいとは思わない。」",
+        prompt:
+          "Completa el espacio para una crítica sorprendida: 「他人に迷惑をかけて（　　）目立ちたいとは思わない。」",
         choices: ["まで", "でも", "くせして", "だって"],
         explanation: "Rechazar una medida extrema («llegar al extremo de molestar a los demás») usa 〜てまで.",
       },
       "n2-l137-q3": {
-        prompt: "Completa el cuestionamiento de suposiciones: 「有名な店の料理だから（　　）、自分の口に合うとは限らない。」",
+        prompt:
+          "Completa el cuestionamiento de suposiciones: 「有名な店の料理だから（　　）、自分の口に合うとは限らない。」",
         choices: ["と言って", "くせして", "てでも", "てまで"],
         explanation:
           "〜からと言って〜とは限らない («solo porque sea comida de un restaurante famoso no garantiza que se ajuste a mi gusto») es una pareja clásica del N2.",
@@ -965,7 +978,8 @@ export const LESSONS_134_141 = {
   "on-the-other-hand-hanmen": {
     status: "draft",
     hook: {
-      setting: "Jueves por la noche · Comparando anuncios de apartamentos cerca de la estación de Kichijōji con dos cafés helados",
+      setting:
+        "Jueves por la noche · Comparando anuncios de apartamentos cerca de la estación de Kichijōji con dos cafés helados",
       text: "Leo está ayudando a su amigo Daiki a comparar apartamentos cerca de la estación de Kichijōji, y descubre cómo el japonés equilibra las dos caras de una misma moneda: «Vivir justo al lado de la estación es súper práctico, **pero por otro lado** (**`便利な反面 / 一方で`**) el ruido del tren es fuerte. **A la inversa** (**`逆に`**), un lugar tranquilo queda a quince minutos a pie… **aunque, eso sí** (**`もっとも`**), caminar es buen ejercicio». Más tarde, esforzarse demasiado por dormirse temprano en realidad deja a Leo **todavía más despierto** (**`かえって目が冴えてしまった`**). ¡Siete conectores esenciales de contraste e inversión del JLPT N2 en una sola lección!",
     },
     sections: {
@@ -1071,7 +1085,8 @@ export const LESSONS_134_141 = {
                 en: "¡Ya veo! Eso sí, las mañanas de lluvia parecen un poco pesadas. Aun así, ¡de verdad que cada zona de Kichijōji tiene su encanto!",
               },
             ],
-            punchline: "Daiki encerró en un círculo el soleado estudio junto al parque, a solo seis minutos a pie de Kissaten Kohaku.",
+            punchline:
+              "Daiki encerró en un círculo el soleado estudio junto al parque, a solo seis minutos a pie de Kissaten Kohaku.",
           },
           {
             title: "El irónico tiro por la culata del sueño",
@@ -1087,7 +1102,8 @@ export const LESSONS_134_141 = {
                 en: "Jaja, cuanto más te apuras por dormir, menos puedes. Al revés, rendirse a forzarlo y leer un poco de algún libro te da sueño enseguida.",
               },
             ],
-            punchline: "Leo cambió de inmediato a la infusión descafeinada de hierbas de Kenji-san por el resto de la noche.",
+            punchline:
+              "Leo cambió de inmediato a la infusión descafeinada de hierbas de Kenji-san por el resto de la noche.",
           },
           {
             title: "¡No uses 〜反面 al comparar dos personas o grupos completamente distintos!",
@@ -1103,7 +1119,8 @@ export const LESSONS_134_141 = {
           {
             title: "¡No uses かえって cuando no hay un contraste irónico con las expectativas!",
             wrong: {
-              literal: "Abrir un paraguas cuando llueve es completamente esperado, ¡no un efecto contraproducente irónico!",
+              literal:
+                "Abrir un paraguas cuando llueve es completamente esperado, ¡no un efecto contraproducente irónico!",
             },
             right: {
               en: "Pensé que estaba tomando un atajo, pero por unas obras irónicamente terminó tomando aún más tiempo.",
@@ -1163,7 +1180,8 @@ export const LESSONS_134_141 = {
         prompt:
           "Completa el espacio para dos caras opuestas de un mismo trabajo: 「フリーランスは時間の自由が利く（　　）、収入が不安定になりやすい。」",
         choices: ["反面", "かえって", "それなのに", "もっとも"],
-        explanation: "Equilibrar una ventaja y una desventaja dentro del mismo sujeto (trabajo independiente) lleva 〜反面 (o 〜一方で).",
+        explanation:
+          "Equilibrar una ventaja y una desventaja dentro del mismo sujeto (trabajo independiente) lleva 〜反面 (o 〜一方で).",
       },
       "n2-l138-q3": {
         prompt:
@@ -1176,7 +1194,8 @@ export const LESSONS_134_141 = {
         prompt:
           "Completa el contraste frustrado: 「一か月も前から何度も確認した。（　　）、当日になって手配ミスが見つかった。」",
         choices: ["それなのに", "もっとも", "かえって", "一方で"],
-        explanation: "それなのに («¡y sin embargo / aun así!») expresa frustración cuando se traiciona un resultado esperado.",
+        explanation:
+          "それなのに («¡y sin embargo / aun así!») expresa frustración cuando se traiciona un resultado esperado.",
       },
     },
     takeaway:
@@ -1242,7 +1261,8 @@ export const LESSONS_134_141 = {
               },
               {
                 en: "Caminar temprano por la mañana no solo fortalece la resistencia física, sino que también es eficaz para despejar la mente.",
-                literal: "Madrugada caminata resistencia-creación se-vuelve no-solo, cambio-de-ánimo-para-también eficaz-es.",
+                literal:
+                  "Madrugada caminata resistencia-creación se-vuelve no-solo, cambio-de-ánimo-para-también eficaz-es.",
               },
             ],
           },
@@ -1304,7 +1324,8 @@ export const LESSONS_134_141 = {
                 en: "¡Guau, de verdad! Entonces para la segunda oración escribamos: «Ni qué decir del aroma del tueste de la casa, lo delicioso de la tostada gruesa y el flan también es extraordinario».",
               },
             ],
-            punchline: "Dos retoques después, el borrador de Leo sonaba como si perteneciera a una revista de estilo de vida de Tokio.",
+            punchline:
+              "Dos retoques después, el borrador de Leo sonaba como si perteneciera a una revista de estilo de vida de Tokio.",
           },
           {
             title: "Agregando el sorprendente remate de Mochi",
@@ -1320,17 +1341,20 @@ export const LESSONS_134_141 = {
                 en: "Jojo… ¡qué texto tan maravilloso! No solo la elección de palabras es hermosa, ¡sino que incluso se transmite tu cariño por la cafetería!",
               },
             ],
-            punchline: "La columna se publicó el domingo por la mañana… y para el martes ya había atraído a tres nuevos lectores desde Kioto.",
+            punchline:
+              "La columna se publicó el domingo por la mañana… y para el martes ya había atraído a tres nuevos lectores desde Kioto.",
           },
           {
             title: "¡Nunca unas 〜はもとより directamente a un verbo!",
             wrong: {
-              literal: "はもとより SOLO se une a SUSTANTIVOS (nominaliza con こと o usa un sustantivo como 日本語会話).",
+              literal:
+                "はもとより SOLO se une a SUSTANTIVOS (nominaliza con こと o usa un sustantivo como 日本語会話).",
             },
             right: {
               en: "Ni qué decir de la conversación en japonés, también domina la lectura y escritura de kanji.",
             },
-            explanation: "Usa N + はもとより estrictamente después de sustantivos. Para cláusulas verbales, usa 〜ばかりか o 〜のみならず.",
+            explanation:
+              "Usa N + はもとより estrictamente después de sustantivos. Para cláusulas verbales, usa 〜ばかりか o 〜のみならず.",
           },
           {
             title: "¡No pongas の entre un sustantivo y ばかりか / のみならず!",
@@ -1392,7 +1416,8 @@ export const LESSONS_134_141 = {
           "Adj. な (簡単な) + のみならず («no solo es fácil de operar, sino también sumamente seguro») es prosa formal nítida del N2.",
       },
       "n2-l139-q2": {
-        prompt: "Completa el espacio para una escalada sorprendente: 「彼は謝らなかった（　　）、人のせいにまでし始めた！」",
+        prompt:
+          "Completa el espacio para una escalada sorprendente: 「彼は謝らなかった（　　）、人のせいにまでし始めた！」",
         choices: ["ばかりか", "はもとより", "に越したことはない", "もっとも"],
         explanation:
           "Vた + ばかりか + 〜まで expresa asombro («¡no solo no se disculpó, sino que incluso empezó a culpar a otros!»).",
@@ -1411,7 +1436,8 @@ export const LESSONS_134_141 = {
           "ピアノを弾くはもとより、バイオリンも演奏できる。",
           "この町は自然の豊かさはもとより、交通の便も良い。",
         ],
-        explanation: "〜はもとより solo se une a SUSTANTIVOS: ¡nunca directamente a un verbo en forma diccionario como 弾く!",
+        explanation:
+          "〜はもとより solo se une a SUSTANTIVOS: ¡nunca directamente a un verbo en forma diccionario como 弾く!",
       },
     },
     takeaway:
@@ -1419,7 +1445,8 @@ export const LESSONS_134_141 = {
     practiceTools: [
       {
         action: "Comparar ばかりか, のみならず y はもとより",
-        reason: "Observa cómo funcionan limpiamente las uniones con sustantivos frente a verbos en los tres pilares formales de escalada.",
+        reason:
+          "Observa cómo funcionan limpiamente las uniones con sustantivos frente a verbos en los tres pilares formales de escalada.",
       },
       {
         action: "Practicar vocabulario de periodismo y reseñas del N2",
@@ -1431,7 +1458,8 @@ export const LESSONS_134_141 = {
   "moreover-and-on-top-of-that": {
     status: "draft",
     hook: {
-      setting: "Lunes, 8:55 a. m. · El traslado matutino de lunes cómicamente accidentado de Leo, más un aviso oficial de la oficina",
+      setting:
+        "Lunes, 8:55 a. m. · El traslado matutino de lunes cómicamente accidentado de Leo, más un aviso oficial de la oficina",
       text: "¡Algunos lunes simplemente no dan tregua! **Además de** un despertador descompuesto (**`目覚ましの故障に加えて`**), el tren de Leo se detuvo diez minutos; **encima** (**`その上`**) empezó una llovizna repentina, **y para colmo** (**`しかも`**) olvidó su paraguas, **y por si fuera poco** (**`おまけに`**) salió de casa con un calcetín azul marino y otro gris. Cuando por fin llega a su escritorio, ve un nítido correo de Recursos Humanos que termina con **`なお、本日の会議は11時に変更となりました`** («**Cabe señalar además que** la reunión de hoy se movió a las 11:00»). ¡Cinco conectores aditivos ultraprácticos del JLPT N2: **`に加えて`**, **`その上`**, **`しかも`**, **`おまけに`** y **`なお`**!",
     },
     sections: {
@@ -1449,7 +1477,8 @@ export const LESSONS_134_141 = {
             items: [
               {
                 en: "Este verano, además del calor sofocante, también se han producido con frecuencia tormentas eléctricas repentinas.",
-                literal: "Este-año verano calor-extremo sumando-a, repentinas tormentas-también muchas ocurriendo-están.",
+                literal:
+                  "Este-año verano calor-extremo sumando-a, repentinas tormentas-también muchas ocurriendo-están.",
               },
               {
                 en: "El evento de la próxima semana se realizará según lo previsto. Cabe señalar que, en caso de lluvia, se trasladará a un recinto interior.",
@@ -1502,7 +1531,8 @@ export const LESSONS_134_141 = {
               },
               {
                 en: "Olvidé mi billetera. Y para colmo, también había dejado mi pase de tren metido en otro bolso.",
-                literal: "Billetera olvidé-lamentablemente. Para-colmo pase-de-tren-incluso otro bolso-en dejado-dentro-estaba.",
+                literal:
+                  "Billetera olvidé-lamentablemente. Para-colmo pase-de-tren-incluso otro bolso-en dejado-dentro-estaba.",
               },
             ],
           },
@@ -1570,7 +1600,8 @@ export const LESSONS_134_141 = {
           {
             title: "¡No uses その上 ni しかも para unir dos cualidades opuestas!",
             wrong: {
-              literal: "しかも apila puntos en la MISMA dirección (bueno+bueno o malo+malo), ¡no una ventaja contra una desventaja!",
+              literal:
+                "しかも apila puntos en la MISMA dirección (bueno+bueno o malo+malo), ¡no una ventaja contra una desventaja!",
             },
             right: {
               en: "La comida de este restaurante es súper deliciosa. ¡Y es más, los precios también son razonables!",
@@ -1624,7 +1655,8 @@ export const LESSONS_134_141 = {
         prompt:
           "Elige el añadido formal de aviso: 「申請書の提出期限は金曜です。（　　）、郵送の場合は当日消印有効です。」",
         choices: ["なお", "おまけに", "かえって", "それなのに"],
-        explanation: "なお («Cabe señalar además que…») es el marcador exacto de nota adicional en avisos oficiales y correos.",
+        explanation:
+          "なお («Cabe señalar además que…») es el marcador exacto de nota adicional en avisos oficiales y correos.",
       },
       "n2-l140-q2": {
         prompt: "Completa el espacio: 「急な坂道（　　）、向かい風まで強くて自転車が進まなかった。」",
@@ -1640,7 +1672,8 @@ export const LESSONS_134_141 = {
           "駅前に新しい図書館ができた。しかも昨日は雨だった。",
           "駅前に新しい図書館ができた。しかも行かないほうがいい。",
         ],
-        explanation: "しかも añade un detalle más contundente en la misma dirección («¡y es más, abre hasta las 9 p. m.!»).",
+        explanation:
+          "しかも añade un detalle más contundente en la misma dirección («¡y es más, abre hasta las 9 p. m.!»).",
       },
       "n2-l140-q4": {
         prompt: "¿Qué aporta おまけに en 「道に迷って遅刻した。おまけに大事な傘まで電車に忘れた」?",
@@ -1701,7 +1734,8 @@ export const LESSONS_134_141 = {
               },
               {
                 en: "Una filtración de datos personales es un problema grave que afecta la credibilidad de la empresa.",
-                literal: "Datos personales filtración-en-cuanto-a, empresa-de confianza a atañe-críticamente grave problema es.",
+                literal:
+                  "Datos personales filtración-en-cuanto-a, empresa-de confianza a atañe-críticamente grave problema es.",
               },
               {
                 en: "Si conservar o no los bancos antiguos es un asunto que también afecta la vida diaria de las personas mayores.",
@@ -1726,7 +1760,8 @@ export const LESSONS_134_141 = {
             items: [
               {
                 en: "Este plan de remodelación fue redactado estrictamente con base en los resultados de la encuesta vecinal del año pasado.",
-                literal: "Este plan-de-remodelación, año-pasado encuesta-vecinal resultados fundamentado-en fue creado.",
+                literal:
+                  "Este plan-de-remodelación, año-pasado encuesta-vecinal resultados fundamentado-en fue creado.",
               },
               {
                 en: "A menos que sea una explicación basada en datos objetivos, los miembros de la asociación vecinal no quedarán convencidos.",
@@ -1747,7 +1782,8 @@ export const LESSONS_134_141 = {
           {
             title: "¡No audites una novela con に基づいて!",
             wrong: {
-              literal: "Esta película es una comedia romántica fabricada en estricto cumplimiento legal de una historia real.",
+              literal:
+                "Esta película es una comedia romántica fabricada en estricto cumplimiento legal de una historia real.",
             },
             right: {
               en: "Esta película es una comedia romántica basada en una historia real.",
@@ -1793,7 +1829,8 @@ export const LESSONS_134_141 = {
               },
               {
                 en: "Por fin se aprobó una nueva propuesta de distribución de bancos alineada con las peticiones de los vecinos.",
-                literal: "Vecinos-de peticiones a-lo-largo-yendo nueva bancos distribución propuesta, por-fin fue aprobada.",
+                literal:
+                  "Vecinos-de peticiones a-lo-largo-yendo nueva bancos distribución propuesta, por-fin fue aprobada.",
               },
               {
                 en: "Este proyecto se está llevando a cabo bajo la guía de un especialista en planificación urbana.",
@@ -1968,7 +2005,8 @@ export const MEDIA_134_141 = {
   },
   "whether-or-nishiro-toshitemo.section.rainproof-picnic-scene": {
     alt: "Sato, Leo y Mika sonríen junto a canastas tejidas de sándwiches en un soleado salón de cafetería en el segundo piso con vista a los árboles del parque",
-    caption: "Reservar una cafetería en el segundo piso junto al parque garantiza una reunión alegre llueva o haga sol.",
+    caption:
+      "Reservar una cafetería en el segundo piso junto al parque garantiza una reunión alegre llueva o haga sol.",
   },
   "regardless-and-excluding-n2.hero": {
     alt: "Leo y Mika observan un colorido volante de un concurso de arte",
@@ -2020,7 +2058,8 @@ export const MEDIA_134_141 = {
   },
   "just-because-and-tedemo.section.kuseshite-colloquial-sting": {
     alt: "Leo está detrás del escenario con los brazos cruzados intentando parecer sereno pese a gotas de sudor nervioso mientras Mika sonríe a su lado",
-    caption: "Poner cara tranquila tras bambalinas no puede ocultar los evidentes nervios previos al discurso ante una amiga.",
+    caption:
+      "Poner cara tranquila tras bambalinas no puede ocultar los evidentes nervios previos al discurso ante una amiga.",
   },
   "just-because-and-tedemo.section.tedemo-vs-temade": {
     alt: "Mika sonríe radiante sosteniendo dos boletos de entrada en tonos pastel afuera de una iluminada sala de conciertos al anochecer",
@@ -2036,7 +2075,8 @@ export const MEDIA_134_141 = {
   },
   "on-the-other-hand-hanmen.section.ippoude-and-hanmen": {
     alt: "Un padre con suéter suave se arrodilla sobre el césped soleado de un parque sonriendo con ternura mientras su hijo pequeño le entrega un diente de león",
-    caption: "Alguien estricto en el trabajo puede mostrar un lado completamente tierno los fines de semana en familia.",
+    caption:
+      "Alguien estricto en el trabajo puede mostrar un lado completamente tierno los fines de semana en familia.",
   },
   "on-the-other-hand-hanmen.section.gyakuni-vs-kaette": {
     alt: "Leo cargando un tazón de vidrio con ensalada y Mika cargando platos se ríen al casi chocar entre sí en una cocina soleada",
@@ -2100,11 +2140,13 @@ export const MEDIA_134_141 = {
   },
   "formal-framing-n2.section.motozuite-moto-ni": {
     alt: "Hojas de encuestas con gráficos de barras en tonos pastel reposan junto a coloridos dibujos infantiles con crayones de bancos curvos de parque y una fuente",
-    caption: "Los presupuestos se apoyan en datos de encuestas, mientras que los diseños creativos de bancos se inspiran en bocetos locales.",
+    caption:
+      "Los presupuestos se apoyan en datos de encuestas, mientras que los diseños creativos de bancos se inspiran en bocetos locales.",
   },
   "formal-framing-n2.section.sotte-moto-de": {
     alt: "Un profesor de planificación urbana con casco blanco de seguridad revisa planos enrollados con Leo y Mika bajo los árboles verdes de la plaza",
-    caption: "La supervisión especializada mantiene la construcción de la plaza alineada con las directrices de áreas verdes.",
+    caption:
+      "La supervisión especializada mantiene la construcción de la plaza alineada con las directrices de áreas verdes.",
   },
   "formal-framing-n2.section.bulletin-board-scene": {
     alt: "Leo sosteniendo un melon-pan, Mika con un matcha helado y Kenji con su delantal se ríen de un dibujo infantil de un gato en un tablero del plan del parque",
@@ -2128,7 +2170,8 @@ export const META_134_141 = {
   "regardless-and-excluding-n2": {
     levelBadge: "JLPT N2",
     title: "Sin importar, excluyendo y dejando de lado (に関わらず・を問わず・を除いて・はともかく)",
-    subtitle: "Reglas generales (に関わらず・を問わず), contraste formal (にも関わらず), excepciones (を除いて・以外) y はともかく",
+    subtitle:
+      "Reglas generales (に関わらず・を問わず), contraste formal (にも関わらず), excepciones (を除いて・以外) y はともかく",
     summary:
       "Leer un volante del concurso comunitario de arte de Kichijōji: «abierto sin importar edad ni experiencia» (年齢を問わず / に関わらず), «excluyendo los lunes» (月曜を除いて), «dejando de lado los premios…» (賞品はともかく).",
     focusPoints: [
@@ -2152,7 +2195,8 @@ export const META_134_141 = {
   "just-because-and-tedemo": {
     levelBadge: "JLPT N2",
     title: "Solo porque y llegar al extremo de (からと言って・くせして・てでも・てまで・だって)",
-    subtitle: "Cuestionar suposiciones (からと言って), crítica afilada (くせして), determinación extrema (てでも・てまで) y el informal だって",
+    subtitle:
+      "Cuestionar suposiciones (からと言って), crítica afilada (くせして), determinación extrema (てでも・てまで) y el informal だって",
     summary:
       "Discutir con un amigo que se saltó la cena solo para comprar una figura limitada (食事を抜いてまで): «¡solo porque sea rara no significa que debas pasar hambre!» (珍しいからと言って).",
     focusPoints: [
@@ -2164,7 +2208,8 @@ export const META_134_141 = {
   "on-the-other-hand-hanmen": {
     levelBadge: "JLPT N2",
     title: "Por otro lado y al contrario (一方で・反面・逆に・かえって・もっとも)",
-    subtitle: "Equilibrar pros y contras (一方で・反面), inversiones (逆に・かえって) y matices concesivos (もっとも・それなのに・それにしても)",
+    subtitle:
+      "Equilibrar pros y contras (一方で・反面), inversiones (逆に・かえって) y matices concesivos (もっとも・それなのに・それにしても)",
     summary:
       "Sopesar la comodidad de vivir cerca de la estación frente al ruido del tren (便利な反面 / 一方で), y descubrir cómo esforzarse demasiado por relajarse puede tensarte aún más (かえって).",
     focusPoints: [

@@ -41,8 +41,7 @@ export const LESSONS_205_210 = {
               },
               {
                 en: "Se perseguirmos apenas eficiência, somos propensos demais a perder nossa paz de espírito.",
-                literal:
-                  "Se perseguindo apenas eficiência, sendo propenso a, acabamos perdendo a folga mental.",
+                literal: "Se perseguindo apenas eficiência, sendo propenso a, acabamos perdendo a folga mental.",
               },
             ],
           },
@@ -106,13 +105,11 @@ export const LESSONS_205_210 = {
             items: [
               {
                 en: "Nos últimos vários dias seguidos, estive ocupado demais até para ver as notícias.",
-                literal:
-                  "A coisa chamada estes vários dias, estando ocupado demais, não há nem tempo de ver notícias.",
+                literal: "A coisa chamada estes vários dias, estando ocupado demais, não há nem tempo de ver notícias.",
               },
               {
                 en: "Durante todos estes últimos seis meses, ele manteve sua corrida matinal sem faltar um único dia.",
-                literal:
-                  "A coisa chamada este meio ano, ele continua a corrida matinal sem faltar um dia.",
+                literal: "A coisa chamada este meio ano, ele continua a corrida matinal sem faltar um dia.",
               },
             ],
           },
@@ -199,8 +196,7 @@ export const LESSONS_205_210 = {
       "n1-205-check-1": {
         prompt: "Preencha a lacuna: テレビを（　）見ていると、懐かしいCMが流れてきた。",
         choices: ["見るともなく", "見るまでだ", "何しろ", "ともすれば"],
-        explanation:
-          "**`見るともなく`** significa **'distraidamente / sem realmente ter a intenção de assistir'**.",
+        explanation: "**`見るともなく`** significa **'distraidamente / sem realmente ter a intenção de assistir'**.",
       },
       "n1-205-check-2": {
         prompt: "Preencha a lacuna: 仕事に慣れてくると、（　）確認作業をおろそかにしがちだ。",
@@ -331,8 +327,7 @@ export const LESSONS_205_210 = {
               },
               {
                 en: "Eu não fazia ideia de que uma loja histórica de cinquenta anos ficava escondida em um bairro residencial tão silencioso.",
-                literal:
-                  "Eu não sabia que existia uma loja de 50 anos em uma área residencial tão silenciosa.",
+                literal: "Eu não sabia que existia uma loja de 50 anos em uma área residencial tão silenciosa.",
               },
             ],
           },
@@ -442,8 +437,7 @@ export const LESSONS_205_210 = {
           "駅に着いたというわけではない、切符を買った。",
           "おはようございますというわけではない。",
         ],
-        explanation:
-          "**`食べられないというわけではないが〜`** esclarece diplomaticamente uma preferência com nuance.",
+        explanation: "**`食べられないというわけではないが〜`** esclarece diplomaticamente uma preferência com nuance.",
       },
     },
     takeaway:
@@ -643,8 +637,7 @@ export const LESSONS_205_210 = {
       "n1-207-check-1": {
         prompt: "Qual partícula combina melhor com um autoestímulo determinado: 「よし、明日こそ早起きする（　）！」",
         choices: ["ぞ", "ってば", "ったら", "とは"],
-        explanation:
-          "**`ぞ`** é a partícula clássica para **dar ânimo a si mesmo** (`よし、早起きするぞ！`).",
+        explanation: "**`ぞ`** é a partícula clássica para **dar ânimo a si mesmo** (`よし、早起きするぞ！`).",
       },
       "n1-207-check-2": {
         prompt: "Que nuance 「もう、分かったってば！」 expressa?",
@@ -654,14 +647,12 @@ export const LESSONS_205_210 = {
           "Arrependimento literário silencioso",
           "Espanto ao estilo de Kansai",
         ],
-        explanation:
-          "**`〜ってば`** expressa **repetição impaciente** entre amigos ou familiares.",
+        explanation: "**`〜ってば`** expressa **repetição impaciente** entre amigos ou familiares.",
       },
       "n1-207-check-3": {
         prompt: "Qual expressão mostra carinho impaciente logo após o nome de um amigo?",
         choices: ["レオぞ", "レオぜ", "レオったら", "レオさ"],
-        explanation:
-          "**`[Nome] + ったら`** expressa **impaciência afetuosa** ('Ai Leo, francamente!').",
+        explanation: "**`[Nome] + ったら`** expressa **impaciência afetuosa** ('Ai Leo, francamente!').",
       },
       "n1-207-check-4": {
         prompt: "Onde さ, ぞ, ぜ e ってば são apropriados?",
@@ -712,13 +703,11 @@ export const LESSONS_205_210 = {
             items: [
               {
                 en: "Como resultado de repetidas tentativas e erros, finalmente chegamos a um design fácil de usar.",
-                literal:
-                  "Como resultado de acumular tentativa-e-erro, finalmente chegamos a um design fácil de usar.",
+                literal: "Como resultado de acumular tentativa-e-erro, finalmente chegamos a um design fácil de usar.",
               },
               {
                 en: "No local de trabalho, espera-se não apenas seguir o manual, mas também responder com flexibilidade à situação.",
-                literal:
-                  "No local, não apenas conforme o manual, exige-se resposta flexível-à-ocasião.",
+                literal: "No local, não apenas conforme o manual, exige-se resposta flexível-à-ocasião.",
               },
               {
                 en: "Se eu for de bicicleta para o trabalho, economizo passagem e ainda faço exercício — dois coelhos com uma cajadada só!",
@@ -748,8 +737,7 @@ export const LESSONS_205_210 = {
               },
               {
                 en: "Por menor que seja a tarefa, você nunca deve fazer nas coxas e sempre deve encará-la com cuidado.",
-                literal:
-                  "Por menor que seja um trabalho, deve-se encará-lo com cuidado sem tirar a mão.",
+                literal: "Por menor que seja um trabalho, deve-se encará-lo com cuidado sem tirar a mão.",
               },
               {
                 en: "Quando me dizem para melhorar meus hábitos de vida, a carapuça serve em cheio, já que vivo ficando acordado até tarde.",
@@ -881,8 +869,7 @@ export const LESSONS_205_210 = {
           "Apertar a mão de um parceiro",
           "Ser muito bem relacionado",
         ],
-        explanation:
-          "**`手を抜く`** significa **'cortar caminho / fazer um trabalho pela metade'**.",
+        explanation: "**`手を抜く`** significa **'cortar caminho / fazer um trabalho pela metade'**.",
       },
       "n1-208-check-3": {
         prompt: "Quando você diz 「耳が痛い」?",
@@ -892,8 +879,7 @@ export const LESSONS_205_210 = {
           "Quando você ouve um elogio maravilhoso",
           "Quando você está ocupado de girar a cabeça",
         ],
-        explanation:
-          "**`耳が痛い`** significa que **uma crítica válida dói por acertar em cheio**.",
+        explanation: "**`耳が痛い`** significa que **uma crítica válida dói por acertar em cheio**.",
       },
       "n1-208-check-4": {
         prompt: "Qual 四字熟語 significa 'tentativa e erro'?",
@@ -1029,8 +1015,7 @@ export const LESSONS_205_210 = {
           {
             title: "Não Traduza Cada Composto de Kanji Antes de Seguir em Frente!",
             wrong: {
-              literal:
-                "Consultando o dicionário a cada composto desconhecido, levei uma hora para ler uma página.",
+              literal: "Consultando o dicionário a cada composto desconhecido, levei uma hora para ler uma página.",
             },
             right: {
               en: "Continuei lendo enquanto pegava a ideia geral pelo contexto e só pesquisei depois as palavras que apareciam repetidamente.",
@@ -1108,7 +1093,8 @@ export const LESSONS_205_210 = {
     ],
     miniChecks: {
       "n1-209-check-1": {
-        prompt: "Qual é a maneira mais rápida de ler uma frase japonesa de 80 caracteres com orações relativas encaixadas?",
+        prompt:
+          "Qual é a maneira mais rápida de ler uma frase japonesa de 80 caracteres com orações relativas encaixadas?",
         choices: [
           "Pular direto para o verbo final e traduzir cada palavra de trás para frente",
           "Encaixotar cada modificador em torno do seu substantivo e ler adiante bloco por bloco da esquerda para a direita",
@@ -1137,7 +1123,8 @@ export const LESSONS_205_210 = {
           "**`〜のではないだろうか`** e **`〜にほかならない`** são placas clássicas de tese do N1 em ensaios e editoriais.",
       },
       "n1-209-check-4": {
-        prompt: "Por que ensaístas japoneses às vezes misturam uma frase simples em だ dentro de um ensaio polido em です・ます?",
+        prompt:
+          "Por que ensaístas japoneses às vezes misturam uma frase simples em だ dentro de um ensaio polido em です・ます?",
         choices: [
           "Porque esqueceram qual estilo estavam usando",
           "Para se voltar para dentro em uma percepção crua, um provérbio ou um pensamento interior afiado",
@@ -1355,7 +1342,8 @@ export const LESSONS_205_210 = {
           "**`奥が深い`** significa **'profundo / com profundidade inesgotável'** — uma forma alegre de encarar o aprendizado por toda a vida.",
       },
       "n1-210-check-4": {
-        prompt: "Qual é a mentalidade mais saudável ao encontrar uma palavra ou kanji desconhecido depois de terminar o N1?",
+        prompt:
+          "Qual é a mentalidade mais saudável ao encontrar uma palavra ou kanji desconhecido depois de terminar o N1?",
         choices: [
           "Presumir que você não aprendeu o suficiente e parar de ler livros nativos",
           "Encarar como uma descoberta divertida — até falantes nativos encontram palavras novas toda semana!",
@@ -1375,7 +1363,8 @@ export const LESSONS_205_210 = {
       },
       {
         action: "Revisite qualquer etapa do Zero ao N1 quando quiser",
-        reason: "Use a busca do currículo e as abas de etapas sempre que quiser uma revisão rápida guiada pela história.",
+        reason:
+          "Use a busca do currículo e as abas de etapas sempre que quiser uma revisão rápida guiada pela história.",
       },
     ],
   },
@@ -1527,7 +1516,8 @@ export const MEDIA_205_210 = {
 export const META_205_210 = {
   "nuance-adverbs-tomonaku-nanishiro": {
     title: "Sem Pensar, Propenso a e Só Isso (ともなく・ともすれば・何しろ・までだ・というもの)",
-    subtitle: "Advérbios literários sutis para atenção distraída, tendências, 'afinal', resignação simples e períodos de tempo",
+    subtitle:
+      "Advérbios literários sutis para atenção distraída, tendências, 'afinal', resignação simples e períodos de tempo",
     summary:
       "Olhando pela janela do trem sem pensar (見るともなく), percebendo como dias corridos tendem a se misturar (ともすれば) e dando de ombros: 'se falhar, basta tentar de novo' (やり直すまでだ).",
     focusPoints: [
@@ -1538,7 +1528,8 @@ export const META_205_210 = {
   },
   "wrapup-toiuwakeda-towa": {
     title: "Então É Por Isso e Pensar Que! (というわけだ・というわけではない・とは)",
-    subtitle: "Encerrando explicações lógicas (というわけだ / というわけではない) e expressando surpresa genuína (とは)",
+    subtitle:
+      "Encerrando explicações lógicas (というわけだ / というわけではない) e expressando surpresa genuína (とは)",
     summary:
       "Descobrindo que Mochi na verdade tem 14 anos ('pensar que ele já tem essa idade!' — 十四歳とは!) e ligando os pontos sobre a receita secreta de café de Kenji-san (というわけだ).",
     focusPoints: [

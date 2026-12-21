@@ -224,26 +224,18 @@ export const LESSONS_59_61 = {
       "l59-check-dasu": {
         prompt:
           "Mientras caminas afuera, de repente empiezan a caer gotas grandes de lluvia de la nada. ¿Qué verbo captura mejor ese estallido repentino?",
-        choices: [
-          "雨が降り終わりました。",
-          "雨が降り出しました！",
-          "雨が降る出しました！",
-          "雨が降って出しました！",
-        ],
-        explanation:
-          "Los inicios repentinos e inesperados usan V(raíz ます) + 出す → 降り出しました!",
+        choices: ["雨が降り終わりました。", "雨が降り出しました！", "雨が降る出しました！", "雨が降って出しました！"],
+        explanation: "Los inicios repentinos e inesperados usan V(raíz ます) + 出す → 降り出しました!",
       },
       "l59-check-hajimeru": {
-        prompt:
-          "Empezaste a estudiar japonés intencionalmente hace seis meses. ¿Qué oración es la más natural?",
+        prompt: "Empezaste a estudiar japonés intencionalmente hace seis meses. ¿Qué oración es la más natural?",
         choices: [
           "半年前に日本語を勉強し出しました。",
           "半年前に日本語を勉強し始めました。",
           "半年前に日本語を勉強して始めました。",
           "半年前に日本語を勉強する始めました。",
         ],
-        explanation:
-          "Los inicios intencionales y planeados usan V(raíz ます) + 始める → 勉強し始めました.",
+        explanation: "Los inicios intencionales y planeados usan V(raíz ます) + 始める → 勉強し始めました.",
       },
       "l59-check-tsuzukeru": {
         prompt: "¿Cómo dices «Seguí caminando (歩く) durante dos horas»?",
@@ -253,8 +245,7 @@ export const LESSONS_59_61 = {
           "二時間歩き続けました。",
           "二時間歩いた続けました。",
         ],
-        explanation:
-          "Acopla 続ける directamente a la raíz ます (歩き + 続ける → 歩き続けました).",
+        explanation: "Acopla 続ける directamente a la raíz ます (歩き + 続ける → 歩き続けました).",
       },
       "l59-check-owaru": {
         prompt: "¿Cómo dices «Cuando termine de escribir (書く) este correo, me voy a casa»?",
@@ -264,8 +255,7 @@ export const LESSONS_59_61 = {
           "このメールを書く終わったら、帰ります。",
           "このメールを書いた終わったら、帰ります。",
         ],
-        explanation:
-          "Acopla 終わる directamente a la raíz ます (書き + 終わる → 書き終わったら).",
+        explanation: "Acopla 終わる directamente a la raíz ます (書き + 終わる → 書き終わったら).",
       },
     },
     takeaway:
@@ -274,14 +264,12 @@ export const LESSONS_59_61 = {
       {
         name: "活用練習 · Práctica de conjugación",
         action: "Practicar raíces ます para verbos compuestos",
-        reason:
-          "Recordar al instante la raíz ます te permite acoplar 始める, 出す, 続ける y 終わる sin tropiezos.",
+        reason: "Recordar al instante la raíz ます te permite acoplar 始める, 出す, 続ける y 終わる sin tropiezos.",
       },
       {
         name: "文解き · Fumitoki",
         action: "Analizar verbos compuestos de fase en contexto",
-        reason:
-          "Observa cómo aparecen los auxiliares de fase en relatos japoneses y reportes del clima.",
+        reason: "Observa cómo aparecen los auxiliares de fase en relatos japoneses y reportes del clima.",
       },
     ],
   },
@@ -340,8 +328,7 @@ export const LESSONS_59_61 = {
           {
             title: "¡No uses 〜たところ para sucesos de hace semanas o meses!",
             wrong: {
-              literal:
-                "たところ es estrictamente para momentos de hace segundos/minutos, no del mes pasado.",
+              literal: "たところ es estrictamente para momentos de hace segundos/minutos, no del mes pasado.",
             },
             right: {
               en: "Acabo de entrar a esta empresa el mes pasado.",
@@ -495,12 +482,10 @@ export const LESSONS_59_61 = {
           "今、電車に乗ったところです。",
           "今、電車に乗ったばかりです。",
         ],
-        explanation:
-          "«Justo a punto de hacer V» usa V(forma de diccionario) + ところです: 乗るところです.",
+        explanation: "«Justo a punto de hacer V» usa V(forma de diccionario) + ところです: 乗るところです.",
       },
       "l60-check-bakari-vs-tokoro": {
-        prompt:
-          "Quieres decir «Me acabo de mudar a Tokio hace tres meses» (引っ越す). ¿Qué terminación es correcta?",
+        prompt: "Quieres decir «Me acabo de mudar a Tokio hace tres meses» (引っ越す). ¿Qué terminación es correcta?",
         choices: [
           "三か月前に東京へ引っ越したところです。",
           "三か月前に東京へ引っ越したばかりです。",
@@ -514,15 +499,13 @@ export const LESSONS_59_61 = {
         prompt:
           "Elige la partícula correcta: このレポートは金曜日の五時 ___ 出してください («Por favor, entrega este informe para las 5:00 del viernes»).",
         choices: ["まで", "までに", "ごろ", "ながら"],
-        explanation:
-          "Una entrega puntual antes de una hora límite requiere までに («para»), no まで («hasta»).",
+        explanation: "Una entrega puntual antes de una hora límite requiere までに («para»), no まで («hasta»).",
       },
       "l60-check-made-continuous": {
         prompt:
           "Elige la partícula correcta: 図書館で六時 ___ 勉強します («Estudiaré en la biblioteca hasta las 6:00»).",
         choices: ["までに", "まで", "ばかり", "ところ"],
-        explanation:
-          "Estudiar de forma continua hasta las 6:00 usa まで (sin に).",
+        explanation: "Estudiar de forma continua hasta las 6:00 usa まで (sin に).",
       },
     },
     takeaway:
@@ -531,8 +514,7 @@ export const LESSONS_59_61 = {
       {
         name: "文解き · Fumitoki",
         action: "Comparar ところ, たばかり y までに",
-        reason:
-          "Observa cómo aparecen los marcadores de tiempo exacto en conversaciones reales y correos de oficina.",
+        reason: "Observa cómo aparecen los marcadores de tiempo exacto en conversaciones reales y correos de oficina.",
       },
       {
         name: "語彙 · Goi",
@@ -768,8 +750,7 @@ export const LESSONS_59_61 = {
           "このバスは十五分おきに来ます。",
           "このバスは十五分までに来ます。",
         ],
-        explanation:
-          "Los intervalos regulares que se repiten usan [Duración] + おきに: 十五分おきに来ます.",
+        explanation: "Los intervalos regulares que se repiten usan [Duración] + おきに: 十五分おきに来ます.",
       },
       "l61-check-ichinichi-okini": {
         prompt: "¿Qué significa 一日おきにジムへ行きます?",
@@ -789,8 +770,7 @@ export const LESSONS_59_61 = {
       {
         name: "文解き · Fumitoki",
         action: "Comparar 間, 間に y おきに en oraciones reales",
-        reason:
-          "Observa cómo las cláusulas temporales enmarcan eventos continuos frente a puntuales.",
+        reason: "Observa cómo las cláusulas temporales enmarcan eventos continuos frente a puntuales.",
       },
       {
         name: "語彙 · Goi",
@@ -905,8 +885,7 @@ export const META_59_61 = {
   },
   "while-during-aida-okini": {
     title: "Mientras, durante y repetir a intervalos (間・間に・おきに)",
-    subtitle:
-      "Distinguir el 間 continuo del 間に puntual, además de intervalos recurrentes con おきに",
+    subtitle: "Distinguir el 間 continuo del 間に puntual, además de intervalos recurrentes con おきに",
     summary:
       "Viajar en un tren que llega cada diez minutos (十分おきに) y quedarse dormido mientras Mika lee (寝ている間に) aclara por qué una sola partícula に transforma a 間.",
     focusPoints: [

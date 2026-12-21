@@ -38,11 +38,9 @@ export async function handleKanjiRoutes({
     await send(
       200,
       {
-        items: await practiceRecords(
-          db,
-          characters.map((ch) => byCharacter.get(ch)).filter(Boolean),
-          { includeTranslations: params.get("translations") === "1" },
-        ),
+        items: await practiceRecords(db, characters.map((ch) => byCharacter.get(ch)).filter(Boolean), {
+          includeTranslations: params.get("translations") === "1",
+        }),
       },
       CACHE_STATIC,
     );

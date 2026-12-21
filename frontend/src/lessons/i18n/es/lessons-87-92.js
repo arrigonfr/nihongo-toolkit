@@ -40,7 +40,8 @@ export const LESSONS_87_92 = {
               },
               {
                 en: "Por culpa de la falta de sueño, me quedé completamente en blanco en medio de la reunión.",
-                literal: "falta-de-sueño-de culpa-por, reunión-de mitad-en cabeza puro-blanco se-volvió-lamentablemente",
+                literal:
+                  "falta-de-sueño-de culpa-por, reunión-de mitad-en cabeza puro-blanco se-volvió-lamentablemente",
               },
               {
                 en: "El motivo por el que este equipo tuvo éxito es gracias a que todos los miembros cooperaron entre sí.",
@@ -95,7 +96,8 @@ export const LESSONS_87_92 = {
               },
               {
                 en: "Anoche cayó una fuerte lluvia en una amplia zona. Por esa razón, se están produciendo retrasos en algunas líneas de tren.",
-                literal: "anoche, amplia zona-en lluvia-fuerte cayó. Esa-razón, parte-de trenes-en retraso surgiendo-está",
+                literal:
+                  "anoche, amplia zona-en lluvia-fuerte cayó. Esa-razón, parte-de trenes-en retraso surgiendo-está",
               },
             ],
           },
@@ -269,7 +271,8 @@ export const LESSONS_87_92 = {
   "purpose-tame-youni-niwa": {
     status: "draft",
     hook: {
-      setting: "Martes por la noche — Librería de Kichijōji, y luego una mesa tranquila en un rincón de Kissaten Kohaku",
+      setting:
+        "Martes por la noche — Librería de Kichijōji, y luego una mesa tranquila en un rincón de Kissaten Kohaku",
       text: "Leo está parado frente a la pared de libros de bolsillo en la librería de Kichijōji, sosteniendo una gruesa novela japonesa de misterio como si fuera una reliquia sagrada. «El año que viene», le anuncia a Mika, «estoy ahorrando dinero **para viajar a Hokkaidō** (`北海道へ旅行するために`), ¡Y estoy leyendo dos páginas cada noche **para poder leer esta novela sin diccionario** (`辞書なしで読めるように`)!» Un segundo: ¿por qué Leo usó **`ために`** para viajar a Hokkaidō y **`ように`** para poder leer una novela? ¡Bienvenido al duelo gramatical más famoso del JLPT N3: **propósito controlable (`ために`) vs. estado meta (`ように`)**! Una vez que domines esa distinción, sumaremos justo al lado dos herramientas potentes del N3: **`〜には`** («para lograr X, esto es lo que hace falta») y **`〜上で`** («después de hacer X primero / a la hora de hacer X»).",
     },
     sections: {
@@ -296,7 +299,8 @@ export const LESSONS_87_92 = {
               },
               {
                 en: "Hice más grande el texto de las diapositivas para que también puedan verlo quienes están en los asientos de atrás.",
-                literal: "atrás-de asiento-de personas-para-también pueda-verse para-que, diapositiva-de letras grandes hice",
+                literal:
+                  "atrás-de asiento-de personas-para-también pueda-verse para-que, diapositiva-de letras grandes hice",
               },
             ],
           },
@@ -500,12 +504,14 @@ export const LESSONS_87_92 = {
       {
         name: "Katsuyō (Conjugación)",
         action: "Revisa formas verbales potenciales y negativas",
-        reason: "Recordar rápido las formas potenciales (読める, 話せる) y ない hace que elegir 〜ように sea muy fácil.",
+        reason:
+          "Recordar rápido las formas potenciales (読める, 話せる) y ない hace que elegir 〜ように sea muy fácil.",
       },
       {
         name: "Goi (Vocabulario)",
         action: "Practica verbos N3 de planificación y metas",
-        reason: "Practica verbos como 確認する, 相談する, 貯金する y 節約する que combinan de forma natural con 上で y ために.",
+        reason:
+          "Practica verbos como 確認する, 相談する, 貯金する y 節約する que combinan de forma natural con 上で y ために.",
       },
     ],
   },
@@ -513,7 +519,8 @@ export const LESSONS_87_92 = {
   "so-much-that-amari-kekka": {
     status: "draft",
     hook: {
-      setting: "Jueves por la noche — Un acogedor salón de banquetes en un izakaya cerca de la estación Kichijōji, justo antes del brindis de Leo",
+      setting:
+        "Jueves por la noche — Un acogedor salón de banquetes en un izakaya cerca de la estación Kichijōji, justo antes del brindis de Leo",
       text: "Toda fiesta japonesa de bienvenida tiene un ritual aterrador: el discurso de brindis (`乾杯の挨拶`). Leo ha practicado su juego de palabras inicial diecisiete veces frente al espejo del baño. Luego treinta pares de ojos se vuelven hacia él, le ponen un micrófono en la mano y —**`緊張のあまり`** (*de puro nerviosismo*)— su chiste cuidadosamente preparado se evapora en el aire, haciéndolo decir: «¡Volvámonos todos… deliciosos!» ¡Espera, no entres en pánico! Medio segundo después, toda la sala estalla en carcajadas, el jefe Takahashi levanta primero su tarro y, **al final (`結局`)**, la comedia accidental de Leo se convierte en el mejor momento de la noche. La lección de hoy te da el arco emocional completo de las **causas abrumadoras (`あまり・あまりにも`)** y los **desenlaces satisfactorios o dramáticos (`結果・結局・ついに`)**.",
     },
     sections: {
@@ -763,7 +770,8 @@ export const LESSONS_87_92 = {
   "timing-uchini-saichuu-tochuu": {
     status: "draft",
     hook: {
-      setting: "Sábado por la mañana — La diminuta cocina de Leo, y luego la caminata por Nakamichi-dōri hacia la estación Kichijōji",
+      setting:
+        "Sábado por la mañana — La diminuta cocina de Leo, y luego la caminata por Nakamichi-dōri hacia la estación Kichijōji",
       text: "La mañana del sábado es una clase magistral sobre el tiempo en japonés —¡y Leo logra disparar cuatro expresiones temporales del N3 antes de las 10:00 a. m.! Primero, Mika le manda un mensaje advirtiendo sobre su pan tostado con mantequilla: **`冷めないうちに食べてね`** («¡Cómelo *antes de que* se enfríe!»). Después, justo en el segundo en que entra a la ducha con champú en los ojos, suena su teléfono —**`シャワーを浴びている最中に`** («¡justo en medio de ducharse!»). Minutos más tarde, caminando a la estación, ve a Kenji-san cargando una caja enorme de granos tostados **`駅へ向かう途中で`** («camino a la estación»). Y cuando pasan frente a un aviso en el tablero comunitario que dice **`ご利用の際に`** («al hacer uso de estas instalaciones»), ¡las cuatro herramientas temporales del N3 encajan con nitidez cristalina!",
     },
     sections: {
@@ -810,7 +818,8 @@ export const LESSONS_87_92 = {
             items: [
               {
                 en: "Justo en medio de una presentación importante, el proyector se apagó de repente.",
-                literal: "importante presentación-de pleno-medio-en, de-repente proyector-de energía se-cortó-lamentablemente",
+                literal:
+                  "importante presentación-de pleno-medio-en, de-repente proyector-de energía se-cortó-lamentablemente",
               },
               {
                 en: "Justo en medio de la cena, llegó un paquete de mensajería.",
@@ -839,7 +848,8 @@ export const LESSONS_87_92 = {
               },
               {
                 en: "Cuando viaje al extranjero, por favor verifique la fecha de vencimiento de su pasaporte.",
-                literal: "extranjero-a viajar-honorífico ocasión-en, pasaporte-de fecha-vencimiento verifique-por-favor",
+                literal:
+                  "extranjero-a viajar-honorífico ocasión-en, pasaporte-de fecha-vencimiento verifique-por-favor",
               },
             ],
           },
@@ -959,7 +969,8 @@ export const LESSONS_87_92 = {
       "n3-l90-q1": {
         prompt: "Elige la mejor opción: «忘れない（　　）、今の間にノートにメモしておこう。»",
         choices: ["最中に", "うちに", "途中で", "際に"],
-        explanation: "Vない + うちに significa «antes de que ocurra [olvidar]» —aprovechar la ventana antes de que se cierre.",
+        explanation:
+          "Vない + うちに significa «antes de que ocurra [olvidar]» —aprovechar la ventana antes de que se cierre.",
       },
       "n3-l90-q2": {
         prompt: "¿Qué expresión temporal encaja mejor: «大事な電話をしている（　　）、急にスマホの充電が切れた！»?",
@@ -1003,7 +1014,8 @@ export const LESSONS_87_92 = {
   "instant-totan-tehajimete": {
     status: "draft",
     hook: {
-      setting: "Domingo por la tarde · Saliendo de la galería comercial Sunroad en Kichijōji justo cuando cae un chaparrón primaveral",
+      setting:
+        "Domingo por la tarde · Saliendo de la galería comercial Sunroad en Kichijōji justo cuando cae un chaparrón primaveral",
       text: "El universo tiene un sentido cómico impecable. En el *milisegundo exacto* en que Leo cierra su paraguas y declara que dejó de llover —**`傘を閉じたとたん`**— ¡el cielo se abre como un balde volcado! Refugiándose en una cálida panadería de barrio, muerde un melon-pan **recién horneado** (**`焼きたてのメロンパン`**), ve a un viejo amigo de la universidad por **primera vez en tres años** (**`三年ぶりに`**) y comprende algo profundo: **solo después de mudarse al extranjero** (**`海外に住んでみてはじめて`**) aprecias de verdad lo acogedora que es una panadería en un domingo lluvioso. ¡Bienvenido al kit más afilado de instantes del JLPT N3: **`たとたん`**, **`てはじめて`**, **`ぶりに`**, **`たて`**, más los adverbios ágiles **`すでに`** y **`しばらく`**!",
     },
     sections: {
@@ -1046,7 +1058,8 @@ export const LESSONS_87_92 = {
             items: [
               {
                 en: "Solo después de intentar cocinar por mí mismo comprendí cuánto trabajo implica preparar las comidas diarias.",
-                literal: "Mismo-por cocina intentar-hacer-por-primera-vez, diaria preparación-comida dificultad comprendí.",
+                literal:
+                  "Mismo-por cocina intentar-hacer-por-primera-vez, diaria preparación-comida dificultad comprendí.",
               },
               {
                 en: "Solo después de venir a Japón me conmovió la belleza de los cerezos al caer.",
@@ -1110,7 +1123,8 @@ export const LESSONS_87_92 = {
                 en: "¡Oh, qué rico huele! …¿Eh? El que está sentado allá, ¿no es Daiki, mi compañero de la universidad?",
               },
             ],
-            punchline: "A veces un aguacero primaveral repentino es solo la forma que tiene Tokio de empujarte a una panadería calientita.",
+            punchline:
+              "A veces un aguacero primaveral repentino es solo la forma que tiene Tokio de empujarte a una panadería calientita.",
           },
           {
             title: "Tres años después con melon-pan",
@@ -1126,7 +1140,8 @@ export const LESSONS_87_92 = {
                 en: "¡Gracias a la lluvia se volvió un reencuentro encantador! Ya que están recién horneados, charlemos con calma un rato mientras los comemos antes de que se enfríen.",
               },
             ],
-            punchline: "La maldición del paraguas de Leo se pagó oficialmente con melon-pan tibio y una puesta al día de tres años.",
+            punchline:
+              "La maldición del paraguas de Leo se pagó oficialmente con melon-pan tibio y una puesta al día de tres años.",
           },
           {
             title: "¡Nunca pongas un plan deliberado ni una petición después de 〜たとたん!",
@@ -1200,12 +1215,14 @@ export const LESSONS_87_92 = {
           "本を読んでください。",
           "電気を消すつもりだ。",
         ],
-        explanation: "Quedarse profundamente dormido es una reacción involuntaria e instantánea —¡el encaje exacto para 〜たとたん!",
+        explanation:
+          "Quedarse profundamente dormido es una reacción involuntaria e instantánea —¡el encaje exacto para 〜たとたん!",
       },
       "n3-l91-q2": {
         prompt: "Completa el espacio: «親になって（　　）、自分の母の苦労が本当に分かった。»",
         choices: ["とたん", "たて", "はじめて", "ぶりに"],
-        explanation: "Vて + はじめて expresa una comprensión profunda alcanzada solo después de vivir algo en carne propia.",
+        explanation:
+          "Vて + はじめて expresa una comprensión profunda alcanzada solo después de vivir algo en carne propia.",
       },
       "n3-l91-q3": {
         prompt: "¿Cómo se dice «café recién preparado» en japonés natural?",
@@ -1224,7 +1241,8 @@ export const LESSONS_87_92 = {
       {
         name: "活用 · Katsuyō",
         action: "Practica forma た, forma て y raíz ます",
-        reason: "Cambiar rápido entre Vた (とたん), Vて (はじめて) y raíz Vます (たて) vuelve automático el tiempo en N3.",
+        reason:
+          "Cambiar rápido entre Vた (とたん), Vて (はじめて) y raíz Vます (たて) vuelve automático el tiempo en N3.",
       },
       {
         name: "語彙 · Goi",
@@ -1347,7 +1365,8 @@ export const LESSONS_87_92 = {
                 en: "¡Sí! Además escuché que su menú cambia en cada estación. ¡Vamos todos juntos algún día pronto!",
               },
             ],
-            punchline: "Hasta una caminata de cinco minutos para hacer mandados en Kichijōji se convierte en un repaso en vivo del JLPT N3.",
+            punchline:
+              "Hasta una caminata de cinco minutos para hacer mandados en Kichijōji se convierte en un repaso en vivo del JLPT N3.",
           },
           {
             title: "Cinco kanji a la vez",
@@ -1363,7 +1382,8 @@ export const LESSONS_87_92 = {
                 en: "¡Exacto! Además, si haces una miniprueba cada semana, cada vez que repases ganarás confianza. Toma, hagámoslo mientras comemos dos galletas cada uno.",
               },
             ],
-            punchline: "Leo cambió de inmediato su maratón de 80 kanji por cinco kanji al día —y dos galletas cada uno.",
+            punchline:
+              "Leo cambió de inmediato su maratón de 80 kanji por cinco kanji al día —y dos galletas cada uno.",
           },
           {
             title: "¡No uses 〜たびに con intervalos fijos de tiempo o número!",
@@ -1379,7 +1399,8 @@ export const LESSONS_87_92 = {
           {
             title: "¡No pongas la tarea principal más grande después de ついでに!",
             wrong: {
-              literal: "¡Suena como si unas vacaciones de 3 días en Kioto fueran un mandadito extra al comprar un sello!",
+              literal:
+                "¡Suena como si unas vacaciones de 3 días en Kioto fueran un mandadito extra al comprar un sello!",
             },
             right: {
               en: "Aprovechando mi viaje a Kioto, también me reuní con un amigo local.",
@@ -1442,7 +1463,8 @@ export const LESSONS_87_92 = {
           "La primera es ちゅう, la segunda es じゅう",
           "La primera es じゅう, la segunda es ちゅう",
         ],
-        explanation: "Los lapsos completos de tiempo (一日中) y los espacios enteros (部屋中) llevan ambos la lectura じゅう.",
+        explanation:
+          "Los lapsos completos de tiempo (一日中) y los espacios enteros (部屋中) llevan ambos la lectura じゅう.",
       },
       "n3-l92-q3": {
         prompt: "Elige la mejor opción: «銀行へ行く（　　）、近くのカフェでパンを買ってきてもらえる？»",
@@ -1496,7 +1518,8 @@ export const WRAP_UPS_87_92 = {
 export const MEDIA_87_92 = {
   "cause-okage-sei-kotokara.hero": {
     alt: "Leo sostiene notas de presentación en una sala de juntas mientras sus colegas aplauden",
-    caption: "Un despertador descompuesto casi hace llegar tarde a Leo, pero las notas de Mika lo ayudaron a dar su presentación.",
+    caption:
+      "Un despertador descompuesto casi hace llegar tarde a Leo, pero las notas de Mika lo ayudaron a dar su presentación.",
   },
   "cause-okage-sei-kotokara.section.okage-vs-sei": {
     alt: "Dos amigos le agradecen a un jardinero por su ayuda",
@@ -1625,7 +1648,8 @@ export const META_87_92 = {
   "cause-okage-sei-kotokara": {
     levelBadge: "JLPT N3",
     title: "Gracias a, por culpa de y a partir de ese hecho (おかげで・せいで・ことから・なぜなら)",
-    subtitle: "Dar crédito (おかげで), culpar (せいで), causas de nombre o inferencia (ことから) y razones formales (なぜなら・そのために)",
+    subtitle:
+      "Dar crédito (おかげで), culpar (せいで), causas de nombre o inferencia (ことから) y razones formales (なぜなら・そのために)",
     summary:
       "Aprobar una presentación gracias a las notas de Mika (おかげで) tras casi perder el tren por un despertador descompuesto (せいで) hace que la causa positiva vs. negativa sea muy sencilla.",
     focusPoints: [
@@ -1661,7 +1685,8 @@ export const META_87_92 = {
   "timing-uchini-saichuu-tochuu": {
     levelBadge: "JLPT N3",
     title: "Antes de que se enfríe, en plena acción y de camino (うちに・最中に・途中で・際に)",
-    subtitle: "Aprovechar ventanas fugaces (うちに), interrupciones incómodas (最中に), sucesos en el trayecto (途中で) y ocasiones formales (際に)",
+    subtitle:
+      "Aprovechar ventanas fugaces (うちに), interrupciones incómodas (最中に), sucesos en el trayecto (途中で) y ocasiones formales (際に)",
     summary:
       "Comer pan tostado antes de que se enfríe (冷めないうちに), recibir una llamada en plena ducha (最中に) y toparse con Kenji-san camino a la estación (途中で) da vida al tiempo en N3.",
     focusPoints: [
@@ -1673,7 +1698,8 @@ export const META_87_92 = {
   "instant-totan-tehajimete": {
     levelBadge: "JLPT N3",
     title: "En el instante en que pasó y recién hecho (たとたん・てはじめて・ぶりに・たて)",
-    subtitle: "Reacciones instantáneas (たとたん), tomas de conciencia tardías (てはじめて), primera vez en mucho tiempo (ぶりに) y recién hecho (たて)",
+    subtitle:
+      "Reacciones instantáneas (たとたん), tomas de conciencia tardías (てはじめて), primera vez en mucho tiempo (ぶりに) y recién hecho (たて)",
     summary:
       "Salir solo para que caiga un aguacero en el instante exacto en que cierra su paraguas (たとたん), probar pan recién horneado (焼きたて) y ver a un viejo amigo por primera vez en tres años (三年ぶりに).",
     focusPoints: [
@@ -1685,7 +1711,8 @@ export const META_87_92 = {
   "frequency-tabi-goto-tsuide": {
     levelBadge: "JLPT N3",
     title: "Cada vez, durante todo y ya que estás en eso (たびに・ごとに・中・ついでに・ずつ)",
-    subtitle: "Repetición (たびに・ごとに), extensiones (中), mandados de dos pájaros de un tiro (ついでに), de una vez (一度に) y cada uno (ずつ)",
+    subtitle:
+      "Repetición (たびに・ごとに), extensiones (中), mandados de dos pájaros de un tiro (ついでに), de una vez (一度に) y cada uno (ずつ)",
     summary:
       "Dejar una carta aprovechando que va al supermercado (ついでに) y estudiar japonés de dos páginas en dos páginas (二ページずつ) en lugar de todo de una sola vez (一度に).",
     focusPoints: [

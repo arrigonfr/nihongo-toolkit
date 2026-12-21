@@ -36,7 +36,8 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Levando em conta os resultados da pesquisa com clientes, elaboramos um plano de melhoria do serviço.",
-                literal: "Pisando firmemente nos resultados da pesquisa com clientes, criamos uma proposta de melhoria do serviço.",
+                literal:
+                  "Pisando firmemente nos resultados da pesquisa com clientes, criamos uma proposta de melhoria do serviço.",
               },
               {
                 en: "Esta proposta orçamentária foi elaborada partindo da premissa de que as vendas do próximo ano fiscal vão aumentar.",
@@ -62,7 +63,8 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Em vez de teorias de gabinete, são necessárias medidas alinhadas à realidade do local de trabalho.",
-                literal: "Não teorias de mesa, buscam-se medidas intimamente ajustadas ao estado real do local de trabalho.",
+                literal:
+                  "Não teorias de mesa, buscam-se medidas intimamente ajustadas ao estado real do local de trabalho.",
               },
               {
                 en: "Todos os procedimentos foram conduzidos rigorosamente de acordo com as normas internacionais.",
@@ -70,7 +72,8 @@ export const LESSONS_191_197 = {
               },
               {
                 en: "Verificamos cuidadosamente o conteúdo do novo contrato à luz das leis vigentes.",
-                literal: "Projetando a luz da lei vigente sobre o conteúdo do novo contrato, confirmamo-lo cuidadosamente.",
+                literal:
+                  "Projetando a luz da lei vigente sobre o conteúdo do novo contrato, confirmamo-lo cuidadosamente.",
               },
             ],
           },
@@ -95,7 +98,8 @@ export const LESSONS_191_197 = {
                 en: "Boa ideia. Vamos proceder de acordo com as regras e lançar no mês que vem partindo da premissa de concordância de todos os funcionários.",
               },
             ],
-            punchline: "Quatro padrões de política do N1 em sessenta segundos — Leo já fala 'sala de diretoria de Tóquio' fluentemente.",
+            punchline:
+              "Quatro padrões de política do N1 em sessenta segundos — Leo já fala 'sala de diretoria de Tóquio' fluentemente.",
           },
         ],
       },
@@ -117,14 +121,16 @@ export const LESSONS_191_197 = {
               },
               {
                 en: "No programa, foram apresentadas 'memórias ligadas ao primeiro amor' enviadas pelos telespectadores.",
-                literal: "No programa, foram apresentadas memórias entrelaçadas ao primeiro amor enviadas pelos espectadores.",
+                literal:
+                  "No programa, foram apresentadas memórias entrelaçadas ao primeiro amor enviadas pelos espectadores.",
               },
             ],
           },
           {
             title: "Não Use 〜に則って para Se Adaptar à Realidade!",
             wrong: {
-              literal: "Obedecendo rigorosamente às regras da realidade do local, mudamos o cronograma com flexibilidade.",
+              literal:
+                "Obedecendo rigorosamente às regras da realidade do local, mudamos o cronograma com flexibilidade.",
             },
             right: {
               en: "Em consonância com a realidade do local, ajustamos o cronograma com flexibilidade.",
@@ -153,7 +159,8 @@ export const LESSONS_191_197 = {
                 en: "Entendi! Então vamos seguir a etiqueta tradicional certinha e rezar com força para passar no N1 antes de ir para casa!",
               },
             ],
-            punchline: "Entre o Mochi e a lenda do santuário, a sorte do Leo no N1 está oficialmente garantida por gatos.",
+            punchline:
+              "Entre o Mochi e a lenda do santuário, a sorte do Leo no N1 está oficialmente garantida por gatos.",
           },
         ],
       },
@@ -269,11 +276,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "O desafio de uma pequena livraria independente acabou gerando um grande movimento que levou à revitalização de toda a rua comercial.",
-                literal: "O desafio de uma pequena livraria independente gerou um grande movimento que chegou à revitalização de toda a rua comercial.",
+                literal:
+                  "O desafio de uma pequena livraria independente gerou um grande movimento que chegou à revitalização de toda a rua comercial.",
               },
               {
                 en: "Neste ryokan, da apresentação dos pratos até os arranjos florais nos quartos, a atenção aos detalhes é maravilhosa.",
-                literal: "Neste ryokan, do empratamento da comida chegando até o ikebana dos quartos, o cuidado nos detalhes é maravilhoso.",
+                literal:
+                  "Neste ryokan, do empratamento da comida chegando até o ikebana dos quartos, o cuidado nos detalhes é maravilhoso.",
               },
             ],
           },
@@ -294,7 +303,8 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Mesmo agora, mais de dez anos depois, a emoção daquele dia não se apagou.",
-                literal: "Mesmo chegando a agora depois de passados dez e tantos anos, a emoção daquele dia não desbotou.",
+                literal:
+                  "Mesmo chegando a agora depois de passados dez e tantos anos, a emoção daquele dia não desbotou.",
               },
               {
                 en: "Tudo nesta loja é delicioso, e quanto à torta sazonal, ela esgota em dez minutos após a abertura.",
@@ -342,11 +352,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "À frente das demais empresas do setor, nossa companhia impulsionou a adoção de energia renovável.",
-                literal: "Nossa empresa, galopando à frente das rivais do setor, avançou a introdução de energia renovável.",
+                literal:
+                  "Nossa empresa, galopando à frente das rivais do setor, avançou a introdução de energia renovável.",
               },
               {
                 en: "Na sociedade moderna em rápida transformação, a postura de continuar aprendendo é mais importante do que nunca.",
-                literal: "Estando dentro da sociedade moderna que muda rapidamente, a atitude de continuar aprendendo é mais importante que antes.",
+                literal:
+                  "Estando dentro da sociedade moderna que muda rapidamente, a atitude de continuar aprendendo é mais importante que antes.",
               },
             ],
           },
@@ -442,14 +454,12 @@ export const LESSONS_191_197 = {
       "n1-192-check-2": {
         prompt: "Preencha a lacuna: 家族全員が風邪をひき、弟（　）四十度の高熱を出した。",
         choices: ["に至るまで", "に至っては", "に先駆けて", "にあって"],
-        explanation:
-          "**`に至っては`** destaca o **caso extremo mais chamativo** (`弟に至っては四十度の高熱を出した`).",
+        explanation: "**`に至っては`** destaca o **caso extremo mais chamativo** (`弟に至っては四十度の高熱を出した`).",
       },
       "n1-192-check-3": {
         prompt: "Preencha a lacuna: この都市は全国（　）、新しい環境政策を導入した。",
         choices: ["に先駆けて", "に至っても", "に至っては", "を踏まえて"],
-        explanation:
-          "**`全国に先駆けて`** significa **'à frente do resto do país / de forma pioneira no país'**.",
+        explanation: "**`全国に先駆けて`** significa **'à frente do resto do país / de forma pioneira no país'**.",
       },
       "n1-192-check-4": {
         prompt: "Preencha a lacuna: 厳しい経済状況（　）、その企業は黒字を維持し続けている。",
@@ -921,8 +931,7 @@ export const LESSONS_191_197 = {
           "Um consenso histórico de enciclopédia",
           "Um encerramento cerimonial polido",
         ],
-        explanation:
-          "**`私に言わせれば`** introduz um **ponto de vista franco, pessoal e frequentemente crítico**.",
+        explanation: "**`私に言わせれば`** introduz um **ponto de vista franco, pessoal e frequentemente crítico**.",
       },
     },
     takeaway:
@@ -1015,7 +1024,8 @@ export const LESSONS_191_197 = {
                 en: "Verdade. Este lugar é tanto uma cafeteria quanto o nosso esconderijo secreto.",
               },
             ],
-            punchline: "Uma xícara de café quente cura horas extras mais rápido do que qualquer aplicativo de produtividade.",
+            punchline:
+              "Uma xícara de café quente cura horas extras mais rápido do que qualquer aplicativo de produtividade.",
           },
         ],
       },
@@ -1033,11 +1043,13 @@ export const LESSONS_191_197 = {
             items: [
               {
                 en: "Não apenas a técnica daquele atleta é impressionante, mas sua força mental diante de qualquer adversidade é ainda mais cativante.",
-                literal: "Aquele atleta, técnica também dispensa-comentários, a força mental que não perde para nenhuma adversidade é cativante.",
+                literal:
+                  "Aquele atleta, técnica também dispensa-comentários, a força mental que não perde para nenhuma adversidade é cativante.",
               },
               {
                 en: "Esta biblioteca é tanto um espaço local de aprendizado quanto um centro de intercâmbio entre gerações.",
-                literal: "Esta biblioteca é também um local de aprendizado da comunidade e também é um polo de troca entre gerações.",
+                literal:
+                  "Esta biblioteca é também um local de aprendizado da comunidade e também é um polo de troca entre gerações.",
               },
             ],
           },
@@ -1356,14 +1368,12 @@ export const LESSONS_191_197 = {
       "n1-196-check-1": {
         prompt: "Preencha a lacuna: 大雪の朝、街の（　）が真っ白に染まっていた。",
         choices: ["屋根という屋根", "屋根ぐるみ", "屋根ずくめ", "屋根まみれ"],
-        explanation:
-          "**`屋根という屋根`** significa **'absolutamente todos os telhados sem exceção'**.",
+        explanation: "**`屋根という屋根`** significa **'absolutamente todos os telhados sem exceção'**.",
       },
       "n1-196-check-2": {
         prompt: "Preencha a lacuna: あの村は（　）で観光振興に取り組んでいる。",
         choices: ["村まみれ", "村ずくめ", "村ぐるみ", "ことごとく"],
-        explanation:
-          "**`村ぐるみ`** significa **'a vila inteira junta como uma só unidade'**.",
+        explanation: "**`村ぐるみ`** significa **'a vila inteira junta como uma só unidade'**.",
       },
       "n1-196-check-3": {
         prompt: "Preencha a lacuna: 倉庫の奥から（　）になった古いアルバムが出てきた。",
@@ -1395,8 +1405,7 @@ export const LESSONS_191_197 = {
   "vivid-similes-nbakarini": {
     status: "draft",
     hook: {
-      setting:
-        "Uma tarde tempestuosa de sábado; a chuva martela a janela enquanto Mochi encara fixamente a geladeira",
+      setting: "Uma tarde tempestuosa de sábado; a chuva martela a janela enquanto Mochi encara fixamente a geladeira",
       text: "Boas histórias vivem de comparações vívidas. Mochi encara a geladeira **como se dissesse** 'me alimente agora mesmo' (`とばかりに`). A chuva despenca **como se** alguém tivesse virado um balde (`ごとき`). Leo abre um sorriso **como se estivesse prestes a** explodir de orgulho (`んばかりに`), parecendo **exatamente** um vencedor do Prêmio Nobel (`さも` / `いかにも`) — embora ele só tenha passado em um simulado, o que é **praticamente o mesmo que** a prova real (`も同然だ`), certo? Vamos dominar as seis comparações mais cinematográficas do N1.",
     },
     sections: {
@@ -1406,7 +1415,7 @@ export const LESSONS_191_197 = {
           {
             paragraphs: [
               "Quando uma ação ou expressão é tão intensa que parece **à beira de explodir em outra ação**, o N1 oferece **`Radical ない do verbo + んばかりに`** (`んばかりに`, com `する` → **`せんばかりに`**). Literalmente, `ん` é uma forma clássica de `よう`, então `泣き出さんばかりに` significa **'como se estivesse prestes a cair no choro'** e `飛び上がらんばかりに喜んだ` significa **'alegrou-se como se fosse saltar no ar'**. Repare que descreve a intensidade observável de *outra pessoa* — você quase nunca usa para suas próprias intenções calmas.",
-              "Logo ao lado fica **`〜とばかりに`** (`とばかりに`): **'como se dissesse \"...\" / com um olhar que claramente diz \"...\"'**. Anexe diretamente após uma **frase ou exclamação citada** (nunca falada em voz alta!): `早く餌をくれと言わんばかりに` ou simplesmente **`「早くしろ」とばかりに`** ('como se dissesse \"anda logo!\"'). Imagine o Mochi batendo no pote vazio com uma pata, silencioso mas inconfundivelmente barulhento — isso é pura energia `とばかりに`.",
+              'Logo ao lado fica **`〜とばかりに`** (`とばかりに`): **\'como se dissesse "..." / com um olhar que claramente diz "..."\'**. Anexe diretamente após uma **frase ou exclamação citada** (nunca falada em voz alta!): `早く餌をくれと言わんばかりに` ou simplesmente **`「早くしろ」とばかりに`** (\'como se dissesse "anda logo!"\'). Imagine o Mochi batendo no pote vazio com uma pata, silencioso mas inconfundivelmente barulhento — isso é pura energia `とばかりに`.',
               "Note a distinção nítida entre os dois: **`〜んばかりに`** se liga a um **radical verbal** para mostrar uma ação física prestes a acontecer (`張り裂けんばかりに`, 'como se fosse arrebentar'), enquanto **`〜とばかりに`** se liga a uma **mensagem ou atitude silenciosa** ('como se dissesse...'). Ambos são presença constante em romances japoneses, narração esportiva e compreensão de leitura do JLPT N1.",
             ],
           },
@@ -1492,7 +1501,8 @@ export const LESSONS_191_197 = {
               },
               {
                 en: "Aquela cafeteria antiga tinha uma atmosfera saída diretamente de um filme da era Shōwa.",
-                literal: "Aquele antigo kissaten verdadeiramente tinha uma atmosfera que parecia sair de um filme Shōwa.",
+                literal:
+                  "Aquele antigo kissaten verdadeiramente tinha uma atmosfera que parecia sair de um filme Shōwa.",
               },
             ],
           },
@@ -1524,7 +1534,8 @@ export const LESSONS_191_197 = {
                 en: "Tendo chegado até aqui, já estou praticamente aprovado na prova oficial também, né?! ...Ah, acho que não devo baixar a guarda.",
               },
             ],
-            punchline: "Nada arranca um sorriso ノーベル賞のごとき mais rápido do que uma nota quase perfeita no simulado do N1.",
+            punchline:
+              "Nada arranca um sorriso ノーベル賞のごとき mais rápido do que uma nota quase perfeita no simulado do N1.",
           },
         ],
       },
@@ -1594,8 +1605,7 @@ export const LESSONS_191_197 = {
       "n1-197-check-3": {
         prompt: "Preencha a lacuna: こんなに安く買えたなんて、ただ（　）だね。",
         choices: ["も同然", "んばかり", "とばかり", "いかにも"],
-        explanation:
-          "**`ただも同然`** significa **'praticamente de graça / quase de graça'**.",
+        explanation: "**`ただも同然`** significa **'praticamente de graça / quase de graça'**.",
       },
       "n1-197-check-4": {
         prompt: "Qual frase usa いかにも com mais naturalidade?",

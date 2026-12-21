@@ -38,11 +38,13 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "Poder ver el amanecer del monte Fuji con mis propios ojos tras soñarlo durante años es una felicidad insuperable.",
-                literal: "Muchos-años soñado monte-Fuji de amanecer-sagrado propios ojos-con poder-ver, feliz cosa esto-encima-no-existe.",
+                literal:
+                  "Muchos-años soñado monte-Fuji de amanecer-sagrado propios ojos-con poder-ver, feliz cosa esto-encima-no-existe.",
               },
               {
                 en: "Que compañeros talentosos se hayan sumado a nuestro nuevo equipo es insuperablemente tranquilizador.",
-                literal: "Nuevo equipo a talentosos compañeros se-unieron-para-nosotros, esto-encima-no tranquilizador.",
+                literal:
+                  "Nuevo equipo a talentosos compañeros se-unieron-para-nosotros, esto-encima-no tranquilizador.",
               },
               {
                 en: "¡La delicia del chocolate caliente que bebimos en el mirador en un helado amanecer de pleno invierno fue indescriptible!",
@@ -72,7 +74,8 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "En el instante en que el sol asomó sobre el mar de nubes, todos contuvieron el aliento y dijeron: «¡Qué paisaje!».",
-                literal: "Mar-de-nubes encima-desde sol cara sacó instante, «¡qué-clase-de paisaje es!» diciendo todos contuvieron-aliento.",
+                literal:
+                  "Mar-de-nubes encima-desde sol cara sacó instante, «¡qué-clase-de paisaje es!» diciendo todos contuvieron-aliento.",
               },
               {
                 en: "¡Qué aire tan silencioso y cristalino! El ruido de la ciudad se siente como un sueño lejano.",
@@ -84,14 +87,16 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "Si sigues comparándote con el éxito de los demás, no tiene fin. ¡Compárate con tu yo de ayer!",
-                literal: "Otros de éxito con propio-yo si-sigues-comparando corte-no-existe. Ayer de propio-yo con comparemos.",
+                literal:
+                  "Otros de éxito con propio-yo si-sigues-comparando corte-no-existe. Ayer de propio-yo con comparemos.",
               },
             ],
           },
           {
             title: "¡No uses 〜のなんのって en informes empresariales formales!",
             wrong: {
-              literal: "Las ventas de este año fiscal estuvieron TAN en auge que no lo creerías, registrando un máximo histórico.",
+              literal:
+                "Las ventas de este año fiscal estuvieron TAN en auge que no lo creerías, registrando un máximo histórico.",
             },
             right: {
               en: "Las ventas de este año fiscal fueron insuperablemente sólidas, registrando un máximo histórico.",
@@ -168,7 +173,8 @@ export const LESSONS_171_177 = {
           "**`嬉しいことこの上ありません`** es la forma pulida y formal de expresar una alegría insuperable.",
       },
       "n1-171-check-2": {
-        prompt: "Completa el espacio en blanco en una conversación animada: 昨日のジェットコースター、怖いの（　）、ずっと目を閉じてたよ！",
+        prompt:
+          "Completa el espacio en blanco en una conversación animada: 昨日のジェットコースター、怖いの（　）、ずっと目を閉じてたよ！",
         choices: ["ことこの上ない", "なんのって", "切りがない", "極まりない"],
         explanation:
           "**`怖いのなんのって`** es el intensificador hablado animado que significa «¡TAN aterradora que no lo creerías!».",
@@ -195,7 +201,8 @@ export const LESSONS_171_177 = {
     practiceTools: [
       {
         action: "Comparar intensificadores formales frente a hablados",
-        reason: "Inspecciona ことこの上ない, といったらない y のなんのって lado a lado para dominar sus cambios de registro.",
+        reason:
+          "Inspecciona ことこの上ない, といったらない y のなんのって lado a lado para dominar sus cambios de registro.",
       },
       {
         action: "Repasar vocabulario de paisajes y viajes",
@@ -227,7 +234,8 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "El paisaje donde el verdor del parque armoniza con tiendas independientes llenas de personalidad es un encanto único de Kichijōji.",
-                literal: "Parque de verdor y singulares tiendas-independientes armonizan paisaje, Kichijōji-solo encanto es.",
+                literal:
+                  "Parque de verdor y singulares tiendas-independientes armonizan paisaje, Kichijōji-solo encanto es.",
               },
               {
                 en: "El té verde tostado caliente combina de maravilla con cerámica que guarda la calidez única del trabajo artesanal.",
@@ -235,18 +243,21 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "Kenji-san es ampliamente conocido en la zona como el mejor maestro tostador de toda la ciudad.",
-                literal: "Kenji-san, esta ciudad de más-destacado maestro-tostador como localmente ampliamente es-conocido.",
+                literal:
+                  "Kenji-san, esta ciudad de más-destacado maestro-tostador como localmente ampliamente es-conocido.",
               },
               {
                 en: "Kioto es la ciudad histórica más destacada de Japón, visitada por innumerables viajeros de todo el mundo.",
-                literal: "Kioto Japón de más-destacada ciudad-histórica es-y, mundo-entero desde muchos viajeros visitan.",
+                literal:
+                  "Kioto Japón de más-destacada ciudad-histórica es-y, mundo-entero desde muchos viajeros visitan.",
               },
             ],
           },
         ],
       },
       "ooite-nimomashite-kurabemono": {
-        heading: "2. Sin igual, aún más que antes e incomparable: 〜をおいて〜ない, 〜にも増して y 〜とは比べものにならない",
+        heading:
+          "2. Sin igual, aún más que antes e incomparable: 〜をおいて〜ない, 〜にも増して y 〜とは比べものにならない",
         blocks: [
           {
             paragraphs: [
@@ -267,15 +278,18 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "El Festival de Otoño de Kichijōji de este año bullía con aún más familias que en años normales.",
-                literal: "Este-año de Kichijōji festival-de-otoño, años-normales aún-más-que muchas familias con bullía.",
+                literal:
+                  "Este-año de Kichijōji festival-de-otoño, años-normales aún-más-que muchas familias con bullía.",
               },
               {
                 en: "Lo que importa más que nada es poder pasar cada día con salud y una sonrisa.",
-                literal: "Cualquier-cosa aún-más-que importante cosa, cada-día saludable-siendo sonrisa-con poder-pasar cosa es.",
+                literal:
+                  "Cualquier-cosa aún-más-que importante cosa, cada-día saludable-siendo sonrisa-con poder-pasar cosa es.",
               },
               {
                 en: "Una taza preparada con granos recién molidos tiene un aroma incomparablemente más rico que el café instantáneo.",
-                literal: "Recién-molidos granos con preparada una-taza, instantáneo con objeto-de-comparación-no-se-vuelve grado aroma rico es.",
+                literal:
+                  "Recién-molidos granos con preparada una-taza, instantáneo con objeto-de-comparación-no-se-vuelve grado aroma rico es.",
               },
             ],
           },
@@ -391,7 +405,8 @@ export const LESSONS_171_177 = {
     practiceTools: [
       {
         action: "Comparar ならでは frente a きっての",
-        reason: "Observa cómo las guías de viaje y ensayos combinan ambos patrones para pintar perfiles culturales vívidos.",
+        reason:
+          "Observa cómo las guías de viaje y ensayos combinan ambos patrones para pintar perfiles culturales vívidos.",
       },
       {
         action: "Repasar vocabulario de elogio y cultura del N1",
@@ -459,7 +474,8 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "Sin importar qué dificultad enfrentes, lo importante es seguir avanzando sin rendirte.",
-                literal: "Cualquier dificultad aunque-enfrentes, sin-rendirse hacia-adelante seguir-avanzando cosa importante es.",
+                literal:
+                  "Cualquier dificultad aunque-enfrentes, sin-rendirse hacia-adelante seguir-avanzando cosa importante es.",
               },
               {
                 en: "Por talentosa que sea una persona, nadie puede cargar con todo por sí solo.",
@@ -467,11 +483,13 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "Vivir en el extranjero me enseñó cuánta tranquilidad brinda poder hablar en tu lengua materna.",
-                literal: "País-extranjero en viviendo-probando, lengua-materna en poder-hablar cosa cuánta tranquilidad da supe.",
+                literal:
+                  "País-extranjero en viviendo-probando, lengua-materna en poder-hablar cosa cuánta tranquilidad da supe.",
               },
               {
                 en: "Sea cual sea el resultado del partido, quiero aplaudir a los jugadores que corrieron hasta el final sin rendirse.",
-                literal: "Partido de resultado como-quiera-que-sea, hasta-el-final sin-rendirse corrieron-completo jugadores a aplauso quiero-enviar.",
+                literal:
+                  "Partido de resultado como-quiera-que-sea, hasta-el-final sin-rendirse corrieron-completo jugadores a aplauso quiero-enviar.",
               },
             ],
           },
@@ -616,7 +634,8 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "Sin importar lo que diga la gente a mi alrededor, tengo la intención de seguir avanzando por el camino que elegí.",
-                literal: "Alrededor gente por lo-que-sea aunque-me-digan, propio elegido camino seguir-avanzando intención-tengo.",
+                literal:
+                  "Alrededor gente por lo-que-sea aunque-me-digan, propio elegido camino seguir-avanzando intención-tengo.",
               },
               {
                 en: "¡Por lejos que te mudes, nuestra amistad no va a cambiar!",
@@ -656,7 +675,8 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "Piense bien de ello la gente a mi alrededor o no, quiero crear una obra con la que yo mismo quede satisfecho.",
-                literal: "Alrededor gente cómo piense-o no-piense-o, yo-mismo poder-estar-satisfecho obra quiero-crear.",
+                literal:
+                  "Alrededor gente cómo piense-o no-piense-o, yo-mismo poder-estar-satisfecho obra quiero-crear.",
               },
               {
                 en: "¡Ganemos o perdamos el partido, después hagamos todos juntos una fiesta de celebración!",
@@ -664,7 +684,8 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "Todavía no se decide si será en línea o presencial, pero de cualquier manera lo realizaremos el próximo viernes.",
-                literal: "En-línea celebración será-o presencial será-o sin-decidir es pero, en-cualquier-caso próxima semana de viernes en realizaremos.",
+                literal:
+                  "En-línea celebración será-o presencial será-o sin-decidir es pero, en-cualquier-caso próxima semana de viernes en realizaremos.",
               },
             ],
           },
@@ -786,7 +807,8 @@ export const LESSONS_171_177 = {
     practiceTools: [
       {
         action: "Practicar formas verbales volitivas",
-        reason: "Recordar con rapidez las formas volitivas (`降ろう`, `言おう`, `来よう`) hace que las concesiones del N1 fluyan sin esfuerzo.",
+        reason:
+          "Recordar con rapidez las formas volitivas (`降ろう`, `言おう`, `来よう`) hace que las concesiones del N1 fluyan sin esfuerzo.",
       },
       {
         action: "Inspeccionar cláusulas con 〜ようが〜まいが",
@@ -823,11 +845,13 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "Aunque la IA haya avanzado enormemente, los seres humanos deben seguir asumiendo la responsabilidad de la decisión final.",
-                literal: "IA por-mucho-que se-desarrolló aunque-se-diga, final decisión humanos responsabilidad deben-tener.",
+                literal:
+                  "IA por-mucho-que se-desarrolló aunque-se-diga, final decisión humanos responsabilidad deben-tener.",
               },
               {
                 en: "Incluso un veterano que ha acumulado años de experiencia cometerá un error inesperado si baja la guardia.",
-                literal: "Por-mucha experiencia acumuló veterano aunque-se-llame, si-se-descuida inesperado error comete.",
+                literal:
+                  "Por-mucha experiencia acumuló veterano aunque-se-llame, si-se-descuida inesperado error comete.",
               },
               {
                 en: "Incluso él probablemente no está diciendo cosas duras porque disfrute hacerlo.",
@@ -838,7 +862,8 @@ export const LESSONS_171_177 = {
         ],
       },
       "tatokorode-nishitatokorode": {
-        heading: "2. «¡Aunque lo intentes, es en vano!» y «Incluso desde el punto de vista de X»: 〜たところで y 〜にしたところで",
+        heading:
+          "2. «¡Aunque lo intentes, es en vano!» y «Incluso desde el punto de vista de X»: 〜たところで y 〜にしたところで",
         blocks: [
           {
             paragraphs: [
@@ -858,11 +883,13 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "Aunque estudies toda la noche la víspera del examen, tu puntaje probablemente subirá unos pocos puntos como mucho.",
-                literal: "Examen víspera en trasnochando-estudiar aunque-hagas, como-mucho pocos-puntos solo no-subirá probablemente.",
+                literal:
+                  "Examen víspera en trasnochando-estudiar aunque-hagas, como-mucho pocos-puntos solo no-subirá probablemente.",
               },
               {
                 en: "Incluso el gerente, que siempre parece estricto, trabaja incansablemente tras bambalinas para proteger al equipo.",
-                literal: "Siempre estricto parece gerente incluso-tomando-como, detrás-de-escena equipo proteger-para corre-sin-descanso.",
+                literal:
+                  "Siempre estricto parece gerente incluso-tomando-como, detrás-de-escena equipo proteger-para corre-sin-descanso.",
               },
               {
                 en: "Incluso suponiendo que incorporemos una nueva herramienta, si no logramos dominarla, no tiene sentido.",
@@ -972,7 +999,8 @@ export const LESSONS_171_177 = {
           "**`〜といえども`** es el solemne y formal «aunque / incluso [alguien de alto prestigio] no es la excepción».",
       },
       "n1-175-check-4": {
-        prompt: "Elige la opción natural para completar: 厳しいことを言う先生（　）、生徒の成長を願っているからこそなのだ。",
+        prompt:
+          "Elige la opción natural para completar: 厳しいことを言う先生（　）、生徒の成長を願っているからこそなのだ。",
         choices: ["にしたところで", "たところで", "極まりない", "ばかりに"],
         explanation:
           "**`先生にしたところで`** significa «incluso desde el punto de vista del profesor / incluso para el profesor».",
@@ -1016,19 +1044,23 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "Puede haber diferencias en la forma de expresarlo, pero el mensaje que ambos quieren transmitir de verdad es exactamente el mismo.",
-                literal: "Expresión de diferencia ciertamente-existe-pero, dos-personas verdaderamente quieren-transmitir mensaje completamente igual es.",
+                literal:
+                  "Expresión de diferencia ciertamente-existe-pero, dos-personas verdaderamente quieren-transmitir mensaje completamente igual es.",
               },
               {
                 en: "Hacia el colega mayor que me guió con rigor, solo siento gratitud: jamás he tenido ni una sola queja.",
-                literal: "Estricta guía dio colega-mayor hacia, gratitud ciertamente-hago-pero, insatisfacción tener una-vez-siquiera no-existe.",
+                literal:
+                  "Estricta guía dio colega-mayor hacia, gratitud ciertamente-hago-pero, insatisfacción tener una-vez-siquiera no-existe.",
               },
               {
                 en: "Puede que esta fonda de barrio no sea llamativa, pero tiene un sabor casero suave que da ganas de volver todos los días.",
-                literal: "Esta casa-de-comidas vistosidad ciertamente-no-existe pero, cada-día dan-ganas-de-ir suave sabor existe.",
+                literal:
+                  "Esta casa-de-comidas vistosidad ciertamente-no-existe pero, cada-día dan-ganas-de-ir suave sabor existe.",
               },
               {
                 en: "Aunque no lo diga en voz alta, siente por este proyecto una pasión más fuerte que nadie.",
-                literal: "Ella boca-a ciertamente-no-saca pero, este proyecto por cualquiera-más-que fuerte pasión tiene.",
+                literal:
+                  "Ella boca-a ciertamente-no-saca pero, este proyecto por cualquiera-más-que fuerte pasión tiene.",
               },
             ],
           },
@@ -1051,11 +1083,13 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "Aunque no fuera tan lujoso como un restaurante de alta cocina, era un lugar encantador donde disfrutar comida casera preparada con esmero.",
-                literal: "Alta-cocina restaurante grado lujoso sin-llegar-a-ser, esmerada comida-casera poder-disfrutar encantador local era.",
+                literal:
+                  "Alta-cocina restaurante grado lujoso sin-llegar-a-ser, esmerada comida-casera poder-disfrutar encantador local era.",
               },
               {
                 en: "Aunque no llegue a la perfección de un nativo, apunto a un nivel de japonés con el que pueda desenvolverme sin problemas en el trabajo.",
-                literal: "Nativo como perfección-como sin-llegar-a-ir, trabajo en no-tener-problemas nivel de japonés apunto.",
+                literal:
+                  "Nativo como perfección-como sin-llegar-a-ir, trabajo en no-tener-problemas nivel de japonés apunto.",
               },
               {
                 en: "Muchas gracias muy sinceramente por reunirse hoy a pesar de sus agendas tan ocupadas.",
@@ -1152,7 +1186,8 @@ export const LESSONS_171_177 = {
           "**`上がりこそすれ、下がる気配はない`** contrasta una acción (`上がる`) con una negación firme (`下がらない`).",
       },
       "n1-176-check-2": {
-        prompt: "Completa el espacio en blanco en un saludo empresarial cortés: 本日は大変お忙しい（　）、お時間をいただき感謝申し上げます。",
+        prompt:
+          "Completa el espacio en blanco en un saludo empresarial cortés: 本日は大変お忙しい（　）、お時間をいただき感謝申し上げます。",
         choices: ["こそあれ", "ところを", "ないまでも", "たところで"],
         explanation:
           "**`お忙しいところを`** es el saludo japonés cortés por excelencia para agradecer el tiempo de alguien ocupado.",
@@ -1169,7 +1204,8 @@ export const LESSONS_171_177 = {
           "**`〜ないまでも`** («aunque no llegue del todo a X») fija una referencia justa y realista antes de ofrecer un elogio sincero.",
       },
       "n1-176-check-4": {
-        prompt: "Elige la opción natural para completar: 規模の大小（　）、どのチームも同じ目標に向かって頑張っている。",
+        prompt:
+          "Elige la opción natural para completar: 規模の大小（　）、どのチームも同じ目標に向かって頑張っている。",
         choices: ["こそあれ", "こそすれ", "ないまでも", "ところを"],
         explanation:
           "**`規模の大小こそあれ`** significa «puede haber diferencias de tamaño, pero todos los equipos se esfuerzan hacia la misma meta».",
@@ -1180,7 +1216,8 @@ export const LESSONS_171_177 = {
     practiceTools: [
       {
         action: "Comparar こそあれ frente a こそすれ",
-        reason: "Observa cómo los clásicos `あれ` (existir) y `すれ` (hacer) se combinan con `こそ` en prosa real del N1.",
+        reason:
+          "Observa cómo los clásicos `あれ` (existir) y `すれ` (hacer) se combinan con `こそ` en prosa real del N1.",
       },
       {
         action: "Repasar vocabulario empresarial y de hospitalidad",
@@ -1214,19 +1251,23 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "Ajeno a la preocupación de todos, viaja solo por rincones remotos de todo el mundo.",
-                literal: "Alrededor de preocupación tratando-como-ajena, él solo mundo-entero de regiones-remotas viaja-recorriendo.",
+                literal:
+                  "Alrededor de preocupación tratando-como-ajena, él solo mundo-entero de regiones-remotas viaja-recorriendo.",
               },
               {
                 en: "Lejos del ruido frente a la estación, dentro de Kissaten Kohaku en el callejón fluye un ritmo apacible.",
-                literal: "Frente-a-estación ruido tratando-como-ajeno, callejón de Kissaten Kohaku en apacible tiempo fluye.",
+                literal:
+                  "Frente-a-estación ruido tratando-como-ajeno, callejón de Kissaten Kohaku en apacible tiempo fluye.",
               },
               {
                 en: "Completamente imperturbables ante el viento furioso, los corredores siguieron avanzando hacia la meta.",
-                literal: "Soplando-feroz fuerte-viento sin-tomar-como-nada, corredores meta apuntando siguieron-corriendo.",
+                literal:
+                  "Soplando-feroz fuerte-viento sin-tomar-como-nada, corredores meta apuntando siguieron-corriendo.",
               },
               {
                 en: "Desafiando la desventaja de regresar de una lesión grave, batió su marca personal.",
-                literal: "Lesión-grave desde regreso llamado desventaja sin-tomar-como-nada, ella propia-mejor-marca renovó.",
+                literal:
+                  "Lesión-grave desde regreso llamado desventaja sin-tomar-como-nada, ella propia-mejor-marca renovó.",
               },
             ],
           },
@@ -1250,11 +1291,13 @@ export const LESSONS_171_177 = {
             items: [
               {
                 en: "Sin reparar en su propio peligro, los bomberos se lanzaron directo al interior del edificio en llamas.",
-                literal: "Bomberos propio peligro incluso sin-mirar-atrás, ardiendo-feroz edificio interior hacia se-lanzaron.",
+                literal:
+                  "Bomberos propio peligro incluso sin-mirar-atrás, ardiendo-feroz edificio interior hacia se-lanzaron.",
               },
               {
                 en: "Sobreponiéndose a su mal estado de salud, el maestro acudió a la primera exposición individual de su discípulo.",
-                literal: "Maestro mal-estado-de-salud sobreponiéndose, discípulo de primera exposición-individual a acudió-para-nosotros.",
+                literal:
+                  "Maestro mal-estado-de-salud sobreponiéndose, discípulo de primera exposición-individual a acudió-para-nosotros.",
               },
               {
                 en: "Pasando por encima de la fuerte oposición de sus padres, se mudó a Tokio a los veinte años.",
@@ -1262,7 +1305,8 @@ export const LESSONS_171_177 = {
               },
               {
                 en: "Como resultado de entregarse al desarrollo sin reparar en dormir ni comer, por fin se completó una aplicación innovadora.",
-                literal: "Sueño-y-comida incluso sin-reparar desarrollo en entregarse resultado, por-fin innovadora aplicación se-completó.",
+                literal:
+                  "Sueño-y-comida incluso sin-reparar desarrollo en entregarse resultado, por-fin innovadora aplicación se-completó.",
               },
             ],
           },
@@ -1353,8 +1397,7 @@ export const LESSONS_171_177 = {
       "n1-177-check-2": {
         prompt: "Completa el espacio en blanco: 家族の心配（　）、彼は今日も深夜までバイクの修理に熱中している。",
         choices: ["をよそに", "を押して", "も顧みず", "をものともせずに"],
-        explanation:
-          "**`家族の心配をよそに`** significa «ajeno a / sin hacer caso de la preocupación de su familia».",
+        explanation: "**`家族の心配をよそに`** significa «ajeno a / sin hacer caso de la preocupación de su familia».",
       },
       "n1-177-check-3": {
         prompt: "¿Qué significa 「周囲の反対を押し切って独立した」?",
@@ -1379,7 +1422,8 @@ export const LESSONS_171_177 = {
     practiceTools: [
       {
         action: "Comparar los cuatro verbos de desafío del N1",
-        reason: "Observa cómo distintos sustantivos (preocupación frente a tormenta, peligro u oposición) seleccionan el patrón exacto del N1.",
+        reason:
+          "Observa cómo distintos sustantivos (preocupación frente a tormenta, peligro u oposición) seleccionan el patrón exacto del N1.",
       },
       {
         action: "Repasar sustantivos de temple y periodismo del N1",
@@ -1413,19 +1457,23 @@ export const MEDIA_171_177 = {
   },
   "intensifiers-konouenai.section.konouenai-toittaranai-nonannotte": {
     alt: "Abrigados con parkas de invierno en una terraza de montaña escarchada antes del amanecer, Leo y Mika sonríen con mejillas sonrosadas junto a dos tazas esmaltadas humeantes de chocolate caliente",
-    caption: "El chocolate caliente humeante en un mirador helado antes del amanecer sabe delicioso más allá de las palabras (美味しいといったらない).",
+    caption:
+      "El chocolate caliente humeante en un mirador helado antes del amanecer sabe delicioso más allá de las palabras (美味しいといったらない).",
   },
   "intensifiers-konouenai.section.nantoiu-kiriganai": {
     alt: "Mika ríe mientras dibuja decenas de pequeños íconos rojos de tazas de café sobre un mapa dibujado a mano del barrio de Kichijōji mientras Leo observa asombrado",
-    caption: "Una vez que Mika empieza a enumerar sus cafés favoritos de Kichijōji, de verdad no tienen fin (切りがない).",
+    caption:
+      "Una vez que Mika empieza a enumerar sus cafés favoritos de Kichijōji, de verdad no tienen fin (切りがない).",
   },
   "intensifiers-konouenai.section.fuji-dawn-scene": {
     alt: "Leo, Mika y Daiki sosteniendo una cálida lata dorada de café sonríen radiantes bajo la luz del amanecer sobre un mar de nubes doradas en el monte Fuji",
-    caption: "Ver un mar de nubes teñirse de dorado con un café en lata caliente trae una felicidad insuperable (幸せなことこの上ない).",
+    caption:
+      "Ver un mar de nubes teñirse de dorado con un café en lata caliente trae una felicidad insuperable (幸せなことこの上ない).",
   },
   "intensifiers-konouenai.section.souvenir-shop-scene": {
     alt: "Dentro de una soleada tienda de recuerdos del monte Fuji, Mika lleva una cesta con cajas de galletas, Leo sostiene granos de café tostados y Daiki levanta un collar para gato con diseño del Fuji",
-    caption: "Entre galletas de montaña, granos de café locales para Kenji y un collar para Mochi, comprar recuerdos no tiene fin (切りがない).",
+    caption:
+      "Entre galletas de montaña, granos de café locales para Kenji y un collar para Mochi, comprar recuerdos no tiene fin (切りがない).",
   },
 
   "unique-and-unmatched-naradewa.hero": {
@@ -1434,19 +1482,23 @@ export const MEDIA_171_177 = {
   },
   "unique-and-unmatched-naradewa.section.naradewa-kitteno": {
     alt: "Mika admira una cálida taza artesanal de arcilla moteada con té verde tostado en un soleado taller de cerámica de Kichijōji mientras un ceramista sonriente está detrás de su mostrador",
-    caption: "La cerámica esmaltada de tonos terrosos guarda una calidez suave única del trabajo artesanal (手仕事ならではの温かみ).",
+    caption:
+      "La cerámica esmaltada de tonos terrosos guarda una calidez suave única del trabajo artesanal (手仕事ならではの温かみ).",
   },
   "unique-and-unmatched-naradewa.section.ooite-nimomashite-kurabemono": {
     alt: "En la soleada cocina de un departamento, Mika cierra los ojos saboreando el vapor fragante de un café filtrado recién molido junto a un molinillo de madera y un frasco olvidado de café instantáneo",
-    caption: "Una taza preparada con granos recién molidos ofrece un aroma incomparable con el café instantáneo (インスタントとは比べものにならない).",
+    caption:
+      "Una taza preparada con granos recién molidos ofrece un aroma incomparable con el café instantáneo (インスタントとは比べものにならない).",
   },
   "unique-and-unmatched-naradewa.section.magazine-column-scene": {
     alt: "En una cabina otoñal junto a la ventana con vista a arces carmesí y ginkgos dorados, Leo sonríe junto a su laptop abierta mientras Mika lee el borrador de su columna sobre Kichijōji",
-    caption: "El reportaje de Leo elogia el ritmo otoñal de Kichijōji y presenta a Kenji como el maestro de sifón más destacado de la ciudad (吉祥寺きっての名人).",
+    caption:
+      "El reportaje de Leo elogia el ritmo otoñal de Kichijōji y presenta a Kenji como el maestro de sifón más destacado de la ciudad (吉祥寺きっての名人).",
   },
   "unique-and-unmatched-naradewa.section.live-jazz-scene": {
     alt: "Un músico de jazz toca un saxofón tenor de latón bajo un foco cálido en un club subterráneo de ladrillo mientras Daiki, Mika y Leo escuchan en una mesa iluminada con velas",
-    caption: "La acústica en vivo del sótano entrega una fuerza incomparable con escuchar con audífonos (イヤホンとは比べものにならない).",
+    caption:
+      "La acústica en vivo del sótano entrega una fuerza incomparable con escuchar con audífonos (イヤホンとは比べものにならない).",
   },
 
   "universal-concession-deare.hero": {
@@ -1455,19 +1507,23 @@ export const MEDIA_171_177 = {
   },
   "universal-concession-deare.section.deare-dearouto": {
     alt: "Un caballero mayor con una cámara analógica clásica y una joven estudiante de arte con una cámara compacta admiran juntos fotografías enmarcadas en una galería soleada",
-    caption: "Ya sea profesional o aficionado, la exposición vecinal de fotografía recibe a todos los participantes (プロであれアマチュアであれ).",
+    caption:
+      "Ya sea profesional o aficionado, la exposición vecinal de fotografía recibe a todos los participantes (プロであれアマチュアであれ).",
   },
   "universal-concession-deare.section.ikanaru-ikani-wadoudeare": {
     alt: "Un diseñador principal aliviado junto a una mesa de roble sosteniendo la maqueta de un pabellón de parque sonríe mientras dos colegas llegan con tubos de planos para compartir el trabajo",
-    caption: "Por talentosa que sea una persona, nadie puede sacar adelante un proyecto entero solo (いかに優秀な人であれ).",
+    caption:
+      "Por talentosa que sea una persona, nadie puede sacar adelante un proyecto entero solo (いかに優秀な人であれ).",
   },
   "universal-concession-deare.section.museum-charter-scene": {
     alt: "Leo deposita con orgullo un impecable sobre blanco de participación fotográfica en una urna de roble en el vestíbulo soleado de un museo mientras Mika sonríe animándolo",
-    caption: "Sea cual sea el resultado del concurso, Leo se enorgullece de dar el paso y participar (結果はどうであれ).",
+    caption:
+      "Sea cual sea el resultado del concurso, Leo se enorgullece de dar el paso y participar (結果はどうであれ).",
   },
   "universal-concession-deare.section.company-values-scene": {
     alt: "El gerente Takahashi, Sato y Leo conversan junto a una pizarra de vidrio que muestra un ícono de usuario sonriente y un gráfico de escudo con corazón en una oficina soleada",
-    caption: "Por mucho que evolucione la tecnología, el equipo mantiene la tranquilidad humana real en el centro de cada diseño (いかに技術が進歩しようとも).",
+    caption:
+      "Por mucho que evolucione la tecnología, el equipo mantiene la tranquilidad humana real en el centro de cada diseño (いかに技術が進歩しようとも).",
   },
 
   "no-matter-youga-youto.hero": {
@@ -1476,7 +1532,8 @@ export const MEDIA_171_177 = {
   },
   "no-matter-youga-youto.section.youga-youto": {
     alt: "Mika se despide con calidez en un andén de tren bala bañado por el atardecer dorado de una amiga de la infancia sonriente junto a una maleta con ruedas",
-    caption: "Por lejos que se mude una amiga cercana, un vínculo duradero permanece intacto (どんなに遠くへ引っ越そうと).",
+    caption:
+      "Por lejos que se mude una amiga cercana, un vínculo duradero permanece intacto (どんなに遠くへ引っ越そうと).",
   },
   "no-matter-youga-youto.section.paired-extremes-izureni": {
     alt: "Daiki sostiene un balón de fútbol contra la cadera con una amplia sonrisa junto a dos compañeros alegres en un campo soleado del parque al atardecer",
@@ -1484,11 +1541,13 @@ export const MEDIA_171_177 = {
   },
   "no-matter-youga-youto.section.park-concert-scene": {
     alt: "Bajo una resistente carpa blanca impermeable con guirnaldas de luces en el parque Inokashira mientras se juntan nubes de tormenta, Mika, Leo y Daiki levantando el pulgar están junto a una guitarra acústica",
-    caption: "Protegidos por la carpa impermeable, el concierto del parque empieza a las cuatro llueva o no llueva (雨が降ろうと降るまいと).",
+    caption:
+      "Protegidos por la carpa impermeable, el concierto del parque empieza a las cuatro llueva o no llueva (雨が降ろうと降るまいと).",
   },
   "no-matter-youga-youto.section.career-chat-scene": {
     alt: "Leo con ropa de oficina más relajada sonríe con renovada determinación frente a un café nocturno en la barra de Kissaten Kohaku mientras Kenji asiente animándolo",
-    caption: "Lo elijan o no, postularse al nuevo proyecto es una experiencia que nunca será en vano (選ばれようが選ばれまいが).",
+    caption:
+      "Lo elijan o no, postularse al nuevo proyecto es una experiencia que nunca será en vano (選ばれようが選ばれまいが).",
   },
 
   "formal-concession-towaie.hero": {
@@ -1497,19 +1556,23 @@ export const MEDIA_171_177 = {
   },
   "formal-concession-towaie.section.towaie-toiedomo-tote": {
     alt: "Mika con gabardina primaveral color camello sujeta su bufanda tejida crema contra una brisa fría mientras pétalos rosados de cerezo remolinean por el sendero junto al canal",
-    caption: "Aunque haya llegado abril y florezcan los cerezos, el viento matutino fresco aún pide abrigo (春とはいえ).",
+    caption:
+      "Aunque haya llegado abril y florezcan los cerezos, el viento matutino fresco aún pide abrigo (春とはいえ).",
   },
   "formal-concession-towaie.section.tatokorode-nishitatokorode": {
     alt: "En una tranquila oficina de Tokio al anochecer fuera de horario, el gerente Takahashi revisa una carpeta de cronograma del equipo con colores pastel junto a una taza de té verde",
-    caption: "Incluso desde el punto de vista de un gerente aparentemente estricto, hay un cuidado silencioso fuera de horario para proteger al equipo (部長にしたところで).",
+    caption:
+      "Incluso desde el punto de vista de un gerente aparentemente estricto, hay un cuidado silencioso fuera de horario para proteger al equipo (部長にしたところで).",
   },
   "formal-concession-towaie.section.hybrid-work-scene": {
     alt: "Leo y Mika conversan con expresividad frente a tazas humeantes de café y una revista ilustrada sobre oficina en casa en una cabina primaveral junto a la ventana en Kissaten Kohaku",
-    caption: "Aunque el trabajo remoto sea cómodo, mantener una cálida conexión humana sigue siendo vital para cualquier equipo (便利だとはいえ).",
+    caption:
+      "Aunque el trabajo remoto sea cómodo, mantener una cálida conexión humana sigue siendo vital para cualquier equipo (便利だとはいえ).",
   },
   "formal-concession-towaie.section.missed-bus-scene": {
     alt: "En una avenida nocturna de Tokio iluminada por farolas mientras se alejan las luces traseras rojas del último autobús, Leo gesticula con calma hacia un Daiki que ríe con pesar",
-    caption: "Aunque corrieran ahora hasta el siguiente semáforo, alcanzar el último autobús que ya partió sería imposible (走ったところで).",
+    caption:
+      "Aunque corrieran ahora hasta el siguiente semáforo, alcanzar el último autobús que ya partió sería imposible (走ったところで).",
   },
 
   "partial-concession-kosoare.hero": {
@@ -1518,19 +1581,23 @@ export const MEDIA_171_177 = {
   },
   "partial-concession-kosoare.section.kosoare-kososure": {
     alt: "Un cliente habitual saborea una bandeja tradicional de almuerzo con salmón a la parrilla frente a una barra de madera de hinoki mientras el amable dueño mayor de la fonda sonríe con delantal blanco",
-    caption: "Puede que una fonda de barrio no sea llamativa, pero su suave sabor casero hace volver a los clientes cada día (派手さこそないが).",
+    caption:
+      "Puede que una fonda de barrio no sea llamativa, pero su suave sabor casero hace volver a los clientes cada día (派手さこそないが).",
   },
   "partial-concession-kosoare.section.naimademo-tokoroo": {
     alt: "Sentado en un banco soleado del parque Inokashira junto a un libro de estudio cerrado, Leo habla por su teléfono inteligente con cortesía y tono de disculpa",
-    caption: "Disculparse con cortesía por llamar durante el día libre de alguien suaviza una interrupción inesperada (お休みのところを).",
+    caption:
+      "Disculparse con cortesía por llamar durante el día libre de alguien suaviza una interrupción inesperada (お休みのところを).",
   },
   "partial-concession-kosoare.section.client-greeting-scene": {
     alt: "Leo sosteniendo una carpeta azul marino y Sato reciben con cálidas sonrisas a la elegante clienta Sra. Hayashi en el soleado vestíbulo acristalado de la oficina",
-    caption: "Recibir a una visitante ocupada con お忙しいところを reconoce su tiempo mientras promete mejoras constantes (完璧ではないまでも).",
+    caption:
+      "Recibir a una visitante ocupada con お忙しいところを reconoce su tiempo mientras promete mejoras constantes (完璧ではないまでも).",
   },
   "partial-concession-kosoare.section.bistro-dinner-scene": {
     alt: "Frente a una mesa cálida iluminada con velas con una cazuela de estofado vacía y una porción de pastel de chocolate y fresa, Mika guiña el ojo juguetonamente mientras Leo ríe",
-    caption: "Sorprendida pidiendo un pastel sustancioso a pesar de su dieta (ダイエット中というところを), Mika arranca una risa cálida en el acogedor bistró.",
+    caption:
+      "Sorprendida pidiendo un pastel sustancioso a pesar de su dieta (ダイエット中というところを), Mika arranca una risa cálida en el acogedor bistró.",
   },
 
   "defiance-oyosoni-oshite.hero": {
@@ -1539,19 +1606,23 @@ export const MEDIA_171_177 = {
   },
   "defiance-oyosoni-oshite.section.oyosoni-monotomosezuni": {
     alt: "En un tranquilo callejón soleado lejos de las multitudes distantes, la gata calicó Mochi duerme en un banco mientras Kenji riega helechos en maceta con una regadera de cobre",
-    caption: "Lejos del bullicio junto a la estación, un ritmo apacible fluye afuera de Kissaten Kohaku en el callejón (駅前の喧騒をよそに).",
+    caption:
+      "Lejos del bullicio junto a la estación, un ritmo apacible fluye afuera de Kissaten Kohaku en el callejón (駅前の喧騒をよそに).",
   },
   "defiance-oyosoni-oshite.section.okaerimizu-oshite": {
     alt: "Un joven ebanista emocionado lleva la mano al pecho junto a una vasija de madera esculpida mientras su anciano maestro llega sonriendo con un paraguas húmedo por la lluvia",
-    caption: "Desafiando el viento y la lluvia, un maestro acude a celebrar la primera exposición individual de su aprendiz (悪天候を押して).",
+    caption:
+      "Desafiando el viento y la lluvia, un maestro acude a celebrar la primera exposición individual de su aprendiz (悪天候を押して).",
   },
   "defiance-oyosoni-oshite.section.tama-marathon-scene": {
     alt: "Daiki corre sonriendo bajo la lluvia plateada por el circuito del río Tama mientras Leo y Mika lo animan desde la orilla bajo paraguas transparentes",
-    caption: "Completamente imperturbable ante la lluvia fría (冷たい雨をものともせずに), Daiki avanza con fuerza hacia la meta.",
+    caption:
+      "Completamente imperturbable ante la lluvia fría (冷たい雨をものともせずに), Daiki avanza con fuerza hacia la meta.",
   },
   "defiance-oyosoni-oshite.section.kenji-origin-scene": {
     alt: "Junto a una tostadora de café de cobre y una foto sepia enmarcada del joven Kenji en la pared, Kenji con barba plateada rememora con calidez frente a un Leo admirado",
-    caption: "Veinte años atrás, Kenji pasó por encima del escepticismo (周囲の反対を押し切って) y se entregó por completo al oficio del tostado.",
+    caption:
+      "Veinte años atrás, Kenji pasó por encima del escepticismo (周囲の反対を押し切って) y se entregó por completo al oficio del tostado.",
   },
 };
 
@@ -1559,7 +1630,8 @@ export const META_171_177 = {
   "intensifiers-konouenai": {
     levelBadge: "JLPT N1",
     title: "Más allá de las palabras e interminable (ことこの上ない・といったらない・のなんのって・切りがない)",
-    subtitle: "Cumbres expresivas desde el formal ことこの上ない hasta el animado y hablado のなんのって, といったらない, なんという y 切りがない",
+    subtitle:
+      "Cumbres expresivas desde el formal ことこの上ない hasta el animado y hablado のなんのって, といったらない, なんという y 切りがない",
     summary:
       "Describir la vista desde el monte Fuji al amanecer —«¡tan sobrecogedor que las palabras no alcanzan!» (美しいのなんのって / 美しいといったらない / なんという景色)— y enumerar razones sin fin (切りがない).",
     focusPoints: [
@@ -1571,7 +1643,8 @@ export const META_171_177 = {
   "unique-and-unmatched-naradewa": {
     levelBadge: "JLPT N1",
     title: "Único en su clase e inigualable (ならでは・きっての・をおいて〜ない・にも増して)",
-    subtitle: "Elogiar la excelencia singular con ならでは, きっての, をおいて〜ない, にも増して y とは比べものにならない",
+    subtitle:
+      "Elogiar la excelencia singular con ならでは, きっての, をおいて〜ない, にも増して y とは比べものにならない",
     summary:
       "Elogiar el encanto otoñal único de Kichijōji (吉祥寺ならでは), llamar a Kenji-san el mejor tostador de la ciudad (町きっての名人 / 健司さんをおいてほかにいない) y comparar más allá de toda medida.",
     focusPoints: [
@@ -1583,7 +1656,8 @@ export const META_171_177 = {
   "universal-concession-deare": {
     levelBadge: "JLPT N1",
     title: "Quienquiera, cualquier cosa y de todo tipo (であれ・いかなる・いかに・はどうであれ)",
-    subtitle: "Concesiones formales de amplio alcance con であれ / であろうと, であれ〜であれ, いかなる, いかに y はどうであれ",
+    subtitle:
+      "Concesiones formales de amplio alcance con であれ / であろうと, であれ〜であれ, いかなる, いかに y はどうであれ",
     summary:
       "Leer la carta fundacional de un museo —«sin importar cuál sea el motivo» (いかなる理由であれ), «por difícil que sea» (いかに困難であろうと), «sea cual sea el resultado» (結果はどうであれ)—.",
     focusPoints: [
@@ -1631,7 +1705,8 @@ export const META_171_177 = {
   "defiance-oyosoni-oshite": {
     levelBadge: "JLPT N1",
     title: "Desafiando y abriéndose paso (をよそに・をものともせずに・を顧みず・を押して)",
-    subtitle: "Verbos narrativos dramáticos para hacer caso omiso de la preocupación, el peligro, la enfermedad o la oposición",
+    subtitle:
+      "Verbos narrativos dramáticos para hacer caso omiso de la preocupación, el peligro, la enfermedad o la oposición",
     summary:
       "Un corredor de maratón sobreponiéndose a una lesión (怪我を押して) mientras desafía la tormenta (嵐をものともせずに), ajeno a las preocupaciones de todos (心配をよそに / 危険を顧みず).",
     focusPoints: [

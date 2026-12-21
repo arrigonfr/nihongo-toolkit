@@ -291,8 +291,7 @@ export const LESSONS_A = {
           "Tanto la pausa silenciosa っ como la nasal final ん reclaman un tiempo completo propio: き (1) ・ っ (2) ・ さ (3) ・ て (4) ・ ん (5).",
       },
       "l1-check-long-vowel": {
-        prompt:
-          "Leo quiere pedirle al mesero una cerveza fría y no bienes raíces. ¿Qué escritura y ritmo necesita?",
+        prompt: "Leo quiere pedirle al mesero una cerveza fría y no bienes raíces. ¿Qué escritura y ritmo necesita?",
         choices: [
           "ビルをください (2 tiempos en ビル)",
           "ビールをください (3 tiempos, sosteniendo ビー durante dos tiempos)",
@@ -320,11 +319,13 @@ export const LESSONS_A = {
     practiceTools: [
       {
         action: "Practica el reconocimiento de hiragana y katakana",
-        reason: "Afianza las 46 formas básicas, las voces con dakuten y los katakana parecidos mientras la Lección 1 está fresca.",
+        reason:
+          "Afianza las 46 formas básicas, las voces con dakuten y los katakana parecidos mientras la Lección 1 está fresca.",
       },
       {
         action: "Juega una ronda de memoria emparejando kana",
-        reason: "Empareja visualmente equivalentes de hiragana y katakana para que los préstamos en los menús dejen de frenarte.",
+        reason:
+          "Empareja visualmente equivalentes de hiragana y katakana para que los préstamos en los menús dejen de frenarte.",
       },
       {
         action: "Abre o imprime la hoja de referencia de kana",
@@ -568,11 +569,13 @@ export const LESSONS_A = {
     practiceTools: [
       {
         action: "Practica kana sonoros y yōon",
-        reason: "Activa las opciones de Sonoros (dakuten/handakuten) y combinaciones Yōon para afianzar las reglas de lectura de hoy.",
+        reason:
+          "Activa las opciones de Sonoros (dakuten/handakuten) y combinaciones Yōon para afianzar las reglas de lectura de hoy.",
       },
       {
         action: "Empareja pares de hiragana y katakana",
-        reason: "Juega una ronda rápida de memoria emparejando equivalentes de hiragana y katakana para que ambas escrituras se sientan automáticas.",
+        reason:
+          "Juega una ronda rápida de memoria emparejando equivalentes de hiragana y katakana para que ambas escrituras se sientan automáticas.",
       },
       {
         action: "Repasa la tabla completa de kana",

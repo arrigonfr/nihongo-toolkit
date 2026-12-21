@@ -1,7 +1,7 @@
 // @ts-check
 
-import { CURRICULUM } from "./curriculum.js";
 import inventoryData from "./checkpoint-inventory.json" with { type: "json" };
+import { CURRICULUM } from "./curriculum.js";
 
 /** @type {Record<string, {words: Array<{word: string, reading: string, level?: number, lessonNumber?: number, original?: string, meaning?: string, translations?: Record<string, string>}>, characters: string[]}>} */
 export const CHECKPOINT_INVENTORY = inventoryData;
@@ -303,11 +303,17 @@ export function buildCheckpointMaterial(group, lessons, locale = "en") {
   const vocabulary = inventory.words.map((selected) => {
     if (selected.lessonNumber !== undefined) {
       const lesson = lessons[selected.lessonNumber - group.start];
-      const item = lesson?.vocabulary.find((entry) =>
-        entry.word === (selected.original || selected.word) && entry.reading === selected.reading,
+      const item = lesson?.vocabulary.find(
+        (entry) => entry.word === (selected.original || selected.word) && entry.reading === selected.reading,
       );
       if (!item) throw new Error(`Missing checkpoint vocabulary ${selected.word} for lessons ${group.id}.`);
-      return { ...item, word: selected.word, lessonNumber: selected.lessonNumber, supplemental: false, meaningLang: locale };
+      return {
+        ...item,
+        word: selected.word,
+        lessonNumber: selected.lessonNumber,
+        supplemental: false,
+        meaningLang: locale,
+      };
     }
     if (!selected.meaning) throw new Error(`Missing supplemental meaning for ${selected.word}.`);
     const localizedMeaning = locale !== "en" ? selected.translations?.[locale] : null;

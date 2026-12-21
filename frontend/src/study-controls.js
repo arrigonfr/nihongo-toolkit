@@ -168,9 +168,7 @@ export function mountStudyControls({
   }
   async function syncSavedSharedStudy(reset = false) {
     const signedIn = getCloudSyncState().signedIn;
-    const saved = signedIn
-      ? await getSavedToolSettingsRecord("shared")
-      : readGuestSettings("shared");
+    const saved = signedIn ? await getSavedToolSettingsRecord("shared") : readGuestSettings("shared");
     if (getCloudSyncState().signedIn !== signedIn) return;
     let changed = false;
     for (const name of ["furigana", "romaji"]) {

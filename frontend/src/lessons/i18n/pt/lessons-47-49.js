@@ -476,7 +476,8 @@ export const LESSONS_47_49 = {
         explanation: "Quando você é o tópico recebendo um serviço ou favor, use 〜てもらう: 切ってもらいました.",
       },
       "l48-check-boss-offer": {
-        prompt: "Você vê seu chefe carregando caixas pesadas e quer oferecer ajuda educadamente. Qual frase é a MELHOR?",
+        prompt:
+          "Você vê seu chefe carregando caixas pesadas e quer oferecer ajuda educadamente. Qual frase é a MELHOR?",
         choices: [
           "部長、手伝ってあげますよ！",
           "部長、手伝ってやりますよ！",
@@ -487,7 +488,8 @@ export const LESSONS_47_49 = {
           "Evite 〜てあげる com chefes ou desconhecidos (pode soar condescendente); ofereça ajuda educadamente com 〜ましょうか / お手伝いしましょうか.",
       },
       "l48-check-thanks": {
-        prompt: "Como você agradece calorosamente a um amigo por ter emprestado um livro ('Obrigado por me emprestar o livro!')?",
+        prompt:
+          "Como você agradece calorosamente a um amigo por ter emprestado um livro ('Obrigado por me emprestar o livro!')?",
         choices: [
           "本を貸してあげてありがとう！",
           "本を貸してくれてありがとう！",
@@ -750,14 +752,16 @@ export const LESSONS_47_49 = {
           "Alívio emocional por algo NÃO ter acontecido usa 〜なくてよかった (遅れない → 遅れなくてよかった).",
       },
       "l49-check-apology": {
-        prompt: "Você chega cinco minutos atrasado para encontrar um colega de trabalho. Qual pedido de desculpas é mais natural?",
+        prompt:
+          "Você chega cinco minutos atrasado para encontrar um colega de trabalho. Qual pedido de desculpas é mais natural?",
         choices: [
           "遅れてすみませんでした！",
           "遅れるすみませんでした！",
           "遅れたすみませんでした！",
           "遅れてほしいすみません！",
         ],
-        explanation: "Pedidos de desculpas específicos usam a forma て + すみません / すみませんでした: 遅れてすみませんでした！",
+        explanation:
+          "Pedidos de desculpas específicos usam a forma て + すみません / すみませんでした: 遅れてすみませんでした！",
       },
     },
     takeaway:
@@ -829,7 +833,8 @@ export const MEDIA_47_49 = {
 
   "asking-favors-te-hoshii.hero": {
     alt: "Leo carrega uma caixa enquanto Mika segura o elevador e o zelador do prédio destranca a entrada de serviço durante o dia da mudança",
-    caption: "O dia da mudança pede ajuda em diferentes graus de polidez: 〜てくれる, 〜ていただけませんか e 〜てほしい.",
+    caption:
+      "O dia da mudança pede ajuda em diferentes graus de polidez: 〜てくれる, 〜ていただけませんか e 〜てほしい.",
   },
   "asking-favors-te-hoshii.section.polite-favor-requests": {
     alt: "Um jovem e sua amiga carregam uma caixa de papelão",
@@ -852,7 +857,8 @@ export const MEDIA_47_49 = {
 export const META_47_49 = {
   "easy-hard-yasui-nikui-zurai": {
     title: "Fácil, Difícil e Constrangedor de Fazer (やすい・にくい・づらい)",
-    subtitle: "Anexando やすい, にくい e づらい a radicais de verbos para descrever facilidade, dificuldade e atrito emocional",
+    subtitle:
+      "Anexando やすい, にくい e づらい a radicais de verbos para descrever facilidade, dificuldade e atrito emocional",
     summary:
       "Testar três canetas-tinteiro diferentes e uma mala desajeitadamente pesada mostra por que にくい descreve dificuldade objetiva enquanto づらい captura desconforto físico ou emocional ('constrangedor dizer não').",
     focusPoints: [

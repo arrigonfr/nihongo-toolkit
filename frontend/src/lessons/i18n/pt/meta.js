@@ -136,7 +136,8 @@ export const CURRICULUM_META = {
   "kana-mechanics-and-loanwords": {
     levelBadge: "Zero",
     title: "Dakuten, combinações pequenas e a mágica dos empréstimos em katakana",
-    subtitle: "Marcas sonoras (゛/゜), combinações pequenas ゃ・ゅ・ょ, leituras de partículas (は・へ・を) e lógica katakana",
+    subtitle:
+      "Marcas sonoras (゛/゜), combinações pequenas ゃ・ゅ・ょ, leituras de partículas (は・へ・を) e lógica katakana",
     summary:
       "Decifrar o cardápio de um café em Tóquio mostra ao Leo como dois pontinhos transformam か em が, como as pequenas ゃ・ゅ・ょ deslizam suavemente e por que «smartphone» vira スマホ enquanto «bico» vira バイト.",
     focusPoints: [
@@ -151,7 +152,11 @@ export const CURRICULUM_META = {
     subtitle: "Naturalidade sonora em japonês sem se perder em diagramas desde o primeiro dia",
     summary:
       "Leo aprende por que o japonês soa rítmico e regular, quando i e u desaparecem entre consoantes surdas e como o acento tonal diferencia 橋 (ponte) de 箸 (hashi).",
-    focusPoints: ["Vogais ensurdecidas (i / u)", "Introdução prática ao acento tonal", "Ritmo natural em frases curtas"],
+    focusPoints: [
+      "Vogais ensurdecidas (i / u)",
+      "Introdução prática ao acento tonal",
+      "Ritmo natural em frases curtas",
+    ],
   },
   "how-kanji-actually-work": {
     levelBadge: "Zero",
@@ -159,7 +164,11 @@ export const CURRICULUM_META = {
     subtitle: "Radicais, componentes fonéticos e a lógica entre leituras on'yomi e kun'yomi",
     summary:
       "Em vez de tratar os kanji como rabiscos soltos, Leo descobre que são peças reutilizáveis que combinam significado e pista sonora.",
-    focusPoints: ["Radicais e componentes", "Leituras on'yomi vs. kun'yomi", "Estratégia sustentável para aprender kanji"],
+    focusPoints: [
+      "Radicais e componentes",
+      "Leituras on'yomi vs. kun'yomi",
+      "Estratégia sustentável para aprender kanji",
+    ],
   },
   "typing-japanese-ime-survival": {
     levelBadge: "Zero",

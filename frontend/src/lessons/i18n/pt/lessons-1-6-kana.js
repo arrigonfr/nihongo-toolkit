@@ -190,16 +190,14 @@ export const LESSONS_KANA = {
     ],
     miniChecks: {
       "hk1-q1": {
-        prompt:
-          "Quais três sílabas das fileiras S e T não seguem a grafia esperada de s/t + vogal nesta lição?",
+        prompt: "Quais três sílabas das fileiras S e T não seguem a grafia esperada de s/t + vogal nesta lição?",
         choices: [
           "shi (し), chi (ち) e te (て)",
           "shi (し), chi (ち) e tsu (つ)",
           "sa (さ), chi (ち) e tsu (つ)",
           "shi (し), ta (た) e tsu (つ)",
         ],
-        explanation:
-          "Na romanização usada aqui, し, ち e つ são escritos shi, chi e tsu em vez de si, ti e tu.",
+        explanation: "Na romanização usada aqui, し, ち e つ são escritos shi, chi e tsu em vez de si, ti e tu.",
       },
       "hk1-q2": {
         prompt: "Como você pode diferenciar さ (sa) e ち (chi) num piscar de olhos?",
@@ -479,11 +477,13 @@ export const LESSONS_KANA = {
     practiceTools: [
       {
         action: "Treinar todos os 46 Hiraganas",
-        reason: "Faça uma sessão rápida de Hiragana no Kana para fixar todos os 46 caracteres, especialmente as fileiras de sósias.",
+        reason:
+          "Faça uma sessão rápida de Hiragana no Kana para fixar todos os 46 caracteres, especialmente as fileiras de sósias.",
       },
       {
         action: "Jogar Memória de Hiragana",
-        reason: "Combine pares de hiragana no Eawase para afiar o reconhecimento instantâneo de ぬ/め, わ/れ/ね e る/ろ.",
+        reason:
+          "Combine pares de hiragana no Eawase para afiar o reconhecimento instantâneo de ぬ/め, わ/れ/ね e る/ろ.",
       },
       {
         action: "Experimentar uma corrente de palavras para iniciantes",
@@ -614,7 +614,8 @@ export const LESSONS_KANA = {
               },
               {
                 en: "Incrível! Quando você consegue ler katakana, metade da cidade de repente vira inglês, né?",
-                literal: "Incrível! Katakana [sujeito] quando-consegue-ler, metade da cidade [sujeito] parece inglês [né]?",
+                literal:
+                  "Incrível! Katakana [sujeito] quando-consegue-ler, metade da cidade [sujeito] parece inglês [né]?",
               },
               {
                 en: "Vira mesmo! ...Embora シ e ツ ainda pareçam um pouco suspeitos para mim.",
@@ -623,7 +624,8 @@ export const LESSONS_KANA = {
               {
                 role: "piscando",
                 en: "Não se preocupe. Logo na próxima lição eu te ensino o truque que você nunca mais vai esquecer.",
-                literal: "Tudo bem. Na próxima lição, jeito de diferenciar que não esquece na vida [objeto] ensino [ênfase].",
+                literal:
+                  "Tudo bem. Na próxima lição, jeito de diferenciar que não esquece na vida [objeto] ensino [ênfase].",
               },
             ],
             punchline:
@@ -859,8 +861,7 @@ export const LESSONS_KANA = {
               {
                 role: "tocando uma pequena sineta de latão no balcão",
                 en: "Parabéns, Leo! Tanto hiragana quanto katakana — você se formou em todos os noventa e dois kanas!",
-                literal:
-                  "Parabéns, Leo-san! Hiragana-também katakana-também, 92-caracteres todos formatura é [né]!",
+                literal: "Parabéns, Leo-san! Hiragana-também katakana-também, 92-caracteres todos formatura é [né]!",
               },
             ],
             punchline:
@@ -937,8 +938,7 @@ export const LESSONS_KANA = {
     ],
     miniChecks: {
       "kk2-q1": {
-        prompt:
-          "Qual é o truque confiável de direção dos traços que separa シ (shi) e ン (n) de ツ (tsu) e ソ (so)?",
+        prompt: "Qual é o truque confiável de direção dos traços que separa シ (shi) e ン (n) de ツ (tsu) e ソ (so)?",
         choices: [
           "シ e ン têm tracinhos à esquerda e um traço longo subindo PARA CIMA; ツ e ソ têm tracinhos no topo e um traço longo caindo PARA BAIXO",
           "シ e ン são sempre escritos em hiragana",
@@ -976,7 +976,8 @@ export const LESSONS_KANA = {
     practiceTools: [
       {
         action: "Treinar Hiragana e Katakana juntos",
-        reason: "Selecione 'Ambos' no Kana para misturar todos os 92 caracteres e ganhar velocidade instantânea de leitura.",
+        reason:
+          "Selecione 'Ambos' no Kana para misturar todos os 92 caracteres e ganhar velocidade instantânea de leitura.",
       },
       {
         action: "Combinar Katakana e Romaji",

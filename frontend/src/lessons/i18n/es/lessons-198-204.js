@@ -114,7 +114,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Aunque tu intención sea ser amable, si eres demasiado insistente la otra persona lo sentirá como una carga.",
-                literal: "Incluso con intención de amabilidad, si es demasiado impositivo, el otro lo siente como carga.",
+                literal:
+                  "Incluso con intención de amabilidad, si es demasiado impositivo, el otro lo siente como carga.",
               },
               {
                 en: "Es muy talentoso, aunque su único defecto es que tiene tendencia a saltarse las revisiones detalladas.",
@@ -125,8 +126,7 @@ export const LESSONS_198_204 = {
           {
             title: "¡No confundas 大人びた con 大人ぶる!",
             wrong: {
-              literal:
-                "Aunque ese niño está en primaria, habla de una manera pretenciosa y serena (¡contradicción!).",
+              literal: "Aunque ese niño está en primaria, habla de una manera pretenciosa y serena (¡contradicción!).",
             },
             right: {
               en: "¡Aunque ese niño todavía está en primaria, habla de una manera sorprendentemente madura y serena!",
@@ -216,8 +216,7 @@ export const LESSONS_198_204 = {
       "n1-198-check-2": {
         prompt: "¿Qué frase significa «hacerse el conocedor / darse aires de experto»?",
         choices: ["通びる", "通ぶる", "通めく", "通がましい"],
-        explanation:
-          "**`通ぶる`** (`〜ぶる`) significa **darse deliberadamente aires de experto o conocedor**.",
+        explanation: "**`通ぶる`** (`〜ぶる`) significa **darse deliberadamente aires de experto o conocedor**.",
       },
       "n1-198-check-3": {
         prompt: "¿Qué significa 「彼は少し楽観的すぎる嫌いがある」?",
@@ -352,11 +351,13 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Acumulando prototipo tras prototipo, el equipo de desarrollo finalmente completó su cafetera ideal.",
-                literal: "El equipo de desarrollo, apilando prototipo sobre prototipo, finalmente completó la cafetera ideal.",
+                literal:
+                  "El equipo de desarrollo, apilando prototipo sobre prototipo, finalmente completó la cafetera ideal.",
               },
               {
                 en: "Como resultado de acumular práctica tras práctica, ella ganó el campeonato nacional.",
-                literal: "Como resultado de haber apilado práctica sobre práctica, logró la victoria en el torneo nacional.",
+                literal:
+                  "Como resultado de haber apilado práctica sobre práctica, logró la victoria en el torneo nacional.",
               },
             ],
           },
@@ -452,8 +453,7 @@ export const LESSONS_198_204 = {
       "n1-199-check-2": {
         prompt: "Completa el espacio en blanco: 彼は試合で自分の力を（　）、悔いはないと笑顔で語った。",
         choices: ["出し尽くし", "出しそびれ", "出し損ない", "出し放題"],
-        explanation:
-          "**`力を出し尽くす`** significa **«dar hasta la última gota de las propias fuerzas»**.",
+        explanation: "**`力を出し尽くす`** significa **«dar hasta la última gota de las propias fuerzas»**.",
       },
       "n1-199-check-3": {
         prompt: "¿Cuál es la diferencia entre 言いそびれる y 言い損なう?",
@@ -773,7 +773,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Con la lluvia cayendo sin parar así, quién sabe si mañana podrá celebrarse el día deportivo.",
-                literal: "Siguiendo cayendo lluvia así, si el día deportivo de mañana podrá abrirse sin problemas, quién sabe.",
+                literal:
+                  "Siguiendo cayendo lluvia así, si el día deportivo de mañana podrá abrirse sin problemas, quién sabe.",
               },
               {
                 en: "No tengo la menor idea de si su comentario va en serio o es una broma.",
@@ -802,7 +803,8 @@ export const LESSONS_198_204 = {
                 en: "Bueno, bueno, ¡hoy olvídate del trabajo y brindemos!",
               },
             ],
-            punchline: "Nada cura una semana de やれ会議だ、やれ締切だ más rápido que unos yakitori de viernes por la noche.",
+            punchline:
+              "Nada cura una semana de やれ会議だ、やれ締切だ más rápido que unos yakitori de viernes por la noche.",
           },
         ],
       },
@@ -915,20 +917,17 @@ export const LESSONS_198_204 = {
       "n1-201-check-1": {
         prompt: "Completa el espacio en blanco: 今日は道が混む（　）車がパンクする（　）で、本当に大変だった。",
         choices: ["わ / わ", "だの / だの", "とも / とも", "やら / やら"],
-        explanation:
-          "**`〜わ〜わで`** apila dos **contratiempos abrumadores** (`道が混むわ車がパンクするわで`).",
+        explanation: "**`〜わ〜わで`** apila dos **contratiempos abrumadores** (`道が混むわ車がパンクするわで`).",
       },
       "n1-201-check-2": {
         prompt: "Completa el espacio en blanco: 彼は頭が痛い（　）眠い（　）と文句ばかり言っている。",
         choices: ["わ / わ", "だの / だの", "とも / とも", "やれ / やれ"],
-        explanation:
-          "**`〜だの〜だの`** enumera **quejas o excusas molestas** (`頭が痛いだの眠いだの`).",
+        explanation: "**`〜だの〜だの`** enumera **quejas o excusas molestas** (`頭が痛いだの眠いだの`).",
       },
       "n1-201-check-3": {
         prompt: "Completa el espacio en blanco: 彼女は喜んでいる（　）驚いている（　）、不思議な表情をしていた。",
         choices: ["とも / ともつかない", "わ / わで", "だの / だの", "やれ / やれ"],
-        explanation:
-          "**`A とも B ともつかない`** expresa **no poder distinguir si es A o B**.",
+        explanation: "**`A とも B ともつかない`** expresa **no poder distinguir si es A o B**.",
       },
       "n1-201-check-4": {
         prompt: "¿Qué matiz transmite 「この仕事はいつ終わることやら」?",
@@ -938,8 +937,7 @@ export const LESSONS_198_204 = {
           "Una fecha límite oficial de contrato",
           "Una petición cortés para terminar temprano",
         ],
-        explanation:
-          "**`〜ことやら`** expresa **incertidumbre y un suspiro cansado** («quién sabe cuándo...»).",
+        explanation: "**`〜ことやら`** expresa **incertidumbre y un suspiro cansado** («quién sabe cuándo...»).",
       },
     },
     takeaway:
@@ -1002,7 +1000,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Su forma de hablar es única —o más bien a su propio ritmo— y escucharlo resulta curiosamente tranquilizador.",
-                literal: "Su forma de hablar, digamos única o digamos a su ritmo, al escucharla tranquiliza curiosamente.",
+                literal:
+                  "Su forma de hablar, digamos única o digamos a su ritmo, al escucharla tranquiliza curiosamente.",
               },
               {
                 en: "Para terminar esta tarea, por mucho que nos apresuremos, tomará aproximadamente dos horas.",
@@ -1149,10 +1148,10 @@ export const LESSONS_198_204 = {
           "**`可決されるか否か`** significa **«si este proyecto de ley será aprobado o no»**: encuadre binario formal.",
       },
       "n1-202-check-2": {
-        prompt: "Completa el espacio en blanco: 本人確認書類として、マイナンバーカード（　）パスポートをご持参ください。",
+        prompt:
+          "Completa el espacio en blanco: 本人確認書類として、マイナンバーカード（　）パスポートをご持参ください。",
         choices: ["か否か", "もしくは", "およそ", "というところだ"],
-        explanation:
-          "**`もしくは`** es el **«o»** formal/oficial usado en formularios y avisos.",
+        explanation: "**`もしくは`** es el **«o»** formal/oficial usado en formularios y avisos.",
       },
       "n1-202-check-3": {
         prompt: "Completa el espacio en blanco: 今回のイベントの参加者は、多くても百人（　）。",
@@ -1239,7 +1238,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "En el recinto del santuario se alza un cedro milenario de más de treinta metros de altura.",
-                literal: "En el recinto del santuario se eleva un cedro de mil años que tiene desde treinta metros de altura.",
+                literal:
+                  "En el recinto del santuario se eleva un cedro de mil años que tiene desde treinta metros de altura.",
               },
               {
                 en: "Al parecer, ese restaurante chino incluso tiene platillos de lujo que cuestan más de diez mil yenes por plato.",
@@ -1285,7 +1285,8 @@ export const LESSONS_198_204 = {
             items: [
               {
                 en: "Sé que estás ocupado, pero me quedaría tranquilo si pudieras enviarme aunque sea una sola palabra.",
-                literal: "Aunque pienso que estás ocupado, si recibo aunque sea una palabra de contacto me tranquilizo.",
+                literal:
+                  "Aunque pienso que estás ocupado, si recibo aunque sea una palabra de contacto me tranquilizo.",
               },
               {
                 en: "Prácticamente la única vez que hemos podido charlar con calma últimamente fue cuando nos vimos el fin de semana en el café de Kenji-san.",
@@ -1297,7 +1298,8 @@ export const LESSONS_198_204 = {
           {
             title: "¡No uses 〜からある para cifras pequeñas y comunes!",
             wrong: {
-              literal: "Una máquina expendedora impresionantemente gigantesca de más de dos metros (¡demasiado común!).",
+              literal:
+                "Una máquina expendedora impresionantemente gigantesca de más de dos metros (¡demasiado común!).",
             },
             right: {
               en: "Un árbol gigante de más de treinta metros de altura al pie de la montaña.",
@@ -1391,8 +1393,7 @@ export const LESSONS_198_204 = {
       "n1-203-check-3": {
         prompt: "Completa el espacio en blanco: 少しでもいいので、一日（　）早く結果を知りたい。",
         choices: ["からある", "なりとも", "並みに", "っぷり"],
-        explanation:
-          "**`一日なりとも`** significa **«aunque sea un solo día»**: mínimo modesto formal.",
+        explanation: "**`一日なりとも`** significa **«aunque sea un solo día»**: mínimo modesto formal.",
       },
       "n1-203-check-4": {
         prompt: "¿Qué significa 「この辺りで夜遅くまで開いているのは、コンビニくらいのものだ」?",
@@ -1446,7 +1447,8 @@ export const LESSONS_198_204 = {
               },
               {
                 en: "Esta propuesta es estrictamente un borrador tentativo, así que me encantaría escuchar las opiniones francas de todos.",
-                literal: "Porque esta propuesta es estrictamente un plan tentativo, quiero escuchar humildemente opiniones francas.",
+                literal:
+                  "Porque esta propuesta es estrictamente un plan tentativo, quiero escuchar humildemente opiniones francas.",
               },
             ],
           },
@@ -1519,7 +1521,8 @@ export const LESSONS_198_204 = {
           {
             title: "¡No uses さぞ para tus propios sentimientos!",
             wrong: {
-              literal: "Habiendo aprobado el examen, yo seguro debo estar feliz (¡adivinando tus propios sentimientos!).",
+              literal:
+                "Habiendo aprobado el examen, yo seguro debo estar feliz (¡adivinando tus propios sentimientos!).",
             },
             right: {
               en: "¡Habiendo aprobado el examen, tus padres seguro estarán encantados!",
@@ -1809,7 +1812,8 @@ export const META_198_204 = {
   "seeming-suffixes-biru-buru": {
     levelBadge: "JLPT N1",
     title: "Darse aires y matiz literario (びる・ぶる・じみた・めく・がましい・嫌いがある)",
-    subtitle: "Seis sufijos sutiles del N1 para actuar como adulto, sonar pretencioso, sentirse primaveral o caer en malos hábitos",
+    subtitle:
+      "Seis sufijos sutiles del N1 para actuar como adulto, sonar pretencioso, sentirse primaveral o caer en malos hábitos",
     summary:
       "Contrastar un café acogedor de aspecto antiguo (古びた) en una mañana primaveral (春めく) con un conocido que se da aires de experto en vinos (通ぶる) de manera algo insistente (押し付けがましい / 嫌いがある).",
     focusPoints: [
@@ -1832,7 +1836,8 @@ export const META_198_204 = {
   },
   "paired-patterns-toii-tsutsu": {
     levelBadge: "JLPT N1",
-    title: "Simetría y ritmo: patrones emparejados (といい〜といい・といわず〜といわず・なり〜なり・つ〜つ・かれ〜かれ)",
+    title:
+      "Simetría y ritmo: patrones emparejados (といい〜といい・といわず〜といわず・なり〜なり・つ〜つ・かれ〜かれ)",
     subtitle: "Retórica japonesa equilibrada para elogiar varios ángulos, alcance total y movimiento de ida y vuelta",
     summary:
       "Elogiar Kissaten Kohaku («¡tanto el aroma como la música!» — 香りといい音楽といい), una carrera cabeza a cabeza (抜きつ抜かれつ) y «tarde o temprano» (遅かれ早かれ).",
@@ -1857,7 +1862,8 @@ export const META_198_204 = {
   "hedging-kainaka-oyoso": {
     levelBadge: "JLPT N1",
     title: "Si o no, o más bien y aproximadamente (か否か・もしくは・というか〜というか・というところだ・およそ)",
-    subtitle: "Preguntas binarias formales (か否か), «o» legal (もしくは), reformulación conversacional (というか〜というか) y estimaciones (というところだ・およそ)",
+    subtitle:
+      "Preguntas binarias formales (か否か), «o» legal (もしくは), reformulación conversacional (というか〜というか) y estimaciones (というところだ・およそ)",
     summary:
       "Debatir si un proyecto tendrá éxito o no (成功するか否か), describir un cuadro peculiar («moderno, o más bien caótico» — というか〜というか) y estimar «aproximadamente una hora como mucho» (というところだ).",
     focusPoints: [
@@ -1869,7 +1875,8 @@ export const META_198_204 = {
   "measure-narini-nami-karaaru": {
     levelBadge: "JLPT N1",
     title: "A tu manera, a la altura y escala impresionante (なりに・並み・ぶり・からある・なりとも・くらいのものだ)",
-    subtitle: "Medir calidad, estilo y escala: desde el modesto «a mi manera» (なりに) hasta el enorme «¡más de 10 metros!» (からある)",
+    subtitle:
+      "Medir calidad, estilo y escala: desde el modesto «a mi manera» (なりに) hasta el enorme «¡más de 10 metros!» (からある)",
     summary:
       "Dar lo mejor a su manera (私なりに), admirar el estilo al verter de Kenji-san (淹れっぷり) y maravillarse ante un cedro antiguo de más de treinta metros de altura (三十メートルからある).",
     focusPoints: [
@@ -1881,7 +1888,8 @@ export const META_198_204 = {
   "stance-adverbs-aete-annojou": {
     levelBadge: "JLPT N1",
     title: "Atreverse a, hasta el final y tal como se esperaba (敢えて・あくまでも・案の定・さぞ・とりわけ)",
-    subtitle: "Cinco adverbios de alto impacto del N1 para elecciones audaces, persistencia, giros previstos, empatía y foco destacado",
+    subtitle:
+      "Cinco adverbios de alto impacto del N1 para elecciones audaces, persistencia, giros previstos, empatía y foco destacado",
     summary:
       "Atreverse a pedir el especial misterioso del chef (敢えて), insistir hasta el final en pagar su parte (あくまでも), ver llover tal como temían (案の定) y empatizar con una amiga cansada (さぞ).",
     focusPoints: [

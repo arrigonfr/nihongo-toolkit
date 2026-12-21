@@ -89,7 +89,8 @@ export const LESSONS_120_126 = {
               },
               {
                 en: "Não é que eu não consiga entender o que ele quer dizer, mas acho que há uma forma melhor de colocar isso.",
-                literal: "Ele quer-dizer-coisa-também, não-entender-não-é-mas, um-pouco-mais jeito-de-dizer existe acho.",
+                literal:
+                  "Ele quer-dizer-coisa-também, não-entender-não-é-mas, um-pouco-mais jeito-de-dizer existe acho.",
               },
             ],
           },
@@ -142,23 +143,27 @@ export const LESSONS_120_126 = {
                 en: "Ai… bom, se for só dar uma olhada rápida nos títulos, não é completamente impossível!",
               },
             ],
-            punchline:
-              "Leo se contentou feliz em passar os olhos nos títulos — e terminar seu café gelado em paz.",
+            punchline: "Leo se contentou feliz em passar os olhos nos títulos — e terminar seu café gelado em paz.",
           },
           {
             title: "Nunca Diga ありうない — O Negativo 〜得ない É SEMPRE えない!",
-            wrong: { literal:
-              "Apenas a forma de dicionário afirmativa permite うる (ありうる / ありえる); o negativo é SEMPRE えない!" },
+            wrong: {
+              literal:
+                "Apenas a forma de dicionário afirmativa permite うる (ありうる / ありえる); o negativo é SEMPRE えない!",
+            },
             right: { en: "Uma coincidência bizarra dessas é impossível." },
             explanation:
               "Forma de dicionário: える ou うる (起こりえる / 起こりうる). Negativo, passado, polido: SEMPRE え (起こりえない, 起こりえた, 起こりえます)!",
           },
           {
             title: "Ligue 〜っこない ao Radical ます (E Mantenha-o Longe de E-mails Formais!)",
-            wrong: { literal:
-              "Primeiro, use o radical ます (終わりっこない); segundo, っこない é casual demais para o seu chefe!" },
-            right: { en:
-              "(Para um amigo) Sem chance de terminar até amanhã! / (Para seu gerente) Acredito que concluir até amanhã será difícil." },
+            wrong: {
+              literal:
+                "Primeiro, use o radical ます (終わりっこない); segundo, っこない é casual demais para o seu chefe!",
+            },
+            right: {
+              en: "(Para um amigo) Sem chance de terminar até amanhã! / (Para seu gerente) Acredito que concluir até amanhã será difícil.",
+            },
             explanation:
               "〜っこない se encaixa no radical ます do verbo (終わりっこない, できっこない, 勝ちっこない) e pertence estritamente à fala casual e animada!",
           },
@@ -223,8 +228,7 @@ export const LESSONS_120_126 = {
           "Não é completamente impossível (um 'sim com ressalva').",
           "Eu me recuso a fazer isso.",
         ],
-        explanation:
-          "A dupla negação 〜なくはない suaviza um 'sim' para 'não é impossível, embora não seja o ideal'.",
+        explanation: "A dupla negação 〜なくはない suaviza um 'sim' para 'não é impossível, embora não seja o ideal'.",
       },
       "n2-l120-q4": {
         prompt: "Complete a lacuna: 「どんなに優れたシステムでも、予期せぬエラーは（　　）。」",
@@ -364,8 +368,7 @@ export const LESSONS_120_126 = {
                 en: "Imagina, tudo bem! Não precisa se desculpar tanto assim. Se a gente refizer na ordem desde o começo, termina em quinze minutos!",
               },
             ],
-            punchline:
-              "Como esperado, virar o Painel B fez cada cavilha de madeira encaixar direitinho no lugar.",
+            punchline: "Como esperado, virar o Painel B fez cada cavilha de madeira encaixar direitinho no lugar.",
           },
           {
             title: "Firme Como Rocha e Zero Parafusos Sobrando",
@@ -387,14 +390,18 @@ export const LESSONS_120_126 = {
           {
             title: "Nunca Combine ろくに ou ちっとも com um Verbo Afirmativo!",
             wrong: { literal: "Tanto ろくに quanto ちっとも exigem estritamente terminações NEGATIVAS!" },
-            right: { en: "Ontem mal consegui dormir direito, então estou com sono. / A prova não foi fácil nem um pouquinho." },
+            right: {
+              en: "Ontem mal consegui dormir direito, então estou com sono. / A prova não foi fácil nem um pouquinho.",
+            },
             explanation:
               "ちっとも, 少しも e ろくに SEMPRE exigem um predicado negativo (〜ない / 〜なかった / 〜ずに).",
           },
           {
             title: "Use Sempre o Número '1' com [Contador] + として〜ない!",
-            wrong: { literal:
-              "[Contador] + として〜ない só usa '1' (一人として, 一日として, 一つとして) para significar 'nem UM sequer!'" },
+            wrong: {
+              literal:
+                "[Contador] + として〜ない só usa '1' (一人として, 一日として, 一つとして) para significar 'nem UM sequer!'",
+            },
             right: { en: "Não houve uma única pessoa que se atrasou para a reunião." },
             explanation:
               "Para expressar zero exceções ('nem um sequer!'), combine o número 1 + contador com として〜ない (一人として, 一つとして, 一日として).",
@@ -455,7 +462,8 @@ export const LESSONS_120_126 = {
       "n2-l121-q3": {
         prompt: "Complete a lacuna: 「ただの勘違いなんだから、（　　）そんなに気にすることはないよ。」",
         choices: ["何も", "ろくに", "一人として", "わざと"],
-        explanation: "何も〜ことはない suaviza preocupações ('não há necessidade alguma de se preocupar tanto assim!').",
+        explanation:
+          "何も〜ことはない suaviza preocupações ('não há necessidade alguma de se preocupar tanto assim!').",
       },
       "n2-l121-q4": {
         prompt: "Qual frase está gramaticalmente INCORRETA?",
@@ -597,7 +605,8 @@ export const LESSONS_120_126 = {
                 en: "Que modéstia! A partir do momento em que você consegue responder com tanta cortesia, longe de iniciante, você já é um profissional de mão cheia!",
               },
             ],
-            punchline: "Leo fez uma reverência profunda — sorrindo por dentro por todo o caminho de volta ao sétimo andar.",
+            punchline:
+              "Leo fez uma reverência profunda — sorrindo por dentro por todo o caminho de volta ao sétimo andar.",
           },
           {
             title: "Sem Tempo para Viagem à Praia",
@@ -619,14 +628,17 @@ export const LESSONS_120_126 = {
           {
             title: "Não Coloque の Entre um Substantivo e どころか / どころではない!",
             wrong: { literal: "Substantivos se ligam DIRETAMENTE a どころか e どころではない SEM の!" },
-            right: { en: "Estou doente, então trabalho está fora de cogitação. / Longe de kanji, não consigo ler nem kana." },
+            right: {
+              en: "Estou doente, então trabalho está fora de cogitação. / Longe de kanji, não consigo ler nem kana.",
+            },
             explanation:
               "Elimine o の após substantivos antes de どころか e どころではない (仕事どころではない, 旅行どころか).",
           },
           {
             title: "Não Use 〜に過ぎない ao Elogiar Algo Como Enorme ou Incrível!",
-            wrong: { literal:
-              "に過ぎない minimiza/reduz — entra em choque com o も celebratório ('nada menos que 50.000!')!" },
+            wrong: {
+              literal: "に過ぎない minimiza/reduz — entra em choque com o も celebratório ('nada menos que 50.000!')!",
+            },
             right: { en: "Os participantes deste pequeno evento ainda não passam de vinte pessoas." },
             explanation:
               "〜に過ぎない e 〜でしかない sempre enquadram algo como modesto, pequeno ou limitado — nunca use para se gabar!",
@@ -761,7 +773,8 @@ export const LESSONS_120_126 = {
             items: [
               {
                 en: "Ferramentas bem usadas por décadas têm um charme profundo que as novas não possuem.",
-                literal: "Muitas-décadas-mesmo usadas-a-fundo ferramentas-em, novas-em-não-existe saboroso-fundo coisa-existe.",
+                literal:
+                  "Muitas-décadas-mesmo usadas-a-fundo ferramentas-em, novas-em-não-existe saboroso-fundo coisa-existe.",
               },
               {
                 en: "Há algo de realmente comovente na cena final daquele filme, não importa quantas vezes eu assista.",
@@ -853,8 +866,10 @@ export const LESSONS_120_126 = {
           },
           {
             title: "Não Use 〜ものではない para Planos Pessoais ('Eu Não Vou Fazer')!",
-            wrong: { literal:
-              "ものではない enuncia uma regra geral moral/de bom senso ('não se deve'), não uma agenda pessoal!" },
+            wrong: {
+              literal:
+                "ものではない enuncia uma regra geral moral/de bom senso ('não se deve'), não uma agenda pessoal!",
+            },
             right: { en: "Não se deve sair contando segredos dos outros sem permissão." },
             explanation:
               "〜ものではない expressa conselho moral universal ou bom senso ('não se deve ~'). Para recusa pessoal, use 行かないつもりだ ou 行くまい!",
@@ -904,12 +919,14 @@ export const LESSONS_120_126 = {
       "n2-l123-q1": {
         prompt: "Escolha a terminação de conselho moral: 「人前で大きなため息ばかりつく（　　）。」",
         choices: ["ものではない", "ものだから", "ものがある", "どころか"],
-        explanation: "Conselho social de bom senso ('não se deve ficar suspirando alto na frente dos outros') usa 〜ものではない.",
+        explanation:
+          "Conselho social de bom senso ('não se deve ficar suspirando alto na frente dos outros') usa 〜ものではない.",
       },
       "n2-l123-q2": {
         prompt: "Complete o elogio refinado: 「彼女の演奏には、聴く人の心を温かくする（　　）。」",
         choices: ["ものがある", "ものではない", "ものだから", "もん"],
-        explanation: "Expressar uma qualidade profunda e especial ('algo de realmente reconfortante') usa 〜ものがある.",
+        explanation:
+          "Expressar uma qualidade profunda e especial ('algo de realmente reconfortante') usa 〜ものがある.",
       },
       "n2-l123-q3": {
         prompt: "Qual frase usa 〜ものだから corretamente?",
@@ -973,7 +990,8 @@ export const LESSONS_120_126 = {
               },
               {
                 en: "Se eu pudesse voltar aos meus tempos de estudante mais uma vez, gostaria de viajar mais para o exterior.",
-                literal: "Mais-uma-vez tempos-de-estudante-a poder-voltar se-possível, mais viagem-exterior fazer-antes-quero.",
+                literal:
+                  "Mais-uma-vez tempos-de-estudante-a poder-voltar se-possível, mais viagem-exterior fazer-antes-quero.",
               },
             ],
           },
@@ -1077,16 +1095,22 @@ export const LESSONS_120_126 = {
           },
           {
             title: "Não Use 〜ものの para Conversa Casual entre Amigos Próximos!",
-            wrong: { literal:
-              "ものの é formal/escrito E exige um contraste claro — não um convite casual para lanchar!" },
-            right: { en: "Embora eu tenha começado a correr todo dia pela minha saúde, acabei dolorido depois de três dias." },
+            wrong: {
+              literal: "ものの é formal/escrito E exige um contraste claro — não um convite casual para lanchar!",
+            },
+            right: {
+              en: "Embora eu tenha começado a correr todo dia pela minha saúde, acabei dolorido depois de três dias.",
+            },
             explanation:
               "〜ものの introduz um contraste genuíno entre A e um resultado B inesperado/insatisfatório, com tom levemente polido ou escrito.",
           },
           {
-            title: "Não Confunda 〜ものではない ('Não Se Deve') com 〜というものではない ('Não É Simplesmente Questão De')!",
-            wrong: { literal:
-              "Rebater uma afirmação simplificada demais ('só decorar palavras não basta') exige というものではない!" },
+            title:
+              "Não Confunda 〜ものではない ('Não Se Deve') com 〜というものではない ('Não É Simplesmente Questão De')!",
+            wrong: {
+              literal:
+                "Rebater uma afirmação simplificada demais ('só decorar palavras não basta') exige というものではない!",
+            },
             right: { en: "Aprender inglês não é simplesmente questão de decorar vocabulário." },
             explanation:
               "'Não se deve' moral → V(dicionário) + ものではない. 'Não é simplesmente questão de [X]!' → 〜ばいいというものではない!",
@@ -1136,12 +1160,14 @@ export const LESSONS_120_126 = {
       "n2-l124-q1": {
         prompt: "Escolha a recusa ardente: 「あんなうそつきを、二度と信じる（　　）！」",
         choices: ["ものか", "ものの", "ものなら", "ものだ"],
-        explanation: "Negação veemente ('até parece que eu vou confiar num mentiroso daqueles de novo!') usa 〜ものか / 〜もんか.",
+        explanation:
+          "Negação veemente ('até parece que eu vou confiar num mentiroso daqueles de novo!') usa 〜ものか / 〜もんか.",
       },
       "n2-l124-q2": {
         prompt: "Complete a lacuna: 「新しい楽器を買った（　　）、忙しくて一度も弾けていない。」",
         choices: ["ものの", "ものか", "ものなら", "というものだ"],
-        explanation: "O 'embora' formal/escrito ('embora eu tenha comprado um instrumento novo, não toquei nenhuma vez') usa 〜ものの.",
+        explanation:
+          "O 'embora' formal/escrito ('embora eu tenha comprado um instrumento novo, não toquei nenhuma vez') usa 〜ものの.",
       },
       "n2-l124-q3": {
         prompt: "Complete a refutação equilibrada: 「プレゼントは、ただ高価であればいい（　　）。心が大切だ。」",
@@ -1157,8 +1183,7 @@ export const LESSONS_120_126 = {
           "Embora eu tenha refeito, fracassei.",
           "Não se deve refazer as coisas.",
         ],
-        explanation:
-          "Verbo potencial + ものなら expressa um desejo ardente e levemente irreal ('se eu pudesse…').",
+        explanation: "Verbo potencial + ものなら expressa um desejo ardente e levemente irreal ('se eu pudesse…').",
       },
     },
     takeaway:
@@ -1201,7 +1226,8 @@ export const LESSONS_120_126 = {
               },
               {
                 en: "Como se trata do pontual gerente Takahashi, com certeza ele já chegou ao local dez minutos antes.",
-                literal: "Tempo-sobre rigoroso gerente-Takahashi-de coisa-porque, certamente 10-minutos-antes local-em chegou-está.",
+                literal:
+                  "Tempo-sobre rigoroso gerente-Takahashi-de coisa-porque, certamente 10-minutos-antes local-em chegou-está.",
               },
             ],
           },
@@ -1301,7 +1327,8 @@ export const LESSONS_120_126 = {
                 en: "Entendi! Se eu conseguir passar no N2 de primeira este ano com isso, como vou ficar feliz! Beleza, vou ler um artigo todo santo dia!",
               },
             ],
-            punchline: "Ao meio-dia, Leo já tinha liquidado duas colunas inteiras de jornal — sem nenhum pânico de dicionário.",
+            punchline:
+              "Ao meio-dia, Leo já tinha liquidado duas colunas inteiras de jornal — sem nenhum pânico de dicionário.",
           },
           {
             title: "Não Use 〜ことだから para Coisas Inanimadas ou Clima!",
@@ -1360,7 +1387,8 @@ export const LESSONS_120_126 = {
     ],
     miniChecks: {
       "n2-l125-q1": {
-        prompt: "Escolha a previsão baseada na personalidade: 「優しい健司さん（　　）、きっと快く引き受けてくれるよ。」",
+        prompt:
+          "Escolha a previsão baseada na personalidade: 「優しい健司さん（　　）、きっと快く引き受けてくれるよ。」",
         choices: ["のことだから", "のことにはならない", "のことだ", "のことに"],
         explanation:
           "Prever um resultado natural a partir da personalidade de alguém ('conhecendo o gentil Kenji-san') usa 〜のことだから.",
@@ -1371,7 +1399,8 @@ export const LESSONS_120_126 = {
         explanation: "幸いなことに ('Felizmente…') abre a frase com uma manchete emocional/de sorte.",
       },
       "n2-l125-q3": {
-        prompt: "Complete a checagem lógica afiada: 「ただ高い教材を買っただけでは、英語が話せるようになった（　　）。」",
+        prompt:
+          "Complete a checagem lógica afiada: 「ただ高い教材を買っただけでは、英語が話せるようになった（　　）。」",
         choices: ["ことにはならない", "ことだから", "ことか", "ことに"],
         explanation: "〜ことにはならない significa 'apenas fazer X não significa / não conta como Y'.",
       },
@@ -1530,21 +1559,24 @@ export const LESSONS_120_126 = {
                 en: "Sim — e aproveitando, o Leo pagar o almoço hoje também é só natural, né~!",
               },
             ],
-            punchline:
-              "Leo riu e pagou os dois pratos executivos — já plugando o celular na tomada do balcão.",
+            punchline: "Leo riu e pagou os dois pratos executivos — já plugando o celular na tomada do balcão.",
           },
           {
             title: "Nunca Use 〜にほかならない Após um Verbo Puro Sem Nominalizar!",
-            wrong: { literal:
-              "にほかならない exige um SUBSTANTIVO (ou oração transformada em substantivo como 結果 / から) logo antes de に!" },
+            wrong: {
+              literal:
+                "にほかならない exige um SUBSTANTIVO (ou oração transformada em substantivo como 結果 / から) logo antes de に!",
+            },
             right: { en: "A vitória dele não é nada além do resultado de praticar todos os dias." },
             explanation:
               "Ligue sempre 〜にほかならない a um SUBSTANTIVO (努力の結果にほかならない, 不注意にほかならない) ou 〜からにほかならない ('precisamente porque…').",
           },
           {
             title: "Não Use 〜のももっともだ para Leis Físicas Frias ou Objetos Inanimados!",
-            wrong: { literal:
-              "のももっともだ expressa empatia pelos sentimentos/reações compreensíveis de uma PESSOA, não pelo clima!" },
+            wrong: {
+              literal:
+                "のももっともだ expressa empatia pelos sentimentos/reações compreensíveis de uma PESSOA, não pelo clima!",
+            },
             right: { en: "Como está frio assim, é perfeitamente compreensível que ninguém queira sair lá fora." },
             explanation:
               "Use 〜のももっともだ especificamente para validar sentimentos, preocupações ou reações razoáveis de uma pessoa.",
@@ -1670,7 +1702,8 @@ export const MEDIA_120_126 = {
   },
   "possible-impossible-eru-kkonai.section.clear-sky-delay-scene": {
     alt: "Leo apoia as duas mãos sobre uma pilha grossa de páginas encadernadas com um sorriso sem graça enquanto Mika ri do outro lado da mesa e Kenji sorri",
-    caption: "Passar os olhos nos títulos em trinta minutos pode ser concebível, mesmo que dominar cada página não seja.",
+    caption:
+      "Passar os olhos nos títulos em trinta minutos pode ser concebível, mesmo que dominar cada página não seja.",
   },
 
   "strong-negatives-mattaku-rokuni.hero": {
@@ -1712,7 +1745,8 @@ export const MEDIA_120_126 = {
   },
   "merely-and-far-from-dokoroka.section.launch-crunch-scene": {
     alt: "Sato ri sem graça ao lado de um frigobar aberto do escritório com potinhos de sorvete em tons pastéis enquanto Leo olha para as mesas movimentadas",
-    caption: "Durante a semana de lançamento, a viagem à praia no fim de semana precisa esperar até os testes finais terminarem.",
+    caption:
+      "Durante a semana de lançamento, a viagem à praia no fim de semana precisa esperar até os testes finais terminarem.",
   },
 
   "mono-family-part-1.hero": {
@@ -1725,7 +1759,8 @@ export const MEDIA_120_126 = {
   },
   "mono-family-part-1.section.monogaaru-deep-impression": {
     alt: "Uma chaleira de latão envelhecida, um moedor manual de café em madeira e globos de vidro de sifão brilham suavemente no balcão do Kissaten Kohaku",
-    caption: "Ferramentas cuidadas por décadas carregam uma profundidade silenciosa que as novas não conseguem igualar.",
+    caption:
+      "Ferramentas cuidadas por décadas carregam uma profundidade silenciosa que as novas não conseguem igualar.",
   },
   "mono-family-part-1.section.mono-monodakara-excuses": {
     alt: "Leo olha para cima sem graça para setas coloridas de direção de transporte do lado de fora de uma saída movimentada de estação à noite",
@@ -1750,7 +1785,8 @@ export const MEDIA_120_126 = {
   },
   "mono-family-part-2.section.toiumonoda-and-dewanai": {
     alt: "Leo está sentado calmamente em uma mesa de estúdio ensolarada segurando uma régua de madeira e um lápis ao lado de cartões de layout em tons pastéis",
-    caption: "Trabalho de qualidade não é simplesmente uma corrida por velocidade; precisão constante importa na mesma medida.",
+    caption:
+      "Trabalho de qualidade não é simplesmente uma corrida por velocidade; precisão constante importa na mesma medida.",
   },
   "mono-family-part-2.section.ghost-pepper-ramen-scene": {
     alt: "Com as bochechas rosadas, Leo bebe um copo gelado de leite aliviado no Kissaten Kohaku enquanto Kenji dá risada e Mika sorri provocando",
@@ -1803,7 +1839,8 @@ export const MEDIA_120_126 = {
 export const META_120_126 = {
   "possible-impossible-eru-kkonai": {
     title: "Possível, Impensável e Sem Chance! (得る・得ない・っこない・なくはない)",
-    subtitle: "Possibilidade formal (得る / 得ない), impossibilidade coloquial enfática (っこない) e o diplomático なくはない",
+    subtitle:
+      "Possibilidade formal (得る / 得ない), impossibilidade coloquial enfática (っこない) e o diplomático なくはない",
     summary:
       "Debater se um atraso de trem pode acontecer com tempo limpo ('é possível' — あり得る vs. 'sem chance!' — あり得ない / できるっこない) esclarece o espectro de possibilidade do N2.",
     focusPoints: [
@@ -1826,7 +1863,8 @@ export const META_120_126 = {
   },
   "merely-and-far-from-dokoroka": {
     title: "Nada Além De e Longe Disso (に過ぎない・でしかない・のみ・どころか)",
-    subtitle: "Minimizando afirmações (に過ぎない・でしかない・のみ) vs. contraste dramático (どころか・どころではない)",
+    subtitle:
+      "Minimizando afirmações (に過ぎない・でしかない・のみ) vs. contraste dramático (どころか・どころではない)",
     summary:
       "Corrigir um boato de que Leo é fluente ('sou apenas um iniciante' — 初心者に過ぎない) e rir de um plano de férias quando ele está atolado em prazos ('longe de viajar, não consigo nem dormir!' — どころではない).",
     focusPoints: [

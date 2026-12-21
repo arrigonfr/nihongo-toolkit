@@ -8,12 +8,12 @@ import { confirmAction } from "./confirm-dialog.js";
 import { escape, mountSentenceExamples } from "./examples.js";
 import { mountGameExport } from "./game-export.js";
 import { applyJapaneseFont } from "./japanese-fonts.js";
+import { selectedLevels } from "./jlpt-levels.js";
 import { beginLoading } from "./request-loading.js";
+import { mountSessionAccessibility } from "./session-accessibility.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { isRestoringSettings } from "./settings-reset.js";
-import { mountSessionAccessibility } from "./session-accessibility.js";
 import { rememberControls } from "./settings-storage.js";
-import { selectedLevels } from "./jlpt-levels.js";
 import {
   audioHTML,
   bindAutomaticAudio,
@@ -254,17 +254,20 @@ const settingsSummary = document.createElement("p");
 settingsSummary.className = "word-search-settings-summary small";
 settingsSummary.dataset.i18nScope = "";
 settingsForm.append(quickSettings, settingsSummary, settingsPanel);
-mountSessionAccessibility(
-  $("accessibilityButton"),
-  $("setting-font").closest("fieldset"),
-  () => {
-    saveSettings();
-    updateDisplay();
-  },
-);
+mountSessionAccessibility($("accessibilityButton"), $("setting-font").closest("fieldset"), () => {
+  saveSettings();
+  updateDisplay();
+});
 function updateSettingsSummary() {
   const rules = effectiveSettings(settings);
-  const level = rules.level === "all" ? "All levels" : rules.level === "none" ? "No levels selected" : `JLPT ${selectedLevels(rules.level).map((value) => `N${value}`).join(", ")}`;
+  const level =
+    rules.level === "all"
+      ? "All levels"
+      : rules.level === "none"
+        ? "No levels selected"
+        : `JLPT ${selectedLevels(rules.level)
+            .map((value) => `N${value}`)
+            .join(", ")}`;
   const limits = [
     rules.timer && `${rules.seconds}s limit`,
     rules.mode === "sudden" && `${rules.mistakes} mistake${rules.mistakes === 1 ? "" : "s"} max`,
@@ -361,7 +364,9 @@ const sessionView = createSessionView({
   settings: $("settingsPanel"),
   setupContainer: settingsForm,
   openOnSetup: false,
-  replay: () => { void startGame(); },
+  replay: () => {
+    void startGame();
+  },
   start: $("startButton"),
   results: $("results"),
   footer: true,

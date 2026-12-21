@@ -224,7 +224,8 @@ export const LESSONS_50_52 = {
       "l50-check-ba-form": {
         prompt: "Qual é a forma ば do adjetivo い 高い ('caro') e do irregular いい ('bom')?",
         choices: ["高えば / いけば", "高ければ / よければ", "高いれば / いいば", "高くれば / よくば"],
-        explanation: "Adjetivos い tiram い e adicionam ければ (高ければ); o irregular いい usa o radical よ- (よければ).",
+        explanation:
+          "Adjetivos い tiram い e adicionam ければ (高ければ); o irregular いい usa o radical よ- (よければ).",
       },
       "l50-check-baai": {
         prompt: "Como se diz 'Em caso de chuva (雨), a partida é cancelada' usando 場合は?",
@@ -237,7 +238,8 @@ export const LESSONS_50_52 = {
         explanation: "場合 é um substantivo, então outro substantivo se conecta a ele com の: 雨の場合は.",
       },
       "l50-check-baiidesuka": {
-        prompt: "Você quer perguntar a um atendente 'A que horas devo vir?' Qual frase usa 〜ばいいですか corretamente?",
+        prompt:
+          "Você quer perguntar a um atendente 'A que horas devo vir?' Qual frase usa 〜ばいいですか corretamente?",
         choices: [
           "何時に来ればいいですか。",
           "何時に来るばいいですか。",
@@ -264,7 +266,8 @@ export const LESSONS_50_52 = {
   "conditionals-tara-and-nara": {
     status: "draft",
     hook: {
-      setting: "18h05 · Esperando na estação de Kichijōji com Mika, decidindo o jantar e os planos de viagem do fim de semana",
+      setting:
+        "18h05 · Esperando na estação de Kichijōji com Mika, decidindo o jantar e os planos de viagem do fim de semana",
       text: "Se o `と` e o `ば` da Lição 50 são chaves de precisão especializadas, o **`〜たら`** de hoje é o **canivete suíço multiuso das condicionais japonesas**! Quer dizer 'Se chover, vamos ficar em casa'? `たら`! 'Quando chegar à estação, me ligue'? `たら`! 'Quando abri a geladeira, o pudim tinha sumido!'? `たら`! E bem ao lado dele está **`〜なら`**, a virada conversacional esperta que reage diretamente ao que seu amigo *acabou* de dizer ('Ah, se você vai para Kyoto, deveria visitar este café!'). Além disso, você vai desbloquear duas ferramentas instantâneas de conselho: **`〜たらどう`** ('Por que você não...?') e **`〜たらいいですか`** ('O que eu devo fazer?').",
     },
     sections: {
@@ -472,7 +475,8 @@ export const LESSONS_50_52 = {
           "この本を読み終わると、貸してください。",
           "この本を読み終わらたら、貸してください。",
         ],
-        explanation: "A sequência 'assim que A acontecer, por favor faça B' usa sempre 〜たら: 読み終わったら、貸してください.",
+        explanation:
+          "A sequência 'assim que A acontecer, por favor faça B' usa sempre 〜たら: 読み終わったら、貸してください.",
       },
       "l51-check-taradou": {
         prompt:
@@ -564,7 +568,8 @@ export const LESSONS_50_52 = {
             ],
           },
           {
-            title: "Use なのに (Nunca だのに!) Depois de Substantivos e Adjetivos な — E Nada de Ordens Depois de のに!",
+            title:
+              "Use なのに (Nunca だのに!) Depois de Substantivos e Adjetivos な — E Nada de Ordens Depois de のに!",
             wrong: {
               literal: "だ errado antes de のに, e てください não pode vir depois de のに.",
             },
@@ -693,7 +698,8 @@ export const LESSONS_50_52 = {
           "今日は日曜日ので、働かないといけません！",
           "今日は日曜日ても、働かないといけません！",
         ],
-        explanation: "Substantivos e adjetivos な levam なのに para 'mesmo sendo!' com frustração/surpresa: 日曜日なのに.",
+        explanation:
+          "Substantivos e adjetivos な levam なのに para 'mesmo sendo!' com frustração/surpresa: 日曜日なのに.",
       },
       "l52-check-temo-adj": {
         prompt: "Como se diz 'Mesmo que esteja frio (寒い), vou ao parque'?",
@@ -746,7 +752,8 @@ export const WRAP_UPS_50_52 = {
 export const MEDIA_50_52 = {
   "conditionals-to-and-ba.hero": {
     alt: "Leo aperta um botão de máquina de vendas enquanto sai sopa quente de milho e Mika aponta para o leitor de cartão da estação",
-    caption: "Aperte o botão e a sopa sai (と), imagine mais prática (ば) ou siga o procedimento de emergência (場合は).",
+    caption:
+      "Aperte o botão e a sopa sai (と), imagine mais prática (ば) ou siga o procedimento de emergência (場合は).",
   },
   "conditionals-to-and-ba.section.automatic-to": {
     alt: "Uma máquina de vendas despeja um copo de sopa",

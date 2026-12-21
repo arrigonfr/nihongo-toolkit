@@ -274,7 +274,8 @@ export const LESSONS_13_15 = {
           "Beber café é um comportamento ativo que acontece em um local, então o café atua como um palco de ação marcado por で.",
       },
       "l3-check-ni-existence": {
-        prompt: "Agora a Mochi está simplesmente sentada em cima da cadeira. Qual partícula e verbo de existência se encaixam?",
+        prompt:
+          "Agora a Mochi está simplesmente sentada em cima da cadeira. Qual partícula e verbo de existência se encaixam?",
         choices: ["上で · あります", "上に · います", "上を · います", "上へ · あります"],
         explanation:
           "Localização estática leva o alfinete de mapa に (椅子の下に / 椅子の上に), e criaturas vivas como gatos levam います em vez de あります.",
@@ -296,7 +297,8 @@ export const LESSONS_13_15 = {
       },
       {
         action: "Pratique lugares e substantivos cotidianos do JLPT N5",
-        reason: "Ganhe fluência com substantivos essenciais como 駅, 図書館, 公園 e 電車 para que a escolha das partículas fique automática.",
+        reason:
+          "Ganhe fluência com substantivos essenciais como 駅, 図書館, 公園 e 電車 para que a escolha das partículas fique automática.",
       },
       {
         action: "Teste leituras de kanji N5 desta lição",
@@ -610,7 +612,8 @@ export const LESSONS_13_15 = {
       },
       {
         action: "Revise verbos de ação e palavras de tempo do JLPT N5",
-        reason: "Amplie o conjunto de verbos cotidianos e expressões de calendário que você pode encaixar em frases polidas.",
+        reason:
+          "Amplie o conjunto de verbos cotidianos e expressões de calendário que você pode encaixar em frases polidas.",
       },
     ],
   },
@@ -702,7 +705,8 @@ export const LESSONS_13_15 = {
                 en: "Nossa! Então qual pão de curry é o mais apimentado?",
               },
             ],
-            punchline: "A atendente sorriu e entregou o mais suave mesmo assim, lendo o pavor silencioso nos olhos dele.",
+            punchline:
+              "A atendente sorriu e entregou o mais suave mesmo assim, lendo o pavor silencioso nos olhos dele.",
           },
         ],
       },
@@ -772,7 +776,8 @@ export const LESSONS_13_15 = {
                 en: "Vou ficar com um café quente. Muito obrigado!",
               },
             ],
-            punchline: "Leo saiu com dois pães quentinhos, zero pegadores de plástico e um sinal de positivo genuíno da Mika.",
+            punchline:
+              "Leo saiu com dois pães quentinhos, zero pegadores de plástico e um sinal de positivo genuíno da Mika.",
           },
         ],
       },
@@ -846,9 +851,11 @@ export const LESSONS_13_15 = {
           "どちら (informal: どっち) pergunta 'qual entre duas opções?', enquanto どれ serve para escolher entre três ou mais.",
       },
       "l15-check-nisuru": {
-        prompt: "Depois de ler o cardápio, você diz à Mika 'Vou ficar com o melon-pan.' Qual terminação é mais natural?",
+        prompt:
+          "Depois de ler o cardápio, você diz à Mika 'Vou ficar com o melon-pan.' Qual terminação é mais natural?",
         choices: ["メロンパンにします。", "メロンパンがいます。", "メロンパンをどこです。", "メロンパンにどれです。"],
-        explanation: "[Substantivo] にします significa 'Vou escolher / vou ficar com [Substantivo]' — perfeito para anunciar sua escolha no cardápio.",
+        explanation:
+          "[Substantivo] にします significa 'Vou escolher / vou ficar com [Substantivo]' — perfeito para anunciar sua escolha no cardápio.",
       },
     },
     takeaway:
@@ -907,7 +914,8 @@ export const MEDIA_13_15 = {
   },
   "polite-verbs-refusing-karaoke.section.four-masu-tenses:0": {
     alt: "Leo encena quatro momentos diferentes sob os galhos de uma única árvore",
-    caption: "Um radical verbal se combina com quatro terminações polidas para presente e passado, afirmativo e negativo.",
+    caption:
+      "Um radical verbal se combina com quatro terminações polidas para presente e passado, afirmativo e negativo.",
   },
   "polite-verbs-refusing-karaoke.section.time-expressions-ni-or-nothing:0": {
     alt: "Leo marca um compromisso exato em um calendário em branco ao lado de períodos mais amplos do dia",
@@ -924,23 +932,28 @@ export const MEDIA_13_15 = {
   },
   "pointing-olympics-kosoado.section.kosoado-radar:0": {
     alt: "Leo e Mika estão ao lado de uma cesta de pegadores enquanto a atendente da padaria segura um pão do outro lado do balcão",
-    caption: "Da perspectiva de Leo, これ pode se referir aos pegadores perto dele; それ pode se referir ao pão junto à atendente.",
+    caption:
+      "Da perspectiva de Leo, これ pode se referir aos pegadores perto dele; それ pode se referir ao pão junto à atendente.",
   },
   "pointing-olympics-kosoado.section.kono-sono-ano-dono:0": {
     alt: "Duas cenas de Leo segurando o mesmo pão de melão perto de si enquanto conversa com Mika",
-    caption: "Esquerda: これはおいしいです — Este aqui é gostoso. Direita: このパンはおいしいです — Este pão é gostoso. O pão fica no mesmo lugar: これ fica sozinho, enquanto この precisa de um substantivo.",
+    caption:
+      "Esquerda: これはおいしいです — Este aqui é gostoso. Direita: このパンはおいしいです — Este pão é gostoso. O pão fica no mesmo lugar: これ fica sozinho, enquanto この precisa de um substantivo.",
   },
   "pointing-olympics-kosoado.section.kono-sono-ano-dono:1": {
     alt: "À esquerda, Leo aponta para um pão do outro lado da padaria, longe dele e de Mika. À direita, eles avaliam três pães diferentes.",
-    caption: "Esquerda: あれ — aquele lá longe; あのパン — aquele pão lá longe. Direita: どれ — qual?; どのパン — qual pão? あれ e どれ ficam sozinhos; あの e どの precisam de um substantivo.",
+    caption:
+      "Esquerda: あれ — aquele lá longe; あのパン — aquele pão lá longe. Direita: どれ — qual?; どのパン — qual pão? あれ e どれ ficam sozinhos; あの e どの precisam de um substantivo.",
   },
   "pointing-olympics-kosoado.section.koko-soko-asoko-kochira:0": {
     alt: "Leo e Mika estão do outro lado da sala em relação a uma atendente que gesticula para um assento próximo; uma porta está mais distante atrás dela",
-    caption: "Da perspectiva de Leo: ここ é onde ele está, そこ é junto à atendente, e あそこ é a porta distante. A atendente pode dizer こちらへどうぞ — Por aqui, por favor — enquanto gesticula para o assento.",
+    caption:
+      "Da perspectiva de Leo: ここ é onde ele está, そこ é junto à atendente, e あそこ é a porta distante. A atendente pode dizer こちらへどうぞ — Por aqui, por favor — enquanto gesticula para o assento.",
   },
   "pointing-olympics-kosoado.section.ordering-kudasai-ni-suru:0": {
     alt: "À esquerda, Leo escolhe um pão de curry enquanto conversa com Mika. À direita, ele pede à atendente o mesmo tipo de pão.",
-    caption: "Esquerda: カレーパンにします — Vou escolher o pão de curry. Direita: カレーパンをください — Pão de curry, por favor. にします anuncia uma escolha; をください faz o pedido à atendente.",
+    caption:
+      "Esquerda: カレーパンにします — Vou escolher o pão de curry. Direita: カレーパンをください — Pão de curry, por favor. にします anuncia uma escolha; をください faz o pedido à atendente.",
   },
 };
 
@@ -951,11 +964,7 @@ export const META_13_15 = {
     subtitle: "Desembaraçando は, が, を, に, で e へ através de um mistério no café do bairro",
     summary:
       "Alguém comeu o último muffin de matcha no Kissaten Kohaku. Resolver o crime acaba sendo a forma mais clara possível de sentir a diferença entre o holofote が, o は que prepara o palco e as partículas de ação.",
-    focusPoints: [
-      "Holofote が vs. tópico は",
-      "Objeto direto を",
-      "Localização e destino: に, で e へ",
-    ],
+    focusPoints: ["Holofote が vs. tópico は", "Objeto direto を", "Localização e destino: に, で e へ"],
   },
   "polite-verbs-refusing-karaoke": {
     levelBadge: "JLPT N5",

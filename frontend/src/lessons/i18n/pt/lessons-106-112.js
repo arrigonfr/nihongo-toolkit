@@ -278,7 +278,8 @@ export const LESSONS_106_112 = {
               },
               {
                 en: "Hoje fiquei em pé sem parar no local do evento desde de manhã, então minhas pernas estão acabadas.",
-                literal: "Hoje local-do-evento-em manhã-desde continuamente em-pé-sem-parar, pernas inchadas-cansadas-estão.",
+                literal:
+                  "Hoje local-do-evento-em manhã-desde continuamente em-pé-sem-parar, pernas inchadas-cansadas-estão.",
               },
             ],
           },
@@ -386,7 +387,10 @@ export const LESSONS_106_112 = {
     vocabulary: [
       { meaning: "projetado / voltado especificamente para [público]", note: "初心者向け, 子ども向け, 外国人向け" },
       { meaning: "naturalmente adequado / que combina bem com ~", note: "一人暮らし向き, 勉強向き, 夏向き" },
-      { meaning: "deixado ligado/aberto/sem terminar / preso fazendo sem parar", note: "V(radical ます) + っぱなし; 開けっぱなし" },
+      {
+        meaning: "deixado ligado/aberto/sem terminar / preso fazendo sem parar",
+        note: "V(radical ます) + っぱなし; 開けっぱなし",
+      },
       { meaning: "só ficar fazendo ~ (crítico)", note: "ゲームをしてばかりいる" },
       { meaning: "só ~ (situação unilateral)", note: "仕事ばかりで休めない" },
       { meaning: "explicar / comentar em detalhes", note: "マンガで解説する" },
@@ -606,7 +610,8 @@ export const LESSONS_106_112 = {
       "n3-l108-q1": {
         prompt: "Escolha o verbo composto correto: 「空には（　　）ほどの星が輝いていた。」",
         choices: ["数え切れない", "数え直す", "数え合う", "数え上げる"],
-        explanation: "数え切れない ('estrelas demais para contar / incontáveis') é uma expressão icônica com 〜切れない!",
+        explanation:
+          "数え切れない ('estrelas demais para contar / incontáveis') é uma expressão icônica com 〜切れない!",
       },
       "n3-l108-q2": {
         prompt: "Preencha a lacuna: 「レポートに計算ミスがあったので、もう一度（　　）ことにした。」",
@@ -723,7 +728,8 @@ export const LESSONS_106_112 = {
               },
               {
                 en: "A manhã em que caminhei pelo bosque silencioso de bambus em Quioto ainda hoje é uma lembrança inesquecível.",
-                literal: "Quioto-de silencioso bosque-de-bambu caminhei manhã, agora-mesmo difícil-de-esquecer lembrança-é.",
+                literal:
+                  "Quioto-de silencioso bosque-de-bambu caminhei manhã, agora-mesmo difícil-de-esquecer lembrança-é.",
               },
             ],
           },
@@ -805,7 +811,10 @@ export const LESSONS_106_112 = {
       },
     },
     vocabulary: [
-      { meaning: "mover-se para dentro / fazer profundamente ou a fundo", note: "考え込む, 話し込む, 飛び込む, 煮込む" },
+      {
+        meaning: "mover-se para dentro / fazer profundamente ou a fundo",
+        note: "考え込む, 話し込む, 飛び込む, 煮込む",
+      },
       { meaning: "pela metade / começar a ~ / quase ~", note: "読みかけの本, 言いかけた, 忘れかけた" },
       { meaning: "levar adiante / manter até o fim", note: "やり通す, 押し通す, 守り通す" },
       { meaning: "psicologicamente/emocionalmente difícil de ~", note: "信じがたい, 忘れがたい, 許しがたい" },
@@ -943,7 +952,8 @@ export const LESSONS_106_112 = {
                 en: "Uau, muito obrigado por se dar ao trabalho! Na verdade, perdi para o cheiro gostoso na padaria da estação e acabei comprando um croissant sem querer… vou comer os dois!",
               },
             ],
-            punchline: "Mochi ronronou alto — claramente satisfeito por sua derrubada proposital de caneta ter chamado a atenção de todos.",
+            punchline:
+              "Mochi ronronou alto — claramente satisfeito por sua derrubada proposital de caneta ter chamado a atenção de todos.",
           },
           {
             title: "Uma Lembrança Súbita de Outono",
@@ -1001,7 +1011,10 @@ export const LESSONS_106_112 = {
       },
     },
     vocabulary: [
-      { meaning: "de propósito / deliberadamente (muitas vezes brincalhão/travesso)", note: "わざとじゃない = não foi de propósito" },
+      {
+        meaning: "de propósito / deliberadamente (muitas vezes brincalhão/travesso)",
+        note: "わざとじゃない = não foi de propósito",
+      },
       { meaning: "dar-se ao trabalho de / fazer esforço extra", note: "わざわざありがとう！" },
       { meaning: "sem querer / sem resistir (+ てしまう)", note: "つい買ってしまう" },
       { meaning: "de repente / espontaneamente (pensamento ou olhar calmo)", note: "ふと思い出す, ふと気付く" },
@@ -1013,7 +1026,8 @@ export const LESSONS_106_112 = {
     ],
     miniChecks: {
       "n3-l110-q1": {
-        prompt: "Escolha o advérbio de agradecimento caloroso: 「雨の中、（　　）届けてくださってありがとうございます。」",
+        prompt:
+          "Escolha o advérbio de agradecimento caloroso: 「雨の中、（　　）届けてくださってありがとうございます。」",
         choices: ["わざと", "わざわざ", "つい", "ふと"],
         explanation: "Agradecer a alguém por se dar ao trabalho de entregar algo na chuva exige わざわざ!",
       },
@@ -1182,7 +1196,8 @@ export const LESSONS_106_112 = {
                 en: "Ah, nesse caso a confeitaria em frente à estação não é famosa por isso? Será que ainda vai ter sobrando se formos comprar na sexta à tardinha… Kenji-san, é melhor reservar um, não é?",
               },
             ],
-            punchline: "Kenji-san concordou sabiamente — e Leo reservou na hora um bolo inteiro de matcha de Quioto para sexta.",
+            punchline:
+              "Kenji-san concordou sabiamente — e Leo reservou na hora um bolo inteiro de matcha de Quioto para sexta.",
           },
           {
             title: "Não Use 〜たものだ para Um Único Evento Recente!",
@@ -1210,11 +1225,17 @@ export const LESSONS_106_112 = {
       },
     },
     vocabulary: [
-      { meaning: "costumava ~ (nostalgia calorosa de hábitos passados)", note: "よく通ったものだ; apenas hábitos passados repetidos" },
+      {
+        meaning: "costumava ~ (nostalgia calorosa de hábitos passados)",
+        note: "よく通ったものだ; apenas hábitos passados repetidos",
+      },
       { meaning: "...era mesmo? (checando memória vaga)", note: "何時だっけ？ / 鍵閉めたっけ？" },
       { meaning: "ouvi dizer que ~ / pelo jeito ~ (boato casual)", note: "Gêmeo falado casual de 〜そうだ" },
       { meaning: "não é que ~?! (surpresa calorosa / confirmação)", note: "Falado com entonação ascendente animada" },
-      { meaning: "será que ~ / gostaria de saber se ~? (pergunta polida suave)", note: "Forma elegante para negócios e ensaios" },
+      {
+        meaning: "será que ~ / gostaria de saber se ~? (pergunta polida suave)",
+        note: "Forma elegante para negócios e ensaios",
+      },
       { meaning: "naquela época / naqueles tempos", note: "当時はよく歌ったものだ" },
       { meaning: "nostálgico / traz boas lembranças", note: "Companheiro clássico de 〜たものだ" },
       { meaning: "intenso / encorpado / rico (sabor)", note: "濃厚な抹茶ケーキ" },
@@ -1222,7 +1243,8 @@ export const LESSONS_106_112 = {
     ],
     miniChecks: {
       "n3-l111-q1": {
-        prompt: "Escolha a terminação de hábito nostálgico: 「学生時代は、お金がなくてよく学食のカレーを食べた（　　）。」",
+        prompt:
+          "Escolha a terminação de hábito nostálgico: 「学生時代は、お金がなくてよく学食のカレーを食べた（　　）。」",
         choices: ["ものだ", "っけ", "んだって", "のでしょうか"],
         explanation: "Recordar com carinho um hábito passado repetido usa Vた + ものだ.",
       },
@@ -1374,8 +1396,7 @@ export const LESSONS_106_112 = {
                 en: "Haha, não precisa ser tão modesto. Ultimamente a sua conversa ficou um japonês bem natural e admirável, não é mesmo! Hoje, para comemorar, vou preparar um blend especial ou algo assim para você.",
               },
             ],
-            punchline:
-              "Kenji-san trouxe seus prezados grãos Blue Mountain — e Mochi pulou no balcão para o brinde.",
+            punchline: "Kenji-san trouxe seus prezados grãos Blue Mountain — e Mochi pulou no balcão para o brinde.",
           },
           {
             title: "Olhando Adiante para o JLPT N2",
@@ -1424,7 +1445,10 @@ export const LESSONS_106_112 = {
       { meaning: "uma coisa como ~ / pensar que ~!", note: "やり通すなんてすごい！" },
       { meaning: "[substantivo] ou algo assim (suave, sem pressão)", note: "お茶か何か飲まない？" },
       { meaning: "afinal / que diabos (com palavras interrogativas)", note: "一体どうして？ / 一体どこへ？" },
-      { meaning: "bem / surpreendentemente bom (pos.) vs. não facilmente (neg.)", note: "なかなか美味しい vs. なかなか来ない" },
+      {
+        meaning: "bem / surpreendentemente bom (pos.) vs. não facilmente (neg.)",
+        note: "なかなか美味しい vs. なかなか来ない",
+      },
       { meaning: "escopo / alcance (de uma prova ou tema)", note: "N3の範囲を全部クリア" },
       { meaning: "ser modesto / diminuir-se com humildade", note: "謙遜しなくていいよ" },
       { meaning: "luxuoso / extravagante / um verdadeiro mimo", note: "なかなか贅沢な時間" },
@@ -1474,7 +1498,8 @@ export const LESSONS_106_112 = {
       },
       {
         action: "Pratique destrinchar frases completas do N3",
-        reason: "Combine todos os conectores, verbos compostos e terminações de nuance do N3 antes de avançar para o JLPT N2!",
+        reason:
+          "Combine todos os conectores, verbos compostos e terminações de nuance do N3 antes de avançar para o JLPT N2!",
       },
     ],
   },
@@ -1696,8 +1721,7 @@ export const META_106_112 = {
   },
   "intent-wazato-wazawaza-tsui": {
     title: "De Propósito, Dar-se ao Trabalho e Ops (わざと・わざわざ・つい・ふと)",
-    subtitle:
-      "Quatro pequenos advérbios que revelam se uma ação foi deliberada, atenciosa, acidental ou espontânea",
+    subtitle: "Quatro pequenos advérbios que revelam se uma ação foi deliberada, atenciosa, acidental ou espontânea",
     summary:
       "Será que o Mochi derrubou a caneta de propósito (わざと)? Será que o Kenji-san se deu ao trabalho de guardar um muffin (わざわざ)? Por que o Leo comprou sem querer duas sobremesas (つい) após um pensamento súbito (ふと)?",
     focusPoints: [

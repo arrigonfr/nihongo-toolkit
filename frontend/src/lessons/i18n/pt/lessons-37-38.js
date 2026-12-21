@@ -69,8 +69,7 @@ export const LESSONS_37_38 = {
           {
             title: "Nunca Confunda 〜てはいけません ('Não Pode') com 〜なくてもいいです ('Não Precisa')!",
             wrong: {
-              literal:
-                "Amanhã é folga, então você está estritamente proibido de ir ao escritório.",
+              literal: "Amanhã é folga, então você está estritamente proibido de ir ao escritório.",
             },
             right: {
               en: "Amanhã é folga, então você não precisa ir ao escritório.",
@@ -196,28 +195,24 @@ export const LESSONS_37_38 = {
     ],
     miniChecks: [
       {
-        prompt:
-          "Como se diz 'Tenho que estudar kanji hoje à noite' usando 〜ないといけません?",
+        prompt: "Como se diz 'Tenho que estudar kanji hoje à noite' usando 〜ないといけません?",
         choices: [
           "今夜、漢字を勉強しないといけません。",
           "今夜、漢字を勉強するといけません。",
           "今夜、漢字を勉強してといけません。",
           "今夜、漢字を勉強しましたといけません。",
         ],
-        explanation:
-          "Anexe といけません à forma negativa simples ない: 勉強しない + といけません.",
+        explanation: "Anexe といけません à forma negativa simples ない: 勉強しない + といけません.",
       },
       {
-        prompt:
-          "Qual frase significa 'Você não precisa trazer nada' (持ってくる)?",
+        prompt: "Qual frase significa 'Você não precisa trazer nada' (持ってくる)?",
         choices: [
           "何も持ってきてはいけません。",
           "何も持ってこなくてもいいです。",
           "何も持ってこないといけません。",
           "何も持ってきたほうがいいです。",
         ],
-        explanation:
-          "'Não precisa' usa V(radical de ない) + くてもいいです (来ない → 来なくてもいいです).",
+        explanation: "'Não precisa' usa V(radical de ない) + くてもいいです (来ない → 来なくてもいいです).",
       },
       {
         prompt:
@@ -240,8 +235,7 @@ export const LESSONS_37_38 = {
           "今夜は遅くまで起きなかったほうがいいよ。",
           "今夜は遅くまで起きなくてもいいよ。",
         ],
-        explanation:
-          "Conselho negativo usa a forma negativa simples ない + ほうがいい: 起きないほうがいいよ.",
+        explanation: "Conselho negativo usa a forma negativa simples ない + ほうがいい: 起きないほうがいいよ.",
       },
     ],
     takeaway:
@@ -250,14 +244,12 @@ export const LESSONS_37_38 = {
       {
         name: "活用練習 · Prática de Conjugação",
         action: "Treine pares da forma ない e da forma た",
-        reason:
-          "Todos os padrões desta lição se apoiam diretamente na lembrança instantânea das formas ない e た.",
+        reason: "Todos os padrões desta lição se apoiam diretamente na lembrança instantânea das formas ない e た.",
       },
       {
         name: "文解き · Fumitoki",
         action: "Inspecione terminações de obrigação e conselho",
-        reason:
-          "Analise em partes terminações mais longas como 出さなくてはいけません e 来なくてもいいです.",
+        reason: "Analise em partes terminações mais longas como 出さなくてはいけません e 来なくてもいいです.",
       },
     ],
   },
@@ -270,8 +262,7 @@ export const LESSONS_37_38 = {
     },
     sections: {
       "ne-yo-naa-particles": {
-        heading:
-          "Colorindo Sua Voz: ね (Concordância), よ (Informação Nova) e なあ (Reflexão)",
+        heading: "Colorindo Sua Voz: ね (Concordância), よ (Informação Nova) e なあ (Reflexão)",
         blocks: [
           {
             paragraphs: [
@@ -319,8 +310,7 @@ export const LESSONS_37_38 = {
           {
             title: "Nunca Coloque だ Diretamente Antes de でしょう ou だろう!",
             wrong: {
-              literal:
-                "だ colide com でしょう / だろう (que já contêm a cópula!).",
+              literal: "だ colide com でしょう / だろう (que já contêm a cópula!).",
             },
             right: {
               en: "Provavelmente vai chover amanhã. Aquela loja provavelmente é tranquila.",
@@ -473,28 +463,19 @@ export const LESSONS_37_38 = {
           "Use よ ao alertar alguém sobre uma informação nova que a pessoa ainda não percebeu: 落としましたよ！",
       },
       {
-        prompt:
-          "Qual frase diz corretamente 'Amanhã provavelmente fará tempo bom (晴れ)'?",
-        choices: [
-          "明日は晴れだでしょう。",
-          "明日は晴れでしょう。",
-          "明日は晴れのでしょう。",
-          "明日は晴れなでしょう。",
-        ],
-        explanation:
-          "Substantivos e adjetivos な se ligam diretamente a でしょう sem だ: 晴れでしょう.",
+        prompt: "Qual frase diz corretamente 'Amanhã provavelmente fará tempo bom (晴れ)'?",
+        choices: ["明日は晴れだでしょう。", "明日は晴れでしょう。", "明日は晴れのでしょう。", "明日は晴れなでしょう。"],
+        explanation: "Substantivos e adjetivos な se ligam diretamente a でしょう sem だ: 晴れでしょう.",
       },
       {
-        prompt:
-          "Mika sorri e diz このケーキ、すごくおいしいでしょ？ (com tom ascendente). O que ela quer dizer?",
+        prompt: "Mika sorri e diz このケーキ、すごくおいしいでしょ？ (com tom ascendente). O que ela quer dizer?",
         choices: [
           "Não tenho ideia se este bolo está gostoso.",
           "Este bolo está superdelicioso, né?! (esperando que você concorde)",
           "Você não pode comer este bolo.",
           "Este bolo provavelmente vence amanhã.",
         ],
-        explanation:
-          "Com entonação ascendente, でしょう？ (informal: でしょ？) busca concordância calorosa ('né?!').",
+        explanation: "Com entonação ascendente, でしょう？ (informal: でしょ？) busca concordância calorosa ('né?!').",
       },
       {
         prompt: "O que expressa 明日の試験は難しいだろうか?",
@@ -504,8 +485,7 @@ export const LESSONS_37_38 = {
           "Será que a prova de amanhã vai ser difícil…?",
           "A prova de amanhã foi difícil ontem.",
         ],
-        explanation:
-          "だろう + か expressa se perguntar em voz alta para si mesmo ('Será que ~?').",
+        explanation: "だろう + か expressa se perguntar em voz alta para si mesmo ('Será que ~?').",
       },
     ],
     takeaway:
@@ -514,14 +494,12 @@ export const LESSONS_37_38 = {
       {
         name: "文解き · Fumitoki",
         action: "Inspecione partículas de fim de frase em diálogos reais",
-        reason:
-          "Veja como ね, よ, よね e でしょう se ligam com clareza a diferentes predicados.",
+        reason: "Veja como ね, よ, よね e でしょう se ligam com clareza a diferentes predicados.",
       },
       {
         name: "言葉 · Kotoba",
         action: "Explore palavras de clima e conversa do dia a dia",
-        reason:
-          "Pratique leituras para 天気予報, 晴れ, 曇り e advérbios cotidianos como たぶん e きっと.",
+        reason: "Pratique leituras para 天気予報, 晴れ, 曇り e advérbios cotidianos como たぶん e きっと.",
       },
     ],
   },
@@ -537,18 +515,15 @@ export const WRAP_UPS_37_38 = {
 export const MEDIA_37_38 = {
   "must-do-and-friendly-advice.hero": {
     alt: "Leo enrolado em um cachecol abraçando uma caixa de lenços e tentando alcançar sua pasta de trabalho enquanto Mika insiste para ele pegar uma caneca fumegante de chá de gengibre",
-    caption:
-      "Você precisa descansar (休まなくちゃ), não precisa trabalhar (働かなくてもいい) e o amigável ほうがいい.",
+    caption: "Você precisa descansar (休まなくちゃ), não precisa trabalhar (働かなくてもいい) e o amigável ほうがいい.",
   },
   "must-do-and-friendly-advice.section.obligation-must-do": {
     alt: "Leo arregaça as mangas e começa uma tarefa importante antes do prazo",
-    caption:
-      "Vários padrões na forma negativa expressam que algo precisa ser feito.",
+    caption: "Vários padrões na forma negativa expressam que algo precisa ser feito.",
   },
   "must-do-and-friendly-advice.section.no-obligation-nakutemo-ii": {
     alt: "Mika se oferece para dividir as sacolas de compras de Leo para que ele possa apoiar algumas",
-    caption:
-      "なくてもいい significa que não há necessidade ou obrigação de fazer algo.",
+    caption: "なくてもいい significa que não há necessidade ou obrigação de fazer algo.",
   },
   "must-do-and-friendly-advice.section.friendly-advice-hou-ga-ii": {
     alt: "Mika recomenda que Leo descanse e se mantenha aquecido em um dia frio",
@@ -556,33 +531,27 @@ export const MEDIA_37_38 = {
   },
   "must-do-and-friendly-advice.section.great-cold-intervention": {
     alt: "Mika e Kenji trazem sopa e um cobertor para ajudar Leo a se recuperar de um resfriado",
-    caption:
-      "Amigos entram em ação com conselhos práticos e cuidado quando Leo pega um resfriado.",
+    caption: "Amigos entram em ação com conselhos práticos e cuidado quando Leo pega um resfriado.",
   },
   "sentence-endings-and-guesses.hero": {
     alt: "Leo e Mika sentados sob um pavilhão de madeira junto ao Lago Inokashira com bebidas quentes em lata enquanto nuvens escuras de chuva se acumulam",
-    caption:
-      "Aquecendo frases secas com ね, よ, なあ e suposições suaves com でしょう・だろう.",
+    caption: "Aquecendo frases secas com ね, よ, なあ e suposições suaves com でしょう・だろう.",
   },
   "sentence-endings-and-guesses.section.ne-yo-naa-particles": {
     alt: "Leo e Mika trocam opiniões amigáveis enquanto observam o lago",
-    caption:
-      "ね busca concordância, よ acrescenta informação e なあ transmite um pensamento reflexivo.",
+    caption: "ね busca concordância, よ acrescenta informação e なあ transmite um pensamento reflexivo.",
   },
   "sentence-endings-and-guesses.section.polite-deshou": {
     alt: "Mika olha para nuvens escurecendo enquanto Leo faz uma suposição cautelosa sobre chuva",
-    caption:
-      "でしょう faz uma suposição educada ou convida a uma confirmação gentil.",
+    caption: "でしょう faz uma suposição educada ou convida a uma confirmação gentil.",
   },
   "sentence-endings-and-guesses.section.plain-darou": {
     alt: "Leo se pergunta se um trem vai chegar no horário enquanto espera na plataforma",
-    caption:
-      "だろう expressa uma suposição simples ou um pensamento dito em voz alta.",
+    caption: "だろう expressa uma suposição simples ou um pensamento dito em voz alta.",
   },
   "sentence-endings-and-guesses.section.rain-clouds-over-inokashira": {
     alt: "Leo e Mika observam nuvens de tempestade se acumularem sobre o Lago Inokashira sob seus guarda-chuvas",
-    caption:
-      "Fale sobre o que as nuvens sugerem e compartilhe uma suposição sobre o tempo.",
+    caption: "Fale sobre o que as nuvens sugerem e compartilhe uma suposição sobre o tempo.",
   },
 };
 
@@ -590,8 +559,7 @@ export const META_37_38 = {
   "must-do-and-friendly-advice": {
     levelBadge: "JLPT N5",
     title: "Ter Que Fazer, Não Precisar e Conselhos Amigáveis",
-    subtitle:
-      "Obrigação (ないといけない・なくてはいけない・なくてはならない・なくちゃ), なくてもいい e ほうがいい",
+    subtitle: "Obrigação (ないといけない・なくてはいけない・なくてはならない・なくちゃ), なくてもいい e ほうがいい",
     summary:
       "Quando Leo pega um resfriado leve e insiste em ir trabalhar mesmo assim, Mika e Kenji-san mostram a ele todas as formas japonesas de dizer 'você tem que', 'você não precisa' e 'é melhor descansar.'",
     focusPoints: [
@@ -603,8 +571,7 @@ export const META_37_38 = {
   "sentence-endings-and-guesses": {
     levelBadge: "JLPT N5",
     title: "Tom e Suposições Suaves: ね, よ, なあ e でしょう・だろう",
-    subtitle:
-      "Colorindo sua voz com partículas de fim de frase e expressando 'provavelmente / né?'",
+    subtitle: "Colorindo sua voz com partículas de fim de frase e expressando 'provavelmente / né?'",
     summary:
       "Observar nuvens de chuva se formando sobre o Parque Inokashira mostra como pequenas terminações transformam frases secas de livro didático em japonês caloroso e humano — buscando concordância com ね, compartilhando informações com よ, refletindo com なあ e fazendo suposições com でしょう / だろう.",
     focusPoints: [

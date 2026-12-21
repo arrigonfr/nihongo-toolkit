@@ -160,7 +160,8 @@ export const LESSONS_KANA = {
             lines: [
               {
                 en: "¡Ah! La き del menú está conectada, ¡mientras que la de mi cuaderno tiene un espacio!",
-                literal: "¡Ah! Del menú 'ki' en-cuanto-a conectada-está aunque, la del cuaderno en-cuanto-a separada-está [¿verdad?].",
+                literal:
+                  "¡Ah! Del menú 'ki' en-cuanto-a conectada-está aunque, la del cuaderno en-cuanto-a separada-está [¿verdad?].",
               },
               {
                 en: "Es como la «a» impresa frente a la «ɑ» escrita a mano en inglés. ¡Te acostumbrarás enseguida!",
@@ -197,8 +198,7 @@ export const LESSONS_KANA = {
           "sa (さ), chi (ち) y tsu (つ)",
           "shi (し), ta (た) y tsu (つ)",
         ],
-        explanation:
-          "En la romanización usada aquí, し, ち y つ se escriben shi, chi y tsu en lugar de si, ti y tu.",
+        explanation: "En la romanización usada aquí, し, ち y つ se escriben shi, chi y tsu en lugar de si, ti y tu.",
       },
       "hk1-q2": {
         prompt: "¿Cómo puedes distinguir さ (sa) y ち (chi) a simple vista?",
@@ -417,7 +417,8 @@ export const LESSONS_KANA = {
                 literal: "¡Sí! Crema-pastelera [objeto] uno por-favor-deme!",
               },
             ],
-            punchline: "Nada motiva tanto a dominar el hiragana como desbloquear gofres calientes con forma de pez rellenos de crema.",
+            punchline:
+              "Nada motiva tanto a dominar el hiragana como desbloquear gofres calientes con forma de pez rellenos de crema.",
           },
         ],
       },
@@ -452,7 +453,8 @@ export const LESSONS_KANA = {
           "る mira hacia la izquierda y ろ mira hacia la derecha",
           "ろ tiene un punto flotante a la derecha",
         ],
-        explanation: "Recuerda: *ru* conserva el rubí en bucle (る), mientras que *ro* es un camino abierto sin bucle (ろ).",
+        explanation:
+          "Recuerda: *ru* conserva el rubí en bucle (る), mientras que *ro* es un camino abierto sin bucle (ろ).",
       },
       "hk2-q3": {
         prompt: "¿Qué hiragana NO tiene bucle en la parte inferior: ぬ (nu) o め (me)?",
@@ -476,7 +478,8 @@ export const LESSONS_KANA = {
     practiceTools: [
       {
         action: "Practicar los 46 Hiragana",
-        reason: "Haz una sesión rápida de Hiragana en Kana para fijar los 46 caracteres, en especial las filas con parecidos.",
+        reason:
+          "Haz una sesión rápida de Hiragana en Kana para fijar los 46 caracteres, en especial las filas con parecidos.",
       },
       {
         action: "Jugar Memoria de Hiragana",
@@ -607,11 +610,13 @@ export const LESSONS_KANA = {
               {
                 role: "señalando escaparates como un niño en una feria",
                 en: "¡Allá dice «pastel»! ¡Aquí dice «tenis»! ¡Ah, y ese de allá es «cuaderno»!",
-                literal: "Allá en-cuanto-a «pastel»! Este-lado en-cuanto-a «tenis»! ¡Ah, eso en-cuanto-a «cuaderno» es!",
+                literal:
+                  "Allá en-cuanto-a «pastel»! Este-lado en-cuanto-a «tenis»! ¡Ah, eso en-cuanto-a «cuaderno» es!",
               },
               {
                 en: "¡Genial, genial! Cuando puedes leer katakana, la mitad de la ciudad parece inglés, ¿verdad?",
-                literal: "¡Increíble! Katakana [sujeto] cuando-puedes-leer, de-la-ciudad mitad [sujeto] como-inglés se-ve [¿verdad?]?",
+                literal:
+                  "¡Increíble! Katakana [sujeto] cuando-puedes-leer, de-la-ciudad mitad [sujeto] como-inglés se-ve [¿verdad?]?",
               },
               {
                 en: "¡De verdad que sí! ...Aunque シ y ツ todavía me parecen un poco sospechosos.",
@@ -620,7 +625,8 @@ export const LESSONS_KANA = {
               {
                 role: "guiñando un ojo",
                 en: "No te preocupes. En la siguiente lección te enseñaré el truco que nunca vas a olvidar.",
-                literal: "Todo-bien. En-la-siguiente lección, de-por-vida no-olvidar forma-de-distinguir [objeto] enseño [énfasis].",
+                literal:
+                  "Todo-bien. En-la-siguiente lección, de-por-vida no-olvidar forma-de-distinguir [objeto] enseño [énfasis].",
               },
             ],
             punchline:
@@ -750,7 +756,8 @@ export const LESSONS_KANA = {
   "katakana-part-2": {
     status: "draft",
     hook: {
-      setting: "2:05 p. m. · De vuelta en el Kissaten Kohaku con un café helado recién servido y un diagrama en servilleta",
+      setting:
+        "2:05 p. m. · De vuelta en el Kissaten Kohaku con un café helado recién servido y un diagrama en servilleta",
       text: "Leo está a veintiún caracteres de leer todos los kana de Japón. Pasa sin esfuerzo por ハ (techo de casa), ヒ (tacón alto) e incluso ロ (boca cuadrada de robot), hasta que Mika escribe cuatro pequeños caracteres en fila sobre un posavasos: シ, ツ, ソ, ン. Leo los mira fijamente como si cuatro pingüinos idénticos acabaran de entrar a la cafetería con gafas de sol. «Sé honesta conmigo», dice Leo. «¿Esas son de verdad cuatro letras distintas, o Tokio solo le está jugando una broma a los turistas?». Mika toma un bolígrafo y dibuja dos flechas grandes: una barriendo HACIA ARRIBA y otra HACIA ABAJO. «Observa la dirección del trazo», le dice. «Dame sesenta segundos y nunca volverás a confundirlos».",
     },
     sections: {
@@ -934,8 +941,7 @@ export const LESSONS_KANA = {
     ],
     miniChecks: {
       "kk2-q1": {
-        prompt:
-          "¿Cuál es el truco confiable de dirección de trazo que separa シ (shi) y ン (n) de ツ (tsu) y ソ (so)?",
+        prompt: "¿Cuál es el truco confiable de dirección de trazo que separa シ (shi) y ン (n) de ツ (tsu) y ソ (so)?",
         choices: [
           "シ y ン tienen guiones a la izquierda y un trazo largo que barre HACIA ARRIBA; ツ y ソ tienen guiones arriba y un trazo largo que cae HACIA ABAJO",
           "シ y ン siempre se escriben en hiragana",
@@ -964,7 +970,8 @@ export const LESSONS_KANA = {
       "kk2-q4": {
         prompt: "¿Qué katakana parece la boca cuadrada de un robot (y coincide con el kanji 口)?",
         choices: ["コ (ko)", "ロ (ro)", "ヨ (yo)", "ユ (yu)"],
-        explanation: "ロ (ro) es un cuadrado cerrado de cuatro lados (¡boca de robot!), mientras que コ (ko) queda abierto a la izquierda.",
+        explanation:
+          "ロ (ro) es un cuadrado cerrado de cuatro lados (¡boca de robot!), mientras que コ (ko) queda abierto a la izquierda.",
       },
     },
     takeaway:
@@ -972,7 +979,8 @@ export const LESSONS_KANA = {
     practiceTools: [
       {
         action: "Practicar Hiragana y Katakana juntos",
-        reason: "Selecciona «Ambos» en Kana para mezclar los 92 caracteres y desarrollar velocidad de lectura instantánea.",
+        reason:
+          "Selecciona «Ambos» en Kana para mezclar los 92 caracteres y desarrollar velocidad de lectura instantánea.",
       },
       {
         action: "Emparejar Katakana y Romaji",

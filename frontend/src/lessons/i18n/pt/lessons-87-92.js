@@ -90,11 +90,13 @@ export const LESSONS_87_92 = {
             items: [
               {
                 en: "Eu mantenho minha caminhada matinal todos os dias. O motivo é que meu foco durante o dia inteiro é completamente diferente.",
-                literal: "eu manhã-de caminhada todo-dia continuando-estou. Por-que-se, um-dia-de concentração totalmente difere porque-é",
+                literal:
+                  "eu manhã-de caminhada todo-dia continuando-estou. Por-que-se, um-dia-de concentração totalmente difere porque-é",
               },
               {
                 en: "Ontem à noite caiu chuva forte em uma ampla área. Por causa disso, há atrasos em algumas linhas de trem.",
-                literal: "ontem-à-noite, ampla área-em chuva-forte caiu. Esse-motivo, parte-de trens-em atraso surgindo-está",
+                literal:
+                  "ontem-à-noite, ampla área-em chuva-forte caiu. Esse-motivo, parte-de trens-em atraso surgindo-está",
               },
             ],
           },
@@ -231,7 +233,8 @@ export const LESSONS_87_92 = {
           "〜ことから brilha ao explicar a origem de um nome ou tirar uma inferência objetiva — não ao dar ordens ou fazer convites.",
       },
       "n3-l87-q3": {
-        prompt: "Complete a explicação formal: 「早起きをおすすめします。なぜなら、朝は頭がすっきりしている（　　）。」",
+        prompt:
+          "Complete a explicação formal: 「早起きをおすすめします。なぜなら、朝は頭がすっきりしている（　　）。」",
         choices: ["せいだ", "からだ", "おかげで", "ことから"],
         explanation: "なぜなら forma par fixo com 〜からだ / 〜からです no final da frase.",
       },
@@ -252,7 +255,8 @@ export const LESSONS_87_92 = {
     practiceTools: [
       {
         action: "Revise vocabulário de causa e trabalho do N3",
-        reason: "Reforce substantivos frequentes como 寝不足, 説得力 e 集中力 que aparecem lado a lado com おかげで e せいで.",
+        reason:
+          "Reforce substantivos frequentes como 寝不足, 説得力 e 集中力 que aparecem lado a lado com おかげで e せいで.",
       },
       {
         action: "Analise orações formais de causa",
@@ -283,7 +287,8 @@ export const LESSONS_87_92 = {
             items: [
               {
                 en: "Para viajar para Hokkaido no verão do ano que vem, estou guardando 20.000 ienes todo mês.",
-                literal: "próximo-ano-de verão-em Hokkaido-para viajar a-fim-de, todo-mês 20000-ienes-cada economizando-estou",
+                literal:
+                  "próximo-ano-de verão-em Hokkaido-para viajar a-fim-de, todo-mês 20000-ienes-cada economizando-estou",
               },
               {
                 en: "Para não esquecer o compromisso importante, anotei logo no calendário do celular.",
@@ -340,7 +345,8 @@ export const LESSONS_87_92 = {
               },
               {
                 en: "Ao morar sozinho no Japão, conhecer de antemão as regras de separação do lixo dá tranquilidade.",
-                literal: "Japão-em morar-sozinho fazer-no-contexto-de, lixo-de separação regras saber-antes-se tranquilo-é",
+                literal:
+                  "Japão-em morar-sozinho fazer-no-contexto-de, lixo-de separação regras saber-antes-se tranquilo-é",
               },
             ],
           },
@@ -493,11 +499,13 @@ export const LESSONS_87_92 = {
     practiceTools: [
       {
         action: "Revise formas potenciais e negativas de verbos",
-        reason: "A lembrança rápida das formas potenciais (読める, 話せる) e ない torna a escolha de 〜ように imediata.",
+        reason:
+          "A lembrança rápida das formas potenciais (読める, 話せる) e ない torna a escolha de 〜ように imediata.",
       },
       {
         action: "Treine verbos de planejamento e metas do N3",
-        reason: "Pratique verbos como 確認する, 相談する, 貯金する e 節約する que combinam naturalmente com 上で e ために.",
+        reason:
+          "Pratique verbos como 確認する, 相談する, 貯金する e 節約する que combinam naturalmente com 上で e ために.",
       },
     ],
   },
@@ -505,7 +513,8 @@ export const LESSONS_87_92 = {
   "so-much-that-amari-kekka": {
     status: "draft",
     hook: {
-      setting: "Quinta-feira à noite — Uma sala de banquetes aconchegante de izakaya perto da Estação de Kichijōji, bem antes do brinde do Leo",
+      setting:
+        "Quinta-feira à noite — Uma sala de banquetes aconchegante de izakaya perto da Estação de Kichijōji, bem antes do brinde do Leo",
       text: "Toda festa de boas-vindas no Japão tem um ritual aterrorizante: o discurso de brinde de improviso (`乾杯の挨拶`). Leo treinou seu trocadilho de abertura dezessete vezes diante do espelho do banheiro. Então trinta pares de olhos se voltam para ele, um microfone é empurrado na sua mão e — **`緊張のあまり`** (*de tanto nervosismo*) — sua piada cuidadosamente ensaiada evapora no ar, deixando-o dizer: 'Vamos todos… ficar deliciosos!' Calma — não entre em pânico! Meio segundo depois, a sala inteira cai na gargalhada, Buchō Takahashi ergue seu caneco primeiro e, **no fim das contas (`結局`)**, a comédia acidental do Leo vira o ponto alto da noite. A lição de hoje traz o arco emocional completo de **causas avassaladoras (`あまり・あまりにも`)** e **conclusões satisfatórias ou dramáticas (`結果・結局・ついに`)**.",
     },
     sections: {
@@ -753,7 +762,8 @@ export const LESSONS_87_92 = {
   "timing-uchini-saichuu-tochuu": {
     status: "draft",
     hook: {
-      setting: "Sábado de manhã — A pequena cozinha do Leo, depois a caminhada pela Nakamichi-dōri rumo à Estação de Kichijōji",
+      setting:
+        "Sábado de manhã — A pequena cozinha do Leo, depois a caminhada pela Nakamichi-dōri rumo à Estação de Kichijōji",
       text: "A manhã de sábado é uma aula magistral de timing em japonês — e Leo consegue disparar quatro expressões temporais diferentes de N3 antes das 10h! Primeiro, Mika manda uma mensagem avisando sobre a torrada com manteiga dele: **`冷めないうちに食べてね`** ('Come *antes* que esfrie!'). Em seguida, no exato segundo em que ele entra no chuveiro com xampu nos olhos, o celular toca — **`シャワーを浴びている最中に`** ('bem no meio do banho!'). Minutos depois, caminhando para a estação, ele avista Kenji-san carregando uma caixa enorme de grãos torrados **`駅へ向かう途中で`** ('no caminho para a estação'). E quando passam por um aviso no mural comunitário dizendo **`ご利用の際に`** ('ao utilizar esta instalação'), todas as quatro ferramentas de tempo do N3 entram em foco cristalino!",
     },
     sections: {
@@ -776,7 +786,8 @@ export const LESSONS_87_92 = {
               },
               {
                 en: "Enquanto estou morando no Japão, quero ir ver as folhas de outono de Quioto pelo menos uma vez.",
-                literal: "Japão-em morando-estou enquanto, uma-vez-ao-menos Quioto-de folhas-de-outono ver-para quero-ir",
+                literal:
+                  "Japão-em morando-estou enquanto, uma-vez-ao-menos Quioto-de folhas-de-outono ver-para quero-ir",
               },
               {
                 en: "Enquanto ouvia repetidas vezes, acabei decorando completamente a letra daquela música.",
@@ -800,7 +811,8 @@ export const LESSONS_87_92 = {
             items: [
               {
                 en: "Bem no meio de uma apresentação importante, a energia do projetor caiu de repente.",
-                literal: "importante apresentação-de pleno-meio-em, de-repente projetor-de energia cortou-se-infelizmente",
+                literal:
+                  "importante apresentação-de pleno-meio-em, de-repente projetor-de energia cortou-se-infelizmente",
               },
               {
                 en: "Bem no meio de estar jantando, chegou uma entrega de encomenda.",
@@ -949,13 +961,14 @@ export const LESSONS_87_92 = {
       "n3-l90-q1": {
         prompt: "Escolha a opção mais adequada: 「忘れない（　　）、今の間にノートにメモしておこう。」",
         choices: ["最中に", "うちに", "途中で", "際に"],
-        explanation: "Vない + うちに significa 'antes que [esquecer] aconteça' — aproveitando a janela antes que ela se feche.",
+        explanation:
+          "Vない + うちに significa 'antes que [esquecer] aconteça' — aproveitando a janela antes que ela se feche.",
       },
       "n3-l90-q2": {
-        prompt: "Qual expressão de tempo se encaixa melhor: 「大事な電話をしている（　　）、急にスマホの充電が切れた！」?",
+        prompt:
+          "Qual expressão de tempo se encaixa melhor: 「大事な電話をしている（　　）、急にスマホの充電が切れた！」?",
         choices: ["うちに", "最中に", "際に", "おかげで"],
-        explanation:
-          "Uma interrupção súbita bem no auge de uma ligação ativa é o cenário clássico de 〜最中に.",
+        explanation: "Uma interrupção súbita bem no auge de uma ligação ativa é o cenário clássico de 〜最中に.",
       },
       "n3-l90-q3": {
         prompt: "Complete o anúncio formal da estação: 「お降りの（　　）、足元にご注意ください。」",
@@ -991,7 +1004,8 @@ export const LESSONS_87_92 = {
   "instant-totan-tehajimete": {
     status: "draft",
     hook: {
-      setting: "Domingo à tarde · Saindo da galeria Sunroad de Kichijōji bem na hora em que cai uma pancada de chuva de primavera",
+      setting:
+        "Domingo à tarde · Saindo da galeria Sunroad de Kichijōji bem na hora em que cai uma pancada de chuva de primavera",
       text: "O universo tem um timing cômico impecável. No *exato milissegundo* em que Leo fecha o guarda-chuva e declara que a chuva parou — **`傘を閉じたとたん`** — o céu desaba como um balde virado! Correndo para uma padaria acolhedora do bairro, ele morde um melon-pan **recém-assado** (**`焼きたてのメロンパン`**), avista um antigo amigo de faculdade pela **primeira vez em três anos** (**`三年ぶりに`**) e percebe algo profundo: **só depois de morar no exterior** (**`海外に住んでみてはじめて`**) é que você realmente valoriza o aconchego de uma padaria em um domingo chuvoso. Bem-vindo ao kit mais afiado de instantes do JLPT N3: **`たとたん`**, **`てはじめて`**, **`ぶりに`**, **`たて`**, além dos advérbios elegantes **`すでに`** e **`しばらく`**!",
     },
     sections: {
@@ -1034,7 +1048,8 @@ export const LESSONS_87_92 = {
             items: [
               {
                 en: "Só depois de tentar cozinhar por conta própria é que entendi quanto trabalho dá preparar as refeições todo dia.",
-                literal: "Eu-mesmo-por comida tentar-fazer-pela-primeira-vez, diária preparo-refeição dificuldade entendi.",
+                literal:
+                  "Eu-mesmo-por comida tentar-fazer-pela-primeira-vez, diária preparo-refeição dificuldade entendi.",
               },
               {
                 en: "Só depois de vir ao Japão é que me emocionei com a beleza das flores de cerejeira caindo.",
@@ -1062,7 +1077,8 @@ export const LESSONS_87_92 = {
               },
               {
                 en: "Quando voltei à minha cidade natal pela primeira vez em cinco anos, a paisagem em frente à estação já tinha mudado muito.",
-                literal: "Cinco-anos-primeira-vez cidade-natal-para voltei-quando, frente-estação vista já muito tinha-mudado.",
+                literal:
+                  "Cinco-anos-primeira-vez cidade-natal-para voltei-quando, frente-estação vista já muito tinha-mudado.",
               },
             ],
           },
@@ -1097,7 +1113,8 @@ export const LESSONS_87_92 = {
                 en: "Opa, que cheiro maravilhoso! …Espera? Sentado ali — não é o Daiki, meu colega da faculdade?!",
               },
             ],
-            punchline: "Às vezes uma pancada de chuva de primavera é só o jeito de Tóquio te empurrar para uma padaria quentinha.",
+            punchline:
+              "Às vezes uma pancada de chuva de primavera é só o jeito de Tóquio te empurrar para uma padaria quentinha.",
           },
           {
             title: "Três Anos Depois Com Melon-Pan",
@@ -1113,7 +1130,8 @@ export const LESSONS_87_92 = {
                 en: "Graças à chuva virou um reencontro lindo! Já que estão recém-assados, vamos conversar com calma por um tempo enquanto comemos antes que esfriem.",
               },
             ],
-            punchline: "A maldição do guarda-chuva do Leo oficialmente se pagou com melon-pan quentinho e três anos de conversa em dia.",
+            punchline:
+              "A maldição do guarda-chuva do Leo oficialmente se pagou com melon-pan quentinho e três anos de conversa em dia.",
           },
           {
             title: "Nunca Coloque um Plano Deliberado ou Pedido Depois de 〜たとたん!",
@@ -1187,7 +1205,8 @@ export const LESSONS_87_92 = {
           "本を読んでください。",
           "電気を消すつもりだ。",
         ],
-        explanation: "Pegar no sono profundo é uma reação instantânea e involuntária — a combinação exata para 〜たとたん!",
+        explanation:
+          "Pegar no sono profundo é uma reação instantânea e involuntária — a combinação exata para 〜たとたん!",
       },
       "n3-l91-q2": {
         prompt: "Preencha a lacuna: 「親になって（　　）、自分の母の苦労が本当に分かった。」",
@@ -1211,7 +1230,8 @@ export const LESSONS_87_92 = {
     practiceTools: [
       {
         action: "Treine forma た, forma て e radical ます",
-        reason: "Alternar rápido entre Vた (とたん), Vて (はじめて) e radical Vます (たて) torna o timing do N3 automático.",
+        reason:
+          "Alternar rápido entre Vた (とたん), Vて (はじめて) e radical Vます (たて) torna o timing do N3 automático.",
       },
       {
         action: "Revise vocabulário de tempo e clima do N3",
@@ -1333,7 +1353,8 @@ export const LESSONS_87_92 = {
                 en: "Né?! E ainda ouvi dizer que o cardápio muda a cada estação. Vamos todos juntos qualquer dia desses!",
               },
             ],
-            punchline: "Até uma caminhada de cinco minutos resolvendo tarefas em Kichijōji vira uma revisão ao vivo de JLPT N3.",
+            punchline:
+              "Até uma caminhada de cinco minutos resolvendo tarefas em Kichijōji vira uma revisão ao vivo de JLPT N3.",
           },
           {
             title: "Cinco Kanji de Cada Vez",
@@ -1349,7 +1370,8 @@ export const LESSONS_87_92 = {
                 en: "Isso mesmo! E se você fizer um miniteste a cada semana, toda vez que revisar vai ganhar confiança! Toma, vamos fazer isso comendo dois biscoitos cada um.",
               },
             ],
-            punchline: "Leo trocou imediatamente sua maratona de 80 kanji por cinco kanji por dia — e dois biscoitos para cada um.",
+            punchline:
+              "Leo trocou imediatamente sua maratona de 80 kanji por cinco kanji por dia — e dois biscoitos para cada um.",
           },
           {
             title: "Não Use 〜たびに Com Intervalos Fixos de Tempo ou Número!",
@@ -1480,7 +1502,8 @@ export const WRAP_UPS_87_92 = {
 export const MEDIA_87_92 = {
   "cause-okage-sei-kotokara.hero": {
     alt: "Leo segura anotações de apresentação em uma sala de reuniões enquanto seus colegas aplaudem",
-    caption: "Um despertador quebrado quase fez Leo se atrasar, mas as anotações de Mika o ajudaram a fazer sua apresentação.",
+    caption:
+      "Um despertador quebrado quase fez Leo se atrasar, mas as anotações de Mika o ajudaram a fazer sua apresentação.",
   },
   "cause-okage-sei-kotokara.section.okage-vs-sei": {
     alt: "Dois amigos agradecem a um jardineiro pela ajuda",
@@ -1608,8 +1631,10 @@ export const MEDIA_87_92 = {
 export const META_87_92 = {
   "cause-okage-sei-kotokara": {
     title: "Graças a, Por Culpa de e Pelo Fato de (おかげで・せいで・ことから・なぜなら)",
-    subtitle: "Atribuindo mérito (おかげで), culpa (せいで), causas de nomes/inferências (ことから) e motivos formais (なぜなら・そのために)",
-    summary: "Mandar bem em uma apresentação graças às anotações da Mika (おかげで) depois de quase perder o trem por causa de um despertador quebrado (せいで) torna causa positiva vs. negativa algo natural.",
+    subtitle:
+      "Atribuindo mérito (おかげで), culpa (せいで), causas de nomes/inferências (ことから) e motivos formais (なぜなら・そのために)",
+    summary:
+      "Mandar bem em uma apresentação graças às anotações da Mika (おかげで) depois de quase perder o trem por causa de um despertador quebrado (せいで) torna causa positiva vs. negativa algo natural.",
     focusPoints: [
       "Mérito (〜おかげで) vs. culpa (〜せいで)",
       "Inferência / origem de um nome: 〜ことから",
@@ -1618,8 +1643,10 @@ export const META_87_92 = {
   },
   "purpose-tame-youni-niwa": {
     title: "A Fim de e Após Fazer (ために・ように・には・上で)",
-    subtitle: "Escolhendo entre ために controlável, ように voltado a metas, には ('para alcançar') e o pré-requisito 上で",
-    summary: "Estudar japonês para conseguir ler romances (読めるように) vs. guardar dinheiro para viajar (旅行するために) finalmente resolve o clássico dilema ために vs. ように — além dos formais には e 上で.",
+    subtitle:
+      "Escolhendo entre ために controlável, ように voltado a metas, には ('para alcançar') e o pré-requisito 上で",
+    summary:
+      "Estudar japonês para conseguir ler romances (読めるように) vs. guardar dinheiro para viajar (旅行するために) finalmente resolve o clássico dilema ために vs. ように — além dos formais には e 上で.",
     focusPoints: [
       "Propósito/benefício controlável (〜ために) vs. meta de estado/potencial (〜ように)",
       "O que é preciso para alcançar X: 〜には",
@@ -1629,7 +1656,8 @@ export const META_87_92 = {
   "so-much-that-amari-kekka": {
     title: "Tanto Que... e No Fim das Contas (あまり・あまりにも・結果・結局・ついに)",
     subtitle: "Causa extrema com あまり / あまりにも e fechamento de resultados com 結果, 結局 e ついに",
-    summary: "Ficar tão nervoso antes de um discurso que esquece a própria piada (緊張のあまり) — e ainda arrancar risadas no fim (結局 / ついに) — une causa e desfecho.",
+    summary:
+      "Ficar tão nervoso antes de um discurso que esquece a própria piada (緊張のあまり) — e ainda arrancar risadas no fim (結局 / ついに) — une causa e desfecho.",
     focusPoints: [
       "Tanto que / excessivamente: 〜あまり e あまりにも",
       "Resultado de esforço contínuo: 〜た結果",
@@ -1638,8 +1666,10 @@ export const META_87_92 = {
   },
   "timing-uchini-saichuu-tochuu": {
     title: "Antes Que Esfrie, No Meio da Ação e No Caminho (うちに・最中に・途中で・際に)",
-    subtitle: "Aproveitando janelas passageiras (うちに), interrupções inconvenientes (最中に), eventos no trajeto (途中で) e ocasiões formais (際に)",
-    summary: "Comer torrada antes que esfrie (冷めないうちに), receber uma ligação no meio do banho (最中に) e encontrar Kenji-san a caminho da estação (途中で) dão vida ao timing do N3.",
+    subtitle:
+      "Aproveitando janelas passageiras (うちに), interrupções inconvenientes (最中に), eventos no trajeto (途中で) e ocasiões formais (際に)",
+    summary:
+      "Comer torrada antes que esfrie (冷めないうちに), receber uma ligação no meio do banho (最中に) e encontrar Kenji-san a caminho da estação (途中で) dão vida ao timing do N3.",
     focusPoints: [
       "Enquanto / antes que um estado mude: 〜うちに e 〜ないうちに",
       "Bem no meio de (geralmente interrompido): 〜最中に",
@@ -1648,8 +1678,10 @@ export const META_87_92 = {
   },
   "instant-totan-tehajimete": {
     title: "No Exato Instante e Recém-Feito (たとたん・てはじめて・ぶりに・たて)",
-    subtitle: "Reações instantâneas (たとたん), percepções tardias (てはじめて), primeira vez em tempos (ぶりに) e recém-feito (たて)",
-    summary: "Sair na rua só para cair chuva no exato instante em que fecha o guarda-chuva (たとたん), provar pão recém-assado (焼きたて) e rever um velho amigo pela primeira vez em três anos (三年ぶりに).",
+    subtitle:
+      "Reações instantâneas (たとたん), percepções tardias (てはじめて), primeira vez em tempos (ぶりに) e recém-feito (たて)",
+    summary:
+      "Sair na rua só para cair chuva no exato instante em que fecha o guarda-chuva (たとたん), provar pão recém-assado (焼きたて) e rever um velho amigo pela primeira vez em três anos (三年ぶりに).",
     focusPoints: [
       "No exato instante (inesperado): 〜たとたん",
       "Só depois de X é que percebi: 〜てはじめて",
@@ -1658,8 +1690,10 @@ export const META_87_92 = {
   },
   "frequency-tabi-goto-tsuide": {
     title: "Toda Vez, Por Todo e Aproveitando (たびに・ごとに・中・ついでに・ずつ)",
-    subtitle: "Repetição (たびに・ごとに), duração/extensão (中), dois coelhos com uma cajadada (ついでに), de uma vez só (一度に) e de cada vez (ずつ)",
-    summary: "Postar uma carta aproveitando a ida ao mercado (ついでに) e estudar japonês duas páginas de cada vez (二ページずつ) em vez de tudo de uma vez (一度に).",
+    subtitle:
+      "Repetição (たびに・ごとに), duração/extensão (中), dois coelhos com uma cajadada (ついでに), de uma vez só (一度に) e de cada vez (ずつ)",
+    summary:
+      "Postar uma carta aproveitando a ida ao mercado (ついでに) e estudar japonês duas páginas de cada vez (二ページずつ) em vez de tudo de uma vez (一度に).",
     focusPoints: [
       "Toda vez (〜たびに) vs. intervalos regulares/cada (〜ごとに)",
       "Durante / por todo: 〜中 (ちゅう vs. じゅう)",

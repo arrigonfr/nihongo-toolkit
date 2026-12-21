@@ -13,8 +13,7 @@ export const LESSONS_65_67 = {
   "two-faces-of-souda": {
     status: "draft",
     hook: {
-      setting:
-        "10h15 · Encostando o nariz na vitrine aquecida de uma padaria recém-inaugurada em Kichijōji",
+      setting: "10h15 · Encostando o nariz na vitrine aquecida de uma padaria recém-inaugurada em Kichijōji",
       text: "Leo aponta para um melon-pan dourado e coberto de açúcar brilhando sob as luzes da padaria e quer dizer: 'Nossa, isso **parece delicioso**!' Um único caractere hiragana — **`い`** — separa soar natural de soar um pouco hilário! **`おいしそう`** (tirando o `い`) significa *'Parece delicioso!'* (julgando com seus próprios olhos!). Mantenha esse `い` — **`おいしいそうだ`** — e de repente passa a significar *'Ouvi dizer que é delicioso!'* (boato/relato de outra pessoa!). Hoje vamos desembaraçar lado a lado as **Duas Faces de `そうだ`**, além das duas armadilhas famosas **`いい → よさそう`** e **`ない → なさそう`**, para você nunca mais confundir o que vê com o que ouviu falar.",
     },
     sections: {
@@ -212,20 +211,17 @@ export const LESSONS_65_67 = {
           "このチーズケーキはおいしいだそうです！",
           "このチーズケーキはおいしくそうです！",
         ],
-        explanation:
-          "Aparência visual retira o い final de adjetivos い: おいしそうです ('parece delicioso').",
+        explanation: "Aparência visual retira o い final de adjetivos い: おいしそうです ('parece delicioso').",
       },
       "l65-check-hearsay": {
-        prompt:
-          "Você leu em um guia turístico que Quioto fica muito cheia em novembro. Como relatar essa informação?",
+        prompt: "Você leu em um guia turístico que Quioto fica muito cheia em novembro. Como relatar essa informação?",
         choices: [
           "十一月の京都はとても混みそうです。",
           "十一月の京都はとても混んでいるそうです。",
           "十一月の京都はとても混みだそうです。",
           "十一月の京都はとても混んでなさそうです。",
         ],
-        explanation:
-          "Relato ('ouvi dizer / li que...') mantém a forma simples completa: 混んでいるそうです.",
+        explanation: "Relato ('ouvi dizer / li que...') mantém a forma simples completa: 混んでいるそうです.",
       },
       "l65-check-yosasou": {
         prompt: "Como se diz 'Este hotel parece bom (いい)' usando o そうだ visual?",
@@ -247,8 +243,7 @@ export const LESSONS_65_67 = {
           "コーヒーがこぼれたそうです！",
           "コーヒーがこぼれなさそうです！",
         ],
-        explanation:
-          "'Parece prestes a acontecer a qualquer segundo' usa V(radical ます) + そうです: こぼれそうです！",
+        explanation: "'Parece prestes a acontecer a qualquer segundo' usa V(radical ます) + そうです: こぼれそうです！",
       },
     },
     takeaway:
@@ -448,8 +443,7 @@ export const LESSONS_65_67 = {
           "もう閉まったのみたいです。",
           "もう閉まっただみたいです。",
         ],
-        explanation:
-          "Dedução sensorial direta usa forma simples + みたいです (ou ようです): 閉まったみたいです.",
+        explanation: "Dedução sensorial direta usa forma simples + みたいです (ou ようです): 閉まったみたいです.",
       },
       "l66-check-harurashii": {
         prompt:
@@ -688,16 +682,14 @@ export const LESSONS_65_67 = {
     ],
     miniChecks: {
       "l67-check-gasuru": {
-        prompt:
-          "Você entra na cozinha e sente o aroma delicioso de curry. Como se diz 'Está com cheiro de curry!'?",
+        prompt: "Você entra na cozinha e sente o aroma delicioso de curry. Como se diz 'Está com cheiro de curry!'?",
         choices: [
           "カレーのにおいをします！",
           "カレーのにおいがします！",
           "カレーのにおいにします！",
           "カレーのにおいでします！",
         ],
-        explanation:
-          "Sensações (cheiro, som, voz, sabor, pressentimento) sempre usam がする: カレーのにおいがします！",
+        explanation: "Sensações (cheiro, som, voz, sabor, pressentimento) sempre usam がする: カレーのにおいがします！",
       },
       "l67-check-nimieru": {
         prompt: "Como se diz 'Com paredes brancas, o quarto parece espaçoso (広い)'?",

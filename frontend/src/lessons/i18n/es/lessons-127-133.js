@@ -36,11 +36,13 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "En términos de presupuesto, se pasa un poco, pero considerando la buena calidad resulta convincente.",
-                literal: "Presupuesto-desde decir-cuando, un-poco pasado-está-pero, calidad-de bondad considerar-si convincente.",
+                literal:
+                  "Presupuesto-desde decir-cuando, un-poco pasado-está-pero, calidad-de bondad considerar-si convincente.",
               },
               {
                 en: "Visto con ojos de profesional, al parecer todavía hay margen de mejora en esta combinación de colores.",
-                literal: "Profesional-de ojos-desde mirar-cuando, esta combinación-de-colores-en aún mejora-de margen existe se-dice.",
+                literal:
+                  "Profesional-de ojos-desde mirar-cuando, esta combinación-de-colores-en aún mejora-de margen existe se-dice.",
               },
             ],
           },
@@ -84,7 +86,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Incluso a juzgar solo por el aroma a mantequilla que flota afuera, esta panadería nueva es de verdad auténtica.",
-                literal: "Esta nueva panadería, tienda-afuera flotando mantequilla-de aroma-desde-incluso auténtica-es.",
+                literal:
+                  "Esta nueva panadería, tienda-afuera flotando mantequilla-de aroma-desde-incluso auténtica-es.",
               },
               {
                 en: "Incluso solo por su actitud cotidiana, se percibe su carácter muy sincero.",
@@ -152,7 +155,8 @@ export const LESSONS_127_133 = {
           {
             title: "¡No pongas un sustantivo suelto directamente antes de ところを見ると!",
             wrong: {
-              literal: "ところを見ると exige una cláusula VERBAL (no un sustantivo suelto —¡usa からすると para sustantivos!).",
+              literal:
+                "ところを見ると exige una cláusula VERBAL (no un sustantivo suelto —¡usa からすると para sustantivos!).",
             },
             right: {
               en: "A juzgar por su expresión, al parecer aprobó. / Al verlo sonreír, al parecer aprobó.",
@@ -161,7 +165,8 @@ export const LESSONS_127_133 = {
               "Pista sustantiva → N + からすると / からして. Observación de una cláusula verbal en vivo → V(simple) + ところを見ると.",
           },
           {
-            title: "Asegúrate de que la conclusión de 〜ところを見ると sea una inferencia (¡no un hecho personal ya sabido!)",
+            title:
+              "Asegúrate de que la conclusión de 〜ところを見ると sea una inferencia (¡no un hecho personal ya sabido!)",
             wrong: {
               literal: "¡No «deduces» tus propias preferencias mirándote a ti mismo!",
             },
@@ -217,7 +222,8 @@ export const LESSONS_127_133 = {
       {
         name: "文解き · Fumitoki",
         action: "Comparar から言うと, からすると y ところを見ると",
-        reason: "Nota cómo las pistas sustantivas vs. las cláusulas verbales seleccionan el marcador de evidencia exacto.",
+        reason:
+          "Nota cómo las pistas sustantivas vs. las cláusulas verbales seleccionan el marcador de evidencia exacto.",
       },
       {
         name: "語彙 · Goi",
@@ -255,7 +261,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Desde la perspectiva de él, que siempre está ocupado, poder dormir en casa todo el día en un día libre ya es el mayor lujo.",
-                literal: "Habitualmente ocupado él-desde-perspectiva, día-libre todo-el-día casa-en poder-dormir-solo máximo lujo-es.",
+                literal:
+                  "Habitualmente ocupado él-desde-perspectiva, día-libre todo-el-día casa-en poder-dormir-solo máximo lujo-es.",
               },
             ],
           },
@@ -275,7 +282,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Por razones de seguridad, la terraza de la azotea permanecerá cerrada mientras se acerque el tifón.",
-                literal: "Seguridad-en-cuanto-a-de razón-por, tifón-acercándose-durante azotea-terraza cerramos-humildemente.",
+                literal:
+                  "Seguridad-en-cuanto-a-de razón-por, tifón-acercándose-durante azotea-terraza cerramos-humildemente.",
               },
               {
                 en: "Aunque legalmente no haya problema, hay cosas que conviene cuidar por cortesía.",
@@ -299,7 +307,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "A partir de los resultados de esta encuesta, se considera que la cantidad de personas que desean trabajar desde casa seguirá aumentando.",
-                literal: "Esta encuesta-resultado-desde, teletrabajo solicitantes en-adelante-también aumentan que puede-pensarse.",
+                literal:
+                  "Esta encuesta-resultado-desde, teletrabajo solicitantes en-adelante-también aumentan que puede-pensarse.",
               },
               {
                 en: "Para que sea fácil de entender incluso para principiantes, lo diseñé en un formato con ilustraciones.",
@@ -362,7 +371,8 @@ export const LESSONS_127_133 = {
                 en: "¡Listo, aprobado! Con este formato, se puede esperar que todo el personal aproveche el sistema con comodidad.",
               },
             ],
-            punchline: "El nuevo manual con preguntas y respuestas se lanzó el lunes y recibió reacciones de cinco estrellas de todos los empleados nuevos.",
+            punchline:
+              "El nuevo manual con preguntas y respuestas se lanzó el lunes y recibió reacciones de cinco estrellas de todos los empleados nuevos.",
           },
           {
             title: "¡No leas 〜上 como うえ justo después de un sustantivo de dos kanji!",
@@ -390,10 +400,16 @@ export const LESSONS_127_133 = {
       },
     },
     vocabulary: [
-      { meaning: "desde la perspectiva de [persona] / en los zapatos de [persona]", note: "親にすれば, 新入社員にしたら" },
+      {
+        meaning: "desde la perspectiva de [persona] / en los zapatos de [persona]",
+        note: "親にすれば, 新入社員にしたら",
+      },
       { meaning: "en términos de ~ / en el papel / en el plano de ~", note: "計算の上では, 法律の上では" },
       { meaning: "en términos de ~ / por motivos de [campo] (formal)", note: "安全上, 法律上, 健康上, 仕事上" },
-      { meaning: "se puede considerar que ~ / se estima probable", note: "Marcador objetivo de tesis en ensayos e informes" },
+      {
+        meaning: "se puede considerar que ~ / se estima probable",
+        note: "Marcador objetivo de tesis en ensayos e informes",
+      },
       { meaning: "de una manera como ~ / con un formato como ~", note: "こんなふうに, Q&Aというふうに" },
       { meaning: "reglamento interno de la empresa / política interna", note: "社内規定の上では" },
       { meaning: "visitas regulares a una clínica u hospital", note: "通院や健康上の理由" },
@@ -422,8 +438,7 @@ export const LESSONS_127_133 = {
         prompt:
           "Completa la explicación de formato: 「初めての人にも分かるように、『ステップ1、ステップ2』（　　）番号をつけた。」",
         choices: ["というふうに", "にすれば", "上は", "に相違ない"],
-        explanation:
-          "Describir cómo se organiza o formatea algo («a la manera de Paso 1, Paso 2») usa 〜というふうに.",
+        explanation: "Describir cómo se organiza o formatea algo («a la manera de Paso 1, Paso 2») usa 〜というふうに.",
       },
     },
     takeaway:
@@ -445,7 +460,8 @@ export const LESSONS_127_133 = {
   "apparently-and-fear-osore": {
     status: "draft",
     hook: {
-      setting: "Viernes por la tarde · Observando oscuras nubes de tifón reunirse afuera del ventanal alto de Kissaten Kohaku",
+      setting:
+        "Viernes por la tarde · Observando oscuras nubes de tifón reunirse afuera del ventanal alto de Kissaten Kohaku",
       text: "El televisor sobre la barra muestra un boletín meteorológico: «¡Esta noche existe **riesgo de** lluvias intensas en Tokio (**`大雨の恐れがある`**)!». Kenji-san mira hacia afuera y murmura: «**Al parecer** el tifón está llegando antes de lo previsto (**`どうやら早まりそうだ`**); **probablemente** los trenes de la noche se retrasen (**`恐らく遅れるだろう`**)». Mientras tanto, Mochi permanece sentado en el alféizar mirando las gotas de lluvia con aire **extrañamente nostálgico** (**`寂しげに`**), **como si** pudiera predecir el minuto exacto en que golpeará la tormenta (**`嵐を予知しているかのように`**). ¡Cinco expresivas herramientas del JLPT N2 para la especulación, las advertencias y las imágenes literarias en una sola tarde de tormenta!",
     },
     sections: {
@@ -488,7 +504,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Debido a que se acerca un fuerte tifón, existe el riesgo de que se suspenda el servicio de algunos trenes.",
-                literal: "Fuerte tifón acercándose-porque, parte-de trenes suspensión-de-servicio volverse temor-existe.",
+                literal:
+                  "Fuerte tifón acercándose-porque, parte-de trenes suspensión-de-servicio volverse temor-existe.",
               },
               {
                 en: "Como existe el riesgo de que se filtre información personal, evitemos ingresarla en redes Wi-Fi públicas.",
@@ -512,8 +529,7 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Ella miró hacia acá con un rostro que parecía querer decir algo, pero al final se marchó sin decir una palabra.",
-                literal:
-                  "Ella algo querer-decir-ge-na rostro-con aquí miró-pero, al-final nada sin-decir se-fue.",
+                literal: "Ella algo querer-decir-ge-na rostro-con aquí miró-pero, al-final nada sin-decir se-fue.",
               },
               {
                 en: "Aunque hasta hace un momento estaba hecho un manojo de nervios, pone cara tranquila justo como si nada hubiera pasado.",
@@ -575,12 +591,14 @@ export const LESSONS_127_133 = {
                 en: "Jaja, la verdad es que hace un rato se quedó sin una segunda ración de premios y solo tiene aire de inconformidad. Toma, Mochi, te doy solo un bocadito.",
               },
             ],
-            punchline: "En el instante en que el premio tocó la barra, Mochi trotó hacia allá como si el tifón jamás hubiera existido.",
+            punchline:
+              "En el instante en que el premio tocó la barra, Mochi trotó hacia allá como si el tifón jamás hubiera existido.",
           },
           {
             title: "¡Nunca uses 〜恐れがある para resultados deseables o felices!",
             wrong: {
-              literal: "恐れ significa literalmente «temor/peligro» —¡no trates aprobar un examen como un desastre natural!",
+              literal:
+                "恐れ significa literalmente «temor/peligro» —¡no trates aprobar un examen como un desastre natural!",
             },
             right: {
               en: "Si sigues esforzándote, existe la posibilidad de que apruebes el próximo año.",
@@ -591,7 +609,8 @@ export const LESSONS_127_133 = {
           {
             title: "¡No unas 〜げ a adjetivos físicos u objetivos!",
             wrong: {
-              literal: "げ solo expresa emociones o sentimientos interiores visibles (嬉しげ, 悲しげ, 不安げ), ¡no sabor!",
+              literal:
+                "げ solo expresa emociones o sentimientos interiores visibles (嬉しげ, 悲しげ, 不安げ), ¡no sabor!",
             },
             right: {
               en: "La comida de este restaurante se ve súper deliciosa.",
@@ -603,8 +622,14 @@ export const LESSONS_127_133 = {
       },
     },
     vocabulary: [
-      { meaning: "al parecer ~ / parece que ~ (por pistas sutiles)", note: "Se combina con ようだ / らしい / みたいだ" },
-      { meaning: "probablemente / lo más seguro (gemelo formal de たぶん)", note: "Se combina con だろう / でしょう / と思う" },
+      {
+        meaning: "al parecer ~ / parece que ~ (por pistas sutiles)",
+        note: "Se combina con ようだ / らしい / みたいだ",
+      },
+      {
+        meaning: "probablemente / lo más seguro (gemelo formal de たぶん)",
+        note: "Se combina con だろう / でしょう / と思う",
+      },
       { meaning: "escuché que ~ / algo sobre ~ (rumor informal)", note: "体調が悪いとかで休んだ" },
       { meaning: "existe el riesgo/peligro de ~ (advertencia formal)", note: "Solo para resultados negativos" },
       { meaning: "con aspecto de sentir [emoción] (adj. な literario)", note: "寂しげ, 嬉しげ, 言いたげ, 不満げ" },
@@ -617,7 +642,8 @@ export const LESSONS_127_133 = {
       "n2-l129-q1": {
         prompt: "Elige la advertencia formal de riesgo: 「このまま乾燥が続くと、山火事が発生する（　　）。」",
         choices: ["恐れがある", "かのように", "とかで", "げだ"],
-        explanation: "Advertir formalmente sobre un resultado peligroso (incendios forestales) lleva V(dicc.) + 恐れがある.",
+        explanation:
+          "Advertir formalmente sobre un resultado peligroso (incendios forestales) lleva V(dicc.) + 恐れがある.",
       },
       "n2-l129-q2": {
         prompt: "Completa el espacio: 「彼女は初めて来た場所なのに、昔から住んでいた（　　）詳しい。」",
@@ -632,7 +658,8 @@ export const LESSONS_127_133 = {
           "外は暑げな天気だ。",
           "駅まで遠げに歩いた。",
         ],
-        explanation: "〜げ se une a palabras de emoción o actitud interior (不安げな表情 = «una expresión de aire inquieto»).",
+        explanation:
+          "〜げ se une a palabras de emoción o actitud interior (不安げな表情 = «una expresión de aire inquieto»).",
       },
       "n2-l129-q4": {
         prompt: "Completa la deducción basada en pistas: 「鍵も靴もない。（　　）もう出かけたらしい。」",
@@ -659,7 +686,8 @@ export const LESSONS_127_133 = {
   "precisely-because-dakeni": {
     status: "draft",
     hook: {
-      setting: "Domingo por la tarde · Probando el tueste especial del 30.º aniversario de Kenji-san en Kissaten Kohaku",
+      setting:
+        "Domingo por la tarde · Probando el tueste especial del 30.º aniversario de Kenji-san en Kissaten Kohaku",
       text: "Kenji-san sirve una taza especial de aniversario tostada con raros granos de altura. Leo da un sorbo y sonríe radiante: «**Como era de esperar de** treinta años de experiencia tostando (**`三十年焙煎してきただけあって`**), este aroma está a otro nivel —¡realmente **hace honor a** su reputación (**`評判だけのことはある`**)!». Kenji-san sonríe con calidez: «**Precisamente porque** tú mismo has estudiado tanto (**`努力してきただけに`**), notas los detalles finos —al fin y al cabo, **solo después de esforzarte tú mismo** (**`自分で経験してこそ`**) el sabor cala de verdad». ¡Cinco potentes marcos de énfasis del JLPT N2 construidos con **`だけ`** y **`こそ`**!",
     },
     sections: {
@@ -678,7 +706,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Como era de esperar de un pueblo costero de Hokkaido, la frescura de los mariscos es extraordinaria.",
-                literal: "Como-era-de-esperar Hokkaido pueblo-costero mérito-teniendo, mar-de frutos frescura excepcional-es.",
+                literal:
+                  "Como-era-de-esperar Hokkaido pueblo-costero mérito-teniendo, mar-de frutos frescura excepcional-es.",
               },
               {
                 en: "Haciendo verdadero honor a haber practicado sin falta todos los días, la presentación real fue espléndida.",
@@ -703,7 +732,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Con mayor razón porque las expectativas eran tan altas, la frustración de perder el partido también fue enorme.",
-                literal: "Expectativas grandes-eran precisamente-porque, partido-en perdió frustración-también grande-fue.",
+                literal:
+                  "Expectativas grandes-eran precisamente-porque, partido-en perdió frustración-también grande-fue.",
               },
               {
                 en: "Precisamente porque es una ubicación práctica frente a la estación, el alquiler también está fijado un poco más alto que en los alrededores.",
@@ -770,7 +800,8 @@ export const LESSONS_127_133 = {
                 en: "Gracias a los dos. Precisamente porque es un hito especial como el 30.º aniversario, esta mañana lo preparé más nervioso que de costumbre.",
               },
             ],
-            punchline: "Incluso después de treinta años, Kenji-san seguía tratando cada vertido como el día de la inauguración.",
+            punchline:
+              "Incluso después de treinta años, Kenji-san seguía tratando cada vertido como el día de la inauguración.",
           },
           {
             title: "Lo que enseñan treinta años",
@@ -795,7 +826,8 @@ export const LESSONS_127_133 = {
           {
             title: "¡Nunca uses 〜だけあって para decepciones negativas o mala suerte!",
             wrong: {
-              literal: "だけあって SOLO elogia resultados positivos merecidos —para una decepción intensificada, ¡usa だけに!",
+              literal:
+                "だけあって SOLO elogia resultados positivos merecidos —para una decepción intensificada, ¡usa だけに!",
             },
             right: {
               en: "Con mayor razón porque era una excursión que esperaba con ilusión, me entristece que se haya cancelado por la lluvia.",
@@ -866,7 +898,8 @@ export const LESSONS_127_133 = {
       {
         name: "文解き · Fumitoki",
         action: "Comparar だけあって, だけに y てこそ",
-        reason: "Identifica cómo el elogio solo positivo difiere de la intensidad reforzada y las verdades atemporales.",
+        reason:
+          "Identifica cómo el elogio solo positivo difiere de la intensidad reforzada y las verdades atemporales.",
       },
       {
         name: "語彙 · Goi",
@@ -879,7 +912,8 @@ export const LESSONS_127_133 = {
   "worth-it-kai-sekkaku-semete": {
     status: "draft",
     hook: {
-      setting: "Sábado, 5:45 a. m. · Llegando a la cima del monte Takao entre una densa neblina matinal para ver el amanecer",
+      setting:
+        "Sábado, 5:45 a. m. · Llegando a la cima del monte Takao entre una densa neblina matinal para ver el amanecer",
       text: "Leo y Mika se levantan a las 4:00 a. m. y caminan dos horas entre la neblina húmeda de la mañana —¡solo para que las nubes oculten el horizonte! Justo cuando suspiran, la neblina se abre durante cinco minutos dorados y baña el monte Fuji de luz rosada. Leo celebra: «¡Solo esa vista hizo que **valiera la pena subir** (**`登った甲斐があった`**)!». Mika sonríe: «Aunque haya sido breve, **al menos** no llovió —¡eso **ya es mejor que nada** (**`雨が降らなかっただけましだ`**)! Y **ya que vinimos hasta acá con tanto esfuerzo** (**`せっかくここまで来たんだから`**), **al menos** comamos soba caliente en la cima (**`せめて温かいそばを食べよう`**)!». ¡Seis cálidas y profundamente humanas herramientas del JLPT N2 sobre el esfuerzo y el lado positivo!",
     },
     sections: {
@@ -949,7 +983,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Aunque una hora al día sea imposible, procuro al menos leer diez minutos antes de dormir.",
-                literal: "Cada-día una-hora imposible-aunque, al-menos dormir-antes 10-minutos-solo libro leer procuro.",
+                literal:
+                  "Cada-día una-hora imposible-aunque, al-menos dormir-antes 10-minutos-solo libro leer procuro.",
               },
             ],
           },
@@ -987,7 +1022,8 @@ export const LESSONS_127_133 = {
                 en: "¡Ah, espera! ¡La neblina del cielo del este se está despejando de golpe! ¡¡El monte Fuji brilla de color rosado!!",
               },
             ],
-            punchline: "Durante cinco minutos impresionantes, el amanecer convirtió toda la llanura de Kantō en oro hilado.",
+            punchline:
+              "Durante cinco minutos impresionantes, el amanecer convirtió toda la llanura de Kantō en oro hilado.",
           },
           {
             title: "Soba bien merecido en la cima",
@@ -1039,15 +1075,22 @@ export const LESSONS_127_133 = {
       { meaning: "al menos hacer todo lo posible / tanto como se pueda", note: "やるだけはやってみよう" },
       { meaning: "mejor que nada / ¡al menos [lado positivo]!", note: "雨が降らなかっただけましだ" },
       { meaning: "si solo fuera A vaya y pase, ¡pero B…!", note: "一度ならまだしも" },
-      { meaning: "con esfuerzo especial / ya que nos tomamos esta molestia", note: "せっかく〜のだから / せっかく〜のに" },
-      { meaning: "al menos / por lo menos (deseo mínimo modesto)", note: "Se combina con 〜たい / 〜てほしい / 〜だけでも" },
+      {
+        meaning: "con esfuerzo especial / ya que nos tomamos esta molestia",
+        note: "せっかく〜のだから / せっかく〜のに",
+      },
+      {
+        meaning: "al menos / por lo menos (deseo mínimo modesto)",
+        note: "Se combina con 〜たい / 〜てほしい / 〜だけでも",
+      },
       { meaning: "descenso de una montaña", note: "Contrasta con 登山 (subir una montaña)" },
       { meaning: "por cuenta propia / con las propias fuerzas", note: "自力で登る" },
       { meaning: "ganar un premio / obtener un puesto en un concurso", note: "コンクールで入賞する" },
     ],
     miniChecks: {
       "n2-l131-q1": {
-        prompt: "Elige el patrón de esfuerzo recompensado: 「一か月もかけて準備した（　　）、イベントは大成功だった。」",
+        prompt:
+          "Elige el patrón de esfuerzo recompensado: 「一か月もかけて準備した（　　）、イベントは大成功だった。」",
         choices: ["甲斐があって", "だけましだ", "ならまだしも", "恐れがあって"],
         explanation: "¡Vた + 甲斐があって celebra que el trabajo duro dio frutos en un gran resultado!",
       },
@@ -1055,7 +1098,8 @@ export const LESSONS_127_133 = {
         prompt:
           "Completa el espacio para un lado positivo: 「スマホを落として画面にひびが入ったけど、ちゃんと動く（　　）。」",
         choices: ["だけましだ", "甲斐がある", "ならまだしも", "てこそ"],
-        explanation: "Encontrar el lado positivo («al menos sigue funcionando, así que pudo ser peor») usa 〜だけましだ.",
+        explanation:
+          "Encontrar el lado positivo («al menos sigue funcionando, así que pudo ser peor») usa 〜だけましだ.",
       },
       "n2-l131-q3": {
         prompt: "Completa el deseo modesto: 「海外旅行は無理でも、（　　）近くの温泉くらいには行きたいなあ。」",
@@ -1093,7 +1137,8 @@ export const LESSONS_127_133 = {
   "now-that-ijouwa-karaniwa": {
     status: "draft",
     hook: {
-      setting: "Lunes a la hora del almuerzo · Inscribiéndose en el medio maratón vecinal de Kichijōji junto a Sato-san",
+      setting:
+        "Lunes a la hora del almuerzo · Inscribiéndose en el medio maratón vecinal de Kichijōji junto a Sato-san",
       text: "Al hacer clic en el gran botón rojo de «Confirmar inscripción» para el medio maratón de Kichijōji, Leo se da cuenta de que oficialmente **no hay vuelta atrás**. Endereza los hombros y declara: «**Ahora que** me inscribí (**`申し込んだからには`**), ¡voy a terminar hasta el último kilómetro!». Sato-san le devuelve la sonrisa: «**Ya que** se lo prometimos al gerente Takahashi (**`約束した以上は`**), no podemos rendirnos a mitad de camino —y **llegados a este punto** (**`こうなった上は`**), ¡entrenemos juntos! **Si es así** (**`それなら`**), ¡trotamos alrededor del parque Inokashira esta noche!». ¡Cuatro precisos marcos del JLPT N2 de compromiso y consecuencia!",
     },
     sections: {
@@ -1116,7 +1161,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Ya que me tomo la molestia de asistir a una escuela especializada, quiero adquirir las habilidades con seguridad.",
-                literal: "Con-esfuerzo especializada escuela-a asistir ya-que, con-seguridad habilidades quiero-adquirir.",
+                literal:
+                  "Con-esfuerzo especializada escuela-a asistir ya-que, con-seguridad habilidades quiero-adquirir.",
               },
             ],
           },
@@ -1140,7 +1186,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Ahora que he sido nombrado líder del equipo, quiero responder a las expectativas con todas mis fuerzas.",
-                literal: "Líder-de-equipo-como nombrado-fui sobre-en-cuanto-a, toda-fuerza-con expectativas responder-quiero pienso.",
+                literal:
+                  "Líder-de-equipo-como nombrado-fui sobre-en-cuanto-a, toda-fuerza-con expectativas responder-quiero pienso.",
               },
             ],
           },
@@ -1160,7 +1207,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "¿Dicen que el estacionamiento frente a la estación está lleno? En ese caso, parece más rápido ir en tren.",
-                literal: "Frente-a-estación estacionamiento lleno-está-se-dice? Eso-si tren-en ir-lado más-rápido-parece.",
+                literal:
+                  "Frente-a-estación estacionamiento lleno-está-se-dice? Eso-si tren-en ir-lado más-rápido-parece.",
               },
               {
                 en: "El pronóstico dice que pronto dejará de llover. Si es así, ¿nos quedamos un rato más relajados en el café antes de salir?",
@@ -1284,8 +1332,7 @@ export const LESSONS_127_133 = {
           "Aceptar una situación irreversible con determinación firme («ahora que llegamos a esto») usa 〜上は.",
       },
       "n2-l132-q4": {
-        prompt:
-          "Completa el giro conversacional: 「『今週は水曜だけ空いてます』『（　　）、水曜日に会いましょう！』」",
+        prompt: "Completa el giro conversacional: 「『今週は水曜だけ空いてます』『（　　）、水曜日に会いましょう！』」",
         choices: ["それなら", "からには", "上は", "恐らく"],
         explanation: "それなら («En ese caso / Si es así») gira con naturalidad hacia un plan siguiente.",
       },
@@ -1309,7 +1356,8 @@ export const LESSONS_127_133 = {
   "unless-and-bad-if-n2": {
     status: "draft",
     hook: {
-      setting: "Martes, 10:15 p. m. · Mirando un error persistente en la laptop de Leo mientras se frota los ojos cansados",
+      setting:
+        "Martes, 10:15 p. m. · Mirando un error persistente en la laptop de Leo mientras se frota los ojos cansados",
       text: "Leo lleva dos horas persiguiendo un error escurridizo, **escribiendo código y borrándolo una y otra vez** (**`書いては消し、書いては消し`**). Cuando Sato-san le escribe por el chat, le deja cuatro advertencias condicionales clásicas del JLPT N2 en un solo mensaje: «**A menos que** revises los registros directamente, no encontrarás la causa (**`ログを見てみないことには分からない`**) —y **si sigues** saltándote el sueño así (**`そんなふうに寝ないでいては / そんなようでは`**), ¡te vas a agotar antes del viernes! **Mientras** estés sano (**`元気である限り`**), ¡mañana podemos arreglar cualquier cosa!». ¡Cuatro afilados marcos condicionales y repetitivos del JLPT N2!",
     },
     sections: {
@@ -1358,7 +1406,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Si sigues conteniéndote tanto, lo que de verdad quieres decir no se transmitirá.",
-                literal: "Tanto conteniéndose-solo-estando-en-cuanto-a, propio verdaderamente querer-decir-cosa no-se-transmite.",
+                literal:
+                  "Tanto conteniéndose-solo-estando-en-cuanto-a, propio verdaderamente querer-decir-cosa no-se-transmite.",
               },
             ],
           },
@@ -1378,7 +1427,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Cuando se acerca el examen, abro y cierro el libro de consulta una y otra vez, sintiéndome inquieto.",
-                literal: "Examen se-acerca-cuando, libro-de-consulta abriendo-y cerrando, inquieto sentimiento se-vuelve.",
+                literal:
+                  "Examen se-acerca-cuando, libro-de-consulta abriendo-y cerrando, inquieto sentimiento se-vuelve.",
               },
               {
                 en: "Si llueve tan fuerte, el evento al aire libre de mañana podría cancelarse.",
@@ -1443,7 +1493,8 @@ export const LESSONS_127_133 = {
                 en: "¡Sí! ¡De ahora en adelante mi lema será «mientras tenga la mente despejada, el trabajo avanza rápido»!",
               },
             ],
-            punchline: "Quince minutos de enfoque fresco por la mañana derrotaron oficialmente a dos horas de depuración a medianoche.",
+            punchline:
+              "Quince minutos de enfoque fresco por la mañana derrotaron oficialmente a dos horas de depuración a medianoche.",
           },
           {
             title: "¡Nunca combines 〜ないことには con una segunda cláusula positiva!",
@@ -1474,7 +1525,10 @@ export const LESSONS_127_133 = {
     vocabulary: [
       { meaning: "a menos que ~, no se puede ~ (requisito estricto)", note: "¡Ambas mitades DEBEN ser negativas!" },
       { meaning: "mientras ~ / hasta donde ~", note: "元気である限り / 私の知る限り" },
-      { meaning: "si las cosas son así ~ (advertencia preocupante)", note: "Siempre termina en un resultado malo o preocupante" },
+      {
+        meaning: "si las cosas son así ~ (advertencia preocupante)",
+        note: "Siempre termina en un resultado malo o preocupante",
+      },
       { meaning: "si sigues haciendo ~ (advertencia)", note: "無理をしていては体を壊す" },
       { meaning: "ciclo repetitivo (書いては消し) / «si» negativo", note: "波が寄せては返す" },
       { meaning: "identificar con precisión / localizar específicamente", note: "原因を特定する" },
@@ -1495,7 +1549,8 @@ export const LESSONS_127_133 = {
         explanation: "Expresar el límite de la memoria («hasta donde recuerdo») usa 〜限りでは.",
       },
       "n2-l133-q3": {
-        prompt: "Completa la advertencia preocupante: 「こんな初歩的なミスを繰り返す（　　）、大きな仕事は任せられない。」",
+        prompt:
+          "Completa la advertencia preocupante: 「こんな初歩的なミスを繰り返す（　　）、大きな仕事は任せられない。」",
         choices: ["ようでは", "限りは", "ことには", "からには"],
         explanation: "Advertir que un mal desempeño actual lleva a una consecuencia negativa usa 〜ようでは.",
       },
@@ -1516,7 +1571,8 @@ export const LESSONS_127_133 = {
       {
         name: "文解き · Fumitoki",
         action: "Comparar ないことには, 限り y ようでは",
-        reason: "Observa cómo la concordancia negativa y las cláusulas de advertencia estructuran los condicionales del N2.",
+        reason:
+          "Observa cómo la concordancia negativa y las cláusulas de advertencia estructuran los condicionales del N2.",
       },
       {
         name: "語彙 · Goi",
@@ -1572,7 +1628,8 @@ export const MEDIA_127_133 = {
   },
   "perspective-nishitara-jou.section.nishitara-nishireba-shoes": {
     alt: "Un empleado nuevo algo nervioso en traje oscuro escucha con atención en su escritorio mientras un colega con más experiencia se inclina con una carpeta",
-    caption: "Ponerse en los zapatos de un recién llegado revela cómo un consejo bien intencionado aún puede intimidar.",
+    caption:
+      "Ponerse en los zapatos de un recién llegado revela cómo un consejo bien intencionado aún puede intimidar.",
   },
   "perspective-nishitara-jou.section.no-uedewa-and-jou": {
     alt: "Una cinta de seguridad amarilla y negra bloquea la puerta de vidrio hacia la terraza azotada por el viento de una oficina bajo nubes oscuras de tormenta",
@@ -1584,7 +1641,8 @@ export const MEDIA_127_133 = {
   },
   "perspective-nishitara-jou.section.flextime-policy-scene": {
     alt: "El gerente Takahashi asiente con aprobación mientras Leo y Sato sonríen sobre un manual abierto ilustrado con íconos junto a una ventana de oficina",
-    caption: "Agregar escenarios prácticos de preguntas y respuestas convierte un reglamento árido en una guía tranquilizadora.",
+    caption:
+      "Agregar escenarios prácticos de preguntas y respuestas convierte un reglamento árido en una guía tranquilizadora.",
   },
 
   "apparently-and-fear-osore.hero": {
@@ -1597,7 +1655,8 @@ export const MEDIA_127_133 = {
   },
   "apparently-and-fear-osore.section.osore-ga-aru-formal-warning": {
     alt: "Un comerciante mete canastas de madera de exhibición adentro en una galería techada mientras los peatones pasan apresurados con paraguas cerrados",
-    caption: "Las alertas tempranas de tormenta llevan a las tiendas del barrio a prepararse antes de las lluvias intensas.",
+    caption:
+      "Las alertas tempranas de tormenta llevan a las tiendas del barrio a prepararse antes de las lluvias intensas.",
   },
   "apparently-and-fear-osore.section.ge-and-kanoyouni": {
     alt: "Una joven en una acera lluviosa iluminada por faroles mira hacia atrás por encima del hombro con expresión nostálgica",
@@ -1626,7 +1685,8 @@ export const MEDIA_127_133 = {
   },
   "precisely-because-dakeni.section.anniversary-roast-scene": {
     alt: "Kenji apoya una mano agradecida sobre el pecho junto a un ramo de flores de aniversario frente a unos sonrientes Leo y Mika al otro lado de la barra",
-    caption: "Superar los días difíciles hace que el disfrute de cada cliente habitual con la mezcla del 30.º aniversario sea aún más dulce.",
+    caption:
+      "Superar los días difíciles hace que el disfrute de cada cliente habitual con la mezcla del 30.º aniversario sea aún más dulce.",
   },
 
   "worth-it-kai-sekkaku-semete.hero": {
@@ -1639,7 +1699,8 @@ export const MEDIA_127_133 = {
   },
   "worth-it-kai-sekkaku-semete.section.dakemashida-and-madashimo": {
     alt: "Un joven ligeramente húmedo abre la puerta de su casa con una sonrisa aliviada justo cuando comienza a llover",
-    caption: "Que te atrape una lluvia ligera justo cerca de casa se siente una suerte comparado con empaparse por completo.",
+    caption:
+      "Que te atrape una lluvia ligera justo cerca de casa se siente una suerte comparado con empaparse por completo.",
   },
   "worth-it-kai-sekkaku-semete.section.sekkaku-and-semete": {
     alt: "Leo lee tranquilamente una novela de bolsillo abierta bajo una cálida lámpara de noche antes de dormir",
@@ -1668,7 +1729,8 @@ export const MEDIA_127_133 = {
   },
   "now-that-ijouwa-karaniwa.section.half-marathon-scene": {
     alt: "Leo, Sato y Mika trotan suavemente uno al lado del otro con cortavientos por el sendero soleado junto al estanque Inokashira",
-    caption: "Con Mika marcando el ritmo en la primera vuelta, arranca el entrenamiento del medio maratón alrededor del estanque.",
+    caption:
+      "Con Mika marcando el ritmo en la primera vuelta, arranca el entrenamiento del medio maratón alrededor del estanque.",
   },
 
   "unless-and-bad-if-n2.hero": {
@@ -1722,7 +1784,8 @@ export const META_127_133 = {
   "apparently-and-fear-osore": {
     levelBadge: "JLPT N2",
     title: "Al parecer, en riesgo de y como si (どうやら・恐らく・恐れがある・げ・かのように)",
-    subtitle: "Especulación matizada (どうやら・恐らく・とかで), advertencias formales (恐れがある), el emocional げ y el vívido かのように",
+    subtitle:
+      "Especulación matizada (どうやら・恐らく・とかで), advertencias formales (恐れがある), el emocional げ y el vívido かのように",
     summary:
       "Viendo un pronóstico de tifón («existe riesgo de lluvias intensas» — 大雨の恐れがある) mientras Mochi mira por la ventana con aire extrañamente nostálgico (寂しげに), como si predijera la tormenta (かのように).",
     focusPoints: [
@@ -1746,7 +1809,8 @@ export const META_127_133 = {
   "worth-it-kai-sekkaku-semete": {
     levelBadge: "JLPT N2",
     title: "Valer el esfuerzo, mejor que nada y al menos (甲斐がある・だけましだ・せっかく・せめて)",
-    subtitle: "Sopesar el esfuerzo y los lados positivos con 甲斐がある, だけましだ, まだしも, せっかく, せめて y だけは",
+    subtitle:
+      "Sopesar el esfuerzo y los lados positivos con 甲斐がある, だけましだ, まだしも, せっかく, せめて y だけは",
     summary:
       "Caminar dos horas entre la neblina para ver cinco minutos de amanecer —«¡igual valió la pena subir!» (登った甲斐がある), «al menos no llovió» (だけましだ / せめて) y valorar un esfuerzo especial (せっかく).",
     focusPoints: [
@@ -1770,7 +1834,8 @@ export const META_127_133 = {
   "unless-and-bad-if-n2": {
     levelBadge: "JLPT N2",
     title: "A menos que, mientras y si sigues así (ないことには・限り・ようでは・ていては)",
-    subtitle: "Condiciones estrictas (ないことには〜ない・限り), advertencias preocupantes (ようでは・ていては) y el repetitivo ては",
+    subtitle:
+      "Condiciones estrictas (ないことには〜ない・限り), advertencias preocupantes (ようでは・ていては) y el repetitivo ては",
     summary:
       "Depurar un problema persistente le enseña a Leo por qué «a menos que lo intentes, no lo sabrás» (やってみないことにはわからない) y «si sigues sin dormir así…» (寝ないでいては / そんなようでは).",
     focusPoints: [

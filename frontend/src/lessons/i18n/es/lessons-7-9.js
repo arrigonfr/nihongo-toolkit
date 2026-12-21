@@ -108,7 +108,8 @@ export const LESSONS_7_9 = {
               {
                 role: "sonriendo",
                 en: "Perfecto. Ahora asegurémonos de que no confundas «lluvia» con «caramelo».",
-                literal: "Perfección. Lo siguiente en cuanto a ello, «lluvia» y «caramelo» [objeto] no-confundir para hagámoslo [¿verdad?].",
+                literal:
+                  "Perfección. Lo siguiente en cuanto a ello, «lluvia» y «caramelo» [objeto] no-confundir para hagámoslo [¿verdad?].",
               },
             ],
             punchline:
@@ -176,7 +177,8 @@ export const LESSONS_7_9 = {
               },
               {
                 en: "¡Ese fue un 100 de 100! Tu pronunciación se volvió súper limpia.",
-                literal: "El de ahora en cuanto a él, ¡100 puntos! Pronunciación [sujeto] súper limpia se volvió [¿verdad?].",
+                literal:
+                  "El de ahora en cuanto a él, ¡100 puntos! Pronunciación [sujeto] súper limpia se volvió [¿verdad?].",
               },
               {
                 en: "¡Listo! ¡Ahora voy a derrotar a los kanji!",
@@ -258,15 +260,18 @@ export const LESSONS_7_9 = {
     practiceTools: [
       {
         action: "Hacer shadowing con el audio de kana",
-        reason: "Activa el audio en Kana y repite cada consigna en voz alta para practicar vocales nítidas y toques ligeros de R.",
+        reason:
+          "Activa el audio en Kana y repite cada consigna en voz alta para practicar vocales nítidas y toques ligeros de R.",
       },
       {
         action: "Escuchar pares tonales",
-        reason: "Busca palabras como 箸, 橋, 雨 y 好き y haz clic en el ícono del altavoz para escucharlas en contexto natural.",
+        reason:
+          "Busca palabras como 箸, 橋, 雨 y 好き y haz clic en el ícono del altavoz para escucharlas en contexto natural.",
       },
       {
         action: "Probar audio de vocabulario N5",
-        reason: "Practica escuchando palabras cotidianas de N5 con el audio activado para entrenar tu oído al ensordecimiento y al ritmo.",
+        reason:
+          "Practica escuchando palabras cotidianas de N5 con el audio activado para entrenar tu oído al ensordecimiento y al ritmo.",
       },
     ],
   },
@@ -513,7 +518,8 @@ export const LESSONS_7_9 = {
       },
       {
         action: "Practicar significados de kanji N5",
-        reason: "Empieza a reconocer los significados esenciales de los kanji del JLPT N5 en rondas cortas y sin presión.",
+        reason:
+          "Empieza a reconocer los significados esenciales de los kanji del JLPT N5 en rondas cortas y sin presión.",
       },
       {
         action: "Practicar on'yomi y kun'yomi",
@@ -607,7 +613,8 @@ export const LESSONS_7_9 = {
               },
               {
                 en: "Con «kafe» sale directamente. Y si se te olvida «fe», con «huxe» también funciona.",
-                literal: "Con «kafe» tal cual sale [énfasis]. Pero si «fe» [objeto] olvidas, hasta con «huxe» está bien.",
+                literal:
+                  "Con «kafe» tal cual sale [énfasis]. Pero si «fe» [objeto] olvidas, hasta con «huxe» está bien.",
               },
             ],
             punchline:
@@ -715,12 +722,18 @@ export const LESSONS_7_9 = {
       },
       "l5-q2": {
         prompt: "¿Cómo tecleas una っ pequeña suelta (como en あっ！) cuando no hay ninguna consonante justo después?",
-        choices: ["Presionar Shift + T", "Teclear `tsu` dos veces", "Teclear `xtsu` o `ltsu`", "Presionar la tecla de guion `-`"],
+        choices: [
+          "Presionar Shift + T",
+          "Teclear `tsu` dos veces",
+          "Teclear `xtsu` o `ltsu`",
+          "Presionar la tecla de guion `-`",
+        ],
         explanation:
           "Anteponer `x` o `l` a un kana produce su versión pequeña: `xtsu` / `ltsu` → っ, `xa` → ぁ, `xya` → ゃ.",
       },
       "l5-q3": {
-        prompt: "¿Qué combinaciones de teclas producen las tres partículas gramaticales は, へ y を en un IME de romaji?",
+        prompt:
+          "¿Qué combinaciones de teclas producen las tres partículas gramaticales は, へ y を en un IME de romaji?",
         choices: ["`wa`, `e` y `o`", "`ha`, `he` y `wo`", "`wa`, `he` y `o`", "`ha`, `e` y `wo`"],
         explanation:
           "Aunque se pronuncien wa, e y o como partículas, siempre las tecleas por su identidad de kana: `ha` → は, `he` → へ y `wo` → を.",
@@ -742,15 +755,18 @@ export const LESSONS_7_9 = {
     practiceTools: [
       {
         action: "Practicar escritura Romaji → Kana",
-        reason: "Cambia la dirección a Romaji → Hiragana o Katakana y practica escribiendo con sonidos especiales activados.",
+        reason:
+          "Cambia la dirección a Romaji → Hiragana o Katakana y practica escribiendo con sonidos especiales activados.",
       },
       {
         action: "Probar la búsqueda en romaji en el diccionario",
-        reason: "Escribe romaji directamente en el buscador de Kotoba: se convierte automáticamente en kana mientras tecleas.",
+        reason:
+          "Escribe romaji directamente en el buscador de Kotoba: se convierte automáticamente en kana mientras tecleas.",
       },
       {
         action: "Jugar una ronda de cadena de palabras",
-        reason: "Pon a prueba tus reflejos escribiendo japonés en una ronda divertida de Shiritori con entrada integrada de romaji a kana.",
+        reason:
+          "Pon a prueba tus reflejos escribiendo japonés en una ronda divertida de Shiritori con entrada integrada de romaji a kana.",
       },
     ],
   },

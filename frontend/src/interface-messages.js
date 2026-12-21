@@ -59,18 +59,25 @@ export const interfaceMessages = {
     "Activa Permitir pistas para fijar un límite.",
     "Ative Permitir dicas para definir um limite.",
   ],
-  "Without signing in, settings are saved on this device; words and study progress last only while you stay on the page. Sign in with Google to sync your settings and progress to your own Google Drive. Guest and account settings remain separate.": [
-    "Sin iniciar sesión, los ajustes se guardan en este dispositivo; las palabras y el progreso solo duran mientras permaneces en la página. Inicia sesión con Google para sincronizarlos con tu Google Drive. Los ajustes de invitado y de cuenta se mantienen separados.",
-    "Sem entrar, as configurações são salvas neste dispositivo; palavras e progresso duram apenas enquanto você permanece na página. Entre com o Google para sincronizá-los com seu Google Drive. As configurações de visitante e da conta permanecem separadas.",
-  ],
+  "Without signing in, settings are saved on this device; words and study progress last only while you stay on the page. Sign in with Google to sync your settings and progress to your own Google Drive. Guest and account settings remain separate.":
+    [
+      "Sin iniciar sesión, los ajustes se guardan en este dispositivo; las palabras y el progreso solo duran mientras permaneces en la página. Inicia sesión con Google para sincronizarlos con tu Google Drive. Los ajustes de invitado y de cuenta se mantienen separados.",
+      "Sem entrar, as configurações são salvas neste dispositivo; palavras e progresso duram apenas enquanto você permanece na página. Entre com o Google para sincronizá-los com seu Google Drive. As configurações de visitante e da conta permanecem separadas.",
+    ],
   "Play again": ["Jugar de nuevo", "Jogar novamente"],
   "Change settings": ["Cambiar ajustes", "Alterar configurações"],
   "Quick setup": ["Configuración rápida", "Configuração rápida"],
   "No levels selected": ["Ningún nivel seleccionado", "Nenhum nível selecionado"],
   "Both directions": ["Ambas direcciones", "Ambas as direções"],
   "No direction selected": ["Ninguna dirección seleccionada", "Nenhuma direção selecionada"],
-  "Fix invalid settings before starting.": ["Corrige los ajustes no válidos antes de empezar.", "Corrija as configurações inválidas antes de começar."],
-  "Enter valid values before these settings can be saved.": ["Introduce valores válidos para guardar estos ajustes.", "Insira valores válidos para salvar essas configurações."],
+  "Fix invalid settings before starting.": [
+    "Corrige los ajustes no válidos antes de empezar.",
+    "Corrija as configurações inválidas antes de começar.",
+  ],
+  "Enter valid values before these settings can be saved.": [
+    "Introduce valores válidos para guardar estos ajustes.",
+    "Insira valores válidos para salvar essas configurações.",
+  ],
   "Accessibility settings": ["Ajustes de accesibilidad", "Configurações de acessibilidade"],
   "Customize puzzle settings": ["Personaliza el juego", "Personalize o jogo"],
   "Any kana": ["Cualquier kana", "Qualquer kana"],

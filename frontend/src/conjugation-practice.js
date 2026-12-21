@@ -25,8 +25,8 @@ import { pillSelect } from "./choice-controls.js";
 import { confirmAction } from "./confirm-dialog.js";
 import { mountConjugationFilters } from "./conjugation-filters.js";
 import { plainCheck, plainNumber, plainSelect, removeChipsTooltip } from "./plain-fields.js";
-import { groupSettings, setSettingAvailability } from "./settings-panel.js";
 import { mountSessionAccessibility } from "./session-accessibility.js";
+import { groupSettings, setSettingAvailability } from "./settings-panel.js";
 import { bindToolBucket } from "./study-store.js";
 
 /** @returns {any} */
@@ -349,15 +349,19 @@ function syncSettings() {
   applyJapaneseFont(session?.settings.font ?? settings.font, session?.started ?? "settings");
   const mode = settings.mode,
     recognition = ["comparison", "reverse"].includes(mode);
-  const duration = mode === "timed" ? `${settings.seconds} seconds` :
-    mode === "sudden" ? "Ends after 1 wrong or assisted answer" :
-      mode === "marathon" ? (settings.mistakes ? `Ends after ${settings.mistakes} wrong or assisted answer${settings.mistakes === 1 ? "" : "s"}` : "No mistake limit") :
-        `${settings.questions} questions`;
+  const duration =
+    mode === "timed"
+      ? `${settings.seconds} seconds`
+      : mode === "sudden"
+        ? "Ends after 1 wrong or assisted answer"
+        : mode === "marathon"
+          ? settings.mistakes
+            ? `Ends after ${settings.mistakes} wrong or assisted answer${settings.mistakes === 1 ? "" : "s"}`
+            : "No mistake limit"
+          : `${settings.questions} questions`;
   settingsSummary.textContent = `${modes[mode]} · ${settings.levels.length ? settings.levels.map((level) => `N${level}`).join(", ") : "No level selected"} · ${duration}`;
   const reasons = {
-    questions: ["timed", "marathon", "sudden"].includes(mode)
-      ? "Session length is determined by this mode."
-      : "",
+    questions: ["timed", "marathon", "sudden"].includes(mode) ? "Session length is determined by this mode." : "",
     seconds: mode !== "timed" ? "Used in Timed Challenge." : "",
     mistakes: mode !== "marathon" ? "Used in Marathon." : "",
     timer: mode === "timed" ? "Timed Challenge always shows the countdown." : "",
@@ -700,9 +704,9 @@ async function start(replaySettings = null) {
   if ($("startButton").disabled) return;
   cancelAutoAdvance();
   composing = false;
-  const invalid = !replaySettings && [...document.querySelectorAll("[data-setting]")].find(
-    (input) => !input.disabled && !input.checkValidity(),
-  );
+  const invalid =
+    !replaySettings &&
+    [...document.querySelectorAll("[data-setting]")].find((input) => !input.disabled && !input.checkValidity());
   const selected = replaySettings || settings;
   const missing = !selected.levels.length
     ? "Choose at least one JLPT level to start."
@@ -798,8 +802,12 @@ function finish() {
   renderProgress();
   $("resultsTitle").focus();
 }
-$("startButton").addEventListener("click", () => { void start(); });
-$("playAgainButton").addEventListener("click", () => { void start(session.settings); });
+$("startButton").addEventListener("click", () => {
+  void start();
+});
+$("playAgainButton").addEventListener("click", () => {
+  void start(session.settings);
+});
 $("restartButton").addEventListener("click", () => {
   session = null;
   $("setup").hidden = false;

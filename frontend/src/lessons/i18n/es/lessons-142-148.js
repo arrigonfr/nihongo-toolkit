@@ -37,7 +37,8 @@ export const LESSONS_142_148 = {
             items: [
               {
                 en: "En esta cafetería, ajustan poco a poco el grado de tueste de los granos según la estación.",
-                literal: "Esta cafetería en, estación ajustándose-a granos-de tueste-grado poco-a-poco están cambiando.",
+                literal:
+                  "Esta cafetería en, estación ajustándose-a granos-de tueste-grado poco-a-poco están cambiando.",
               },
               {
                 en: "Preparamos materiales de estudio adaptados al nivel de cada participante, así que los principiantes pueden estar tranquilos.",
@@ -71,7 +72,8 @@ export const LESSONS_142_148 = {
             items: [
               {
                 en: "En respuesta a los apasionados pedidos de los clientes habituales, la legendaria tostada de canela regresó solo por el invierno.",
-                literal: "Habituales-de cálidos pedidos respondiendo-a, legendaria tostada-de-canela solo-invierno revivió.",
+                literal:
+                  "Habituales-de cálidos pedidos respondiendo-a, legendaria tostada-de-canela solo-invierno revivió.",
               },
               {
                 en: "Revisé una y otra vez las diapositivas de la presentación para poder estar a la altura de las expectativas del jefe de departamento.",
@@ -80,7 +82,8 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Leo se ha estado levantando treinta minutos más temprano cada mañana mientras trabaja para aprobar el JLPT N2 el próximo mes.",
-                literal: "Leo, próximo mes-de JLPT N2 aprobación mirando-hacia, cada mañana 30 minutos temprano se-levanta.",
+                literal:
+                  "Leo, próximo mes-de JLPT N2 aprobación mirando-hacia, cada mañana 30 minutos temprano se-levanta.",
               },
               {
                 en: "De cara a la primavera, los brotes de cerezo del parque Inokashira han empezado a hincharse poco a poco.",
@@ -138,7 +141,8 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Simplemente dejándome llevar por las recomendaciones del vendedor, cuando me di cuenta había comprado un molinillo de café de lujo.",
-                literal: "Vendedor por ser-recomendado tal-como-fue, al-darme-cuenta alta-gama molinillo-de-café terminé-comprando.",
+                literal:
+                  "Vendedor por ser-recomendado tal-como-fue, al-darme-cuenta alta-gama molinillo-de-café terminé-comprando.",
               },
               {
                 en: "Siguiendo el movimiento de la luz del sol, Mochi cambia de lugar para dormir la siesta tres veces al día.",
@@ -188,7 +192,10 @@ export const LESSONS_142_148 = {
       { meaning: "control del fuego; intensidad de la llama", note: "Usado en cocina y tueste de café" },
       { meaning: "producción de prueba; prototipado", note: "試作中 = en fase de prototipo" },
       { meaning: "al aire libre; exterior", note: "Antónimo: 屋内 (おくない)" },
-      { meaning: "hincharse; expandirse (brotes, esperanzas)", note: "Intransitivo; también se combina con 期待が膨らむ" },
+      {
+        meaning: "hincharse; expandirse (brotes, esperanzas)",
+        note: "Intransitivo; también se combina con 期待が膨らむ",
+      },
       { meaning: "adonde te lleve el ánimo", note: "Frase hecha clásica con ままに" },
     ],
     miniChecks: {
@@ -237,7 +244,8 @@ export const LESSONS_142_148 = {
       },
       {
         action: "Comparar usos de 次第 en contexto",
-        reason: "Inspecciona oraciones con Sustantivo + 次第で frente a raíz verbal + 次第 para fijar la diferencia visual.",
+        reason:
+          "Inspecciona oraciones con Sustantivo + 次第で frente a raíz verbal + 次第 para fijar la diferencia visual.",
       },
     ],
   },
@@ -270,7 +278,8 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Al poner en marcha el nuevo negocio, primero realizamos una investigación de mercado exhaustiva.",
-                literal: "Nuevo negocio iniciar al-emprender, primero investigación-de-mercado exhaustivamente realizamos.",
+                literal:
+                  "Nuevo negocio iniciar al-emprender, primero investigación-de-mercado exhaustivamente realizamos.",
               },
               {
                 en: "Al ingresar al recinto, por favor presente su invitación en el mostrador de recepción.",
@@ -300,7 +309,8 @@ export const LESSONS_142_148 = {
             items: [
               {
                 en: "Previo a la ceremonia de apertura, se realizará una presentación conmemorativa a cargo de la banda de vientos local.",
-                literal: "Ceremonia-de-apertura previo-a, local banda-de-vientos por presentación-conmemorativa se-realizará.",
+                literal:
+                  "Ceremonia-de-apertura previo-a, local banda-de-vientos por presentación-conmemorativa se-realizará.",
               },
               {
                 en: "Antes del lanzamiento del nuevo producto, se realizó una degustación anticipada en tiendas seleccionadas.",
@@ -308,11 +318,13 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "El festival cultural de este año se celebrará en el Salón Cívico a lo largo de tres días este fin de semana.",
-                literal: "Este-año-de festival-cultural, este-fin-de-semana-de tres-días abarcando Salón-Cívico en se-celebrará.",
+                literal:
+                  "Este-año-de festival-cultural, este-fin-de-semana-de tres-días abarcando Salón-Cívico en se-celebrará.",
               },
               {
                 en: "En el vestíbulo se exhibe una exposición fotográfica que resume cincuenta años de historia.",
-                literal: "Cincuenta-años abarcando historia resumida exposición-fotográfica, vestíbulo en está-siendo-exhibida.",
+                literal:
+                  "Cincuenta-años abarcando historia resumida exposición-fotográfica, vestíbulo en está-siendo-exhibida.",
               },
             ],
           },
@@ -333,11 +345,13 @@ export const LESSONS_142_148 = {
             items: [
               {
                 en: "La ceremonia se llevará a cabo a partir de las 10:00 a. m. en el Salón Principal del Salón Cívico de Kichijōji.",
-                literal: "Ceremonia, Salón-Cívico-de-Kichijōji-de Salón-Principal en 10:00-a.-m. desde se-realizará-solemnemente.",
+                literal:
+                  "Ceremonia, Salón-Cívico-de-Kichijōji-de Salón-Principal en 10:00-a.-m. desde se-realizará-solemnemente.",
               },
               {
                 en: "Le rogamos confirmar su asistencia por correo electrónico antes del 20 de este mes.",
-                literal: "Honorable asistencia-o-ausencia aviso, este-mes día-20 hasta por-correo humildemente-solicitamos.",
+                literal:
+                  "Honorable asistencia-o-ausencia aviso, este-mes día-20 hasta por-correo humildemente-solicitamos.",
               },
               {
                 en: "Se ha instalado un puesto especial en un lugar a siete minutos a pie desde la salida norte de la estación de Kichijōji.",
@@ -455,7 +469,8 @@ export const LESSONS_142_148 = {
       },
       {
         action: "Explorar 際, 先 y 渡",
-        reason: "Inspecciona los kanji clave detrás de に際して, に先立ち y にわたって para afianzar sus metáforas espaciales.",
+        reason:
+          "Inspecciona los kanji clave detrás de に際して, に先立ち y にわたって para afianzar sus metáforas espaciales.",
       },
     ],
   },
@@ -486,22 +501,23 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Muchas personas empezaron a estudiar japonés porque ver anime japonés despertó su interés.",
-                literal: "Japón-de anime vieron hecho siendo-el-detonante, japonés estudio empezaron personas son muchas.",
+                literal:
+                  "Japón-de anime vieron hecho siendo-el-detonante, japonés estudio empezaron personas son muchas.",
               },
               {
                 en: "Con la apertura de la nueva estación como punto de inflexión, la calle comercial recuperó enormemente su vitalidad.",
-                literal: "Nueva-estación apertura como-punto-de-inflexión, calle-comercial grandemente vitalidad recuperó.",
+                literal:
+                  "Nueva-estación apertura como-punto-de-inflexión, calle-comercial grandemente vitalidad recuperó.",
               },
               {
                 en: "Tomando el 50.º aniversario de la fundación como catalizador, las reformas laborales dentro de la empresa avanzaron con rapidez.",
-                literal:
-                  "Fundación 50.º-aniversario como-punto-de-inflexión, interna reforma-laboral de-golpe avanzó.",
+                literal: "Fundación 50.º-aniversario como-punto-de-inflexión, interna reforma-laboral de-golpe avanzó.",
               },
             ],
           },
         ],
       },
-      "ageku": {
+      ageku: {
         heading: "2. ¿Tanto esfuerzo… para ESTO?: 〜あげく (に)",
         blocks: [
           {
@@ -516,7 +532,8 @@ export const LESSONS_142_148 = {
             items: [
               {
                 en: "Después de dudar durante treinta minutos enteros frente al menú, terminé pidiendo mi tostada con mantequilla de siempre.",
-                literal: "Menú 30-minutos-incluso dudé al-final-de, de-siempre tostada-con-mantequilla terminé-pidiendo.",
+                literal:
+                  "Menú 30-minutos-incluso dudé al-final-de, de-siempre tostada-con-mantequilla terminé-pidiendo.",
               },
               {
                 en: "Después de pasar la noche en vela buscando boletos de avión baratos, terminé cabeceando en la reunión del día siguiente.",
@@ -550,7 +567,8 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Después de darle vueltas profundamente, Leo tomó la decisión de seguir desafiándose en Tokio un año más.",
-                literal: "Intensamente se-preocupó al-final-de, Leo un-año-más Tokio en seguir-desafiándose decisión tomó.",
+                literal:
+                  "Intensamente se-preocupó al-final-de, Leo un-año-más Tokio en seguir-desafiándose decisión tomó.",
               },
               {
                 en: "Al término de un reñido encuentro, el equipo de la preparatoria local logró su tan anhelado primer campeonato.",
@@ -561,7 +579,8 @@ export const LESSONS_142_148 = {
           {
             title: "¡No arruines una victoria bien ganada con あげく!",
             wrong: {
-              literal: "Después de diez absurdos años de esfuerzo, decepcionantemente terminé abriendo el café de mis sueños.",
+              literal:
+                "Después de diez absurdos años de esfuerzo, decepcionantemente terminé abriendo el café de mis sueños.",
             },
             right: {
               en: "Después de diez años de arduo trabajo, ¡al fin pude abrir el café de mis sueños!",
@@ -644,7 +663,8 @@ export const LESSONS_142_148 = {
           "**`あげく`** toma un **verbo en forma た** (o sustantivo de acción + `の`) y conduce a un **resultado negativo, lamentable o irónico** (`迷ったあげく、結局駅に戻ってきてしまった`).",
       },
       "n2-144-check-2": {
-        prompt: "Elige la mejor opción para un artículo de noticias formal: 国際大会の開催（　）、市内のバリアフリー化が進んだ。",
+        prompt:
+          "Elige la mejor opción para un artículo de noticias formal: 国際大会の開催（　）、市内のバリアフリー化が進んだ。",
         choices: ["を契機に", "のあげく", "の末に", "のままに"],
         explanation:
           "**`を契機に`** es la forma formal de expresar un gran punto de inflexión o catalizador social u organizacional.",
@@ -709,7 +729,8 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Simplemente porque me dejé atraer por el precio barato y lo compré sin revisar bien, la talla no me quedó para nada.",
-                literal: "Baratura por atraído bien sin-revisar compré únicamente-porque, talla por-completo no-encajó.",
+                literal:
+                  "Baratura por atraído bien sin-revisar compré únicamente-porque, talla por-completo no-encajó.",
               },
               {
                 en: "Simplemente porque respondí con demasiada sinceridad, el ambiente de la reunión se congeló por un instante.",
@@ -740,7 +761,7 @@ export const LESSONS_142_148 = {
           },
         ],
       },
-      "seika": {
+      seika: {
         heading: "2. La corazonada incierta: 〜せいか",
         blocks: [
           {
@@ -759,17 +780,19 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Quizás porque últimamente he estado haciendo ejercicio con constancia, ya no me quedo sin aire al subir escaleras.",
-                literal: "Últimamente bien haciendo-ejercicio tal-vez-porque, escaleras subo-aunque aire ya-no-se-corta.",
+                literal:
+                  "Últimamente bien haciendo-ejercicio tal-vez-porque, escaleras subo-aunque aire ya-no-se-corta.",
               },
               {
                 en: "Tal vez porque era mediodía en un día laboral, la tienda de ramen que normalmente tiene fila larga estaba vacía.",
-                literal: "Día-laboral mediodía llamado tal-vez-porque, normalmente fila se-forma tienda-de-ramen estaba vacía.",
+                literal:
+                  "Día-laboral mediodía llamado tal-vez-porque, normalmente fila se-forma tienda-de-ramen estaba vacía.",
               },
             ],
           },
         ],
       },
-      "nitsuki": {
+      nitsuki: {
         heading: "3. Japonés nítido de letreros: 〜につき (¡dos usos clásicos!)",
         blocks: [
           {
@@ -933,15 +956,18 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Con motivo de la actualización del sistema, el servicio se suspenderá durante una hora a partir de las 2:00 a. m. de esta noche.",
-                literal: "Sistema actualización acompañando, esta-noche 2:00-a.-m. desde una-hora servicio suspenderemos.",
+                literal:
+                  "Sistema actualización acompañando, esta-noche 2:00-a.-m. desde una-hora servicio suspenderemos.",
               },
               {
                 en: "A medida que avanza el otoño, los árboles del parque Inokashira también han empezado a teñirse gradualmente de rojo.",
-                literal: "Otoño profundiza a-medida-que, Parque-Inokashira-de árboles también gradualmente rojo se-han-teñido.",
+                literal:
+                  "Otoño profundiza a-medida-que, Parque-Inokashira-de árboles también gradualmente rojo se-han-teñido.",
               },
               {
                 en: "Incluso Leo, que al principio estaba nervioso, gradualmente llegó a poder expresar sus opiniones en las reuniones.",
-                literal: "Al-principio nervioso estaba Leo también, gradualmente reunión en propia opinión llegó-a-poder-decir.",
+                literal:
+                  "Al-principio nervioso estaba Leo también, gradualmente reunión en propia opinión llegó-a-poder-decir.",
               },
             ],
           },
@@ -982,7 +1008,8 @@ export const LESSONS_142_148 = {
           {
             title: "¡No uses つつある para acciones cotidianas instantáneas!",
             wrong: {
-              literal: "Ahora mismo, en el café frente a la estación, estoy experimentando la tendencia histórica de beber café.",
+              literal:
+                "Ahora mismo, en el café frente a la estación, estoy experimentando la tendencia histórica de beber café.",
             },
             right: {
               en: "Ahora mismo estoy tomando café en la cafetería frente a la estación.",
@@ -1011,7 +1038,8 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Aun pensando que tenía que acostarme temprano, cuando me di cuenta había leído la novela hasta las 2:00 a. m.",
-                literal: "Temprano debo-dormir pensando-aunque, al-darme-cuenta 2:00-a.-m. hasta novela terminé-leyendo.",
+                literal:
+                  "Temprano debo-dormir pensando-aunque, al-darme-cuenta 2:00-a.-m. hasta novela terminé-leyendo.",
               },
               {
                 en: "Aunque sé que no debería, cuando veo la carita adorable de Mochi no puedo evitar darle un premio.",
@@ -1121,7 +1149,8 @@ export const LESSONS_142_148 = {
       },
       {
         action: "Repasar verbos de cambio de estado de N2",
-        reason: "Practica 普及, 充実, 悪化 y 導入 — exactamente los verbos que impulsan los textos de tendencias del JLPT N2.",
+        reason:
+          "Practica 普及, 充実, 悪化 y 導入 — exactamente los verbos que impulsan los textos de tendencias del JLPT N2.",
       },
     ],
   },
@@ -1378,7 +1407,8 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Justo mientras estábamos hablando de Leo, apareció él mismo con una gran sonrisa.",
-                literal: "Justo Leo-de chisme haciendo-estábamos justo-hacia-ese-momento, él-mismo sonrisa-con apareció.",
+                literal:
+                  "Justo Leo-de chisme haciendo-estábamos justo-hacia-ese-momento, él-mismo sonrisa-con apareció.",
               },
             ],
           },
@@ -1404,8 +1434,7 @@ export const LESSONS_142_148 = {
               },
               {
                 en: "Desde que me gradué de la universidad, no he podido ver ni una sola vez a mi mejor amigo de la preparatoria.",
-                literal:
-                  "Universidad gradué-desde, época-de-preparatoria mejor-amigo con ni-una-vez he-podido-ver.",
+                literal: "Universidad gradué-desde, época-de-preparatoria mejor-amigo con ni-una-vez he-podido-ver.",
               },
               {
                 en: "Muchas gracias muy sinceramente por reunirse hoy a pesar del mal tiempo.",
@@ -1568,7 +1597,8 @@ export const LESSONS_142_148 = {
       },
       {
         action: "Aprender frases corteses de saludo",
-        reason: "Repasa お足元, 欠かさず y 手際 para que tanto los saludos formales como las historias cotidianas se fijen sin esfuerzo.",
+        reason:
+          "Repasa お足元, 欠かさず y 手際 para que tanto los saludos formales como las historias cotidianas se fijen sin esfuerzo.",
       },
     ],
   },
@@ -1602,7 +1632,8 @@ export const MEDIA_142_148 = {
   },
   "depending-on-oujite-shidai.section.kotaete-mukatte": {
     alt: "Una gruesa tostada dorada de mantequilla y canela humea junto a una taza de café de tueste oscuro cerca de una ventana con brotes rosados tempranos de ciruelo",
-    caption: "De regreso por pedido popular, la tostada invernal de canela abriga la cafetería mientras se acerca la primavera.",
+    caption:
+      "De regreso por pedido popular, la tostada invernal de canela abriga la cafetería mientras se acerca la primavera.",
   },
   "depending-on-oujite-shidai.section.mama-ni": {
     alt: "Leo pasea sin prisa con las manos en los bolsillos por una soleada callejuela de Kichijōji bordeada de plantas y faroles",
@@ -1631,7 +1662,8 @@ export const MEDIA_142_148 = {
   },
   "occasion-and-span-saishite.section.festival-invitation-scene": {
     alt: "Leo sostiene su cámara y su pase colgante verde mientras Mika lo anima y Kenji sonríe junto a un letrero pintado con una taza de café",
-    caption: "El café de cortesía en el puesto de descanso de Kenji mantiene con energía a Leo como fotógrafo del festival.",
+    caption:
+      "El café de cortesía en el puesto de descanso de Kenji mantiene con energía a Leo como fotógrafo del festival.",
   },
 
   "turning-points-kikkake-ageku.hero": {
@@ -1652,7 +1684,8 @@ export const MEDIA_142_148 = {
   },
   "turning-points-kikkake-ageku.section.toast-and-cat-scene": {
     alt: "Leo ríe avergonzado mientras Kenji sirve una gruesa tostada con mantequilla junto a un menú de postres abierto, Mika se ríe y Mochi duerme",
-    caption: "Tras treinta minutos debatiendo el menú de pasteles, Leo pide felizmente su tostada con mantequilla de siempre.",
+    caption:
+      "Tras treinta minutos debatiendo el menú de pasteles, Leo pide felizmente su tostada con mantequilla de siempre.",
   },
 
   "cause-bakarini-seika-nitsuki.hero": {
@@ -1673,7 +1706,8 @@ export const MEDIA_142_148 = {
   },
   "cause-bakarini-seika-nitsuki.section.rainy-arcade-scene": {
     alt: "Junto a la persiana cerrada de una panadería en una galería lluviosa, Leo y Mika sonríen mientras un dulcero ofrece té humeante de frijol negro y dorayaki",
-    caption: "Llegar quince minutos tarde a la panadería conduce a té tibio de frijol negro y dorayaki en el local vecino.",
+    caption:
+      "Llegar quince minutos tarde a la panadería conduce a té tibio de frijol negro y dorayaki en el local vecino.",
   },
 
   "trends-tomonatte-tsutsuaru.hero": {
@@ -1744,7 +1778,8 @@ export const META_142_148 = {
   "depending-on-oujite-shidai": {
     levelBadge: "JLPT N2",
     title: "Según, en respuesta a y a tu antojo (に応じて・に応えて・に向かって・次第で・ままに)",
-    subtitle: "Adaptarse a condiciones (に応じて・次第で), responder a expectativas (に応えて), encarar metas (に向かって) y ceder (ままに)",
+    subtitle:
+      "Adaptarse a condiciones (に応じて・次第で), responder a expectativas (に応えて), encarar metas (に向かって) y ceder (ままに)",
     summary:
       "Kenji-san ajusta su tueste «según la estación» (季節に応じて) en respuesta a los pedidos de los habituales (要望に応えて), demostrando que el sabor depende del esfuerzo (努力次第で).",
     focusPoints: [
@@ -1768,7 +1803,8 @@ export const META_142_148 = {
   "turning-points-kikkake-ageku": {
     levelBadge: "JLPT N2",
     title: "Puntos de inflexión y después de tanto (をきっかけに・を契機に・あげく・末に)",
-    subtitle: "Catalizadores que detonan cambios (をきっかけに・を契機に) y desenlaces largamente gestados (あげく・末に)",
+    subtitle:
+      "Catalizadores que detonan cambios (をきっかけに・を契機に) y desenlaces largamente gestados (あげく・末に)",
     summary:
       "Cómo adoptar un gato callejero encendió el cariño de Leo por su barrio (をきっかけに) — y cómo tres horas dudando sobre un menú terminaron pidiendo tostada simple (迷ったあげく / 考えた末に).",
     focusPoints: [
@@ -1780,7 +1816,8 @@ export const META_142_148 = {
   "cause-bakarini-seika-nitsuki": {
     levelBadge: "JLPT N2",
     title: "Simplemente porque, tal vez porque y causa oficial (ばかりに・せいか・につき)",
-    subtitle: "Causas únicas lamentables (ばかりに), corazonadas inciertas (せいか) y japonés nítido de letreros (につき)",
+    subtitle:
+      "Causas únicas lamentables (ばかりに), corazonadas inciertas (せいか) y japonés nítido de letreros (につき)",
     summary:
       "Casi perder un vuelo simplemente por olvidar un sello (忘れたばかりに), sentir sueño tal vez por la lluvia (雨のせいか) y leer carteles de «Cerrado por remodelación» (改装中につき).",
     focusPoints: [
@@ -1792,7 +1829,8 @@ export const META_142_148 = {
   "trends-tomonatte-tsutsuaru": {
     levelBadge: "JLPT N2",
     title: "Tendencias en curso y paisajes cambiantes (に伴って・つつある・次第に・ばかりだ・つつ)",
-    subtitle: "Seguir cambios graduales (に伴って・次第に・つつある), caídas que empeoran (ばかりだ) y «mientras / aunque» formal (つつ)",
+    subtitle:
+      "Seguir cambios graduales (に伴って・次第に・つつある), caídas que empeoran (ばかりだ) y «mientras / aunque» formal (つつ)",
     summary:
       "Observar cómo Kichijōji se moderniza poco a poco (変わりつつある) junto con el aumento del turismo (に伴って), mientras Leo admite que sigue olvidando kanji aun sabiendo que debería repasar (知りつつ).",
     focusPoints: [
@@ -1816,7 +1854,8 @@ export const META_142_148 = {
   "timing-tokorodatta-teirai": {
     levelBadge: "JLPT N2",
     title: "Sustos por los pelos, justo cuando y desde (ところだった・ところに・もう少しで・て以来・中を・につけ)",
-    subtitle: "Escapadas por los pelos (もう少しで〜ところだった), interrupciones inoportunas (ところに), «desde» (て以来) y detonantes (につけ)",
+    subtitle:
+      "Escapadas por los pelos (もう少しで〜ところだった), interrupciones inoportunas (ところに), «desde» (て以来) y detonantes (につけ)",
     summary:
       "Casi dejar caer una bandeja de cafés (もう少しで落とすところだった), recibir una llamada justo al sentarse (座ったところに) y pensar en casa cada vez que llega el otoño (秋になるにつけ).",
     focusPoints: [

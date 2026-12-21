@@ -192,15 +192,27 @@ function updateSettingsSummary() {
     settingsSummary.textContent = "Fix invalid settings before starting.";
     return;
   }
-  const levels = level === "all" ? "All levels" : level === "none" ? "No levels selected"
-    : `JLPT ${level.split(",").map((value) => `N${value.replace(/^N/, "")}`).join(", ")}`;
-  const direction = $("variants").value === "all" ? "Both directions"
-    : $("variants").value === "none" ? "No direction selected"
-      : variants.find(([value]) => value === $("variants").value)?.[1];
+  const levels =
+    level === "all"
+      ? "All levels"
+      : level === "none"
+        ? "No levels selected"
+        : `JLPT ${level
+            .split(",")
+            .map((value) => `N${value.replace(/^N/, "")}`)
+            .join(", ")}`;
+  const direction =
+    $("variants").value === "all"
+      ? "Both directions"
+      : $("variants").value === "none"
+        ? "No direction selected"
+        : variants.find(([value]) => value === $("variants").value)?.[1];
   const timer = ["timed", "high"].includes(mode) ? ` · ${$("seconds").value}s per question` : "";
   const sudden = mode === "sudden" ? " · Ends after one incorrect or revealed answer" : "";
-  const audio = $("readingPrompt").value === "audio" && ["all", "reading-kanji"].includes($("variants").value)
-    ? " · Audio prompts" : "";
+  const audio =
+    $("readingPrompt").value === "audio" && ["all", "reading-kanji"].includes($("variants").value)
+      ? " · Audio prompts"
+      : "";
   settingsSummary.textContent = `${modes.find(([value]) => value === mode)?.[1]} · ${levels} · ${count} question${count === 1 ? "" : "s"} · ${direction}${timer}${sudden}${audio}`;
 }
 const reviewKey = "nihon:imposters-review-v1";

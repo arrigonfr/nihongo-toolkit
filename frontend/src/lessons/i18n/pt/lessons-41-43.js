@@ -477,7 +477,8 @@ export const LESSONS_41_43 = {
       "l42-check-kai": {
         prompt: "Qual pergunta é gramaticalmente VÁLIDA com かい?",
         choices: ["どこへ行くかい？", "何を食べるかい？", "もう一杯飲むかい？", "だれが来たかい？"],
-        explanation: "かい é usado APENAS em perguntas de sim/não (nunca com palavras interrogativas como どこ, 何 ou だれ).",
+        explanation:
+          "かい é usado APENAS em perguntas de sim/não (nunca com palavras interrogativas como どこ, 何 ou だれ).",
       },
       "l42-check-kashira": {
         prompt: "Qual é o equivalente mais próximo de これで大丈夫かしら?",
@@ -487,7 +488,8 @@ export const LESSONS_41_43 = {
           "これで大丈夫じゃなかった。",
           "これで大丈夫にしてください。",
         ],
-        explanation: "かしら carrega exatamente o mesmo sentido de 'Será que…' de かな, com um registro feminino mais suave.",
+        explanation:
+          "かしら carrega exatamente o mesmo sentido de 'Será que…' de かな, com um registro feminino mais suave.",
       },
     },
     takeaway:
@@ -659,7 +661,8 @@ export const LESSONS_41_43 = {
                 en: "Ainda não decidi, mas vou conferir se eles abrem neste fim de semana também antes de ir!",
               },
             ],
-            punchline: "Agora Leo não fala apenas em frases — ele constrói histórias inteiras de vários cômodos dentro de frases.",
+            punchline:
+              "Agora Leo não fala apenas em frases — ele constrói histórias inteiras de vários cômodos dentro de frases.",
           },
         ],
       },
@@ -728,7 +731,8 @@ export const LESSONS_41_43 = {
         explanation: "Antes de かどうか, substantivos e adjetivos な PERDEM だ: 暇かどうかわかりません.",
       },
       "l43-check-wh-ka": {
-        prompt: "Qual frase encaixa corretamente uma pergunta com palavra interrogativa: 'Por favor, me diga onde fica a estação'?",
+        prompt:
+          "Qual frase encaixa corretamente uma pergunta com palavra interrogativa: 'Por favor, me diga onde fica a estação'?",
         choices: [
           "駅がどこにあるかどうか教えてください。",
           "駅がどこにあるか教えてください。",

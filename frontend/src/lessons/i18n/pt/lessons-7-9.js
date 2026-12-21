@@ -256,15 +256,18 @@ export const LESSONS_7_9 = {
     practiceTools: [
       {
         action: "Faça shadowing com áudio de kana",
-        reason: "Ative o áudio no Kana e repita cada item em voz alta para praticar vogais nítidas e toques leves de R.",
+        reason:
+          "Ative o áudio no Kana e repita cada item em voz alta para praticar vogais nítidas e toques leves de R.",
       },
       {
         action: "Ouça pares de pitch",
-        reason: "Procure palavras como 箸, 橋, 雨 e 好き e clique no ícone de alto-falante para ouvi-las em contexto natural.",
+        reason:
+          "Procure palavras como 箸, 橋, 雨 e 好き e clique no ícone de alto-falante para ouvi-las em contexto natural.",
       },
       {
         action: "Teste o áudio de vocabulário N5",
-        reason: "Pratique ouvir palavras cotidianas do N5 com o áudio ligado para treinar seu ouvido para ensurdecimento e ritmo.",
+        reason:
+          "Pratique ouvir palavras cotidianas do N5 com o áudio ligado para treinar seu ouvido para ensurdecimento e ritmo.",
       },
     ],
   },
@@ -605,7 +608,8 @@ export const LESSONS_7_9 = {
               },
               {
                 en: "'kafe' já faz aparecer direto. E se você esquecer 'fe', 'huxe' também funciona.",
-                literal: "Com-'kafe' assim-mesmo aparece [ênfase]. Mas 'fe' [objeto] esquecer-se mesmo-'huxe' tudo-bem.",
+                literal:
+                  "Com-'kafe' assim-mesmo aparece [ênfase]. Mas 'fe' [objeto] esquecer-se mesmo-'huxe' tudo-bem.",
               },
             ],
             punchline:
@@ -675,7 +679,8 @@ export const LESSONS_7_9 = {
                 literal: "Sim, líquido se-tornar coisa quanto-a, ainda cedo é porque.",
               },
             ],
-            punchline: "Leo se aposenta oficialmente de mandar mensagens por acidente aos colegas de dentro de um béquer.",
+            punchline:
+              "Leo se aposenta oficialmente de mandar mensagens por acidente aos colegas de dentro de um béquer.",
           },
         ],
       },
@@ -711,8 +716,14 @@ export const LESSONS_7_9 = {
           "Antes de uma vogal ou de `y`, um único `n` se funde em `な・に・ぬ・ね・の` ou `にゃ・にゅ・にょ`. Digitar `nn` (`kinnyoubi`) trava o ん silábico com perfeição.",
       },
       "l5-q2": {
-        prompt: "Como você digita um っ pequeno sozinho (como em あっ！) quando não há nenhuma consoante logo depois dele?",
-        choices: ["Pressione Shift + T", "Digite `tsu` duas vezes", "Digite `xtsu` ou `ltsu`", "Pressione a tecla de hífen `-`"],
+        prompt:
+          "Como você digita um っ pequeno sozinho (como em あっ！) quando não há nenhuma consoante logo depois dele?",
+        choices: [
+          "Pressione Shift + T",
+          "Digite `tsu` duas vezes",
+          "Digite `xtsu` ou `ltsu`",
+          "Pressione a tecla de hífen `-`",
+        ],
         explanation:
           "Colocar `x` ou `l` antes de um kana produz sua versão pequena: `xtsu` / `ltsu` → っ, `xa` → ぁ, `xya` → ゃ.",
       },
@@ -743,11 +754,13 @@ export const LESSONS_7_9 = {
       },
       {
         action: "Teste a busca em romaji no dicionário",
-        reason: "Digite romaji direto na caixa de busca do Kotoba — ele converte automaticamente para kana enquanto você digita.",
+        reason:
+          "Digite romaji direto na caixa de busca do Kotoba — ele converte automaticamente para kana enquanto você digita.",
       },
       {
         action: "Jogue uma rodada de corrente de palavras",
-        reason: "Teste seus reflexos de digitação em japonês em uma rodada divertida de Shiritori usando a entrada embutida de romaji para kana.",
+        reason:
+          "Teste seus reflexos de digitação em japonês em uma rodada divertida de Shiritori usando a entrada embutida de romaji para kana.",
       },
     ],
   },

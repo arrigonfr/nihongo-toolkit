@@ -274,7 +274,8 @@ export const LESSONS_13_15 = {
           "Tomar café es una actividad activa que ocurre en un lugar, así que la cafetería funciona como escenario de acción marcado con で.",
       },
       "l3-check-ni-existence": {
-        prompt: "Ahora Mochi simplemente está sentada encima de la silla. ¿Qué partícula y verbo de existencia encajan?",
+        prompt:
+          "Ahora Mochi simplemente está sentada encima de la silla. ¿Qué partícula y verbo de existencia encajan?",
         choices: ["上で · あります", "上に · います", "上を · います", "上へ · あります"],
         explanation:
           "La ubicación estática lleva el alfiler de mapa に (椅子の下に / 椅子の上に), y los seres vivos como los gatos llevan います en lugar de あります.",
@@ -296,7 +297,8 @@ export const LESSONS_13_15 = {
       },
       {
         action: "Practica lugares y sustantivos cotidianos de JLPT N5",
-        reason: "Gana soltura con sustantivos esenciales como 駅, 図書館, 公園 y 電車 para que elegir partículas sea automático.",
+        reason:
+          "Gana soltura con sustantivos esenciales como 駅, 図書館, 公園 y 電車 para que elegir partículas sea automático.",
       },
       {
         action: "Pon a prueba las lecturas de kanji N5 de esta lección",
@@ -308,7 +310,8 @@ export const LESSONS_13_15 = {
   "polite-verbs-refusing-karaoke": {
     status: "draft",
     hook: {
-      setting: "5:53 p. m. · Pasillo de la oficina en el cuarto piso, tres paradas al este de Kichijōji por la línea Chūō",
+      setting:
+        "5:53 p. m. · Pasillo de la oficina en el cuarto piso, tres paradas al este de Kichijōji por la línea Chūō",
       text: "Una llovizna fría golpea contra las ventanas de la oficina. Leo ha sobrevivido a siete hojas de cálculo, dos llamadas sorpresa y una máquina expendedora que retuvo brevemente como rehén su moneda de cien yenes. Siente la garganta rasposa, su sofá en Kichijōji lo llama por su nombre y Mochi lo juzgará con dureza si se pierde la patrulla nocturna de croquetas. Justo cuando Leo estira la mano hacia su paraguas, el Buchō Takahashi dobla la esquina de la fotocopiadora luciendo la sonrisa serena e imparable de un hombre que sostiene un cupón plastificado de descuento para Big Echo Karaoke: tres horas de duetos de city-pop de los años ochenta a partir de las 6:30 p. m. Mika le lanza a Leo una mirada silenciosa por encima de su monitor que dice: «Elige tu próxima terminación verbal con sabiduría, novato». En los próximos cuatro segundos, Leo debe conjugar verbos corteses, reconocer una invitación disfrazada de pregunta negativa y rechazar sin decirle accidentalmente a su jefe «NO, NUNCA VOY».",
     },
     sections: {
@@ -606,11 +609,13 @@ export const LESSONS_13_15 = {
       },
       {
         action: "Practica las formas corteses -ます, -ません y -ました",
-        reason: "Convierte el reconocimiento de grupos verbales y el cambio de tiempos corteses en memoria muscular rápida.",
+        reason:
+          "Convierte el reconocimiento de grupos verbales y el cambio de tiempos corteses en memoria muscular rápida.",
       },
       {
         action: "Repasa verbos de acción y palabras de tiempo de JLPT N5",
-        reason: "Amplía el conjunto de verbos cotidianos y expresiones de calendario que puedes usar en oraciones corteses.",
+        reason:
+          "Amplía el conjunto de verbos cotidianos y expresiones de calendario que puedes usar en oraciones corteses.",
       },
     ],
   },
@@ -702,7 +707,8 @@ export const LESSONS_13_15 = {
                 en: "¡Oh! Entonces, ¿cuál pan de curry es el más picante?",
               },
             ],
-            punchline: "La dependienta sonrió y le dio el más suave de todos modos, leyendo el terror silencioso en sus ojos.",
+            punchline:
+              "La dependienta sonrió y le dio el más suave de todos modos, leyendo el terror silencioso en sus ojos.",
           },
         ],
       },
@@ -846,9 +852,11 @@ export const LESSONS_13_15 = {
           "どちら (informal: どっち) pregunta «¿cuál de dos opciones?», mientras que どれ es para elegir entre tres o más.",
       },
       "l15-check-nisuru": {
-        prompt: "Después de leer el menú, le dices a Mika «Me decido por el melonpan». ¿Qué terminación es más natural?",
+        prompt:
+          "Después de leer el menú, le dices a Mika «Me decido por el melonpan». ¿Qué terminación es más natural?",
         choices: ["メロンパンにします。", "メロンパンがいます。", "メロンパンをどこです。", "メロンパンにどれです。"],
-        explanation: "[Sustantivo] にします significa «Me decido por / elijo [Sustantivo]», perfecto para anunciar tu elección del menú.",
+        explanation:
+          "[Sustantivo] にします significa «Me decido por / elijo [Sustantivo]», perfecto para anunciar tu elección del menú.",
       },
     },
     takeaway:
@@ -878,7 +886,8 @@ export const WRAP_UPS_13_15 = {
 export const MEDIA_13_15 = {
   "great-wa-vs-ga-muffin-trial.hero": {
     alt: "Leo inspeccionando migajas verdes de panqué de matcha en un plato vacío en Kissaten Kohaku mientras Mika señala hacia Mochi, la gata calicó, lamiéndose una pata",
-    caption: "El reflector が frente al は que prepara el escenario: resolviendo el caso del panqué de matcha desaparecido.",
+    caption:
+      "El reflector が frente al は que prepara el escenario: resolviendo el caso del panqué de matcha desaparecido.",
   },
   "great-wa-vs-ga-muffin-trial.section.spotlight-ga-vs-stage-wa:0": {
     alt: "Leo investiga un plato vacío bajo una lámpara mientras Mika observa desde el fondo de la cafetería",
@@ -907,7 +916,8 @@ export const MEDIA_13_15 = {
   },
   "polite-verbs-refusing-karaoke.section.four-masu-tenses:0": {
     alt: "Leo representa cuatro momentos distintos bajo las ramas de un mismo árbol",
-    caption: "Una sola raíz verbal se combina con cuatro terminaciones corteses para presente y pasado, afirmativo y negativo.",
+    caption:
+      "Una sola raíz verbal se combina con cuatro terminaciones corteses para presente y pasado, afirmativo y negativo.",
   },
   "polite-verbs-refusing-karaoke.section.time-expressions-ni-or-nothing:0": {
     alt: "Leo marca una cita exacta en un calendario en blanco junto a partes más amplias del día",
@@ -924,23 +934,28 @@ export const MEDIA_13_15 = {
   },
   "pointing-olympics-kosoado.section.kosoado-radar:0": {
     alt: "Leo y Mika están de pie junto a una canasta de pinzas mientras la dependienta de la panadería sostiene un pan al otro lado del mostrador",
-    caption: "Desde la perspectiva de Leo, これ podría referirse a las pinzas cerca de él; それ podría referirse al pan junto a la dependienta.",
+    caption:
+      "Desde la perspectiva de Leo, これ podría referirse a las pinzas cerca de él; それ podría referirse al pan junto a la dependienta.",
   },
   "pointing-olympics-kosoado.section.kono-sono-ano-dono:0": {
     alt: "Dos vistas de Leo sosteniendo el mismo melonpan cerca de sí mismo mientras habla con Mika",
-    caption: "Izquierda: これはおいしいです — Este está rico. Derecha: このパンはおいしいです — Este pan está rico. El pan sigue en el mismo lugar: これ va solo, mientras que この necesita un sustantivo.",
+    caption:
+      "Izquierda: これはおいしいです — Este está rico. Derecha: このパンはおいしいです — Este pan está rico. El pan sigue en el mismo lugar: これ va solo, mientras que この necesita un sustantivo.",
   },
   "pointing-olympics-kosoado.section.kono-sono-ano-dono:1": {
     alt: "A la izquierda, Leo señala una hogaza al otro lado de la panadería, lejos de él y de Mika. A la derecha, consideran tres panes diferentes.",
-    caption: "Izquierda: あれ — aquel de allá; あのパン — aquel pan de allá. Derecha: どれ — ¿cuál? どのパン — ¿qué pan? あれ y どれ van solos; あの y どの necesitan un sustantivo.",
+    caption:
+      "Izquierda: あれ — aquel de allá; あのパン — aquel pan de allá. Derecha: どれ — ¿cuál? どのパン — ¿qué pan? あれ y どれ van solos; あの y どの necesitan un sustantivo.",
   },
   "pointing-olympics-kosoado.section.koko-soko-asoko-kochira:0": {
     alt: "Leo y Mika están de pie al otro lado del salón frente a una dependienta que señala un asiento cercano; una puerta queda más lejos detrás de ella",
-    caption: "Desde la perspectiva de Leo: ここ es donde él está parado, そこ es junto a la dependienta y あそこ es la puerta lejana. La dependienta puede decir こちらへどうぞ — Por aquí, por favor — mientras señala hacia el asiento.",
+    caption:
+      "Desde la perspectiva de Leo: ここ es donde él está parado, そこ es junto a la dependienta y あそこ es la puerta lejana. La dependienta puede decir こちらへどうぞ — Por aquí, por favor — mientras señala hacia el asiento.",
   },
   "pointing-olympics-kosoado.section.ordering-kudasai-ni-suru:0": {
     alt: "A la izquierda, Leo elige un pan de curry mientras habla con Mika. A la derecha, le pide a la dependienta el mismo tipo de pan.",
-    caption: "Izquierda: カレーパンにします — Elijo el pan de curry. Derecha: カレーパンをください — Un pan de curry, por favor. にします anuncia una elección; をください se lo pide a la dependienta.",
+    caption:
+      "Izquierda: カレーパンにします — Elijo el pan de curry. Derecha: カレーパンをください — Un pan de curry, por favor. にします anuncia una elección; をください se lo pide a la dependienta.",
   },
 };
 
@@ -951,16 +966,13 @@ export const META_13_15 = {
     subtitle: "Desenredando は, が, を, に, で y へ a través de un misterio en la cafetería del barrio",
     summary:
       "Alguien se comió el último panqué de matcha en Kissaten Kohaku. Resolver el crimen resulta ser la forma más clara posible de sentir la diferencia entre el reflector が, el は que prepara el escenario y las partículas de acción.",
-    focusPoints: [
-      "El reflector が frente al tema は",
-      "El objeto directo を",
-      "Ubicación y destino: に, で y へ",
-    ],
+    focusPoints: ["El reflector が frente al tema は", "El objeto directo を", "Ubicación y destino: に, で y へ"],
   },
   "polite-verbs-refusing-karaoke": {
     levelBadge: "JLPT N5",
     title: "Verbos corteses y el arte de rechazar el karaoke con tacto",
-    subtitle: "Verbos Ichidan frente a Godan, tiempos en -ます, invitaciones y el elegante «tal vez la próxima vez» japonés",
+    subtitle:
+      "Verbos Ichidan frente a Godan, tiempos en -ます, invitaciones y el elegante «tal vez la próxima vez» japonés",
     summary:
       "Invitan a Leo a un maratón de karaoke de oficina de tres horas un martes por la noche y debe dominar los grupos verbales japoneses, los tiempos corteses, las invitaciones y la magia de ちょっと… antes de la medianoche.",
     focusPoints: [

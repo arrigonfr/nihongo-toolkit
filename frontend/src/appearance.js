@@ -8,8 +8,8 @@ import {
   startGoogleSignIn,
   subscribeCloudSync,
 } from "./cloud-sync.js";
-import { translateInterface } from "./interface-i18n.js";
 import { readGuestSettings, writeGuestSettings } from "./guest-settings.js";
+import { translateInterface } from "./interface-i18n.js";
 import { getSavedToolSettingsRecord, saveToolSettingsRecord, subscribeStudyStore } from "./study-store.js";
 import { createSupportButton } from "./support.js";
 

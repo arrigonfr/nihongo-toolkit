@@ -228,8 +228,7 @@ export const LESSONS_56_58 = {
           "音楽の音を小さくなってください。",
           "音楽の音を小さくてしてください。",
         ],
-        explanation:
-          "Cambiar algo deliberadamente con un adjetivo い usa quitar い + くする: 小さくしてください.",
+        explanation: "Cambiar algo deliberadamente con un adjetivo い usa quitar い + くする: 小さくしてください.",
       },
       "l56-check-mama": {
         prompt: "¿Qué oración dice correctamente «Salí dejando el aire acondicionado encendido (つける)»?",
@@ -258,8 +257,7 @@ export const LESSONS_56_58 = {
           "それにまま大丈夫です！",
           "そのままにしてはいけません！",
         ],
-        explanation:
-          "そのままで大丈夫です («¡Así tal cual está bien!») es la frase cotidiana idiomática.",
+        explanation: "そのままで大丈夫です («¡Así tal cual está bien!») es la frase cotidiana idiomática.",
       },
     },
     takeaway:
@@ -502,8 +500,7 @@ export const LESSONS_56_58 = {
           "夜遅く食べないように来ます。",
           "夜遅く食べてようにしています。",
         ],
-        explanation:
-          "Los hábitos personales conscientes usan V(diccionario / ない) + ようにしています.",
+        explanation: "Los hábitos personales conscientes usan V(diccionario / ない) + ようにしています.",
       },
       "l57-check-tekuru": {
         prompt:
@@ -525,8 +522,7 @@ export const LESSONS_56_58 = {
           "これからも日本語を勉強していきました。",
           "これからも日本語を勉強できるようになりました。",
         ],
-        explanation:
-          "Continuar una acción desde AHORA hacia el futuro usa 〜ていく: 勉強していきます.",
+        explanation: "Continuar una acción desde AHORA hacia el futuro usa 〜ていく: 勉強していきます.",
       },
     },
     takeaway:
@@ -670,8 +666,7 @@ export const LESSONS_56_58 = {
                 en: "¡Entendido! Como a veces me quedo dormido y ando a las carreras, ¡voy a decidir dejarla preparada desde la noche anterior!",
               },
             ],
-            punchline:
-              "Leo estampó limpiamente su sello hanko: ¡oficialmente residente de Kichijōji por dos años más!",
+            punchline: "Leo estampó limpiamente su sello hanko: ¡oficialmente residente de Kichijōji por dos años más!",
           },
           {
             title: "Compartiendo grandes noticias laborales en Kissaten Kohaku",
@@ -747,8 +742,7 @@ export const LESSONS_56_58 = {
           "今月はジュースをあまり飲まなかったことにしました。",
           "今月はジュースをあまり飲まないことがあります。",
         ],
-        explanation:
-          "Una elección personal que tomaste tú mismo usa V(diccionario / ない) + ことにしました.",
+        explanation: "Una elección personal que tomaste tú mismo usa V(diccionario / ない) + ことにしました.",
       },
       "l58-check-rule": {
         prompt:
@@ -759,8 +753,7 @@ export const LESSONS_56_58 = {
           "この会社ではIDカードをつけたことがあります。",
           "この会社ではIDカードをつけるつもりです。",
         ],
-        explanation:
-          "Las reglas institucionales y políticas establecidas siempre usan 〜ことになっています.",
+        explanation: "Las reglas institucionales y políticas establecidas siempre usan 〜ことになっています.",
       },
       "l58-check-kotogaaru-dict": {
         prompt: "¿Qué significa このバスは雨の日に遅れることがあります?",
@@ -781,8 +774,7 @@ export const LESSONS_56_58 = {
           "来年の春、名古屋へ転勤したことがあります。",
           "来年の春、名古屋へ転勤するようにしました。",
         ],
-        explanation:
-          "Las decisiones externas tomadas por una empresa u organización usan 〜ことになりました.",
+        explanation: "Las decisiones externas tomadas por una empresa u organización usan 〜ことになりました.",
       },
     },
     takeaway:

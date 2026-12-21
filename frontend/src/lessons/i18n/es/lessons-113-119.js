@@ -17,7 +17,8 @@ export const LESSONS_113_119 = {
   "surviving-conference-room-keigo": {
     status: "draft",
     hook: {
-      setting: "Lunes, 9:15 a. m. · Sala de conferencias 4B, diez minutos antes de la primera gran presentación de Leo ante clientes externos",
+      setting:
+        "Lunes, 9:15 a. m. · Sala de conferencias 4B, diez minutos antes de la primera gran presentación de Leo ante clientes externos",
       text: "¡Te damos la bienvenida a la **Etapa 5 · JLPT N2**! Leo está de pie afuera de la Sala de conferencias 4B acomodándose la corbata como si se preparara para un alunizaje. En diez minutos, dos ejecutivos de una empresa socia externa entrarán por esa puerta, y Leo muere de miedo de elevar por accidente a su propio jefe o rebajar al cliente. Entonces Buchō Takahashi se inclina con una sonrisa tranquila y comparte el único modelo mental que hace que todo el keigo japonés tenga sentido para siempre: **el Modelo del Elevador** (`ウチ` vs. `ソト`). No estás memorizando hechizos reales: simplemente decides qué elevador **sube (`尊敬語`)**, cuál **baja (`謙譲語`)**, cómo hacer solicitudes formales claras (**`お〜願う`**) y cómo reconocer órdenes clásicas de superiores (**`たまえ`**) cuando las escuches en novelas, dramas o salas de juntas tradicionales.",
     },
     sections: {
@@ -60,7 +61,8 @@ export const LESSONS_113_119 = {
             items: [
               {
                 en: "Disculpe la molestia, ¿podría amablemente firmar este formulario de solicitud?",
-                literal: "Lleno-de-respeto-pero, este formulario-de-solicitud-en honorífico-firma puedo-pedir-me-pregunto?",
+                literal:
+                  "Lleno-de-respeto-pero, este formulario-de-solicitud-en honorífico-firma puedo-pedir-me-pregunto?",
               },
               {
                 en: "Le pedimos amablemente que se abstenga de tomar fotografías dentro del edificio.",
@@ -157,7 +159,8 @@ export const LESSONS_113_119 = {
           {
             title: "¡Nunca uses 〜たまえ hacia arriba, con un superior o un par!",
             wrong: {
-              literal: "たまえ es una orden de arriba hacia abajo de un superior: ¡usarla con un jefe es un desastre divertidísimo!",
+              literal:
+                "たまえ es una orden de arriba hacia abajo de un superior: ¡usarla con un jefe es un desastre divertidísimo!",
             },
             right: {
               en: "Gerente, ¿podría amablemente revisar estos materiales?",
@@ -213,7 +216,8 @@ export const LESSONS_113_119 = {
       "n2-l113-q2": {
         prompt: "Completa la solicitud formal cortés: 「恐れ入りますが、少々お（　　）願えますでしょうか。」",
         choices: ["待って", "待ち", "待つ", "待った"],
-        explanation: "お〜願う se une a la raíz ます del verbo: お待ち願えますでしょうか («¿Podría amablemente esperar?»).",
+        explanation:
+          "お〜願う se une a la raíz ます del verbo: お待ち願えますでしょうか («¿Podría amablemente esperar?»).",
       },
       "n2-l113-q3": {
         prompt: "¿Quién diría naturalmente 「君の率直な意見を聞かせたまえ」?",
@@ -229,7 +233,8 @@ export const LESSONS_113_119 = {
       "n2-l113-q4": {
         prompt: "¿Qué pilar del keigo baja TU PROPIA acción para mostrar respeto hacia quien la recibe?",
         choices: ["丁寧語 (Teineigo)", "尊敬語 (Sonkeigo)", "謙譲語 (Kenjōgo)", "タメ口 (Tameguchi)"],
-        explanation: "謙譲語 (lenguaje humilde) baja tu propia acción o la de tu grupo interno para elevar al destinatario.",
+        explanation:
+          "謙譲語 (lenguaje humilde) baja tu propia acción o la de tu grupo interno para elevar al destinatario.",
       },
     },
     takeaway:
@@ -297,7 +302,8 @@ export const LESSONS_113_119 = {
               },
               {
                 en: "Le agradezco de todo corazón por brindarnos amablemente su tiempo estando tan ocupado.",
-                literal: "Ocupado momento-en tiempo humildemente-recibiendo, corazón-desde gratitud humildemente-ofrezco.",
+                literal:
+                  "Ocupado momento-en tiempo humildemente-recibiendo, corazón-desde gratitud humildemente-ofrezco.",
               },
             ],
           },
@@ -394,7 +400,8 @@ export const LESSONS_113_119 = {
           {
             title: "¡No uses お〜する para acciones personales que no involucran al interlocutor!",
             wrong: {
-              literal: "Despertarse a las 7:00 no actúa sobre el interlocutor ni lo beneficia, ¡así que お〜する no aplica!",
+              literal:
+                "Despertarse a las 7:00 no actúa sobre el interlocutor ni lo beneficia, ¡así que お〜する no aplica!",
             },
             right: {
               en: "Me despierto a las siete todas las mañanas.",
@@ -547,7 +554,8 @@ export const LESSONS_113_119 = {
               },
               {
                 en: "Dado que nadie aparte de la persona a cargo puede confirmar los detalles, nos comunicaremos de vuelta en breve.",
-                literal: "Persona-a-cargo-aparte-para detalles entender-no-pueden-así-que, contacto-de-vuelta humildemente-hacemos.",
+                literal:
+                  "Persona-a-cargo-aparte-para detalles entender-no-pueden-así-que, contacto-de-vuelta humildemente-hacemos.",
               },
             ],
           },
@@ -606,7 +614,8 @@ export const LESSONS_113_119 = {
                 en: "¡Entendido! Empezar con «Gracias como siempre por su continuo apoyo» y escribir «Lo sentimos muchísimo, pero no nos es posible atender un adelanto de diez días».",
               },
             ],
-            punchline: "Leo también añadió una contrapropuesta constructiva: adelantar tres días la demostración previa.",
+            punchline:
+              "Leo también añadió una contrapropuesta constructiva: adelantar tres días la demostración previa.",
           },
           {
             title: "La respuesta suave como el terciopelo",
@@ -622,7 +631,8 @@ export const LESSONS_113_119 = {
                 en: "¡Genial! ¡El combo de palabra amortiguadora más «itashikanemasu» realmente es invencible!",
               },
             ],
-            punchline: "Tanto la calidad del lanzamiento como la relación con la clienta sobrevivieron sin un solo rasguño.",
+            punchline:
+              "Tanto la calidad del lanzamiento como la relación con la clienta sobrevivieron sin un solo rasguño.",
           },
           {
             title: "¡Nunca uses 〜かねない para posibilidades felices o deseables!",
@@ -707,7 +717,8 @@ export const LESSONS_113_119 = {
           "毎日練習すれば、プロになりかねない！",
           "不用意な一言が大きな誤解を生みかねない。",
         ],
-        explanation: "Convertirse en profesional es un sueño positivo: ¡nunca combines 〜かねない con resultados deseables!",
+        explanation:
+          "Convertirse en profesional es un sueño positivo: ¡nunca combines 〜かねない con resultados deseables!",
       },
     },
     takeaway:
@@ -727,7 +738,8 @@ export const LESSONS_113_119 = {
   "classic-negatives-zaru-o-enai": {
     status: "draft",
     hook: {
-      setting: "Jueves por la mañana · Leyendo un aviso formal de reparación del elevador del edificio y un memorando urgente del proyecto",
+      setting:
+        "Jueves por la mañana · Leyendo un aviso formal de reparación del elevador del edificio y un memorando urgente del proyecto",
       text: "No necesitas estudiar poesía medieval para encontrarte con el **japonés clásico**: ¡se esconde justo en el aviso del elevador de tu oficina! Leo lee el cartel impreso: «Debido a una falla **imprevista** del equipo (**`思わぬ故障`**), **no tenemos más remedio que** detener el elevador (**`停止せざるを得ない`**); **debemos** priorizar la seguridad de los pasajeros (**`優先せねばならない`**), por lo que los usuarios **no tienen otra opción más que** usar las escaleras (**`階段を使うよりほかない`**)». Desbloquear el negativo clásico **`ぬ`** desbloquea al instante cuatro de los patrones formales más dignos y frecuentes del JLPT N2.",
     },
     sections: {
@@ -745,7 +757,8 @@ export const LESSONS_113_119 = {
             items: [
               {
                 en: "Ocurrió un giro inesperado en mi viaje, pero terminó convirtiéndose en un recuerdo aún más inolvidable.",
-                literal: "Destino-de-viaje-en no-pensado suceso ocurrió-pero, al-contrario inolvidable recuerdo se-volvió.",
+                literal:
+                  "Destino-de-viaje-en no-pensado suceso ocurrió-pero, al-contrario inolvidable recuerdo se-volvió.",
               },
               {
                 en: "Para no volver a causar jamás un error así, debemos revisar nuestro sistema de verificación.",
@@ -865,7 +878,8 @@ export const LESSONS_113_119 = {
           {
             title: "¡No uses 〜ざるを得ない para elecciones felices y voluntarias!",
             wrong: {
-              literal: "ざるを得ない expresa necesidad a regañadientes forzada por las circunstancias, no un antojo entusiasta.",
+              literal:
+                "ざるを得ない expresa necesidad a regañadientes forzada por las circunstancias, no un antojo entusiasta.",
             },
             right: {
               en: "¡Como aquí está mi pastel favorito, no puedo evitar comerlo!",
@@ -974,7 +988,8 @@ export const LESSONS_113_119 = {
               },
               {
                 en: "Debatido entre comprar las zapatillas de edición limitada o no, terminé dudando diez minutos enteros frente a la tienda.",
-                literal: "Limitadas zapatillas comprar-volitivo-o comprar-no-o, tienda-frente-en 10-minutos-hasta dudé.",
+                literal:
+                  "Limitadas zapatillas comprar-volitivo-o comprar-no-o, tienda-frente-en 10-minutos-hasta dudé.",
               },
             ],
           },
@@ -1092,7 +1107,8 @@ export const LESSONS_113_119 = {
           {
             title: "¡No unas 〜まい a la raíz ない!",
             wrong: {
-              literal: "¡Los verbos del Grupo 1 (verbos en u) unen まい a la forma de DICCIONARIO (行くまい), nunca a la raíz ない!",
+              literal:
+                "¡Los verbos del Grupo 1 (verbos en u) unen まい a la forma de DICCIONARIO (行くまい), nunca a la raíz ない!",
             },
             right: {
               en: "Jamás volveré a ir allá.",
@@ -1144,13 +1160,13 @@ export const LESSONS_113_119 = {
       "n2-l117-q2": {
         prompt: "Completa el dilema 50/50: 「転職しようか（　　）、半年も悩んでいる。」",
         choices: ["するまいか", "しないまいか", "したまいか", "してまいか"],
-        explanation:
-          "Vようか Vまいか expresa vacilación entre hacer y no hacer (しようかするまいか / すまいか).",
+        explanation: "Vようか Vまいか expresa vacilación entre hacer y no hacer (しようかするまいか / すまいか).",
       },
       "n2-l117-q3": {
         prompt: "Completa el espacio: 「本番まであと十分だ。緊張して（　　）！」",
         choices: ["はいられない", "はならない", "まい", "かねない"],
-        explanation: "La urgencia («¡no podemos permitirnos seguir nerviosos a diez minutos de empezar!») usa 〜てはいられない.",
+        explanation:
+          "La urgencia («¡no podemos permitirnos seguir nerviosos a diez minutos de empezar!») usa 〜てはいられない.",
       },
       "n2-l117-q4": {
         prompt: "¿Qué oración usa 〜てはならない en su registro formal adecuado?",
@@ -1180,7 +1196,8 @@ export const LESSONS_113_119 = {
   "cant-help-it-naranai-tamaranai": {
     status: "draft",
     hook: {
-      setting: "Lunes, 9:58 a. m. · Actualizando el portal de resultados del examen JLPT en Kissaten Kohaku con dedos temblorosos",
+      setting:
+        "Lunes, 9:58 a. m. · Actualizando el portal de resultados del examen JLPT en Kissaten Kohaku con dedos temblorosos",
       text: "¡Faltan dos minutos para que se publique la página de resultados del JLPT! Leo se **muere de curiosidad** (**`気になってたまらない`**), siente una **ansiedad insoportable** (**`不安でならない`**) y, en el *segundo* en que la palabra **`合格`** («¡Aprobado!») destella en su pantalla, **no puede evitar sonreír de oreja a oreja** (**`笑わないではいられない`**). Tras **perseverar hasta el final** durante seis meses de estudio nocturno (**`頑張り抜いた`**), esa sensación es pura magia. Hoy dominarás los cuatro patrones potentes del JLPT N2 para emociones abrumadoras, impulsos irresistibles y tenacidad inquebrantable: **`てならない`**, **`てたまらない`**, **`ないではいられない`** y **`〜抜く`**.",
     },
     sections: {
@@ -1227,7 +1244,8 @@ export const LESSONS_113_119 = {
               },
               {
                 en: "Por muchas veces que vea el episodio final de ese drama clásico, no puedo evitar llorar.",
-                literal: "Esa obra-maestra drama-de episodio-final, cuántas-veces ver-aunque no-llorar-no-puedo-quedarme.",
+                literal:
+                  "Esa obra-maestra drama-de episodio-final, cuántas-veces ver-aunque no-llorar-no-puedo-quedarme.",
               },
             ],
           },
@@ -1247,7 +1265,8 @@ export const LESSONS_113_119 = {
             items: [
               {
                 en: "Sentí ganas de rendirme muchas veces, pero de verdad me alegro de haber perseverado hasta el final.",
-                literal: "Muchas-veces casi-desanimado-me-puse-pero, final-hasta perseveré-a-fondo verdaderamente bueno-fue.",
+                literal:
+                  "Muchas-veces casi-desanimado-me-puse-pero, final-hasta perseveré-a-fondo verdaderamente bueno-fue.",
               },
               {
                 en: "¡La idea que pensé a fondo durante todo un mes finalmente fue seleccionada en el concurso!",
@@ -1287,7 +1306,8 @@ export const LESSONS_113_119 = {
                 en: "Allá voy… ¡clic! …¡¿Eh?! ¡¿«APROBADO»?! ¡¡SÍÍÍÍÍ!! ¡Estoy tan feliz que literalmente no puedo dejar de sonreír de oreja a oreja!",
               },
             ],
-            punchline: "Mochi saltó cinco centímetros sobre su cojín con el grito de victoria de Leo, y luego lo perdonó al instante.",
+            punchline:
+              "Mochi saltó cinco centímetros sobre su cojín con el grito de victoria de Leo, y luego lo perdonó al instante.",
           },
           {
             title: "Celebrando la pura tenacidad",
@@ -1303,7 +1323,8 @@ export const LESSONS_113_119 = {
                 en: "¡Bien, esta noche celebramos con yakiniku! ¡Yo ya tengo un hambre insoportable!",
               },
             ],
-            punchline: "Kenji-san sirvió dos pudines de celebración por cuenta de la casa, con caramelo extra incluido.",
+            punchline:
+              "Kenji-san sirvió dos pudines de celebración por cuenta de la casa, con caramelo extra incluido.",
           },
           {
             title: "¡No uses 〜てならない para sensaciones puramente físicas!",
@@ -1319,7 +1340,8 @@ export const LESSONS_113_119 = {
           {
             title: "¡No uses 〜抜く para tareas cotidianas triviales sin ningún esfuerzo!",
             wrong: {
-              literal: "A menos que cepillarte los dientes haya sido una batalla épica de 3 horas, ¡〜抜く es exageradísimo!",
+              literal:
+                "A menos que cepillarte los dientes haya sido una batalla épica de 3 horas, ¡〜抜く es exageradísimo!",
             },
             right: {
               en: "Soporté la agotadora práctica hasta el mismísimo final.",
@@ -1376,7 +1398,8 @@ export const LESSONS_113_119 = {
           "Un impulso irresistible de realizar una acción («no poder evitar reírse a carcajadas») usa 〜ないではいられない.",
       },
       "n2-l118-q3": {
-        prompt: "Completa el espacio con tenacidad: 「厳しい冬を乗り越え、チーム全員でプロジェクトを最後まで（　　）。」",
+        prompt:
+          "Completa el espacio con tenacidad: 「厳しい冬を乗り越え、チーム全員でプロジェクトを最後まで（　　）。」",
         choices: ["やり抜いた", "やりかけた", "やりかねた", "やりっぱなしだ"],
         explanation: "Sacar adelante un desafío difícil hasta completarlo usa V(raíz ます) + 抜く (やり抜く).",
       },
@@ -1397,7 +1420,8 @@ export const LESSONS_113_119 = {
     practiceTools: [
       {
         action: "Practica formas て y ない para patrones de emoción",
-        reason: "Cambiar rápido entre 嬉しくて (たまらない/ならない) y 笑わない (ではいられない) mantiene el habla fluida.",
+        reason:
+          "Cambiar rápido entre 嬉しくて (たまらない/ならない) y 笑わない (ではいられない) mantiene el habla fluida.",
       },
       {
         action: "Repasa compuestos de emoción y tenacidad del N2",
@@ -1432,7 +1456,8 @@ export const LESSONS_113_119 = {
               },
               {
                 en: "Gracias a poder hacer el trámite en línea, evité tener que ir hasta la municipalidad.",
-                literal: "En-línea-por trámite pude-hacer gracias-a, expresamente municipalidad-a sin-ir salí-del-paso.",
+                literal:
+                  "En-línea-por trámite pude-hacer gracias-a, expresamente municipalidad-a sin-ir salí-del-paso.",
               },
             ],
           },
@@ -1491,7 +1516,8 @@ export const LESSONS_113_119 = {
         ],
       },
       "printer-jam-and-mochi-scene": {
-        heading: "4. Hora de la historia: el rescate de la impresora en 90 segundos y la siesta de Mochi sobre el teclado",
+        heading:
+          "4. Hora de la historia: el rescate de la impresora en 90 segundos y la siesta de Mochi sobre el teclado",
         blocks: [
           {
             paragraphs: [
@@ -1598,7 +1624,8 @@ export const LESSONS_113_119 = {
       "n2-l119-q2": {
         prompt: "Completa el espacio: 「彼はどんな困難に出会っても、（　　）前に進み続けた。」",
         choices: ["迷うことなく", "迷わないことなく", "迷ったことなく", "迷い抜きで"],
-        explanation: "V(diccionario) + ことなく significa «sin dudar jamás» (¡nunca niegues doblemente antes de ことなく!).",
+        explanation:
+          "V(diccionario) + ことなく significa «sin dudar jamás» (¡nunca niegues doblemente antes de ことなく!).",
       },
       "n2-l119-q3": {
         prompt: "¿Cómo pides cortésmente ramen sin cebollín?",
@@ -1684,7 +1711,8 @@ export const MEDIA_113_119 = {
   },
   "respectful-humble-baito-keigo.section.double-keigo-and-baito-keigo": {
     alt: "Leo sonríe avergonzado junto a carpetas apiladas en una sala de descanso de oficina mientras Mika ríe con calidez al otro lado de la mesa",
-    caption: "Detectar honoríficos dobles y expresiones de trabajo de medio tiempo mantiene natural el habla de negocios.",
+    caption:
+      "Detectar honoríficos dobles y expresiones de trabajo de medio tiempo mantiene natural el habla de negocios.",
   },
   "respectful-humble-baito-keigo.section.vip-rehearsal-scene": {
     alt: "Mika, usando lentes de sol enormes, interpreta a una exigente clienta VIP en un sofá de la sala de descanso mientras Leo practica con su maletín",
@@ -1825,7 +1853,8 @@ export const META_113_119 = {
   "cushion-words-business-emails": {
     levelBadge: "JLPT N2",
     title: "Palabras amortiguadoras, correos y el «no» diplomático (かねる・かねない)",
-    subtitle: "クッション言葉, arquitectura de correos japoneses, imposibilidad cortés かねる y advertencia de riesgo かねない",
+    subtitle:
+      "クッション言葉, arquitectura de correos japoneses, imposibilidad cortés かねる y advertencia de riesgo かねない",
     summary:
       "Redactar con Mika un correo real de seguimiento a un cliente muestra cómo un amortiguador de dos segundos más かねる («no nos es posible atender») convierte una negativa brusca en japonés profesional fluido, mientras かねない advierte de riesgos reales.",
     focusPoints: [
@@ -1849,7 +1878,8 @@ export const META_113_119 = {
   "will-not-and-cannot-afford-n2": {
     levelBadge: "JLPT N2",
     title: "No lo haré, dividido entre dos opciones y no poder permitirse (まい・てはいられない・てはならない)",
-    subtitle: "Negativa resuelta まい, vacilación ようか〜まいか, urgencia てはいられない y prohibición formal てはならない",
+    subtitle:
+      "Negativa resuelta まい, vacilación ようか〜まいか, urgencia てはいられない y prohibición formal てはならない",
     summary:
       "Jurar no volver a pasar otra noche en vela (二度と徹夜するまい) mientras duda entre tomar un taxi o caminar (乗ろうか乗るまいか) da vida a la determinación y la urgencia del N2.",
     focusPoints: [
@@ -1861,7 +1891,8 @@ export const META_113_119 = {
   "cant-help-it-naranai-tamaranai": {
     levelBadge: "JLPT N2",
     title: "No poder evitarlo, morirse por y llevarlo hasta el final (てならない・てたまらない・ないではいられない)",
-    subtitle: "Sentimientos incontrolables (てならない・てたまらない), impulsos irresistibles (ないではいられない) y tenacidad (抜く)",
+    subtitle:
+      "Sentimientos incontrolables (てならない・てたまらない), impulsos irresistibles (ないではいられない) y tenacidad (抜く)",
     summary:
       "Esperar los resultados del examen —muriéndose de curiosidad (気になってたまらない) e incapaz de dejar de sonreír (笑わないではいられない) tras superar un mes duro (頑張り抜く).",
     focusPoints: [
@@ -1873,7 +1904,8 @@ export const META_113_119 = {
   "getting-by-without-n2": {
     levelBadge: "JLPT N2",
     title: "Arreglárselas sin y dejar fuera (なくて済む・ずに済む・ことなく・抜きで)",
-    subtitle: "Evitar molestias (なくて済む・ずに済む), sin hacer jamás (ことなく), dejar fuera (抜きで) y sin importar (もかまわず)",
+    subtitle:
+      "Evitar molestias (なくて済む・ずに済む), sin hacer jamás (ことなく), dejar fuera (抜きで) y sin importar (もかまわず)",
     summary:
       "Destrabar una impresora sin llamar a TI (呼ばずに済んだ), omitir presentaciones formales (挨拶抜きで) y ver a Mochi dormir sobre el teclado sin importarle en absoluto (もかまわず).",
     focusPoints: [

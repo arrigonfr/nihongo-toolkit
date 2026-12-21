@@ -218,8 +218,7 @@ export const LESSONS_16_18 = {
         prompt:
           "Quieres preguntar «¿Qué tipo de comida te gusta?». ¿Qué palabra va en el espacio: ___ 食べ物が好きですか。",
         choices: ["どう", "どんな", "どうして", "どうやって"],
-        explanation:
-          "Como le sigue inmediatamente un sustantivo (食べ物) y preguntas «qué tipo de», necesitas どんな.",
+        explanation: "Como le sigue inmediatamente un sustantivo (食べ物) y preguntas «qué tipo de», necesitas どんな.",
       },
       "l16-check-douyatte": {
         prompt:
@@ -261,7 +260,8 @@ export const LESSONS_16_18 = {
     practiceTools: [
       {
         action: "Desglosa oraciones interrogativas",
-        reason: "Pega preguntas reales en japonés para ver cómo encajan limpiamente las palabras interrogativas y las partículas.",
+        reason:
+          "Pega preguntas reales en japonés para ver cómo encajan limpiamente las palabras interrogativas y las partículas.",
       },
       {
         action: "Repasa las palabras interrogativas N5",
@@ -449,7 +449,8 @@ export const LESSONS_16_18 = {
                 en: "¡Entonces entremos a algún local de ramen por aquí cerca!",
               },
             ],
-            punchline: "Ambos guantes permanecieron bien guardados con cierre en el bolsillo del abrigo de Leo durante toda la comida.",
+            punchline:
+              "Ambos guantes permanecieron bien guardados con cierre en el bolsillo del abrigo de Leo durante toda la comida.",
           },
         ],
       },
@@ -475,8 +476,7 @@ export const LESSONS_16_18 = {
           "店で何もを買いました。",
           "店で何でも買いませんでした。",
         ],
-        explanation:
-          "La negación total («nada») usa 何も + verbo negativo, y を desaparece antes de も.",
+        explanation: "La negación total («nada») usa 何も + verbo negativo, y を desaparece antes de も.",
       },
       "l17-check-dokonimo": {
         prompt: "¿Qué colocación de partículas es correcta para «Ayer no fui a ningún lugar»?",
@@ -498,7 +498,8 @@ export const LESSONS_16_18 = {
       "l17-check-nandemo": {
         prompt: "Tu amigo te pregunta qué quieres almorzar y de verdad te da igual. ¿Cuál es la respuesta natural?",
         choices: ["何もいいです。", "何でもいいです。", "だれもいいです。", "どこにもいいです。"],
-        explanation: "何でも + verbo afirmativo significa «cualquier cosa»: 何でもいいです («¡Cualquier cosa está bien!»).",
+        explanation:
+          "何でも + verbo afirmativo significa «cualquier cosa»: 何でもいいです («¡Cualquier cosa está bien!»).",
       },
     },
     takeaway:
@@ -506,7 +507,8 @@ export const LESSONS_16_18 = {
     practiceTools: [
       {
         action: "Inspecciona partículas indefinidas en contexto",
-        reason: "Mira cómo どこかに frente a どこにも se analizan con claridad dentro de oraciones japonesas completas.",
+        reason:
+          "Mira cómo どこかに frente a どこにも se analizan con claridad dentro de oraciones japonesas completas.",
       },
       {
         action: "Explora sustantivos y compuestos cotidianos",
@@ -518,7 +520,8 @@ export const LESSONS_16_18 = {
   "clocks-calendars-time": {
     status: "draft",
     hook: {
-      setting: "3:47 p. m. · Frente al famoso pilar del reloj de la estación Kichijōji, mirando un mensaje de Mika en el teléfono",
+      setting:
+        "3:47 p. m. · Frente al famoso pilar del reloj de la estación Kichijōji, mirando un mensaje de Mika en el teléfono",
       text: "El mensaje de Mika parecía bastante inofensivo: «¡Nos vemos para comer ramen el 4 de abril a las 4:00 p. m., justo después de que termine mi cita de 40 minutos con el dentista!». Leo abrió la boca para leerlo en voz alta como práctica —y tropezó de inmediato con cuatro formas completamente distintas en que el japonés pronuncia el solo dígito 4. ¿Por qué las 4 en punto son *yoji* en lugar de *yonji*, abril es *shigatsu*, el día 4 del mes es *yokka* y 40 minutos son *yonjuppun*? Bienvenido a la hora y los calendarios japoneses: un sistema maravillosamente lógico con justo las suficientes peculiaridades sonoras históricas como para mantener humildes a los viajeros —y en cuanto ubicas el puñado de irregulares, puedes agendar cenas, tomar trenes expresos y leer cada letrero de tienda en Tokio sin llegar jamás el martes equivocado.",
     },
     sections: {
@@ -722,7 +725,8 @@ export const LESSONS_16_18 = {
       "l18-check-first": {
         prompt: "¿Qué lectura significa «1.º de mayo» (una fecha del calendario)?",
         choices: ["ごがつ いちにち", "ごがつ ついたち", "ごがつ ひとひ", "ごがつ いっか"],
-        explanation: "El 1.º de cualquier mes es ついたち (mientras que いちにち significa una duración de un día completo).",
+        explanation:
+          "El 1.º de cualquier mes es ついたち (mientras que いちにち significa una duración de un día completo).",
       },
       "l18-check-karamade": {
         prompt: "¿Qué oración dice correctamente «La biblioteca abre de 9:00 a 6:00»?",
@@ -834,7 +838,8 @@ export const META_16_18 = {
   "asking-the-right-question": {
     levelBadge: "JLPT N5",
     title: "Hacer la pregunta correcta: どんな, どうして y どうやって",
-    subtitle: "Palabras interrogativas esenciales de N5 para preguntar «qué tipo», «por qué», «con qué método» y «¿qué tal?»",
+    subtitle:
+      "Palabras interrogativas esenciales de N5 para preguntar «qué tipo», «por qué», «con qué método» y «¿qué tal?»",
     summary:
       "Perdido entre dos salidas en la estación Kichijōji, Leo aprende la diferencia entre どう, どんな, どうして y どうやって, además de cómo 〜はどうですか abre sugerencias amables.",
     focusPoints: [

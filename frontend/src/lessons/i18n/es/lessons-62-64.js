@@ -235,19 +235,12 @@ export const LESSONS_62_64 = {
           "返してなければなりません。",
           "返したなければなりません。",
         ],
-        explanation:
-          "Convierte la forma ない (返さない) en su forma ば (返さなければ) + なりません.",
+        explanation: "Convierte la forma ない (返さない) en su forma ば (返さなければ) + なりません.",
       },
       "l62-check-nakya": {
         prompt: "Mika le escribe a Leo そろそろ出かけなきゃ！ ¿Qué forma completa está contrayendo 〜なきゃ?",
-        choices: [
-          "出かけなくてもいい",
-          "出かけなければならない / いけない",
-          "出かけたばかり",
-          "出かける必要がある",
-        ],
-        explanation:
-          "En conversación informal, 〜なければいけない / ならない se contrae limpiamente a 〜なきゃ.",
+        choices: ["出かけなくてもいい", "出かけなければならない / いけない", "出かけたばかり", "出かける必要がある"],
+        explanation: "En conversación informal, 〜なければいけない / ならない se contrae limpiamente a 〜なきゃ.",
       },
     },
     takeaway:
@@ -319,7 +312,8 @@ export const LESSONS_62_64 = {
           {
             title: "¡Nunca uses 〜なさい ni V(diccionario) + な con iguales en trato cortés, empleados ni jefes!",
             wrong: {
-              literal: "¡Regañar a tu jefe como a un niño y ladrarle una orden de letrero de peligro a un empleado de tienda!",
+              literal:
+                "¡Regañar a tu jefe como a un niño y ladrarle una orden de letrero de peligro a un empleado de tienda!",
             },
             right: {
               en: "Jefe, por favor tome asiento aquí. Disculpe, por favor no lo olvide, ¿sí?",
@@ -394,8 +388,7 @@ export const LESSONS_62_64 = {
                 en: "¡Ajaja, gracias! Sin preocuparnos hasta que salgan los resultados, ¡vamos a comer un almuerzo delicioso!",
               },
             ],
-            punchline:
-              "El juguetón 暗い顔をするなよ («¡No pongas cara triste!») de Mika animó a Leo al instante.",
+            punchline: "El juguetón 暗い顔をするなよ («¡No pongas cara triste!») de Mika animó a Leo al instante.",
           },
           {
             title: "Caminando junto a la zona de obras en la calle",
@@ -572,7 +565,8 @@ export const LESSONS_62_64 = {
             ],
           },
           {
-            title: "Usa なはず (adjetivo な) y のはず (sustantivo) antes de はずだ — ¡y elimina だ antes de かもしれない!",
+            title:
+              "Usa なはず (adjetivo な) y のはず (sustantivo) antes de はずだ — ¡y elimina だ antes de かもしれない!",
             wrong: {
               literal: "Falta の antes del sustantivo はず, y sobra だ antes de かもしれない.",
             },
@@ -739,19 +733,12 @@ export const LESSONS_62_64 = {
           "あの人は先生のかもしれません。",
           "あの人は先生なかもしれません。",
         ],
-        explanation:
-          "Antes de かもしれない, los sustantivos y adjetivos な ELIMINAN だ: 先生かもしれません.",
+        explanation: "Antes de かもしれない, los sustantivos y adjetivos な ELIMINAN だ: 先生かもしれません.",
       },
       "l64-check-hazu-noun": {
         prompt: "¿Cómo se dice «Se supone que la estación está cerca (近く)» usando はずです?",
-        choices: [
-          "駅は近くはずだ。",
-          "駅は近くのはずです。",
-          "駅は近くだはずです。",
-          "駅は近くなはずです。",
-        ],
-        explanation:
-          "近く es un sustantivo, así que se conecta con el sustantivo はず mediante の: 近くのはずです.",
+        choices: ["駅は近くはずだ。", "駅は近くのはずです。", "駅は近くだはずです。", "駅は近くなはずです。"],
+        explanation: "近く es un sustantivo, así que se conecta con el sustantivo はず mediante の: 近くのはずです.",
       },
       "l64-check-hazuganai": {
         prompt:
@@ -762,8 +749,7 @@ export const LESSONS_62_64 = {
           "ミカが忘れるかもしれません！",
           "ミカが忘れないはずがありません！",
         ],
-        explanation:
-          "La imposibilidad lógica fuerte («¡Es imposible que Mika se olvide!») usa 〜はずがありません.",
+        explanation: "La imposibilidad lógica fuerte («¡Es imposible que Mika se olvide!») usa 〜はずがありません.",
       },
       "l64-check-hazudattanoni": {
         prompt: "¿Qué significa パッケージは昨日届くはずだったのに、まだ来ません?",
@@ -897,7 +883,8 @@ export const META_62_64 = {
   "possibility-certainty-hazu": {
     levelBadge: "JLPT N4",
     title: "Posibilidad, certeza y expectativas (かもしれない・きっと・はず)",
-    subtitle: "Medir la confianza desde «tal vez» (かもしれない) hasta «seguro» (きっと) y el lógico «debería ser» (はずだ / はずがない)",
+    subtitle:
+      "Medir la confianza desde «tal vez» (かもしれない) hasta «seguro» (きっと) y el lógico «debería ser» (はずだ / はずがない)",
     summary:
       "Adivinar si al jefe Takahashi le gustaron las diapositivas de borrador de Leo recorre todo el medidor japonés de certeza, desde el cauteloso かもしれない hasta el lógico はずだ y el seguro はずがない.",
     focusPoints: [

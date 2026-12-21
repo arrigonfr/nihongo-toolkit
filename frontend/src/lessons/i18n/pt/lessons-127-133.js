@@ -36,11 +36,13 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Em termos de orçamento, passou um pouco do limite, mas considerando a alta qualidade, faz sentido.",
-                literal: "Orçamento-de dizer-quando, um-pouco acima-está-mas, qualidade-da bondade considerar-se aceitável.",
+                literal:
+                  "Orçamento-de dizer-quando, um-pouco acima-está-mas, qualidade-da bondade considerar-se aceitável.",
               },
               {
                 en: "Visto pelos olhos de um profissional, aparentemente ainda há margem para melhorar nessa paleta de cores.",
-                literal: "Olhos-de-profissional-de olhar-quando, esta paleta-de-cores-em ainda melhoria-de margem existe ouvi-dizer.",
+                literal:
+                  "Olhos-de-profissional-de olhar-quando, esta paleta-de-cores-em ainda melhoria-de margem existe ouvi-dizer.",
               },
             ],
           },
@@ -124,7 +126,8 @@ export const LESSONS_127_133 = {
                 en: "Vendo como parece haver tantos clientes fiéis, não só os croissants, mas os pães salgados também devem ser um acerto!",
               },
             ],
-            punchline: "Quinze minutos depois, os dois saíram orgulhosos segurando dois croissants de amêndoa quentinhos.",
+            punchline:
+              "Quinze minutos depois, os dois saíram orgulhosos segurando dois croissants de amêndoa quentinhos.",
           },
           {
             title: "Veredito da Degustação no Kissaten Kohaku",
@@ -146,7 +149,8 @@ export const LESSONS_127_133 = {
           {
             title: "Não Coloque um Substantivo Puro Diretamente Antes de ところを見ると!",
             wrong: {
-              literal: "ところを見ると exige uma ORAÇÃO VERBAL (não um substantivo puro — use からすると para substantivos!).",
+              literal:
+                "ところを見ると exige uma ORAÇÃO VERBAL (não um substantivo puro — use からすると para substantivos!).",
             },
             right: {
               en: "A julgar pela expressão dele, parece que passou. / Vendo ele sorrindo, parece que passou.",
@@ -217,8 +221,7 @@ export const LESSONS_127_133 = {
       "n2-l127-q2": {
         prompt: "Complete a lacuna: 「玄関に大きな靴が並んでいる（　　）、お客さんが来ているようだ。」",
         choices: ["ところを見ると", "から言うと", "からして", "からすれば"],
-        explanation:
-          "Seguir uma oração verbal completa (靴が並んでいる) com uma dedução exige 〜ところを見ると.",
+        explanation: "Seguir uma oração verbal completa (靴が並んでいる) com uma dedução exige 〜ところを見ると.",
       },
       "n2-l127-q3": {
         prompt: "Complete a afirmação de critério: 「コストの面（　　）、A案のほうがずっと現実的だ。」",
@@ -274,7 +277,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Da perspectiva dele, que vive ocupado, só poder dormir em casa o dia inteiro na folga já é o luxo máximo.",
-                literal: "Normalmente ocupado ele-da-perspectiva, folga dia-inteiro casa-em poder-dormir-só máximo luxo-é.",
+                literal:
+                  "Normalmente ocupado ele-da-perspectiva, folga dia-inteiro casa-em poder-dormir-só máximo luxo-é.",
               },
             ],
           },
@@ -294,7 +298,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Por motivos de segurança, o terraço da cobertura permanecerá fechado durante a aproximação do tufão.",
-                literal: "Segurança-em-termos-de motivo-por, tufão-aproximando-durante terraço-cobertura humildemente-fechamos.",
+                literal:
+                  "Segurança-em-termos-de motivo-por, tufão-aproximando-durante terraço-cobertura humildemente-fechamos.",
               },
               {
                 en: "Mesmo que não haja problema legalmente, há coisas com as quais devemos ter cuidado por questão de etiqueta.",
@@ -318,11 +323,13 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "A partir dos resultados desta pesquisa, considera-se que o número de interessados em trabalhar de casa continuará crescendo.",
-                literal: "Esta pesquisa-resultado-de, trabalho-remoto interessados daqui-em-diante-também aumentam que pode-se-pensar.",
+                literal:
+                  "Esta pesquisa-resultado-de, trabalho-remoto interessados daqui-em-diante-também aumentam que pode-se-pensar.",
               },
               {
                 en: "Para ficar fácil de entender até para iniciantes, elaborei no formato com ilustrações.",
-                literal: "Iniciantes-para-também fácil-de-entender-para-que, ilustração-com de-tal-modo elaborei-tentei.",
+                literal:
+                  "Iniciantes-para-também fácil-de-entender-para-que, ilustração-com de-tal-modo elaborei-tentei.",
               },
             ],
           },
@@ -358,7 +365,8 @@ export const LESSONS_127_133 = {
                 en: "Ótimo ponto de vista. Mesmo regras que parecem óbvias da perspectiva de um veterano ainda podem ter partes difíceis de entender para os novatos.",
               },
             ],
-            punchline: "Tanto Sato-san quanto Buchō Takahashi anotaram na hora a observação empática do Leo sobre os novatos.",
+            punchline:
+              "Tanto Sato-san quanto Buchō Takahashi anotaram na hora a observação empática do Leo sobre os novatos.",
           },
           {
             title: "Formatando Como um Q&A Amigável",
@@ -374,7 +382,8 @@ export const LESSONS_127_133 = {
                 en: "Ótimo, aprovado! Nesse formato, pode-se esperar que todos os funcionários consigam aproveitar o sistema com tranquilidade.",
               },
             ],
-            punchline: "O novo manual com Q&A saiu na segunda-feira — e recebeu elogios cinco estrelas de todos os novatos.",
+            punchline:
+              "O novo manual com Q&A saiu na segunda-feira — e recebeu elogios cinco estrelas de todos os novatos.",
           },
           {
             title: "Não Leia 〜上 Diretamente Após um Substantivo de Dois Kanji Como うえ!",
@@ -443,8 +452,7 @@ export const LESSONS_127_133 = {
       "n2-l128-q1": {
         prompt: "Como se pronuncia 法律上 em 「法律上は問題ない」?",
         choices: ["ほうりつうえ", "ほうりつじょう", "ほうりつがみ", "ほうりつあがり"],
-        explanation:
-          "Ligado diretamente a um substantivo kango sem の, 〜上 é sempre lido じょう (ほうりつじょう).",
+        explanation: "Ligado diretamente a um substantivo kango sem の, 〜上 é sempre lido じょう (ほうりつじょう).",
       },
       "n2-l128-q2": {
         prompt:
@@ -483,7 +491,8 @@ export const LESSONS_127_133 = {
   "apparently-and-fear-osore": {
     status: "draft",
     hook: {
-      setting: "Sexta-feira à noite · Observando nuvens escuras de tufão se formarem pela janela alta do Kissaten Kohaku",
+      setting:
+        "Sexta-feira à noite · Observando nuvens escuras de tufão se formarem pela janela alta do Kissaten Kohaku",
       text: "A TV acima do balcão exibe um boletim meteorológico: 'Esta noite, há **risco de** chuva forte em Tóquio (**`大雨の恐れがある`**)!' Kenji-san olha para fora e murmura: '**Parece que** o tufão está chegando mais cedo do que o previsto (**`どうやら早まりそうだ`**) — **provavelmente** os trens da noite vão atrasar (**`恐らく遅れるだろう`**).' Enquanto isso, Mochi senta no peitoril da janela olhando as gotas de chuva com um ar **estranhamente melancólico** (**`寂しげに`**), **como se** pudesse prever o minuto exato em que a tempestade vai chegar (**`嵐を予知しているかのように`**)! Cinco ferramentas vívidas do JLPT N2 para especulação, avisos formais e imagens literárias em uma noite tempestuosa!",
     },
     sections: {
@@ -554,7 +563,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Embora estivesse em pânico total agora há pouco, ele mantém a cara tranquila exatamente como se nada tivesse acontecido.",
-                literal: "Ele agora-há-pouco-até grande-pânico estava-embora, nada-aconteceu como-se rosto-fresco fazendo-está.",
+                literal:
+                  "Ele agora-há-pouco-até grande-pânico estava-embora, nada-aconteceu como-se rosto-fresco fazendo-está.",
               },
             ],
           },
@@ -606,12 +616,14 @@ export const LESSONS_127_133 = {
                 en: "Haha, na verdade ele acabou ficando sem repeteco de petisco agora há pouco e só está com cara de meio insatisfeito. Toma, Mochi, só um grãozinho.",
               },
             ],
-            punchline: "No instante em que o petisco tocou o balcão, Mochi veio trotando como se o tufão nunca tivesse existido.",
+            punchline:
+              "No instante em que o petisco tocou o balcão, Mochi veio trotando como se o tufão nunca tivesse existido.",
           },
           {
             title: "Nunca Use 〜恐れがある para Resultados Desejáveis ou Felizes!",
             wrong: {
-              literal: "恐れ significa literalmente 'medo/perigo' — não trate passar numa prova como um desastre natural!",
+              literal:
+                "恐れ significa literalmente 'medo/perigo' — não trate passar numa prova como um desastre natural!",
             },
             right: {
               en: "Se continuar se esforçando, há uma boa possibilidade de passar no ano que vem.",
@@ -622,7 +634,8 @@ export const LESSONS_127_133 = {
           {
             title: "Não Ligue 〜げ a Adjetivos Físicos/Objetivos!",
             wrong: {
-              literal: "げ expressa apenas emoções/sentimentos interiores visíveis (嬉しげ, 悲しげ, 不安げ), não sabor!",
+              literal:
+                "げ expressa apenas emoções/sentimentos interiores visíveis (嬉しげ, 悲しげ, 不安げ), não sabor!",
             },
             right: {
               en: "A comida deste restaurante parece super deliciosa.",
@@ -675,13 +688,13 @@ export const LESSONS_127_133 = {
       "n2-l129-q1": {
         prompt: "Escolha o aviso formal de risco: 「このまま乾燥が続くと、山火事が発生する（　　）。」",
         choices: ["恐れがある", "かのように", "とかで", "げだ"],
-        explanation: "Alertar formalmente sobre um resultado perigoso (incêndios florestais) usa V(dicionário) + 恐れがある.",
+        explanation:
+          "Alertar formalmente sobre um resultado perigoso (incêndios florestais) usa V(dicionário) + 恐れがある.",
       },
       "n2-l129-q2": {
         prompt: "Complete a lacuna: 「彼女は初めて来た場所なのに、昔から住んでいた（　　）詳しい。」",
         choices: ["かのように", "恐れがあり", "とかで", "げに"],
-        explanation:
-          "Uma comparação contrafactual vívida ('como se morasse lá há anos') usa 〜かのように.",
+        explanation: "Uma comparação contrafactual vívida ('como se morasse lá há anos') usa 〜かのように.",
       },
       "n2-l129-q3": {
         prompt: "Qual frase usa 〜げ corretamente?",
@@ -717,8 +730,7 @@ export const LESSONS_127_133 = {
   "precisely-because-dakeni": {
     status: "draft",
     hook: {
-      setting:
-        "Domingo à tarde · Degustando a torra especial de 30 anos do Kenji-san no Kissaten Kohaku",
+      setting: "Domingo à tarde · Degustando a torra especial de 30 anos do Kenji-san no Kissaten Kohaku",
       text: "Kenji-san serve uma xícara especial de aniversário torrada com grãos raros de altitude. Leo dá um gole e abre um sorriso: '**Como era de se esperar de** trinta anos de experiência em torra (**`三十年焙煎してきただけあって`**), esse aroma está em outro patamar — realmente **faz jus** à fama (**`評判だけのことはある`**)!' Kenji-san sorri com carinho: '**Justamente por** você mesmo ter estudado tanto (**`努力してきただけに`**), percebe os detalhes sutis — afinal, é **somente depois de se dedicar na prática** (**`自分で経験してこそ`**) que o sabor realmente ganha sentido!' Cinco estruturas poderosas de ênfase do JLPT N2 construídas com **`だけ`** e **`こそ`**!",
     },
     sections: {
@@ -766,7 +778,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Justamente por ser uma localização conveniente em frente à estação, o aluguel também é definido um pouco acima da redondeza.",
-                literal: "Frente-estação conveniente localização justamente-porque, aluguel-também arredores-que um-pouco alto-ish definido-está.",
+                literal:
+                  "Frente-estação conveniente localização justamente-porque, aluguel-também arredores-que um-pouco alto-ish definido-está.",
               },
             ],
           },
@@ -847,7 +860,8 @@ export const LESSONS_127_133 = {
           {
             title: "Nunca Use 〜だけあって para Decepções Negativas ou Azar!",
             wrong: {
-              literal: "だけあって APENAS elogia resultados positivos merecidos — para decepção intensificada, use だけに!",
+              literal:
+                "だけあって APENAS elogia resultados positivos merecidos — para decepção intensificada, use だけに!",
             },
             right: {
               en: "Justamente por ser uma excursão que eu aguardava tanto, fico triste que tenha sido cancelada pela chuva.",
@@ -1062,7 +1076,8 @@ export const LESSONS_127_133 = {
                 en: "Ah, espera! A névoa no céu a leste está se abrindo rapidinho! O Monte Fuji está brilhando cor-de-rosa!!",
               },
             ],
-            punchline: "Por cinco minutos de tirar o fôlego, o nascer do sol transformou toda a planície de Kantō em ouro puro.",
+            punchline:
+              "Por cinco minutos de tirar o fôlego, o nascer do sol transformou toda a planície de Kantō em ouro puro.",
           },
           {
             title: "Sobá Bem Merecido no Cume",
@@ -1146,7 +1161,8 @@ export const LESSONS_127_133 = {
     ],
     miniChecks: {
       "n2-l131-q1": {
-        prompt: "Escolha o padrão de esforço recompensado: 「一か月もかけて準備した（　　）、イベントは大成功だった。」",
+        prompt:
+          "Escolha o padrão de esforço recompensado: 「一か月もかけて準備した（　　）、イベントは大成功だった。」",
         choices: ["甲斐があって", "だけましだ", "ならまだしも", "恐れがあって"],
         explanation: "Vた + 甲斐があって celebra o trabalho duro compensando em um ótimo resultado!",
       },
@@ -1154,8 +1170,7 @@ export const LESSONS_127_133 = {
         prompt:
           "Complete a lacuna para um lado positivo: 「スマホを落として画面にひびが入ったけど、ちゃんと動く（　　）。」",
         choices: ["だけましだ", "甲斐がある", "ならまだしも", "てこそ"],
-        explanation:
-          "Encontrar o lado positivo ('pelo menos ainda funciona, poderia ser pior!') usa 〜だけましだ.",
+        explanation: "Encontrar o lado positivo ('pelo menos ainda funciona, poderia ser pior!') usa 〜だけましだ.",
       },
       "n2-l131-q3": {
         prompt: "Complete o desejo modesto: 「海外旅行は無理でも、（　　）近くの温泉くらいには行きたいなあ。」",
@@ -1210,11 +1225,13 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Agora que prometi fazer por conta própria, por mais difícil que seja, não posso largar no meio.",
-                literal: "Por-conta-própria fazer prometi premissa-acima, por-mais difícil-mesmo no-meio não-posso-largar.",
+                literal:
+                  "Por-conta-própria fazer prometi premissa-acima, por-mais difícil-mesmo no-meio não-posso-largar.",
               },
               {
                 en: "Agora que estou me dando ao trabalho de frequentar uma escola especializada, quero dominar as habilidades com segurança.",
-                literal: "Com-esforço especializada escola-a frequentar já-que, com-segurança habilidades quero-adquirir.",
+                literal:
+                  "Com-esforço especializada escola-a frequentar já-que, com-segurança habilidades quero-adquirir.",
               },
             ],
           },
@@ -1238,7 +1255,8 @@ export const LESSONS_127_133 = {
               },
               {
                 en: "Agora que fui nomeado líder da equipe, pretendo corresponder às expectativas com todas as minhas forças.",
-                literal: "Líder-de-equipe-como nomeado-fui sobre-quanto-a, força-total-com expectativas corresponder-quero penso.",
+                literal:
+                  "Líder-de-equipe-como nomeado-fui sobre-quanto-a, força-total-com expectativas corresponder-quero penso.",
               },
             ],
           },
@@ -1382,7 +1400,8 @@ export const LESSONS_127_133 = {
     ],
     miniChecks: {
       "n2-l132-q1": {
-        prompt: "Escolha a estrutura de compromisso apaixonado: 「日本に来た（　　）、本場の文化をたくさん体験したい！」",
+        prompt:
+          "Escolha a estrutura de compromisso apaixonado: 「日本に来た（　　）、本場の文化をたくさん体験したい！」",
         choices: ["からには", "上で", "どころか", "恐れがあり"],
         explanation: "Vた + からには expressa forte determinação pessoal construída sobre um fato estabelecido!",
       },
@@ -1444,11 +1463,13 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "A menos que eu verifique com meus próprios olhos, não consigo assinar o contrato tranquilo.",
-                literal: "Próprios olhos-com não-confirmar-coisa-em-quanto-a, aliviado contrato-em não-consigo-assinar.",
+                literal:
+                  "Próprios olhos-com não-confirmar-coisa-em-quanto-a, aliviado contrato-em não-consigo-assinar.",
               },
               {
                 en: "Até onde eu pesquisei, havia apenas dois imóveis em frente à estação que atendiam a essas condições.",
-                literal: "Eu pesquisei limite-dentro-quanto-a, esta condição-a atender imóveis frente-estação-em dois-apenas-havia.",
+                literal:
+                  "Eu pesquisei limite-dentro-quanto-a, esta condição-a atender imóveis frente-estação-em dois-apenas-havia.",
               },
             ],
           },
@@ -1469,7 +1490,8 @@ export const LESSONS_127_133 = {
             items: [
               {
                 en: "Se você continuar acordando em cima da hora toda manhã, um dia vai acabar se atrasando para uma reunião importante.",
-                literal: "Toda-manhã no-limite acordando estado-em-quanto-a, um-dia importante reunião-para atrasar-infelizmente.",
+                literal:
+                  "Toda-manhã no-limite acordando estado-em-quanto-a, um-dia importante reunião-para atrasar-infelizmente.",
               },
               {
                 en: "Se continuar se segurando tanto assim, o que você realmente quer dizer não vai chegar aos outros.",
@@ -1551,7 +1573,8 @@ export const LESSONS_127_133 = {
                 en: "Sim! Daqui para frente vou adotar 'enquanto a mente estiver afiada, o trabalho rende' como meu lema!",
               },
             ],
-            punchline: "Quinze minutos de foco fresco pela manhã derrotaram oficialmente duas horas de depuração à meia-noite.",
+            punchline:
+              "Quinze minutos de foco fresco pela manhã derrotaram oficialmente duas horas de depuração à meia-noite.",
           },
           {
             title: "Nunca Combine 〜ないことには com uma Segunda Oração Positiva!",
@@ -1705,7 +1728,8 @@ export const MEDIA_127_133 = {
   },
   "perspective-nishitara-jou.section.nishitara-nishireba-shoes": {
     alt: "Um recém-contratado um pouco nervoso de terno escuro ouve com atenção em sua mesa enquanto um colega veterano se inclina com uma pasta",
-    caption: "Colocar-se no lugar de um novato revela como orientações bem-intencionadas ainda podem parecer intimidadoras.",
+    caption:
+      "Colocar-se no lugar de um novato revela como orientações bem-intencionadas ainda podem parecer intimidadoras.",
   },
   "perspective-nishitara-jou.section.no-uedewa-and-jou": {
     alt: "Uma faixa de segurança amarela e preta bloqueia a porta de vidro para o terraço ventoso de um escritório sob nuvens escuras de tempestade",
@@ -1717,7 +1741,8 @@ export const MEDIA_127_133 = {
   },
   "perspective-nishitara-jou.section.flextime-policy-scene": {
     alt: "O Gerente Takahashi acena aprovando enquanto Leo e Sato sorriem sobre um manual aberto ilustrado com ícones perto da janela do escritório",
-    caption: "Adicionar cenários práticos de Q&A transforma um regulamento seco em um guia tranquilizador para a equipe.",
+    caption:
+      "Adicionar cenários práticos de Q&A transforma um regulamento seco em um guia tranquilizador para a equipe.",
   },
 
   "apparently-and-fear-osore.hero": {

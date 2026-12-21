@@ -101,12 +101,7 @@ export const READING_PRACTICES_STAGE_1_2 = {
       ],
     },
     {
-      lines: [
-        "Leo: Quem vem hoje?",
-        "Mika: O Kenji vem.",
-        "Leo: Você também vem, Mika?",
-        "Mika: Sim, eu vou.",
-      ],
+      lines: ["Leo: Quem vem hoje?", "Mika: O Kenji vem.", "Leo: Você também vem, Mika?", "Mika: Sim, eu vou."],
     },
   ],
   "15-17": [

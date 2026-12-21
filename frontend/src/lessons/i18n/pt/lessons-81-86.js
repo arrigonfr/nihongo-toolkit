@@ -94,7 +94,8 @@ export const LESSONS_81_86 = {
               },
               {
                 en: "Não posso esquecer os documentos importantes, então vou colocá-los na bolsa ainda hoje à noite.",
-                literal: "Importantes documentos esquecer-não-deve-porque, hoje-à-noite-durante bolsa-em colocar-de-antemão.",
+                literal:
+                  "Importantes documentos esquecer-não-deve-porque, hoje-à-noite-durante bolsa-em colocar-de-antemão.",
               },
             ],
           },
@@ -147,7 +148,8 @@ export const LESSONS_81_86 = {
                 en: "Obrigada! Graças a você escapei de ter que acordar cedo! Mas, para não perder o trem, vou deixar dois despertadores programados.",
               },
             ],
-            punchline: "Zero cardápios estragados, zero estresse e quatro expressões calorosas de N3 prontas para amizades reais em Tóquio.",
+            punchline:
+              "Zero cardápios estragados, zero estresse e quatro expressões calorosas de N3 prontas para amizades reais em Tóquio.",
           },
         ],
       },
@@ -215,8 +217,7 @@ export const LESSONS_81_86 = {
           "新しいパソコンを買っても構いません！",
           "新しいパソコンを買わずに始まらない！",
         ],
-        explanation:
-          "Escapar sem precisar fazer uma ação cara ou trabalhosa usa Vずに + 済む: 買わずに済みました!",
+        explanation: "Escapar sem precisar fazer uma ação cara ou trabalhosa usa Vずに + 済む: 買わずに済みました!",
       },
       "l81-check-tegoran": {
         prompt: "Quem pode dizer adequadamente このお菓子、食べてごらん！ ('Vai lá, experimenta este doce!')?",
@@ -361,7 +362,8 @@ export const LESSONS_81_86 = {
             ],
           },
           {
-            title: "Combinando Sentimentos Avassaladores (てしょうがない) com Impulsos Irresistíveis (ずにはいられない)",
+            title:
+              "Combinando Sentimentos Avassaladores (てしょうがない) com Impulsos Irresistíveis (ずにはいられない)",
             items: [
               {
                 en: "Eu estava insuportavelmente curioso sobre a loja nova, então não consegui deixar de ir ver.",
@@ -711,18 +713,19 @@ export const LESSONS_81_86 = {
         explanation: "どうりで〜わけだ expressa uma percepção lógica de 'Aha, não é à toa!'.",
       },
       "l83-check-wakedewanai": {
-        prompt: "Como você esclarece diplomaticamente 'Não é que eu não goste de café — é só que não posso tomar à noite'?",
+        prompt:
+          "Como você esclarece diplomaticamente 'Não é que eu não goste de café — é só que não posso tomar à noite'?",
         choices: [
           "コーヒーが嫌いなわけではないんですが、夜は飲めなくて……",
           "コーヒーが嫌いなわけがないんですが、夜は飲めなくて……",
           "コーヒーが嫌いなわけにはいかないんですが、夜は飲めなくて……",
           "コーヒーが嫌いなわけなんですが、夜は飲めなくて……",
         ],
-        explanation:
-          "A negação parcial diplomática ('Não é que ~') usa 〜わけではない (o adjetivo-な 嫌い leva な).",
+        explanation: "A negação parcial diplomática ('Não é que ~') usa 〜わけではない (o adjetivo-な 嫌い leva な).",
       },
       "l83-check-wakeniwaikanai": {
-        prompt: "Seu melhor amigo pediu para você guardar um segredo. Como se diz 'Não posso de jeito nenhum contar para outra pessoa!'?",
+        prompt:
+          "Seu melhor amigo pediu para você guardar um segredo. Como se diz 'Não posso de jeito nenhum contar para outra pessoa!'?",
         choices: [
           "他の人に話すわけがない。",
           "他の人に話すわけではない。",
@@ -877,7 +880,8 @@ export const LESSONS_81_86 = {
                 en: "Sim, a cor também é linda — não é que ele não seja um pouco pesado, mas é bem melhor do que ser leve e quebrar logo de cara!",
               },
             ],
-            punchline: "O guarda-chuva azul-marinho de 3.000 ienes venceu por unanimidade — e sobreviveu a três tufões seguidos em Tóquio.",
+            punchline:
+              "O guarda-chuva azul-marinho de 3.000 ienes venceu por unanimidade — e sobreviveu a três tufões seguidos em Tóquio.",
           },
           {
             title: "Experimentando Mapo Tofu Apimentado",
@@ -981,7 +985,8 @@ export const LESSONS_81_86 = {
           "Não há como alguém comer natto.",
           "Eu nunca comi natto.",
         ],
-        explanation: "A dupla negativa 〜ないことはない dá um 'sim' cauteloso e ponderado ('não é que eu não possa...').",
+        explanation:
+          "A dupla negativa 〜ないことはない dá um 'sim' cauteloso e ponderado ('não é que eu não possa...').",
       },
     },
     takeaway:
@@ -1045,7 +1050,8 @@ export const LESSONS_81_86 = {
           {
             title: "Nunca Combine 決して ou めったに com um Verbo Afirmativo!",
             wrong: {
-              literal: "Os advérbios de polaridade negativa めったに e 決して entram em conflito com verbos afirmativos.",
+              literal:
+                "Os advérbios de polaridade negativa めったに e 決して entram em conflito com verbos afirmativos.",
             },
             right: {
               en: "Nesta cidade raramente neva. Eu nunca vou quebrar uma promessa.",
@@ -1428,7 +1434,8 @@ export const LESSONS_81_86 = {
         explanation: "A convicção pessoal inabalável ('sem dúvida está ~!') usa 〜に違いない.",
       },
       "l86-check-tashikani": {
-        prompt: "Preencha a lacuna para uma concessão equilibrada: ___ このアパートは少し古いですが、駅に近くて便利です。",
+        prompt:
+          "Preencha a lacuna para uma concessão equilibrada: ___ このアパートは少し古いですが、駅に近くて便利です。",
         choices: ["まさか", "確かに", "めったに", "決して"],
         explanation:
           "確かに〜が ('De fato..., mas...') concede um ponto com elegância antes de apresentar o contraponto mais forte.",
@@ -1441,7 +1448,8 @@ export const LESSONS_81_86 = {
           "どこかで会ったことがあるとみえます。",
           "どこかで会ったことがあるわけにはいきません。",
         ],
-        explanation: "〜ような気がする expressa um palpite suave e intuitivo ('Tenho a sensação / impressão de que ~').",
+        explanation:
+          "〜ような気がする expressa um palpite suave e intuitivo ('Tenho a sensação / impressão de que ~').",
       },
       "l86-check-tomiete": {
         prompt: "O que significa かなり疲れていたとみえて、ソファですぐ眠ってしまった?",
@@ -1529,7 +1537,8 @@ export const MEDIA_81_86 = {
 
   "expectations-logic-wake-hazu.hero": {
     alt: "Leo olha surpreso para um café lotado enquanto Kenji gesticula em direção aos clientes",
-    caption: "Uma terça-feira surpreendentemente movimentada no Kohaku dá a Leo motivo para dizer 'não é à toa' (わけだ).",
+    caption:
+      "Uma terça-feira surpreendentemente movimentada no Kohaku dá a Leo motivo para dizer 'não é à toa' (わけだ).",
   },
   "expectations-logic-wake-hazu.section.no-wonder-wake-da": {
     alt: "Um homem lê uma matéria sobre um café enquanto uma multidão faz fila por perto",
@@ -1615,32 +1624,41 @@ export const MEDIA_81_86 = {
 export const META_81_86 = {
   "it-doesnt-matter-and-tesumu": {
     title: "Tudo Bem, Já Basta e Dá uma Olhada (ても構わない・て済む・てごらん)",
-    subtitle: "Concedendo permissão tranquila (ても構わない), se safando facilmente (て済む), incentivos gentis (てごらん) e precauções (てはいけないから)",
-    summary: "Derramar uma gota de café em um cardápio antigo — e escapar apenas com um pedido de desculpas (謝って済んだ) — mostra como o N3 suaviza permissão, alívio e cuidado preventivo.",
+    subtitle:
+      "Concedendo permissão tranquila (ても構わない), se safando facilmente (て済む), incentivos gentis (てごらん) e precauções (てはいけないから)",
+    summary:
+      "Derramar uma gota de café em um cardápio antigo — e escapar apenas com um pedido de desculpas (謝って済んだ) — mostra como o N3 suaviza permissão, alívio e cuidado preventivo.",
   },
   "without-doing-zuni-irarenai": {
     title: "Sem Fazer e Sem Conseguir Evitar (ずに・ずにはいられない・てしょうがない)",
-    subtitle: "'Sem fazer' formal (ずに), impulsos irresistíveis (ずにはいられない) e sentimentos avassaladores (てしょうがない)",
-    summary: "Passar por uma barraquinha de taiyaki recém-assado sem parar (買わずに) se mostra impossível — Leo simplesmente não consegue deixar de comprar um (買わずにはいられない) porque está insuportavelmente faminto (お腹がすいてしょうがない).",
+    subtitle:
+      "'Sem fazer' formal (ずに), impulsos irresistíveis (ずにはいられない) e sentimentos avassaladores (てしょうがない)",
+    summary:
+      "Passar por uma barraquinha de taiyaki recém-assado sem parar (買わずに) se mostra impossível — Leo simplesmente não consegue deixar de comprar um (買わずにはいられない) porque está insuportavelmente faminto (お腹がすいてしょうがない).",
   },
   "expectations-logic-wake-hazu": {
     title: "Lógica, Não É à Toa e Restrições (わけだ・わけではない・わけがない・わけにはいかない)",
     subtitle: "Destravando toda a família わけ para conclusões, negação parcial, impossibilidade e restrições sociais",
-    summary: "Quando Leo percebe por que o café está lotado numa terça-feira ('não é à toa!' — わけだ) e explica 'não é que eu não goste de natto' (嫌いなわけではない), todos os quatro padrões de わけ fazem sentido juntos.",
+    summary:
+      "Quando Leo percebe por que o café está lotado numa terça-feira ('não é à toa!' — わけだ) e explica 'não é que eu não goste de natto' (嫌いなわけではない), todos os quatro padrões de わけ fazem sentido juntos.",
   },
   "not-necessarily-and-limits-n3": {
     title: "Não Necessariamente, Não Impossível e Improvável (とは限らない・ないことはない・ようがない)",
     subtitle: "Possibilidade e impossibilidade com nuance usando とは限らない, ないことはない, ようがない e そうもない",
-    summary: "Debater se vale a pena comprar um guarda-chuva caro ('caro nem sempre significa resistente' — とは限らない) mostra como o N3 evita absolutos secos.",
+    summary:
+      "Debater se vale a pena comprar um guarda-chuva caro ('caro nem sempre significa resistente' — とは限らない) mostra como o N3 evita absolutos secos.",
   },
   "never-rarely-and-masaka": {
     title: "Nunca, Raramente e De Jeito Nenhum! (決して・めったに・とても〜ない・まさか)",
-    subtitle: "Advérbios negativos fortes (決して, めったに, とても〜ない), descarte casual (別に〜ない) e incredulidade (まさか)",
-    summary: "Ouvir um boato maluco no escritório ('de jeito nenhum!' — まさか) e prometer nunca mais esquecer o nome de um cliente (決して忘れません) apresenta cinco intensificadores negativos de alta frequência.",
+    subtitle:
+      "Advérbios negativos fortes (決して, めったに, とても〜ない), descarte casual (別に〜ない) e incredulidade (まさか)",
+    summary:
+      "Ouvir um boato maluco no escritório ('de jeito nenhum!' — まさか) e prometer nunca mais esquecer o nome de um cliente (決して忘れません) apresenta cinco intensificadores negativos de alta frequência.",
   },
   "certainty-and-gut-feelings-n3": {
     title: "Sem Dúvida, Certamente e Palpites (に違いない・確かに・ような気がする・とみえる)",
     subtitle: "Graus de convicção, do firme に違いない e 確かに aos cautelosos もしかしたら, ような気がする e とみえる",
-    summary: "Brincar de detetive amador diante de uma porta de café misteriosamente trancada mostra como o japonês separa convicção inabalável (に違いない) de um palpite tranquilo (ような気がする).",
+    summary:
+      "Brincar de detetive amador diante de uma porta de café misteriosamente trancada mostra como o japonês separa convicção inabalável (に違いない) de um palpite tranquilo (ような気がする).",
   },
 };

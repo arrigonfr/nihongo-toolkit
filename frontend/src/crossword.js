@@ -97,10 +97,7 @@ import { recordToolMisses } from "./study-store.js";
 
     const answerSelect = document.getElementById("answerModeSelect");
     answerSelect.value = effectiveAnswerMode(s) === "reverse" ? s.answerMode : effectiveAnswerMode(s);
-    setSettingAvailability(
-      answerSelect,
-      s.gameMode === "reverse" ? "Answer mode is set by this challenge." : "",
-    );
+    setSettingAvailability(answerSelect, s.gameMode === "reverse" ? "Answer mode is set by this challenge." : "");
 
     document.getElementById("levelSelect").value = s.level;
     document.getElementById("sizeSelect").value = s.size;

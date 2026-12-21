@@ -13,7 +13,8 @@ export const LESSONS_19_21 = {
   "always-sometimes-frequency": {
     status: "draft",
     hook: {
-      setting: "7:30 p. m. · Mesa del rincón en Kissaten Kohaku, donde el cuaderno nuevo «Plan de ejercicio 2026» de Leo está abierto",
+      setting:
+        "7:30 p. m. · Mesa del rincón en Kissaten Kohaku, donde el cuaderno nuevo «Plan de ejercicio 2026» de Leo está abierto",
       text: "En enero, Leo le dijo a Mika que iba a salir a trotar por el parque Inokashira *todas las mañanas* durante cuarenta y cinco minutos. A mediados de febrero, Mika revisa con amabilidad su progreso mientras toman hojicha helado. ¿Corre *siempre*? Bueno, no. ¿*A menudo*? Depende de qué tan generoso seas al definir «a menudo». ¿*Casi nunca*? No usemos palabras duras —aunque sus tenis para correr actualmente sirven como almohada de lujo para Mochi. Comparar los propósitos heroicos de Leo con sus hábitos semanales reales es la forma más fácil de dominar los adverbios de frecuencia en japonés —en especial el par tramposo (**あまり** y **ぜんぜん**) que *exige* un verbo negativo—, además de cómo estimar horas con **ごろ**, duraciones con **ぐらい** y rutinas como **週に二回**.",
     },
     sections: {
@@ -271,7 +272,8 @@ export const LESSONS_19_21 = {
   "two-adjectives-judgmental-cat": {
     status: "draft",
     hook: {
-      setting: "2:15 p. m. · Alféizar soleado de Kissaten Kohaku, donde Mochi la gata calicó califica en silencio el japonés de Leo",
+      setting:
+        "2:15 p. m. · Alféizar soleado de Kissaten Kohaku, donde Mochi la gata calicó califica en silencio el japonés de Leo",
       text: "Leo quiere hacerle un cumplido a Mochi. Mira su brillante pelaje tricolor, su postura serena y el hecho de que la mitad de Kichijōji visita la cafetería solo para fotografiarla, y declara con orgullo: «もちはきれいです！きれい猫です！». Mochi parpadea despacio, gira 180 grados dándole la espalda y se baja del alféizar. ¿A qué se debe ese desaire felino? A que **きれい** termina en `-い` —¡pero en secreto es un **adjetivo-な** con bigote falso! Los adjetivos japoneses se dividen con claridad en dos familias distintas (**adjetivos-い** y **adjetivos-な**), y en cuanto aprendes cómo se conjuga cada familia y reconoces a los tres impostores famosos, describir cualquier cosa —desde un curry picante hasta una gata calicó criticona— se vuelve algo natural.",
     },
     sections: {
@@ -762,7 +764,8 @@ export const LESSONS_19_21 = {
         explanation: "きれい es un adjetivo-な, así que su forma adverbial es きれいに (nunca きれく).",
       },
       "l21-check-chain": {
-        prompt: "¿Qué oración encadena correctamente dos adjetivos para decir «Esta cafetería es tranquila y acogedora»?",
+        prompt:
+          "¿Qué oración encadena correctamente dos adjetivos para decir «Esta cafetería es tranquila y acogedora»?",
         choices: [
           "この喫茶店は静かと居心地がいいです。",
           "この喫茶店は静かくて居心地がいいです。",

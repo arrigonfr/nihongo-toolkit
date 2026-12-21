@@ -36,9 +36,9 @@ import {
   WORD_PAIRS,
 } from "./memory-engine.js";
 import { beginLoading } from "./request-loading.js";
+import { mountSessionAccessibility } from "./session-accessibility.js";
 import { setSettingAvailability } from "./settings-panel.js";
 import { isRestoringSettings } from "./settings-reset.js";
-import { mountSessionAccessibility } from "./session-accessibility.js";
 import { rememberControls } from "./settings-storage.js";
 import { audioHTML, bindAutomaticAudio, japaneseHTML, mountStudyControls, speakJapanese } from "./study-controls.js";
 import { bindToolBucket } from "./study-store.js";
@@ -316,10 +316,9 @@ function syncAvailability() {
   const display = mode === "listening" ? "audio" : value("display");
   const reasons = {
     level: value("content") !== "words" ? "Used with word content." : "",
-    pairing:
-      ["audio", "english", "picture"].includes(display)
-        ? "The selected mode or card clues determine the pairing."
-        : "",
+    pairing: ["audio", "english", "picture"].includes(display)
+      ? "The selected mode or card clues determine the pairing."
+      : "",
     display: mode === "listening" ? "Set by the selected game mode." : "",
     count: value("grid") !== "custom" ? "Choose a custom grid to set the pair count." : "",
     timer: mode === "timed" ? "Timed mode always counts down." : "",
@@ -365,22 +364,24 @@ const settingsSummary = document.createElement("p");
 settingsSummary.className = "memory-settings-summary small";
 settingsSummary.dataset.i18nScope = "";
 settingsForm.append(quickSettings, settingsSummary, settingsPanel);
-mountSessionAccessibility(
-  $("accessibilityButton"),
-  $("setting-font").closest("fieldset"),
-  (event) => {
-    if (event.target instanceof HTMLInputElement && !event.target.checkValidity()) {
-      event.target.reportValidity();
-      return;
-    }
-    saveSettings();
-  },
-);
+mountSessionAccessibility($("accessibilityButton"), $("setting-font").closest("fieldset"), (event) => {
+  if (event.target instanceof HTMLInputElement && !event.target.checkValidity()) {
+    event.target.reportValidity();
+    return;
+  }
+  saveSettings();
+});
 function updateSettingsSummary() {
   const rules = effectiveSettings(settings);
-  const level = rules.level === "all" ? "all levels"
-    : rules.level === "none" ? "No levels selected"
-      : `JLPT ${rules.level.split(",").map((value) => `N${value}`).join(", ")}`;
+  const level =
+    rules.level === "all"
+      ? "all levels"
+      : rules.level === "none"
+        ? "No levels selected"
+        : `JLPT ${rules.level
+            .split(",")
+            .map((value) => `N${value}`)
+            .join(", ")}`;
   const content = rules.content === "words" ? `Words · ${level}` : "Syllabaries";
   const limits = [
     rules.timeLimit && `${rules.seconds}s limit`,
@@ -388,7 +389,9 @@ function updateSettingsSummary() {
     rules.mode === "sudden" && `${rules.mistakes} mismatch${rules.mistakes === 1 ? "" : "es"} max`,
     rules.mode === "marathon" && `${rules.rounds} boards`,
   ].filter(Boolean);
-  const clues = ["audio", "english", "picture"].includes(rules.display) ? DISPLAYS[rules.display] : WORD_PAIRS[rules.pairing];
+  const clues = ["audio", "english", "picture"].includes(rules.display)
+    ? DISPLAYS[rules.display]
+    : WORD_PAIRS[rules.pairing];
   settingsSummary.textContent = `${MODES[rules.mode]} · ${content} · ${rules.count} pairs · ${clues} · Hints: ${rules.hints}${limits.map((limit) => ` · ${limit}`).join("")}`;
 }
 // Chip titles are labels, which the shared help layer turns into tooltips: swap them for plain text.
@@ -471,7 +474,9 @@ const sessionView = createSessionView({
   results: $("results"),
   footer: true,
   openOnSetup: false,
-  replay: () => { void startGame(false, baseSettings); },
+  replay: () => {
+    void startGame(false, baseSettings);
+  },
   play: [document.querySelector(".board-panel"), $("stats").closest("section")],
   keepResults: [document.querySelector(".sidebar")],
 });

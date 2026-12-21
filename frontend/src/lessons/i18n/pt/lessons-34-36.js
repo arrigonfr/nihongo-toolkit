@@ -275,7 +275,8 @@ export const LESSONS_34_36 = {
           "沖縄へ一度も行くことがありません。",
           "沖縄へ一度も行っていませんでした。",
         ],
-        explanation: "Mantenha o verbo na forma た afirmativa (行った) e negue あります → 一度も行ったことがありません.",
+        explanation:
+          "Mantenha o verbo na forma た afirmativa (行った) e negue あります → 一度も行ったことがありません.",
       },
     },
     takeaway:
@@ -295,7 +296,8 @@ export const LESSONS_34_36 = {
   "before-after-when-toki": {
     status: "draft",
     hook: {
-      setting: "7h50 · Plataforma 14 da Estação de Tóquio, olhando para um elegante Shinkansen branco com destino a Quioto",
+      setting:
+        "7h50 · Plataforma 14 da Estação de Tóquio, olhando para um elegante Shinkansen branco com destino a Quioto",
       text: "Leo tem um pequeno dilema logístico: ele deve comprar um bentô de matcha *antes* de embarcar no trem-bala, ou comprar lembrancinhas *depois* de chegar a Quioto? Espera — e por que Mika o avisou que **`京都へ行くとき、お土産を買いました`** e **`京都へ行ったとき、お土産を買いました`** o colocam em duas cidades *completamente diferentes* na hora em que ele passa o cartão de crédito?! Hoje dominamos as três pontes essenciais de tempo do JLPT N5: **`前に`** ('antes'), **`あとで`** ('depois') e a esperta câmera viajante do tempo chamada **`とき`** ('quando').",
     },
     sections: {
@@ -347,7 +349,8 @@ export const LESSONS_34_36 = {
           {
             title: "Trave a Forma de Dicionário com 前に e a Forma た com あとで!",
             wrong: {
-              literal: "Tempos trocados: a forma た não pode ir antes de 前に, e a forma de dicionário não pode ir antes de あとで.",
+              literal:
+                "Tempos trocados: a forma た não pode ir antes de 前に, e a forma de dicionário não pode ir antes de あとで.",
             },
             right: {
               en: "Estudei antes de vir para o Japão. Vou sair para me divertir depois que o trabalho terminar.",
@@ -510,8 +513,7 @@ export const LESSONS_34_36 = {
           "Mesmo em uma frase no futuro, o verbo antes de あとで SEMPRE usa o passado simples na forma た: 終わったあとで.",
       },
       "l35-check-toki-tense": {
-        prompt:
-          "Qual é a diferença entre 日本へ行くときカメラを買いました e 日本へ行ったときカメラを買いました?",
+        prompt: "Qual é a diferença entre 日本へ行くときカメラを買いました e 日本へ行ったときカメラを買いました?",
         choices: [
           "Elas significam exatamente a mesma coisa.",
           "行くとき = comprou ANTES de chegar ao Japão; 行ったとき = comprou DEPOIS de chegar / enquanto estava NO Japão.",
@@ -529,7 +531,8 @@ export const LESSONS_34_36 = {
           "暇なとき、音楽を聞きます。",
           "暇だとき、音楽を聞きます。",
         ],
-        explanation: "Adjetivos な mantêm な diretamente antes de とき (暇なとき), enquanto substantivos usam の (子供のとき).",
+        explanation:
+          "Adjetivos な mantêm な diretamente antes de とき (暇なとき), enquanto substantivos usam の (子供のとき).",
       },
     },
     takeaway:
@@ -541,7 +544,8 @@ export const LESSONS_34_36 = {
       },
       {
         action: "Treine forma de dicionário vs. forma た",
-        reason: "Alternar instantaneamente entre forma de dicionário e forma た torna as orações temporais automáticas.",
+        reason:
+          "Alternar instantaneamente entre forma de dicionário e forma た torna as orações temporais automáticas.",
       },
     ],
   },
@@ -680,7 +684,8 @@ export const LESSONS_34_36 = {
                 en: "Uau, obrigada! O vento está um pouco friozinho hoje, né? Mas como tem sol, está superagradável!",
               },
             ],
-            punchline: "Scones quentinhos de mirtilo reduziram imediatamente a penalidade de atraso de Leo de sete minutos para zero.",
+            punchline:
+              "Scones quentinhos de mirtilo reduziram imediatamente a penalidade de atraso de Leo de sete minutos para zero.",
           },
           {
             title: "E-mail Educado para o Buchō Takahashi",
@@ -816,7 +821,8 @@ export const WRAP_UPS_34_36 = {
 export const MEDIA_34_36 = {
   "experiences-abilities-tari.hero": {
     alt: "Leo contando histórias de viagem no Kissaten Kohaku com cartões-postais de montanhas nevadas espalhados no balcão enquanto Mika e Kenji-san escutam",
-    caption: "Compartilhando experiências passadas (〜たことがある), habilidades (ことができる) e listas de fim de semana (〜たり〜たり).",
+    caption:
+      "Compartilhando experiências passadas (〜たことがある), habilidades (ことができる) e listas de fim de semana (〜たり〜たり).",
   },
   "experiences-abilities-tari.section.ta-form-and-experience": {
     alt: "Leo compartilha com Mika uma lembrança de visitar uma montanha nevada",
