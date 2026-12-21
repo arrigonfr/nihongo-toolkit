@@ -70,7 +70,12 @@ try {
     assert.equal(await page.inputValue("#setting-hintLimit"), "7");
     assert.equal(await page.inputValue("#setting-seconds"), "83");
     await page.reload();
-    await disabled("setting-hintLimit", "setting-seconds");
+    await enabled("setting-hintLimit");
+    await disabled("setting-seconds");
+    assert.equal(await page.inputValue("#setting-hintLimit"), "7");
+    assert.equal(await page.inputValue("#setting-seconds"), "83");
+    await change("setting-mode", "timed");
+    assert.equal(await page.inputValue("#setting-seconds"), "83", "The saved limit survives switching back to its mode");
     await change("setting-mode", "sudden");
     await enabled("setting-mistakes");
     await change("setting-mode", "marathon");
@@ -93,8 +98,9 @@ try {
       await change("setting-groups", "all");
       await change("setting-groups", "hiragana");
     } else {
-      await change("setting-mode", "clue");
-      await disabled("setting-list", "setting-meanings");
+      await change("setting-list", "english");
+      await disabled("setting-meanings");
+      await change("setting-list", "japanese");
       await change("setting-mode", "quick");
       await disabled("sizePreset", "setting-size");
       await change("setting-mode", "classic");
@@ -141,7 +147,7 @@ try {
   await disabled("checkAvailSelect", "revealAvailSelect", "hintLimitInput");
   await page.click('[data-mode="timed"]');
   await enabled("checkAvailSelect", "hintLimitInput", "timedMinutesInput");
-  await page.click('[data-mode="kanjiChallenge"]');
+  await page.click('[data-mode="reverse"]');
   await disabled("answerModeSelect");
   await page.click('[data-mode="reverse"]');
   await disabled("kanjiFocusToggle");

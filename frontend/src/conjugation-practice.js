@@ -26,6 +26,7 @@ import { confirmAction } from "./confirm-dialog.js";
 import { mountConjugationFilters } from "./conjugation-filters.js";
 import { plainCheck, plainNumber, plainSelect, removeChipsTooltip } from "./plain-fields.js";
 import { groupSettings, setSettingAvailability } from "./settings-panel.js";
+import { mountSessionAccessibility } from "./session-accessibility.js";
 import { bindToolBucket } from "./study-store.js";
 
 /** @returns {any} */
@@ -135,18 +136,30 @@ setHTML(
 $("setting-mode").dataset.noSettingHelp = "";
 $("setting-questions").dataset.noSettingHelp = "";
 $("quickSettings").insertBefore($("levelSettings"), $("setting-questions").closest("label"));
-const syncModePills = pillSelect($("setting-mode"), {
-  classic: "Conjugate words with your selected filters.",
-  quick: "A short drill of five questions.",
-  marathon: "Continue until you stop or reach the mistake limit.",
-  timed: "Answer as many questions as you can before time runs out.",
-  sudden: "The first missed or assisted answer ends the challenge.",
-  weak: "Practice previously missed or assisted word–form pairs.",
-  mixed: "Review previously practiced word–form pairs.",
-  comparison: "Distinguish potential, passive and causative forms.",
-  reverse: "Identify the base word or grammatical features of a conjugated form.",
-  irregular: "Focus on irregular verbs.",
-});
+const syncModePills = pillSelect(
+  $("setting-mode"),
+  {
+    classic: "Conjugate words with your selected filters.",
+    weak: "Practice previously missed or assisted word–form pairs.",
+    mixed: "Review previously practiced word–form pairs.",
+    timed: "Answer as many questions as you can before time runs out.",
+    marathon: "Continue until you stop or reach the mistake limit.",
+    sudden: "The first missed or assisted answer ends the challenge.",
+    comparison: "Distinguish potential, passive and causative forms.",
+    reverse: "Identify the base word or grammatical features of a conjugated form.",
+    irregular: "Focus on irregular verbs.",
+  },
+  [
+    { label: "Standard", values: ["classic", "weak", "mixed"] },
+    { label: "Challenge", values: ["timed", "marathon", "sudden"] },
+    { label: "Focus", values: ["comparison", "reverse", "irregular"] },
+  ],
+);
+$("typeSettings").before($("setting-mode").closest("label"));
+const settingsSummary = document.createElement("p");
+settingsSummary.className = "small muted";
+settingsSummary.dataset.i18nScope = "";
+$("settingsPanel").before(settingsSummary);
 setHTML(
   $("questionSettings"),
   [
@@ -305,6 +318,8 @@ mountStudyControls({
     if (session && !session.ended) renderQuestion();
   },
 });
+$("settingsPanel").open = false;
+mountSessionAccessibility($("accessibilityButton"), $("practiceDisplay"));
 removeChipsTooltip($("setting-font"));
 function syncSettings() {
   for (const [name, value] of Object.entries(settings)) {
@@ -334,8 +349,13 @@ function syncSettings() {
   applyJapaneseFont(session?.settings.font ?? settings.font, session?.started ?? "settings");
   const mode = settings.mode,
     recognition = ["comparison", "reverse"].includes(mode);
+  const duration = mode === "timed" ? `${settings.seconds} seconds` :
+    mode === "sudden" ? "Ends after 1 wrong or assisted answer" :
+      mode === "marathon" ? (settings.mistakes ? `Ends after ${settings.mistakes} wrong or assisted answer${settings.mistakes === 1 ? "" : "s"}` : "No mistake limit") :
+        `${settings.questions} questions`;
+  settingsSummary.textContent = `${modes[mode]} · ${settings.levels.length ? settings.levels.map((level) => `N${level}`).join(", ") : "No level selected"} · ${duration}`;
   const reasons = {
-    questions: ["quick", "timed", "marathon", "sudden"].includes(mode)
+    questions: ["timed", "marathon", "sudden"].includes(mode)
       ? "Session length is determined by this mode."
       : "",
     seconds: mode !== "timed" ? "Used in Timed Challenge." : "",
@@ -349,6 +369,9 @@ function syncSettings() {
     revealLimit: settings.reveals !== "limited" ? "Available when Answer reveals is Limited." : "",
   };
   for (const [key, reason] of Object.entries(reasons)) setSettingAvailability($("setting-" + key), reason);
+  for (const key of ["seconds", "mistakes", "reverseTask", "hintLimit", "revealLimit"]) {
+    $("setting-" + key).closest("label, .setting, .chips-field").hidden = Boolean(reasons[key]);
+  }
 }
 function updateSettings(event) {
   const { setting, list } = event.target.dataset;
@@ -372,6 +395,7 @@ function updateSettings(event) {
       }
     }
     settings[setting] = value;
+    if (["font", "fontSize"].includes(setting) && session && !session.ended) session.settings[setting] = value;
     if (setting === "autoAdvance" && session && !session.ended) {
       session.settings.autoAdvance = value;
       scheduleAutoAdvance();
@@ -672,18 +696,19 @@ function startError(message) {
   if (message) $("startError").scrollIntoView({ block: "nearest" });
 }
 let loadedVocabularyLevels = "";
-async function start() {
+async function start(replaySettings = null) {
   if ($("startButton").disabled) return;
   cancelAutoAdvance();
   composing = false;
-  const invalid = [...document.querySelectorAll("[data-setting]")].find(
+  const invalid = !replaySettings && [...document.querySelectorAll("[data-setting]")].find(
     (input) => !input.disabled && !input.checkValidity(),
   );
-  const missing = !settings.levels.length
+  const selected = replaySettings || settings;
+  const missing = !selected.levels.length
     ? "Choose at least one JLPT level to start."
-    : !settings.types.length
+    : !selected.types.length
       ? "Choose at least one word type to start."
-      : !settings.forms.length
+      : !selected.forms.length
         ? "Choose at least one conjugation form to start."
         : "";
   if (invalid || missing) {
@@ -693,7 +718,7 @@ async function start() {
   $("startButton").disabled = true;
   startError("Loading dictionary-backed vocabulary…");
   try {
-    const levels = [5, 4, 3, 2, 1].filter((level) => level >= Math.min(...settings.levels)).join(",");
+    const levels = [5, 4, 3, 2, 1].filter((level) => level >= Math.min(...selected.levels)).join(",");
     if (loadedVocabularyLevels !== levels) {
       const data = await fetchJSON("/api/conjugation-practice", {
         params: { level: levels },
@@ -704,11 +729,16 @@ async function start() {
       });
       loadPracticeEntries(data.entries);
     }
-    session = new PracticeSession(settings, progress, Date.now(), Math.random, previousSessionWords);
+    session = new PracticeSession(selected, progress, Date.now(), Math.random, previousSessionWords);
     loadedVocabularyLevels = levels;
     renderProgress();
   } catch (error) {
     loadedVocabularyLevels = "";
+    if (replaySettings) {
+      $("results").hidden = true;
+      $("setup").hidden = false;
+      $("settingsPanel").open = true;
+    }
     startError(`Could not start dictionary practice: ${error.message}`);
     return;
   } finally {
@@ -768,11 +798,13 @@ function finish() {
   renderProgress();
   $("resultsTitle").focus();
 }
-$("startButton").addEventListener("click", start);
+$("startButton").addEventListener("click", () => { void start(); });
+$("playAgainButton").addEventListener("click", () => { void start(session.settings); });
 $("restartButton").addEventListener("click", () => {
   session = null;
   $("setup").hidden = false;
   $("results").hidden = true;
+  $("settingsPanel").open = true;
   syncSettings();
   $("startButton").focus();
 });

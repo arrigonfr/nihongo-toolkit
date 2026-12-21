@@ -99,13 +99,14 @@ try {
       assert.equal(await page.locator("#setting-bonus").isChecked(), true, "Bonus switches are independent");
       await page.reload();
       assert.equal(await page.locator("#setting-bonus").isChecked(), true);
-      assert.equal(await page.locator("#setting-bonusKana").isChecked(), true, "Logged-out reload resets settings to defaults");
+      await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+      assert.equal(await page.locator("#setting-bonusKana").isChecked(), false, "Guest settings survive reload");
     }
     if (file === "eawase") assert.equal(await page.locator(".content-choice, #chooseWords, #chooseKana").count(), 0);
     if (file === "kotoba-sagashi") {
       assert.equal(await page.locator("#notice").isVisible(), false);
       assert.equal(await page.locator("#startButton").textContent(), "Create my puzzle →");
-      for (const [left, right] of [["setting-level", "setting-script"], ["setting-list", "setting-meanings"]]) {
+      for (const [left, right] of [["setting-list", "setting-meanings"]]) {
         assert.ok(await page.evaluate(([left, right]) => {
           const field = (id) => document.getElementById(id).closest(".chips-field, .setting");
           return field(left).getBoundingClientRect().right <= field(right).getBoundingClientRect().left;
@@ -189,7 +190,7 @@ try {
         document.documentElement.dataset.colorTheme = palette;
       }, width === 320 ? ["light", "sakura"] : ["dark", "sumi"]);
       const layout = await footer.evaluate((node) => {
-        const style = getComputedStyle(node), button = node.querySelector("button");
+        const style = getComputedStyle(node), button = node.querySelector("[data-play-again]");
         const bounds = node.getBoundingClientRect(), action = button.getBoundingClientRect();
         return { alignment: style.justifyContent, background: style.backgroundColor,
           rightGap: bounds.right - action.right, leftGap: action.left - bounds.left,
@@ -202,7 +203,8 @@ try {
     }
     assert.equal(await page.locator(play).isVisible(), false, `${file} play hidden at results`);
     assert.equal(await page.locator(settings).isVisible(), false, `${file} settings hidden at results`);
-    await again.focus();
+    const setupAction = ["eawase", "kotoba-sagashi", "shiritori"].includes(file) ? footer.locator("[data-change-settings]") : again;
+    await setupAction.focus();
     await page.keyboard.press("Enter");
     assert.equal(await page.locator(settings).isVisible(), true, `${file} replay returns to setup`);
     assert.equal(await page.locator(results).isVisible(), false);
@@ -219,6 +221,7 @@ try {
     console.log(`${file}: setup, play, results, replay and responsive layout passed`);
   }
   await page.goto(`${base}/katsuyo-renshuu.html`);
+  await page.locator("#settingsPanel > summary").click();
   const reset = page.locator("#settingsPanel > [data-reset-slot] .reset-defaults-button");
   await reset.waitFor();
   assert.notEqual(await reset.evaluate((node) => getComputedStyle(node).borderTopWidth), "0px");
@@ -249,7 +252,7 @@ try {
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     const layout = await page.locator("#results .replay-actions").evaluate((node) => {
-      const bounds = node.getBoundingClientRect(), button = node.querySelector("button").getBoundingClientRect();
+      const bounds = node.getBoundingClientRect(), button = node.querySelector("#playAgainButton").getBoundingClientRect();
       return { background: getComputedStyle(node).backgroundColor, rightGap: bounds.right - button.right,
         leftGap: button.left - bounds.left, height: button.height };
     });

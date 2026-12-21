@@ -13,11 +13,6 @@ export const GAME_MODES = {
     label: "Sudden Death",
     desc: "Any incorrect character or submitted answer ends the round immediately.",
   },
-  kanjiChallenge: {
-    label: "Kanji Challenge",
-    desc: "Use words containing kanji, including their kana endings, rather than kana-only answers.",
-  },
-  kanaChallenge: { label: "Kana Challenge", desc: "Answers are entered in kana, one character per square." },
   reverse: { label: "Reverse Mode", desc: "Clues show Japanese words; enter English meanings in the grid." },
 };
 
@@ -104,10 +99,7 @@ export function saveCrosswordJSON(key, value, onError) {
  * @returns {string}
  */
 export function effectiveAnswerMode(settings) {
-  const gm = settings.gameMode;
-  if (gm === "kanjiChallenge") return "kanji";
-  if (gm === "kanaChallenge") return "kana";
-  if (gm === "reverse") return "reverse";
+  if (settings.gameMode === "reverse") return "reverse";
   return settings.answerMode;
 }
 

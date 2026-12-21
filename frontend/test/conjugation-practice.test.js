@@ -250,8 +250,9 @@ test("removed preferences migrate to fixed practice behavior", () => {
   for (const script of ["kana", "kanji", "furigana"]) assert.equal(cleanSettings({ script }).script, script);
 });
 
-test("classic and quick finish at exact question count; duplicate submission cannot add scores", () => {
-  for (const [mode, limit] of [["classic", 3], ["quick", 5]]) {
+test("classic finishes at exact question count; removed quick mode falls back to classic; duplicate submission cannot add scores", () => {
+  assert.equal(cleanSettings({ mode: "quick" }).mode, "classic");
+  for (const [mode, limit] of [["classic", 3]]) {
     const session = sessionFor({ mode, questions: 3 });
     for (let i = 0; i < limit; i++) {
       assert.equal(answerCurrent(session), "correct");

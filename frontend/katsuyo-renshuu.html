@@ -31,7 +31,7 @@
             <div class="settings-grid" id="quickSettings"></div>
             <fieldset id="levelSettings"><legend>JLPT study level</legend></fieldset>
             <p class="muted small">Select one level or several for a range. Question difficulty combines the word and the form; advanced forms can use familiar words.</p>
-            <details id="settingsPanel" open>
+            <details id="settingsPanel">
               <summary>Customize your practice <span class="muted">· forms, input & more</span></summary>
               <fieldset id="typeSettings"><legend>Word types</legend></fieldset>
               <fieldset id="formSettings"><legend>Conjugation forms</legend></fieldset>
@@ -45,7 +45,7 @@
             <p id="startError" class="start-error" role="alert"></p>
           </section>
           <section id="practice" class="panel question-panel" hidden aria-label="Conjugation question">
-            <div class="session-bar" data-i18n-scope><span id="sessionMode" class="badge"></span><span id="questionCount"></span><span id="clock" role="timer"></span><label class="check-label auto-advance"><input id="setting-autoAdvance" data-setting="autoAdvance" type="checkbox"> Advance automatically on right answer</label><button id="endButton" type="button">End session</button></div>
+            <div class="session-bar" data-i18n-scope><span id="sessionMode" class="badge"></span><span id="questionCount"></span><span id="clock" role="timer"></span><label class="check-label auto-advance"><input id="setting-autoAdvance" data-setting="autoAdvance" type="checkbox"> Advance automatically on right answer</label><button id="accessibilityButton" type="button">Accessibility</button><button id="endButton" type="button">End session</button></div>
             <progress id="sessionProgress" max="10" value="0" aria-label="Session progress"></progress>
             <div id="questionBody"></div>
             <form id="answerForm">
@@ -69,7 +69,7 @@
           <section id="results" class="panel" hidden aria-labelledby="resultsTitle">
             <p class="eyebrow" data-i18n-scope>PRACTICE MAKES PROGRESS</p><h2 id="resultsTitle" tabindex="-1" data-i18n-scope>Session complete</h2>
             <div id="resultContent"></div>
-            <div class="replay-actions"><button id="restartButton" class="primary" type="button">Practice again →</button></div>
+            <div class="replay-actions"><button id="restartButton" type="button">Change settings</button><button id="playAgainButton" class="primary" type="button">Play again</button></div>
           </section>
         </div>
         <aside class="practice-sidebar">

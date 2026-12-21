@@ -34,6 +34,7 @@ export function rememberControls(key, ids, onError) {
       const value = controlValue(control);
       if (validValue(control, value)) values[control.id] = value;
     }
+    document.dispatchEvent(new Event("nihon:settings-changed"));
   }
   for (const control of controls) {
     control.addEventListener("change", () => {

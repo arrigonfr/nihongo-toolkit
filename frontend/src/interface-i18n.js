@@ -152,11 +152,85 @@ function currentLanguage() {
   return document.documentElement.dataset.interfaceLanguage || "en";
 }
 
+function translateChallengeLimits(source, es) {
+  return source.replace(/ · (\d+)(s limit| flips max| mismatch(?:es)? max| mistakes? max| boards| rounds)/g, (_, count, unit) => {
+    if (unit === "s limit") return ` · ${es ? "límite" : "limite"}: ${count} s`;
+    if (unit === " flips max") return ` · ${count} ${es ? "volteos" : "viradas"} máx.`;
+    if (unit.startsWith(" mismatch") || unit.startsWith(" mistake")) return ` · ${count} ${es ? (count === "1" ? "error" : "errores") : (count === "1" ? "erro" : "erros")} máx.`;
+    return ` · ${count} ${unit === " boards" ? (es ? "tableros" : "tabuleiros") : (es ? "rondas" : "rodadas")}`;
+  });
+}
+
 export function translateInterface(source, language = currentLanguage()) {
   if (language !== "es" && language !== "pt") return source;
   const es = language === "es";
   const entry = interfaceMessages[source];
   if (entry) return entry[es ? 0 : 1];
+  const shiritoriSummary = source.match(
+    /^(Relaxed|Classic|Timed|Sudden Death|Kanji Shiritori|Katakana Challenge|Beginner|Marathon) · (vs computer|solo|\d+ local players)(?: · (\d+)s per turn)? · Hints: (unlimited|disabled|\d+ per player) · Reveals: (unlimited|disabled|\d+ per player)$/,
+  );
+  if (shiritoriSummary) {
+    const opponent = shiritoriSummary[2] === "vs computer" ? (es ? "contra el ordenador" : "contra o computador")
+      : shiritoriSummary[2] === "solo" ? (es ? "individual" : "individual")
+        : shiritoriSummary[2].replace("local players", es ? "jugadores locales" : "jogadores locais");
+    const assist = (value) => value === "unlimited" ? (es ? "ilimitadas" : "ilimitadas")
+      : value === "disabled" ? (es ? "desactivadas" : "desativadas")
+        : value.replace("per player", es ? "por jugador" : "por jogador");
+    const timer = shiritoriSummary[3] ? ` · ${shiritoriSummary[3]} s ${es ? "por turno" : "por turno"}` : "";
+    return `${translateInterface(shiritoriSummary[1], language)} · ${opponent}${timer} · ${es ? "Pistas" : "Dicas"}: ${assist(shiritoriSummary[4])} · ${es ? "Revelaciones" : "Revelações"}: ${assist(shiritoriSummary[5])}`;
+  }
+  const kanjiQuizSummary = source.match(
+    /^(Practice|Timed Challenge|High Score|Sudden Death|Mistake Review) · (All levels|No levels selected|JLPT [^·]+) · (\d+) questions? · (Both directions|No direction selected|Kanji → Readings|Reading → Kanji)(?: · (\d+)s per question)?( · Ends after one incorrect or revealed answer)?( · Audio prompts)?$/,
+  );
+  if (kanjiQuizSummary) {
+    const timer = kanjiQuizSummary[5] ? ` · ${kanjiQuizSummary[5]} s ${es ? "por pregunta" : "por questão"}` : "";
+    const sudden = kanjiQuizSummary[6] ? ` · ${es ? "Termina tras una respuesta incorrecta o revelada" : "Termina após uma resposta incorreta ou revelada"}` : "";
+    const audio = kanjiQuizSummary[7] ? ` · ${es ? "Preguntas con audio" : "Perguntas com áudio"}` : "";
+    return `${translateInterface(kanjiQuizSummary[1], language)} · ${translateInterface(kanjiQuizSummary[2], language)} · ${kanjiQuizSummary[3]} ${es ? (kanjiQuizSummary[3] === "1" ? "pregunta" : "preguntas") : (kanjiQuizSummary[3] === "1" ? "questão" : "questões")} · ${translateInterface(kanjiQuizSummary[4], language)}${timer}${sudden}${audio}`;
+  }
+  const wordSearchSummary = source.match(/^(.+) · (All levels|No levels selected|JLPT [^·]+) · (\d+) × (\d+) · (\d+) words((?: · (?:\d+s limit|\d+ mistakes? max|\d+ rounds))*)$/);
+  if (wordSearchSummary)
+    return `${translateInterface(wordSearchSummary[1], language)} · ${translateInterface(wordSearchSummary[2], language)} · ${wordSearchSummary[3]} × ${wordSearchSummary[4]} · ${wordSearchSummary[5]} ${es ? "palabras" : "palavras"}${translateChallengeLimits(wordSearchSummary[6], es)}`;
+  const memorySummary = source.match(
+    /^(.+) · (Words · (?:all levels|No levels selected|JLPT [^·]+)|Syllabaries) · (\d+) pairs · (.+) · Hints: (unlimited|limited|disabled)((?: · (?:\d+s limit|\d+ flips max|\d+ mismatch(?:es)? max|\d+ boards))*)$/,
+  );
+  if (memorySummary) {
+    const content =
+      memorySummary[2] === "Syllabaries"
+        ? es
+          ? "Silabarios"
+          : "Silabários"
+        : memorySummary[2]
+            .replace("Words", es ? "Palabras" : "Palavras")
+            .replace("all levels", es ? "todos los niveles" : "todos os níveis")
+            .replace("No levels selected", translateInterface("No levels selected", language));
+    const pairing = memorySummary[4]
+      .split(" ↔ ")
+      .map((part) => translateInterface(part, language))
+      .join(" ↔ ");
+    const hints = { unlimited: "ilimitadas", limited: "limitadas", disabled: es ? "desactivadas" : "desativadas" };
+    const limits = translateChallengeLimits(memorySummary[6], es);
+    return `${translateInterface(memorySummary[1], language)} · ${content} · ${memorySummary[3]} ${es ? "parejas" : "pares"} · ${pairing} · ${es ? "Pistas" : "Dicas"}: ${hints[memorySummary[5]]}${limits}`;
+  }
+  const practiceSummary = source.match(
+    /^(.+) · ((?:N[1-5](?:, )?)+|No level selected) · (\d+ questions|\d+ seconds|Ends after \d+ wrong or assisted answers?|No mistake limit)$/,
+  );
+  if (practiceSummary) {
+    const levels =
+      practiceSummary[2] === "No level selected"
+        ? es
+          ? "Ningún nivel seleccionado"
+          : "Nenhum nível selecionado"
+        : practiceSummary[2];
+    const assisted = practiceSummary[3].match(/^Ends after (\d+) wrong or assisted answers?$/);
+    const duration = assisted
+      ? `${es ? "Termina tras" : "Termina após"} ${assisted[1]} ${es ? (assisted[1] === "1" ? "respuesta incorrecta o con ayuda" : "respuestas incorrectas o con ayuda") : (assisted[1] === "1" ? "resposta incorreta ou com ajuda" : "respostas incorretas ou com ajuda")}`
+      : practiceSummary[3]
+          .replace("questions", es ? "preguntas" : "questões")
+          .replace("seconds", "segundos")
+          .replace("No mistake limit", es ? "Sin límite de errores" : "Sem limite de erros");
+    return `${translateInterface(practiceSummary[1], language)} · ${levels} · ${duration}`;
+  }
   const checkpointRange = source.match(/^Lessons (\d+)–(\d+)(\.)?$/);
   if (checkpointRange)
     return `${es ? "Lecciones" : "Lições"} ${checkpointRange[1]}–${checkpointRange[2]}${checkpointRange[3] || ""}`;

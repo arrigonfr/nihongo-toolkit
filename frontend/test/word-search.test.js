@@ -117,9 +117,9 @@ test("mode overrides, validation, and import safety", () => {
   assert.equal(effectiveSettings({ ...DEFAULTS, mode: "quick", count: 20 }).count, 5);
   const daily = effectiveSettings({ ...DEFAULTS, mode: "daily", level: "1", timer: true, count: 20 });
   assert.equal(daily.mode, "classic"); assert.equal(daily.level, "1"); assert.equal(daily.timer, true);
-  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "kanji" }).script, "kanji");
-  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "reverse" }).directions, "reverse");
-  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "memory" }).list, "hidden");
+  for (const removed of ["clue", "memory", "kanji", "kana", "reverse"]) {
+    assert.equal(effectiveSettings({ ...DEFAULTS, mode: removed }).mode, "classic");
+  }
   assert.equal(effectiveSettings({ ...DEFAULTS, mode: "timed" }).timer, true);
   assert.equal(effectiveSettings({ ...DEFAULTS, mode: "marathon" }, 3).count, 12);
   assert.equal(effectiveSettings({ ...DEFAULTS, mode: "marathon", directions: "all" }, 2).directions, "all");
@@ -143,7 +143,8 @@ test("clue-list display accepts legacy singles and combinations, hidden is exclu
   assert.equal(DEFAULTS.font, "Noto Sans JP");
   assert.equal(DEFAULTS.level, "all");
   assert.throws(() => validateSettings({ ...DEFAULTS, list: "hidden,english" }));
-  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "clue", list: "japanese,icon" }).list, "english");
+  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "clue", list: "japanese,icon" }).mode, "classic");
+  assert.equal(effectiveSettings({ ...DEFAULTS, mode: "clue", list: "japanese,icon" }).list, "japanese");
   assert.equal(effectiveSettings({ ...DEFAULTS, mode: "daily", list: "icon,clue" }).list, "clue");
   assert.equal(validateSettings({ ...DEFAULTS, list: "icon" }).list, "japanese");
 });

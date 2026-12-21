@@ -278,11 +278,12 @@ try {
   assert.equal(await page1.locator("#readingDirection option").first().textContent(), "All");
   assert.equal(await page1.locator(".save-settings-button").count(), 0, "No redundant Save settings button");
 
-  // Changing settings when logged out keeps them on the page, then resets on reload
+  // Guest settings survive reload on this device.
   await page1.selectOption("#readingDirection", "reading-katakana", { force: true });
   assert.equal(await page1.inputValue("#readingDirection"), "reading-katakana");
   await page1.reload();
-  assert.equal(await page1.inputValue("#readingDirection"), "reading-any-kana", "Logged-out settings reset on reload");
+  await page1.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.equal(await page1.inputValue("#readingDirection"), "reading-katakana", "Guest settings survive reload");
 
   // Check Goi, Eawase, Kotoba Sagashi, Pazuru, Shiritori, Katsuyo Renshuu, and Kanji Kuizu defaults & UI fixes
   await page1.goto(`${frontendOrigin}/goi.html`);
@@ -292,8 +293,8 @@ try {
 
   await page1.goto(`${frontendOrigin}/eawase.html`);
   assert.equal(await page1.inputValue("#setting-pairing"), "same-kanji");
-  assert.equal(await page1.inputValue("#setting-level"), "all");
-  assert.equal(await page1.inputValue("#setting-grid"), "6x5");
+  assert.equal(await page1.inputValue("#setting-level"), "5");
+  assert.equal(await page1.inputValue("#setting-grid"), "4x3");
   assert.equal(await page1.inputValue("#setting-hints"), "disabled");
   assert.equal(await page1.inputValue("#setting-reveals"), "disabled");
   assert.equal(await page1.locator("#setting-examples").isChecked(), false);
@@ -377,6 +378,26 @@ try {
   assert.ok(tokenRefreshCount >= 1, "Expired 1-hour access token was refreshed silently without user interaction");
   assert.equal(await page1.locator(".analytics-consent-trigger").isVisible(), true, "Analytics consent remains available after sign-in");
   await page1.waitForFunction(() => document.querySelector("#savedWords")?.textContent?.includes("食べる"));
+  await page1.goto(`${frontendOrigin}/yomi.html`);
+  await page1.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.equal(await page1.inputValue("#readingDirection"), "reading-any-kana", "Guest preferences do not overwrite a newly signed-in account");
+  await page1.selectOption("#readingDirection", "reading-hiragana", { force: true });
+  await page1.evaluate(async () => {
+    const store = await import("/src/study-store.js");
+    const deadline = Date.now() + 10000;
+    while (Date.now() < deadline) {
+      if ((await store.getSavedToolSettingsRecord("yomi"))?.controls?.readingDirection === "reading-hiragana") return;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+    throw new Error("Account Yomi preferences were not saved");
+  });
+  await page1.reload();
+  await page1.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.equal(await page1.inputValue("#readingDirection"), "reading-hiragana", "Account preferences survive reload after they are saved");
+  await new Promise((resolve) => setTimeout(resolve, 3200));
+  await page1.waitForFunction(() => document.querySelector(".study-sync")?.dataset.syncState === "synced");
+  await page1.goto(`${frontendOrigin}/katsuyo.html`);
+  await page1.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
   await page1.locator("#furiganaQuickToggle").click();
   await page1.waitForFunction(async () => (await (await import("/src/study-store.js")).getSavedToolSettingsRecord("shared"))?.furigana === false);
   await page1.locator("#romajiQuickToggle").click();
@@ -443,6 +464,7 @@ try {
     ]);
   });
   await page1.locator('#count ~ .chips [data-value="30"]').click();
+  await page1.locator("#settings > summary").click();
   await page1.selectOption("#fontSize", "80");
   await page1.locator(".study-palette > summary").click();
   await page1.locator('[data-palette="ocean"]').click();
@@ -455,6 +477,7 @@ try {
   const uploadedEntry = [...driveFiles.values()][0];
   const decodedPayload = JSON.parse(gunzipSync(uploadedEntry.bytes).toString("utf8"));
   assert.equal(decodedPayload.version, 1);
+  assert.ok(decodedPayload.items.some((item) => item.tool === "yomi" && item.bucket === "settings" && item.active), "Account Yomi preferences sync to Drive");
   const syncedNonSettings = decodedPayload.items
     .filter((i) => i.active && i.bucket !== "settings")
     .map((i) => `${i.tool}:${i.bucket}:${i.term}`)
@@ -474,11 +497,14 @@ try {
     await page1.locator(`[data-checkpoint-question="lesson-${number}"] [data-choice-index="${lesson.content.miniChecks[0].answerIndex}"]`).click();
   }
   await page1.waitForFunction(() => document.querySelector("[data-checkpoint-status]")?.textContent?.includes("completed"));
+  await page1.waitForFunction(async () => {
+    const store = await import("/src/study-store.js");
+    const items = await store.getActiveStudyItems({ tool: "koza-checkpoints", bucket: "known" });
+    return items.some((item) => item.itemKey === "1-3");
+  });
   await page1.goto(`${frontendOrigin}/koza.html?checkpoint=4-6-quiz`);
   await page1.locator('[data-checkpoint-question="vocabulary"] [data-choice-index="1"]').click();
-  for (const question of ["kanji", "kanji-1", "kanji-2"]) {
-    await page1.locator(`[data-checkpoint-question="${question}"] [data-choice-index="2"]`).click();
-  }
+  assert.equal(await page1.locator('[data-checkpoint-question^="kanji"]').count(), 0, "Level Zero checkpoints focus on kana");
   for (const number of [4, 5, 6]) {
     const lesson = await loadLessonBySlug(CURRICULUM[number - 1].slug);
     await page1.locator(`[data-checkpoint-question="lesson-${number}"] [data-choice-index="${lesson.content.miniChecks[0].answerIndex}"]`).click();
@@ -563,6 +589,27 @@ try {
     await page2.locator("#automaticAudio").waitFor({ state: "attached" });
     assert.equal(await page2.locator("#automaticAudio").isChecked(), false, `${tool}: sign-out resets audio`);
   }
+
+  await page1.goto(`${frontendOrigin}/yomi.html`);
+  await page1.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  await page1.waitForFunction(() => document.getElementById("readingDirection")?.value === "reading-hiragana");
+  const otherTab = toolPage(await ctx1.newPage());
+  await otherTab.goto(`${frontendOrigin}/yomi.html`);
+  await otherTab.waitForFunction(() => document.getElementById("readingDirection")?.value === "reading-hiragana");
+  await otherTab.waitForFunction(() => document.querySelector(".study-sync")?.dataset.syncState === "synced");
+  await page1.locator(".study-sync > summary").click();
+  const firstDeviceLogout = page1.waitForResponse((response) =>
+    response.url().includes("/api/auth/google/logout") && response.request().method() === "POST",
+  );
+  await page1.locator("#googleSignOutButton").click();
+  await page1.waitForFunction(() => document.querySelector(".study-sync")?.dataset.syncState === "signed-out");
+  assert.ok((await firstDeviceLogout).ok());
+  await page1.waitForFunction(() => document.getElementById("readingDirection")?.value === "reading-katakana");
+  assert.equal(await page1.inputValue("#readingDirection"), "reading-katakana", "Signing out restores the separate guest preference");
+  assert.equal(await page1.getAttribute("#furiganaQuickToggle", "aria-pressed"), "true", "Signing out restores guest reading preferences without a reload");
+  await otherTab.waitForFunction(() => document.getElementById("readingDirection")?.value === "reading-katakana");
+  assert.equal(await otherTab.getAttribute("#furiganaQuickToggle", "aria-pressed"), "true", "Other tabs restore guest preferences on sign-out");
+  await otherTab.close();
 
   assert.deepEqual(errors, []);
   await ctx1.close();

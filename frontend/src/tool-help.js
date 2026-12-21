@@ -11,7 +11,7 @@ const tools = {
   ],
   "kotoba-sagashi.html": [
     "Kotoba Sagashi",
-    "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.",
+    "Find Japanese words in straight lines. Drag from the first character to the last, or tap both endpoints. With a keyboard, use arrow keys to move, Enter or Space to set each endpoint, and Escape to cancel. Single-character words use the same cell twice. Settings apply to new puzzles; reading and appearance controls stay live. Challenge limit controls appear when relevant to the selected mode. Quick uses 8×8 with five words. Marathon increases the grid and word count between rounds. Sudden Death ends after your chosen mistake limit. Hints and reveals follow your limits; missed and revealed words go to review. Review questions reload dictionary words, not imported clues. Kanji words retain necessary okurigana. JLPT levels are study estimates.",
   ],
   "katsuyo-renshuu.html": [
     "Katsuyō Renshuū",

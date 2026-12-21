@@ -332,7 +332,7 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
               if (!notes.vocabulary.length && !notes.kanji.length) return "";
               return `<details class="koza-reading-notes" lang="${noteLocale}">
                 <summary>${escapeHTML(ui.readingNotes)}</summary>
-                <p>${escapeHTML(ui.readingNotesSource)} <a href="./data-sources.html">${escapeHTML(ui.sourcesLink)}</a>.</p>
+                <p>${escapeHTML(ui.readingNotesSource)} <a href="./data-sources">${escapeHTML(ui.sourcesLink)}</a>.</p>
                 ${notes.vocabulary.length ? `<p><strong>${escapeHTML(ui.readingWords)}:</strong> ${notes.vocabulary.map((item) => `${japaneseHTML(item.word, item.reading)} — ${escapeHTML(item[noteLocale])} (N${item.level})`).join("; ")}</p>` : ""}
                 ${notes.kanji.length ? `<p><strong>${escapeHTML(ui.readingKanji)}:</strong> ${notes.kanji.map((item) => `<span lang="ja">${escapeHTML(item.character)}</span> (N${item.level})`).join(", ")}</p>` : ""}
               </details>`;
@@ -355,7 +355,7 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       const localizedLessons = loaded.map(
         (lesson) => localizeLessonContent(/** @type {LessonContent} */ (lesson.content), bundle, locale).content,
       );
-      const material = buildCheckpointMaterial(group, localizedLessons);
+      const material = buildCheckpointMaterial(group, localizedLessons, locale);
       if (locale !== "en") {
         material.questions = material.questions.map((q) => {
           const pq = q.id.startsWith("pilot-") ? bundle?.pilotQuestions?.[q.id.replace(/^pilot-/, "")] : null;
@@ -400,7 +400,10 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       let kanjiRecords = [];
       if (type === "study" && material.kanji.length) {
         const payload = await fetchJSON("/api/kanji/bulk", {
-          params: { character: material.kanji.map((item) => item.character) },
+          params: {
+            character: material.kanji.map((item) => item.character),
+            ...(locale !== "en" ? { translations: "1" } : {}),
+          },
           signal,
         });
         if (request !== generation) return;
@@ -422,9 +425,11 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
       if (request !== generation) return;
       const body = /** @type {HTMLElement} */ (container.querySelector("[data-checkpoint-body]"));
       questions = material.questions;
+      const hasUntranslatedSupplemental =
+        locale !== "en" && material.vocabulary.some((item) => item.supplemental && item.meaningLang === "en");
       const study = `<section class="koza-section"><h3>${escapeHTML(ui.coreVocab)}</h3>
         <p>${escapeHTML(ui.coreVocabNote)}</p>
-        ${locale !== "en" && material.vocabulary.some((item) => item.supplemental) ? `<p>${escapeHTML(ui.supplementalFallback)}</p>` : ""}
+        ${hasUntranslatedSupplemental ? `<p>${escapeHTML(ui.supplementalFallback)}</p>` : ""}
         <div class="koza-vocab-grid">${material.vocabulary
           .map(
             (item) => `<div class="koza-vocab-card">
@@ -434,7 +439,7 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
               : `<span lang="ja">${escapeHTML(item.word)}</span>`
           }</span>
             ${singleCheckpointWord.test(item.word) ? audioHTML(item.word) : ""}</div>
-          <span class="koza-vocab-meaning" lang="${item.supplemental ? "en" : escapeHTML(locale)}">${renderLessonInline(item.meaning)}</span>
+          <span class="koza-vocab-meaning" lang="${escapeHTML(item.meaningLang || locale)}">${renderLessonInline(item.meaning)}</span>
           ${item.note ? `<p class="koza-vocab-note">${renderLessonInline(item.note)}</p>` : ""}
           <p class="koza-vocab-note">${escapeHTML(item.supplemental ? ui.supplemental : ui.lessonNum(item.lessonNumber))}</p>
         </div>`,
@@ -448,7 +453,9 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
             .map(({ character, mnemonic, record }) => {
               const locMeanings =
                 locale !== "en"
-                  ? record.translations?.[locale]?.meanings || record.translations?.[locale]?.definitions
+                  ? record.meanings_by_language?.[locale] ||
+                    record.translations?.[locale]?.meanings ||
+                    record.translations?.[locale]?.definitions
                   : null;
               const shownMeanings = Array.isArray(locMeanings) && locMeanings.length ? locMeanings : record.meanings;
               const meaningsLang = Array.isArray(locMeanings) && locMeanings.length ? locale : "en";
@@ -465,9 +472,9 @@ export function mountLessonCheckpoint(container, { onNavigate, onProgress }) {
             .join("")}</div></section>`
             : ""
         }
-        <p class="koza-muted">${escapeHTML(ui.sourcesNote)} <a href="./data-sources.html">${escapeHTML(ui.sourcesLink)}</a>.</p>`;
+        <p class="koza-muted">${escapeHTML(ui.sourcesNote)} <a href="./data-sources">${escapeHTML(ui.sourcesLink)}</a>.</p>`;
       const quiz = `<section class="koza-section"><h3>${escapeHTML(ui.practiceAndReview)}</h3>
-        ${locale !== "en" && material.vocabulary.some((item) => item.supplemental) ? `<p>${escapeHTML(ui.supplementalFallback)}</p>` : ""}
+        ${hasUntranslatedSupplemental ? `<p>${escapeHTML(ui.supplementalFallback)}</p>` : ""}
         <p role="status" aria-live="polite" data-checkpoint-status data-i18n-scope></p>
         <div class="koza-checks-list">${questions
           .map(

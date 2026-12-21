@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { writeFile, readFile } from "node:fs/promises";
+import { englishGlosses, sourceHash } from "../backend/src/content-translations.js";
 import { CURRICULUM, loadLessonBySlug } from "../frontend/src/lessons/curriculum.js";
 
 // Exact dictionary spellings from the lessons and examples, plus related
@@ -84,11 +85,48 @@ const glossOrder = {
   いよいよ: [3, 0],
 };
 const db = new DatabaseSync("backend/data/nihon.sqlite", { readOnly: true });
-const lookup = db.prepare("SELECT word, reading, jlpt, meanings FROM vocabulary WHERE word = ? AND jlpt = ? ORDER BY reading, id");
+const lookup = db.prepare("SELECT word_id, word, reading, jlpt, meanings FROM vocabulary WHERE word = ? AND jlpt = ? ORDER BY reading, id");
+const wordLookup = db.prepare("SELECT jmdict_id, senses FROM words WHERE id = ?");
+const hasTranslations = Boolean(
+  db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'content_translations'").get(),
+);
+const senseTranslationLookup = hasTranslations
+  ? db.prepare("SELECT lang, value, source_hash FROM content_translations WHERE kind = 'sense' AND item_id = ?")
+  : null;
 const kanjiLookup = db.prepare("SELECT jlpt, jlpt_source FROM kanjis WHERE character = ?");
 const output = {};
 const usedWords = new Set();
 const usedKanji = new Set();
+
+async function supplementalTranslations(wordId, word) {
+  if (!senseTranslationLookup || wordId == null) return undefined;
+  const wordRow = wordLookup.get(wordId);
+  if (!wordRow) return undefined;
+  const senses = JSON.parse(wordRow.senses);
+  const byLang = { es: [], pt: [] };
+  for (let index = 0; index < senses.length; index++) {
+    const english = englishGlosses(senses[index]);
+    if (!english.length) continue;
+    const rows = senseTranslationLookup.all(`${wordRow.jmdict_id}:${index}`);
+    if (!rows.length) continue;
+    const expectedHash = await sourceHash(english);
+    for (const row of rows) {
+      if ((row.lang !== "es" && row.lang !== "pt") || row.source_hash !== expectedHash) continue;
+      for (const gloss of JSON.parse(row.value)) {
+        if (gloss && !byLang[row.lang].includes(gloss)) byLang[row.lang].push(gloss);
+      }
+    }
+  }
+  const translations = {};
+  for (const lang of ["es", "pt"]) {
+    const list = byLang[lang];
+    if (!list.length) continue;
+    const ordered = glossOrder[word]?.map((i) => list[i]).filter(Boolean);
+    const chosen = ordered?.length ? ordered : list.slice(0, 3);
+    if (chosen.length) translations[lang] = chosen.join("; ");
+  }
+  return Object.keys(translations).length ? translations : undefined;
+}
 try {
   const revisionsRow = db.prepare("SELECT value FROM metadata WHERE key = ?").get("revisions");
   if (!revisionsRow) throw new Error("Dictionary revision metadata is missing");
@@ -130,11 +168,14 @@ try {
       if (!meanings.length) throw new Error(`${group.id}: ${word} has no meaning`);
       const selectedMeanings = glossOrder[word]?.map((index) => meanings[index]) || meanings.slice(0, 3);
       if (selectedMeanings.some((meaning) => !meaning)) throw new Error(`${group.id}: missing selected meaning for ${word}`);
+      const translations = item ? undefined : await supplementalTranslations(row.word_id, word);
       words.push({
         word,
         reading: row.reading,
         level,
-        ...(item ? { lessonNumber: item.lessonNumber } : { meaning: selectedMeanings.join("; ") }),
+        ...(item
+          ? { lessonNumber: item.lessonNumber }
+          : { meaning: selectedMeanings.join("; "), ...(translations ? { translations } : {}) }),
       });
     }
     const characters = [...new Set(words.flatMap((item) => [...item.word]))]

@@ -190,7 +190,7 @@ export function mountChips(select, config = {}) {
   }
 
   const items = new Map();
-  for (const option of config.options) {
+  const buildItem = (option) => {
     const button = config.presentation === "button";
     const element = document.createElement(button ? "button" : "label");
     element.className = ["chip-option", config.optionClass, option.value === config.exclusive ? "chip-exclusive" : ""]
@@ -218,7 +218,34 @@ export function mountChips(select, config = {}) {
     );
     element.append(content);
     items.set(option.value, { element, input, option });
-    group.append(element);
+    return element;
+  };
+  if (config.groups?.length) {
+    group.classList.add("chips-grouped");
+    const byValue = new Map(config.options.map((option) => [option.value, option]));
+    const placed = new Set();
+    for (const subgroup of config.groups) {
+      const subgroupOptions = subgroup.values.map((value) => byValue.get(value)).filter(Boolean);
+      if (!subgroupOptions.length) continue;
+      const box = document.createElement("div");
+      box.className = "chip-subgroup";
+      const label = document.createElement("span");
+      label.className = "chip-subgroup-label";
+      label.textContent = subgroup.label;
+      const list = document.createElement("div");
+      list.className = "chip-subgroup-items";
+      for (const option of subgroupOptions) {
+        placed.add(option.value);
+        list.append(buildItem(option));
+      }
+      box.append(label, list);
+      group.append(box);
+    }
+    for (const option of config.options) {
+      if (!placed.has(option.value)) group.append(buildItem(option));
+    }
+  } else {
+    for (const option of config.options) group.append(buildItem(option));
   }
 
   const api = { group, select, config, codec };

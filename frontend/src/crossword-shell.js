@@ -25,13 +25,28 @@ export function renderCrosswordShell(root, { gameMode, storageWarning }) {
 
           <section class="cw-top-card ui-panel" aria-label="Game mode and puzzle configuration" data-i18n-scope>
             <p class="study-settings-note">Settings apply to your next puzzle. Sign in with Google to save your preferred settings across visits.</p>
-            <div class="cw-mode-pills" id="modePills" role="group" aria-label="Game modes">
-              ${Object.entries(GAME_MODES)
+            <div class="cw-mode-pills chips chips-grouped" id="modePills" role="group" aria-label="Game modes">
+              ${[
+                { label: "Standard", values: ["relaxed", "classic"] },
+                { label: "Challenge", values: ["timed", "suddenDeath"] },
+                { label: "Focus", values: ["reverse"] },
+              ]
                 .map(
-                  ([key, info]) => `
-                <button class="cw-mode-pill" type="button" data-mode="${key}" aria-pressed="${gameMode === key}">
-                  ${escapeHTML(info.label)}
-                </button>
+                  (subgroup) => `
+                <div class="chip-subgroup">
+                  <span class="chip-subgroup-label">${subgroup.label}</span>
+                  <div class="chip-subgroup-items">
+                    ${subgroup.values
+                      .map(
+                        (key) => `
+                      <button class="cw-mode-pill" type="button" data-mode="${key}" aria-pressed="${gameMode === key}">
+                        ${escapeHTML(GAME_MODES[key].label)}
+                      </button>
+                    `,
+                      )
+                      .join("")}
+                  </div>
+                </div>
               `,
                 )
                 .join("")}
@@ -207,7 +222,7 @@ export function renderCrosswordShell(root, { gameMode, storageWarning }) {
         </main>
 
         <footer class="cw-footer">
-          <a href="data-sources.html">Data sources and licenses</a>
+          <a href="./data-sources">Data sources and licenses</a>
         </footer>
       </div>
     `,

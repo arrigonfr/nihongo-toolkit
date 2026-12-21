@@ -269,19 +269,31 @@
         "word": "これ",
         "reading": "これ",
         "level": 5,
-        "meaning": "this"
+        "meaning": "this",
+        "translations": {
+          "es": "esto; este; esta persona",
+          "pt": "isto; este; esta pessoa"
+        }
       },
       {
         "word": "それ",
         "reading": "それ",
         "level": 5,
-        "meaning": "that"
+        "meaning": "that",
+        "translations": {
+          "es": "eso; entonces; ese punto (en el tiempo)",
+          "pt": "aquilo; isso; então"
+        }
       },
       {
         "word": "あれ",
         "reading": "あれ",
         "level": 5,
-        "meaning": "that"
+        "meaning": "that",
+        "translations": {
+          "es": "aquello; aquella cosa; aquella persona",
+          "pt": "aqueilo; aquela coisa; aquela pessoa"
+        }
       },
       {
         "word": "いつ",
@@ -311,7 +323,11 @@
         "word": "人",
         "reading": "ひと",
         "level": 5,
-        "meaning": "person"
+        "meaning": "person",
+        "translations": {
+          "es": "persona; alguien; seres humanos",
+          "pt": "pessoa; alguém; seres humanos"
+        }
       }
     ],
     "characters": [
@@ -342,13 +358,21 @@
         "word": "毎朝",
         "reading": "まいあさ",
         "level": 5,
-        "meaning": "every morning"
+        "meaning": "every morning",
+        "translations": {
+          "es": "cada mañana",
+          "pt": "todas as manhãs"
+        }
       },
       {
         "word": "時間",
         "reading": "じかん",
         "level": 5,
-        "meaning": "time"
+        "meaning": "time",
+        "translations": {
+          "es": "tiempo; hora; período",
+          "pt": "tempo; hora; período"
+        }
       }
     ],
     "characters": [
@@ -376,25 +400,41 @@
         "word": "寒い",
         "reading": "さむい",
         "level": 5,
-        "meaning": "cold"
+        "meaning": "cold",
+        "translations": {
+          "es": "frío (por ejemplo, el clima); aburrido (especialmente una broma); poco interesante",
+          "pt": "frio (por exemplo, clima); sem graça; sem interesse (especialmente piada)"
+        }
       },
       {
         "word": "難しい",
         "reading": "むずかしい",
         "level": 5,
-        "meaning": "difficult"
+        "meaning": "difficult",
+        "translations": {
+          "es": "difícil; problemático; complicado",
+          "pt": "difícil; complicado; problemático"
+        }
       },
       {
         "word": "甘い",
         "reading": "あまい",
         "level": 5,
-        "meaning": "sweet"
+        "meaning": "sweet",
+        "translations": {
+          "es": "con sabor dulce; dulce; azucarado",
+          "pt": "com sabor doce; doce; açucarado"
+        }
       },
       {
         "word": "高い",
         "reading": "たかい",
         "level": 5,
-        "meaning": "tall; expensive"
+        "meaning": "tall; expensive",
+        "translations": {
+          "es": "alto; caro; de alto precio",
+          "pt": "alto; caro; de alto custo"
+        }
       }
     ],
     "characters": [
@@ -431,13 +471,21 @@
         "word": "妹",
         "reading": "いもうと",
         "level": 5,
-        "meaning": "(humble) younger sister"
+        "meaning": "(humble) younger sister",
+        "translations": {
+          "es": "hermana menor",
+          "pt": "irmã mais nova"
+        }
       },
       {
         "word": "銀行",
         "reading": "ぎんこう",
         "level": 5,
-        "meaning": "bank"
+        "meaning": "bank",
+        "translations": {
+          "es": "banco; institución financiera",
+          "pt": "banco; instituição financeira"
+        }
       }
     ],
     "characters": [
@@ -486,7 +534,11 @@
         "word": "友達",
         "reading": "ともだち",
         "level": 5,
-        "meaning": "friend"
+        "meaning": "friend",
+        "translations": {
+          "es": "amigo; compañero",
+          "pt": "amigo; companheiro"
+        }
       }
     ],
     "characters": [
@@ -511,25 +563,41 @@
         "word": "音楽",
         "reading": "おんがく",
         "level": 5,
-        "meaning": "music"
+        "meaning": "music",
+        "translations": {
+          "es": "música",
+          "pt": "música"
+        }
       },
       {
         "word": "写真",
         "reading": "しゃしん",
         "level": 5,
-        "meaning": "photograph"
+        "meaning": "photograph",
+        "translations": {
+          "es": "fotografía; foto; imagen",
+          "pt": "foto; fotografia; imagem em movimento"
+        }
       },
       {
         "word": "料理",
         "reading": "りょうり",
         "level": 5,
-        "meaning": "cuisine"
+        "meaning": "cuisine",
+        "translations": {
+          "es": "cocinar; cocina; gastronomía",
+          "pt": "cozinhar; culinária; gastronomia"
+        }
       },
       {
         "word": "上手",
         "reading": "じょうず",
         "level": 5,
-        "meaning": "skillful"
+        "meaning": "skillful",
+        "translations": {
+          "es": "hábil; experto; competente",
+          "pt": "hábil; habilidoso; competente"
+        }
       }
     ],
     "characters": [
@@ -548,31 +616,51 @@
         "word": "どちら",
         "reading": "どちら",
         "level": 5,
-        "meaning": "which of two"
+        "meaning": "which of two",
+        "translations": {
+          "es": "por dónde; en qué dirección; dónde",
+          "pt": "qual direção; em qual direção; onde"
+        }
       },
       {
         "word": "冬",
         "reading": "ふゆ",
         "level": 5,
-        "meaning": "winter"
+        "meaning": "winter",
+        "translations": {
+          "es": "invierno",
+          "pt": "inverno"
+        }
       },
       {
         "word": "春",
         "reading": "はる",
         "level": 5,
-        "meaning": "spring"
+        "meaning": "spring",
+        "translations": {
+          "es": "primavera; estación de la primavera; Año Nuevo",
+          "pt": "primavera; estação da primavera; Ano Novo"
+        }
       },
       {
         "word": "秋",
         "reading": "あき",
         "level": 5,
-        "meaning": "autumn"
+        "meaning": "autumn",
+        "translations": {
+          "es": "otoño",
+          "pt": "outono"
+        }
       },
       {
         "word": "大きい",
         "reading": "おおきい",
         "level": 5,
-        "meaning": "big"
+        "meaning": "big",
+        "translations": {
+          "es": "grande; excelente; fuertemente",
+          "pt": "grande; excelente; alto"
+        }
       }
     ],
     "characters": [
@@ -603,13 +691,21 @@
         "word": "寝る",
         "reading": "ねる",
         "level": 5,
-        "meaning": "to go to bed; to sleep"
+        "meaning": "to go to bed; to sleep",
+        "translations": {
+          "es": "dormir (estar acostado); ir a la cama; acostarse",
+          "pt": "dormir (deitado); ir para a cama; deitar na cama"
+        }
       },
       {
         "word": "前",
         "reading": "まえ",
         "level": 5,
-        "meaning": "before"
+        "meaning": "before",
+        "translations": {
+          "es": "delante (de); antes (por ejemplo, de un edificio); antes",
+          "pt": "na frente (de); antes (por exemplo, um edifício); antes"
+        }
       }
     ],
     "characters": [
@@ -628,19 +724,31 @@
         "word": "使う",
         "reading": "つかう",
         "level": 5,
-        "meaning": "to use"
+        "meaning": "to use",
+        "translations": {
+          "es": "usar (una herramienta, método, etc.); aprovechar; poner en uso",
+          "pt": "usar (uma ferramenta, método, etc.); utilizar; empregar"
+        }
       },
       {
         "word": "天気",
         "reading": "てんき",
         "level": 5,
-        "meaning": "weather"
+        "meaning": "weather",
+        "translations": {
+          "es": "clima; clima favorable; buen tiempo",
+          "pt": "tempo; tempo bom; tempo agradável"
+        }
       },
       {
         "word": "持つ",
         "reading": "もつ",
         "level": 5,
-        "meaning": "to hold"
+        "meaning": "to hold",
+        "translations": {
+          "es": "sostener; tomar; llevar",
+          "pt": "segurar (na mão); pegar; transportar"
+        }
       }
     ],
     "characters": [
@@ -672,13 +780,21 @@
         "word": "思う",
         "reading": "おもう",
         "level": 4,
-        "meaning": "to think; to feel"
+        "meaning": "to think; to feel",
+        "translations": {
+          "es": "pensar; considerar; creer",
+          "pt": "pensar; considerar; acreditar"
+        }
       },
       {
         "word": "普通",
         "reading": "ふつう",
         "level": 4,
-        "meaning": "usually; normally; ordinary"
+        "meaning": "usually; normally; ordinary",
+        "translations": {
+          "es": "normal; común; ordinario",
+          "pt": "normal; comum; regular"
+        }
       }
     ],
     "characters": [
@@ -700,25 +816,41 @@
         "word": "見つける",
         "reading": "みつける",
         "level": 4,
-        "meaning": "to discover"
+        "meaning": "to discover",
+        "translations": {
+          "es": "encontrar; descubrir; encontrarse",
+          "pt": "encontrar; descobrir; perceber"
+        }
       },
       {
         "word": "見える",
         "reading": "みえる",
         "level": 4,
-        "meaning": "to be in sight"
+        "meaning": "to be in sight",
+        "translations": {
+          "es": "ser visible; ser perceptible; estar a la vista",
+          "pt": "ser visto; ser visível; estar à vista"
+        }
       },
       {
         "word": "聞こえる",
         "reading": "きこえる",
         "level": 4,
-        "meaning": "to be heard"
+        "meaning": "to be heard",
+        "translations": {
+          "es": "ser oído; ser audible; llegar a los oídos",
+          "pt": "ser ouvido; ser audível; chegar aos ouvidos"
+        }
       },
       {
         "word": "美術館",
         "reading": "びじゅつかん",
         "level": 4,
-        "meaning": "art gallery"
+        "meaning": "art gallery",
+        "translations": {
+          "es": "museo de arte; galería de arte",
+          "pt": "museu de arte; galeria de arte"
+        }
       }
     ],
     "characters": [
@@ -737,19 +869,31 @@
         "word": "手伝う",
         "reading": "てつだう",
         "level": 4,
-        "meaning": "to assist"
+        "meaning": "to assist",
+        "translations": {
+          "es": "ayudar; asistir; colaborar",
+          "pt": "ajudar; auxiliar; contribuir para"
+        }
       },
       {
         "word": "運ぶ",
         "reading": "はこぶ",
         "level": 4,
-        "meaning": "to transport"
+        "meaning": "to transport",
+        "translations": {
+          "es": "llevar; transportar; mover",
+          "pt": "transportar; mover; vir"
+        }
       },
       {
         "word": "連絡",
         "reading": "れんらく",
         "level": 4,
-        "meaning": "contact"
+        "meaning": "contact",
+        "translations": {
+          "es": "contacto; (establecer) contacto; ponerse en contacto",
+          "pt": "entrar em contato; estabelecer contato; comunicar-se"
+        }
       }
     ],
     "characters": [
@@ -788,7 +932,11 @@
         "word": "場合",
         "reading": "ばあい",
         "level": 4,
-        "meaning": "situation"
+        "meaning": "situation",
+        "translations": {
+          "es": "caso; ocasión; situación",
+          "pt": "caso; ocasião; situação"
+        }
       }
     ],
     "characters": [
@@ -803,31 +951,51 @@
         "word": "予定",
         "reading": "よてい",
         "level": 4,
-        "meaning": "arrangement"
+        "meaning": "arrangement",
+        "translations": {
+          "es": "planes; arreglo; horario",
+          "pt": "planos; organização; cronograma"
+        }
       },
       {
         "word": "焼く",
         "reading": "やく",
         "level": 4,
-        "meaning": "to bake; to grill"
+        "meaning": "to bake; to grill",
+        "translations": {
+          "es": "quemar; asar; asar a la parrilla",
+          "pt": "assar; grelhar; assar na churrasqueira"
+        }
       },
       {
         "word": "戻る",
         "reading": "もどる",
         "level": 4,
-        "meaning": "to turn back"
+        "meaning": "to turn back",
+        "translations": {
+          "es": "volver atrás (por ejemplo, a la mitad del camino); regresar; volver",
+          "pt": "voltar (por exemplo, a meio do caminho); retornar; voltar"
+        }
       },
       {
         "word": "寄る",
         "reading": "よる",
         "level": 4,
-        "meaning": "to visit"
+        "meaning": "to visit",
+        "translations": {
+          "es": "acercarse; aproximarse; estar cerca de",
+          "pt": "aproximar-se; se aproximar; chegar perto"
+        }
       },
       {
         "word": "今度",
         "reading": "こんど",
         "level": 4,
-        "meaning": "now; next time"
+        "meaning": "now; next time",
+        "translations": {
+          "es": "esta vez; ahora; la próxima vez",
+          "pt": "esta vez; agora; da próxima vez"
+        }
       }
     ],
     "characters": [
@@ -846,31 +1014,51 @@
         "word": "壊す",
         "reading": "こわす",
         "level": 4,
-        "meaning": "to break"
+        "meaning": "to break",
+        "translations": {
+          "es": "romper; destruir; demoler",
+          "pt": "quebrar; destruir; demolir"
+        }
       },
       {
         "word": "壊れる",
         "reading": "こわれる",
         "level": 4,
-        "meaning": "to be broken"
+        "meaning": "to be broken",
+        "translations": {
+          "es": "romperse; quebrarse; desmoronarse",
+          "pt": "quebrar; quebrar-se; desmoronar"
+        }
       },
       {
         "word": "割れる",
         "reading": "われる",
         "level": 4,
-        "meaning": "to break"
+        "meaning": "to break",
+        "translations": {
+          "es": "romper; ser destrozado; agrietar",
+          "pt": "quebrar; ser destruído; rasgar"
+        }
       },
       {
         "word": "直る",
         "reading": "なおる",
         "level": 4,
-        "meaning": "to be fixed; to be repaired"
+        "meaning": "to be fixed; to be repaired",
+        "translations": {
+          "es": "ser reparado; ser arreglado; ser puesto en funcionamiento",
+          "pt": "consertar; reparar; corrigir"
+        }
       },
       {
         "word": "安心",
         "reading": "あんしん",
         "level": 4,
-        "meaning": "relief"
+        "meaning": "relief",
+        "translations": {
+          "es": "tranquilidad; alivio; (sentimiento de) seguridad",
+          "pt": "tranquilidade; alívio; (sentimento de) segurança"
+        }
       }
     ],
     "characters": [
@@ -896,19 +1084,31 @@
         "word": "続ける",
         "reading": "つづける",
         "level": 4,
-        "meaning": "to continue"
+        "meaning": "to continue",
+        "translations": {
+          "es": "continuar; mantener; seguir",
+          "pt": "continuar; manter; persistir"
+        }
       },
       {
         "word": "始める",
         "reading": "はじめる",
         "level": 4,
-        "meaning": "to begin"
+        "meaning": "to begin",
+        "translations": {
+          "es": "empezar; comenzar; iniciar",
+          "pt": "começar; iniciar; dar início"
+        }
       },
       {
         "word": "変わる",
         "reading": "かわる",
         "level": 4,
-        "meaning": "to change"
+        "meaning": "to change",
+        "translations": {
+          "es": "cambiar; transformarse; alterarse",
+          "pt": "mudar; ser transformado; ser alterado"
+        }
       }
     ],
     "characters": [
@@ -946,7 +1146,11 @@
         "word": "送る",
         "reading": "おくる",
         "level": 4,
-        "meaning": "to send"
+        "meaning": "to send",
+        "translations": {
+          "es": "enviar; despachar; remitir",
+          "pt": "enviar; despachar; encaminhar"
+        }
       }
     ],
     "characters": [
@@ -983,7 +1187,11 @@
         "word": "必要",
         "reading": "ひつよう",
         "level": 4,
-        "meaning": "necessary"
+        "meaning": "necessary",
+        "translations": {
+          "es": "necesario; requerido; esencial",
+          "pt": "necessário; essencial; indispensável"
+        }
       }
     ],
     "characters": [
@@ -996,25 +1204,41 @@
         "word": "雲",
         "reading": "くも",
         "level": 4,
-        "meaning": "cloud"
+        "meaning": "cloud",
+        "translations": {
+          "es": "nube",
+          "pt": "nuvem"
+        }
       },
       {
         "word": "台風",
         "reading": "たいふう",
         "level": 4,
-        "meaning": "typhoon"
+        "meaning": "typhoon",
+        "translations": {
+          "es": "tifón; huracán",
+          "pt": "tempestade; furacão"
+        }
       },
       {
         "word": "におい",
         "reading": "におい",
         "level": 4,
-        "meaning": "a smell"
+        "meaning": "a smell",
+        "translations": {
+          "es": "olor; fragancia; aroma",
+          "pt": "cheiro; aroma; odor"
+        }
       },
       {
         "word": "気",
         "reading": "き",
         "level": 4,
-        "meaning": "spirit; mood"
+        "meaning": "spirit; mood",
+        "translations": {
+          "es": "espíritu; mente; corazón",
+          "pt": "espírito; mente; coração"
+        }
       }
     ],
     "characters": [
@@ -1052,7 +1276,11 @@
         "word": "試験",
         "reading": "しけん",
         "level": 4,
-        "meaning": "examination"
+        "meaning": "examination",
+        "translations": {
+          "es": "examen; prueba; experimento",
+          "pt": "exame; prova; teste"
+        }
       }
     ],
     "characters": [
@@ -1066,25 +1294,41 @@
         "word": "ほめる",
         "reading": "ほめる",
         "level": 4,
-        "meaning": "to praise"
+        "meaning": "to praise",
+        "translations": {
+          "es": "elogiar; felicitar; hablar bien de",
+          "pt": "elogar"
+        }
       },
       {
         "word": "建てる",
         "reading": "たてる",
         "level": 4,
-        "meaning": "to build"
+        "meaning": "to build",
+        "translations": {
+          "es": "construir; edificar",
+          "pt": "construir; edificar"
+        }
       },
       {
         "word": "招待",
         "reading": "しょうたい",
         "level": 4,
-        "meaning": "to invite"
+        "meaning": "to invite",
+        "translations": {
+          "es": "invitación",
+          "pt": "convite"
+        }
       },
       {
         "word": "踏む",
         "reading": "ふむ",
         "level": 4,
-        "meaning": "to step on"
+        "meaning": "to step on",
+        "translations": {
+          "es": "pisar; caminar sobre; pisoteo",
+          "pt": "pisar; pousar; visitar"
+        }
       }
     ],
     "characters": [
@@ -1116,19 +1360,31 @@
         "word": "参る",
         "reading": "まいる",
         "level": 4,
-        "meaning": "(humble) to go; to come"
+        "meaning": "(humble) to go; to come",
+        "translations": {
+          "es": "ir; llegar; perder",
+          "pt": "ir; vir; perder"
+        }
       },
       {
         "word": "申す",
         "reading": "もうす",
         "level": 4,
-        "meaning": "(humble) to be called; to say"
+        "meaning": "(humble) to be called; to say",
+        "translations": {
+          "es": "decir; llamarse; hacer",
+          "pt": "dizer; ser chamado; fazer"
+        }
       },
       {
         "word": "会議",
         "reading": "かいぎ",
         "level": 4,
-        "meaning": "meeting"
+        "meaning": "meeting",
+        "translations": {
+          "es": "reunión; conferencia; sesión",
+          "pt": "reunião; conferência; sessão"
+        }
       }
     ],
     "characters": [
@@ -1190,25 +1446,41 @@
         "word": "間違い",
         "reading": "まちがい",
         "level": 3,
-        "meaning": "mistake"
+        "meaning": "mistake",
+        "translations": {
+          "es": "error; equivocación; fallo",
+          "pt": "erro; equívoco; deslize"
+        }
       },
       {
         "word": "正直",
         "reading": "しょうじき",
         "level": 3,
-        "meaning": "honesty; integrity; frankness"
+        "meaning": "honesty; integrity; frankness",
+        "translations": {
+          "es": "honesto; franco; sincero",
+          "pt": "honesto; franco; sincero"
+        }
       },
       {
         "word": "確認",
         "reading": "かくにん",
         "level": 3,
-        "meaning": "affirmation; confirmation"
+        "meaning": "affirmation; confirmation",
+        "translations": {
+          "es": "confirmación; verificación; validación",
+          "pt": "confirmação; verificação; validação"
+        }
       },
       {
         "word": "健康",
         "reading": "けんこう",
         "level": 3,
-        "meaning": "health; sound; wholesome"
+        "meaning": "health; sound; wholesome",
+        "translations": {
+          "es": "salud; saludable; sano",
+          "pt": "saúde; saudável; em bom estado"
+        }
       }
     ],
     "characters": [
@@ -1244,13 +1516,21 @@
         "word": "書類",
         "reading": "しょるい",
         "level": 3,
-        "meaning": "documents; official papers"
+        "meaning": "documents; official papers",
+        "translations": {
+          "es": "documento; documentos",
+          "pt": "documento; documentos"
+        }
       },
       {
         "word": "文句",
         "reading": "もんく",
         "level": 3,
-        "meaning": "complaint; phrase"
+        "meaning": "complaint; phrase",
+        "translations": {
+          "es": "murmuración; queja",
+          "pt": "resmungo; reclamação"
+        }
       }
     ],
     "characters": [
@@ -1277,19 +1557,31 @@
         "word": "我慢",
         "reading": "がまん",
         "level": 3,
-        "meaning": "patience; endurance; perseverance"
+        "meaning": "patience; endurance; perseverance",
+        "translations": {
+          "es": "resistencia; paciencia; perseverancia",
+          "pt": "resistência; paciência; perseverança"
+        }
       },
       {
         "word": "普段",
         "reading": "ふだん",
         "level": 3,
-        "meaning": "usually; habitually; ordinarily"
+        "meaning": "usually; habitually; ordinarily",
+        "translations": {
+          "es": "normal; común; cotidiano",
+          "pt": "normal; comum; diário"
+        }
       },
       {
         "word": "人気",
         "reading": "にんき",
         "level": 3,
-        "meaning": "popularity; public favor"
+        "meaning": "popularity; public favor",
+        "translations": {
+          "es": "popularidad; favor del público; condición (p. ej., mercado)",
+          "pt": "popularidade; aprovação pública; condição (por exemplo, mercado)"
+        }
       }
     ],
     "characters": [
@@ -1322,13 +1614,21 @@
         "word": "遅刻",
         "reading": "ちこく",
         "level": 3,
-        "meaning": "lateness; late coming"
+        "meaning": "lateness; late coming",
+        "translations": {
+          "es": "llegar tarde; retraso; llegar con retraso",
+          "pt": "atraso; chegar atrasado; inoportunidade"
+        }
       },
       {
         "word": "集中",
         "reading": "しゅうちゅう",
         "level": 3,
-        "meaning": "concentration; focusing the mind"
+        "meaning": "concentration; focusing the mind",
+        "translations": {
+          "es": "concentración (en una tarea); enfocar la atención; concentración (de población, edificios, energía, etc.)",
+          "pt": "concentração (em uma tarefa); direcionar a atenção; concentração (de população, edifícios, energia, etc.)"
+        }
       }
     ],
     "characters": [
@@ -1354,19 +1654,31 @@
         "word": "協力",
         "reading": "きょうりょく",
         "level": 3,
-        "meaning": "cooperation; collaboration"
+        "meaning": "cooperation; collaboration",
+        "translations": {
+          "es": "cooperación; colaboración; ayuda",
+          "pt": "cooperação; colaboração; ajuda"
+        }
       },
       {
         "word": "成功",
         "reading": "せいこう",
         "level": 3,
-        "meaning": "success; hit"
+        "meaning": "success; hit",
+        "translations": {
+          "es": "éxito; logro; lograr (en la vida)",
+          "pt": "sucesso; conquista; ter sucesso (na vida)"
+        }
       },
       {
         "word": "結果",
         "reading": "けっか",
         "level": 3,
-        "meaning": "result; consequence"
+        "meaning": "result; consequence",
+        "translations": {
+          "es": "resultado; consecuencia; efecto",
+          "pt": "resultado; consequência; desfecho"
+        }
       }
     ],
     "characters": [
@@ -1387,25 +1699,41 @@
         "word": "最中",
         "reading": "さいちゅう",
         "level": 3,
-        "meaning": "in the middle of"
+        "meaning": "in the middle of",
+        "translations": {
+          "es": "(en) el centro de; (en) medio de; (en) el curso de",
+          "pt": "(no) meio de; (no) curso de; (no) auge"
+        }
       },
       {
         "word": "突然",
         "reading": "とつぜん",
         "level": 3,
-        "meaning": "abruptly; suddenly; unexpectedly"
+        "meaning": "abruptly; suddenly; unexpectedly",
+        "translations": {
+          "es": "repentino; inesperado",
+          "pt": "repentino; súbito; inesperado"
+        }
       },
       {
         "word": "海外",
         "reading": "かいがい",
         "level": 3,
-        "meaning": "foreign; abroad; overseas"
+        "meaning": "foreign; abroad; overseas",
+        "translations": {
+          "es": "extranjero; en el extranjero",
+          "pt": "estrangeiro; no exterior"
+        }
       },
       {
         "word": "発車",
         "reading": "はっしゃ",
         "level": 3,
-        "meaning": "departure of a vehicle"
+        "meaning": "departure of a vehicle",
+        "translations": {
+          "es": "salida (de un tren, un coche, etc.); inicio; partida",
+          "pt": "partida (de um trem, carro, etc.); início; saída"
+        }
       }
     ],
     "characters": [
@@ -1438,13 +1766,21 @@
         "word": "気温",
         "reading": "きおん",
         "level": 3,
-        "meaning": "temperature"
+        "meaning": "temperature",
+        "translations": {
+          "es": "temperatura (del aire)",
+          "pt": "temperatura (ar)"
+        }
       },
       {
         "word": "発展",
         "reading": "はってん",
         "level": 3,
-        "meaning": "development; growth"
+        "meaning": "development; growth",
+        "translations": {
+          "es": "desarrollo; crecimiento; expansión",
+          "pt": "desenvolvimento; crescimento; expansão"
+        }
       }
     ],
     "characters": [
@@ -1475,13 +1811,21 @@
         "word": "清潔",
         "reading": "せいけつ",
         "level": 3,
-        "meaning": "clean"
+        "meaning": "clean",
+        "translations": {
+          "es": "limpio; higiénico; sanitario",
+          "pt": "limpo; higiênico; sanitário"
+        }
       },
       {
         "word": "苦手",
         "reading": "にがて",
         "level": 3,
-        "meaning": "poor (at); weak (in); dislike (of)"
+        "meaning": "poor (at); weak (in); dislike (of)",
+        "translations": {
+          "es": "malo (en); débil (en); no muy bueno (en)",
+          "pt": "ruim (em); fraco (em); não muito bom (em)"
+        }
       }
     ],
     "characters": [
@@ -1494,25 +1838,41 @@
         "word": "内容",
         "reading": "ないよう",
         "level": 3,
-        "meaning": "subject; contents; matter"
+        "meaning": "subject; contents; matter",
+        "translations": {
+          "es": "contenido; sustancia; materia",
+          "pt": "conteúdo; substância; matéria"
+        }
       },
       {
         "word": "豊富",
         "reading": "ほうふ",
         "level": 3,
-        "meaning": "abundance; wealth; plenty"
+        "meaning": "abundance; wealth; plenty",
+        "translations": {
+          "es": "abundante; rico; suficiente",
+          "pt": "abundante; rico; vasto"
+        }
       },
       {
         "word": "雰囲気",
         "reading": "ふんいき",
         "level": 3,
-        "meaning": "atmosphere (e.g. musical); mood; ambience"
+        "meaning": "atmosphere (e.g. musical); mood; ambience",
+        "translations": {
+          "es": "atmósfera; estado de ánimo; ambiente",
+          "pt": "atmosfera; humor; ambiente"
+        }
       },
       {
         "word": "予算",
         "reading": "よさん",
         "level": 3,
-        "meaning": "budget; estimate"
+        "meaning": "budget; estimate",
+        "translations": {
+          "es": "presupuesto; estimación (de costes)",
+          "pt": "orçamento; estimativa (de custos)"
+        }
       }
     ],
     "characters": [
@@ -1534,25 +1894,41 @@
         "word": "改善",
         "reading": "かいぜん",
         "level": 3,
-        "meaning": "betterment; improvement"
+        "meaning": "betterment; improvement",
+        "translations": {
+          "es": "mejora; perfeccionamiento; mejora continua (filosofía empresarial japonesa)",
+          "pt": "melhora; aperfeiçoamento; melhoria contínua (filosofia de negócios japonesa)"
+        }
       },
       {
         "word": "管理",
         "reading": "かんり",
         "level": 3,
-        "meaning": "control; management (e.g. of a business)"
+        "meaning": "control; management (e.g. of a business)",
+        "translations": {
+          "es": "control; gestión (por ejemplo, de un negocio)",
+          "pt": "controle; gestão (por exemplo, de uma empresa)"
+        }
       },
       {
         "word": "地域",
         "reading": "ちいき",
         "level": 3,
-        "meaning": "area; region"
+        "meaning": "area; region",
+        "translations": {
+          "es": "área; región; distrito",
+          "pt": "área; região; distrito"
+        }
       },
       {
         "word": "調査",
         "reading": "ちょうさ",
         "level": 3,
-        "meaning": "investigation; examination; inquiry"
+        "meaning": "investigation; examination; inquiry",
+        "translations": {
+          "es": "investigación; examen; indagación",
+          "pt": "investigação; exame; pesquisa"
+        }
       }
     ],
     "characters": [
@@ -1572,19 +1948,31 @@
         "word": "不思議",
         "reading": "ふしぎ",
         "level": 3,
-        "meaning": "mystery; curiosity"
+        "meaning": "mystery; curiosity",
+        "translations": {
+          "es": "maravilloso; extraño; increíble",
+          "pt": "maravilhoso; estranho; incrível"
+        }
       },
       {
         "word": "不足",
         "reading": "ふそく",
         "level": 3,
-        "meaning": "insufficiency; shortage; deficiency"
+        "meaning": "insufficiency; shortage; deficiency",
+        "translations": {
+          "es": "insuficiencia; deficiencia; escasez",
+          "pt": "insuficiência; deficiência; falta"
+        }
       },
       {
         "word": "具体",
         "reading": "ぐたい",
         "level": 3,
-        "meaning": "concrete; tangible; material"
+        "meaning": "concrete; tangible; material",
+        "translations": {
+          "es": "especificidad; concreción",
+          "pt": "precisão; concretude"
+        }
       }
     ],
     "characters": [
@@ -1604,25 +1992,41 @@
         "word": "話し合う",
         "reading": "はなしあう",
         "level": 3,
-        "meaning": "to discuss; to talk together"
+        "meaning": "to discuss; to talk together",
+        "translations": {
+          "es": "discutir; conversar",
+          "pt": "discutir; conversar"
+        }
       },
       {
         "word": "通す",
         "reading": "とおす",
         "level": 3,
-        "meaning": "to let pass; to overlook; to continue"
+        "meaning": "to let pass; to overlook; to continue",
+        "translations": {
+          "es": "permitir que pase; permitir que atraviese; dejar pasar",
+          "pt": "permitir que passe; permitir que atravesse; abrir caminho (para)"
+        }
       },
       {
         "word": "表現",
         "reading": "ひょうげん",
         "level": 3,
-        "meaning": "expression; presentation; representation (math)"
+        "meaning": "expression; presentation; representation (math)",
+        "translations": {
+          "es": "expresión; representación; descripción",
+          "pt": "expressão; representação; descrição"
+        }
       },
       {
         "word": "部分",
         "reading": "ぶぶん",
         "level": 3,
-        "meaning": "portion; section; part"
+        "meaning": "portion; section; part",
+        "translations": {
+          "es": "parte; sección; fragmento",
+          "pt": "parte; seção; fragmento"
+        }
       }
     ],
     "characters": [
@@ -1688,25 +2092,41 @@
         "word": "撮影",
         "reading": "さつえい",
         "level": 2,
-        "meaning": "photographing"
+        "meaning": "photographing",
+        "translations": {
+          "es": "fotografía (estática o en movimiento); fotografiar; filmar",
+          "pt": "fotografia (estática ou em movimento); fotografar; filmar"
+        }
       },
       {
         "word": "資料",
         "reading": "しりょう",
         "level": 2,
-        "meaning": "materials; data"
+        "meaning": "materials; data",
+        "translations": {
+          "es": "material; materiales; datos",
+          "pt": "material; materiais; dados"
+        }
       },
       {
         "word": "日程",
         "reading": "にってい",
         "level": 2,
-        "meaning": "agenda"
+        "meaning": "agenda",
+        "translations": {
+          "es": "calendario; programa; orden del día",
+          "pt": "cronograma; programa; pauta"
+        }
       },
       {
         "word": "期限",
         "reading": "きげん",
         "level": 2,
-        "meaning": "term; period"
+        "meaning": "term; period",
+        "translations": {
+          "es": "plazo; período; marco temporal",
+          "pt": "prazo; período; período de tempo"
+        }
       }
     ],
     "characters": [
@@ -1725,31 +2145,51 @@
         "word": "体制",
         "reading": "たいせい",
         "level": 2,
-        "meaning": "order; system; structure"
+        "meaning": "order; system; structure",
+        "translations": {
+          "es": "orden; sistema; estructura",
+          "pt": "ordem; sistema; estrutura"
+        }
       },
       {
         "word": "見直す",
         "reading": "みなおす",
         "level": 2,
-        "meaning": "to look again; to get a better opinion of"
+        "meaning": "to look again; to get a better opinion of",
+        "translations": {
+          "es": "revisar; revisar (política, estimación, plan, etc.); obtener una mejor opinión",
+          "pt": "rever; revisar (política, estimativa, plano, etc.); revisar"
+        }
       },
       {
         "word": "出張",
         "reading": "しゅっちょう",
         "level": 2,
-        "meaning": "official tour; business trip"
+        "meaning": "official tour; business trip",
+        "translations": {
+          "es": "viaje de negocios; viaje oficial",
+          "pt": "viagem de negócios; viagem oficial"
+        }
       },
       {
         "word": "対策",
         "reading": "たいさく",
         "level": 2,
-        "meaning": "counter-plan; counter-measure"
+        "meaning": "counter-plan; counter-measure",
+        "translations": {
+          "es": "medida; paso; contra medida",
+          "pt": "medida; etapa; contra-medida"
+        }
       },
       {
         "word": "停止",
         "reading": "ていし",
         "level": 2,
-        "meaning": "suspension; interruption; stoppage"
+        "meaning": "suspension; interruption; stoppage",
+        "translations": {
+          "es": "parada; detenerse; detener",
+          "pt": "parar; interromper; ficar parado"
+        }
       }
     ],
     "characters": [
@@ -1786,7 +2226,11 @@
         "word": "平日",
         "reading": "へいじつ",
         "level": 2,
-        "meaning": "weekday; ordinary days"
+        "meaning": "weekday; ordinary days",
+        "translations": {
+          "es": "día laborable; días ordinarios (es decir, no festivos); carácter kanji 73",
+          "pt": "dia útil; dias comuns (ou seja, não feriados); radical kanji 73"
+        }
       }
     ],
     "characters": [
@@ -1799,31 +2243,51 @@
         "word": "月日",
         "reading": "つきひ",
         "level": 2,
-        "meaning": "time; years; days"
+        "meaning": "time; years; days",
+        "translations": {
+          "es": "tiempo; años; días",
+          "pt": "tempo; anos; dias"
+        }
       },
       {
         "word": "響く",
         "reading": "ひびく",
         "level": 2,
-        "meaning": "to resound"
+        "meaning": "to resound",
+        "translations": {
+          "es": "resonar; ser escuchado a gran distancia; hacer vibrar",
+          "pt": "ecoar; ser ouvido a distância; tremer"
+        }
       },
       {
         "word": "応援",
         "reading": "おうえん",
         "level": 2,
-        "meaning": "aid; assistance; help"
+        "meaning": "aid; assistance; help",
+        "translations": {
+          "es": "ayuda; asistencia; auxilio",
+          "pt": "auxílio; assistência; ajuda"
+        }
       },
       {
         "word": "日当たり",
         "reading": "ひあたり",
         "level": 2,
-        "meaning": "exposure to the sun; sunny place"
+        "meaning": "exposure to the sun; sunny place",
+        "translations": {
+          "es": "exposición al sol; lugar soleado; por día",
+          "pt": "exposição à luz solar; lugar ensolarado; por dia"
+        }
       },
       {
         "word": "仲良し",
         "reading": "なかよし",
         "level": 2,
-        "meaning": "intimate friend; bosom buddy; chum"
+        "meaning": "intimate friend; bosom buddy; chum",
+        "translations": {
+          "es": "amistad cercana; amigo cercano; buen amigo",
+          "pt": "amizade próxima; amigo próximo; bom amigo"
+        }
       }
     ],
     "characters": [
@@ -1842,19 +2306,31 @@
         "word": "相違",
         "reading": "そうい",
         "level": 2,
-        "meaning": "difference; discrepancy; variation"
+        "meaning": "difference; discrepancy; variation",
+        "translations": {
+          "es": "diferencia; discrepancia; variación",
+          "pt": "diferença; discrepância; variação"
+        }
       },
       {
         "word": "姿勢",
         "reading": "しせい",
         "level": 2,
-        "meaning": "attitude; posture"
+        "meaning": "attitude; posture",
+        "translations": {
+          "es": "postura; pose; posición",
+          "pt": "postura; pose; posição"
+        }
       },
       {
         "word": "接近",
         "reading": "せっきん",
         "level": 2,
-        "meaning": "getting closer; drawing nearer; approaching"
+        "meaning": "getting closer; drawing nearer; approaching",
+        "translations": {
+          "es": "acercarse; aproximarse; ser muy similar",
+          "pt": "aproximando-se; se aproximando; se aproximar"
+        }
       }
     ],
     "characters": [
@@ -1874,25 +2350,41 @@
         "word": "格別",
         "reading": "かくべつ",
         "level": 2,
-        "meaning": "exceptional"
+        "meaning": "exceptional",
+        "translations": {
+          "es": "especial; singular; extraordinario",
+          "pt": "particular; especial; excepcional"
+        }
       },
       {
         "word": "悔しい",
         "reading": "くやしい",
         "level": 2,
-        "meaning": "regrettable; mortifying; vexing"
+        "meaning": "regrettable; mortifying; vexing",
+        "translations": {
+          "es": "frustrado (por un fracaso, una humillación o una injusticia); molesto; avergonzado",
+          "pt": "frustrado (por uma falha, humilhação ou injustiça); irritado; envergonhado"
+        }
       },
       {
         "word": "四季",
         "reading": "しき",
         "level": 2,
-        "meaning": "four seasons"
+        "meaning": "four seasons",
+        "translations": {
+          "es": "las cuatro estaciones",
+          "pt": "as quatro estações"
+        }
       },
       {
         "word": "名物",
         "reading": "めいぶつ",
         "level": 2,
-        "meaning": "famous product; special product; speciality"
+        "meaning": "famous product; special product; speciality",
+        "translations": {
+          "es": "producto famoso; producto especial; especialidad",
+          "pt": "produto famoso; produto especial; especialidade"
+        }
       }
     ],
     "characters": [
@@ -1911,25 +2403,41 @@
         "word": "屋外",
         "reading": "おくがい",
         "level": 2,
-        "meaning": "outdoors"
+        "meaning": "outdoors",
+        "translations": {
+          "es": "al aire libre; exterior",
+          "pt": "ao ar livre; fora"
+        }
       },
       {
         "word": "特定",
         "reading": "とくてい",
         "level": 2,
-        "meaning": "specific; special; particular"
+        "meaning": "specific; special; particular",
+        "translations": {
+          "es": "específico; particular; designado",
+          "pt": "específico; particular; designado"
+        }
       },
       {
         "word": "国籍",
         "reading": "こくせき",
         "level": 2,
-        "meaning": "nationality"
+        "meaning": "nationality",
+        "translations": {
+          "es": "nacionalidad; nacional; nacionalidad (barco, avión, etc.)",
+          "pt": "nacionalidade; cidadania; nacionalidade (navio, avião, etc.)"
+        }
       },
       {
         "word": "祝日",
         "reading": "しゅくじつ",
         "level": 2,
-        "meaning": "national holiday"
+        "meaning": "national holiday",
+        "translations": {
+          "es": "día festivo nacional; día festivo público",
+          "pt": "feriado nacional; feriado público"
+        }
       }
     ],
     "characters": [
@@ -1955,19 +2463,31 @@
         "word": "弱点",
         "reading": "じゃくてん",
         "level": 2,
-        "meaning": "weak point; weakness"
+        "meaning": "weak point; weakness",
+        "translations": {
+          "es": "punto débil; debilidad; deficiencia",
+          "pt": "ponto fraco; fraqueza; deficiência"
+        }
       },
       {
         "word": "通勤",
         "reading": "つうきん",
         "level": 2,
-        "meaning": "commuting to work"
+        "meaning": "commuting to work",
+        "translations": {
+          "es": "desplazarse al trabajo",
+          "pt": "deslocamento para o trabalho"
+        }
       },
       {
         "word": "線路",
         "reading": "せんろ",
         "level": 2,
-        "meaning": "line; track; roadbed"
+        "meaning": "line; track; roadbed",
+        "translations": {
+          "es": "vía férrea; línea de ferrocarril; línea férrea",
+          "pt": "trilho de trem; linha férrea; faixa de rodagem"
+        }
       }
     ],
     "characters": [
@@ -1993,19 +2513,31 @@
         "word": "作成",
         "reading": "さくせい",
         "level": 2,
-        "meaning": "draw up; make"
+        "meaning": "draw up; make",
+        "translations": {
+          "es": "redactar; escribir",
+          "pt": "redigir; escrever"
+        }
       },
       {
         "word": "公式",
         "reading": "こうしき",
         "level": 2,
-        "meaning": "formula; formality; official"
+        "meaning": "formula; formality; official",
+        "translations": {
+          "es": "oficial; formal; fórmula (por ejemplo, matemática)",
+          "pt": "oficial; formal; fórmula (por exemplo, matemática)"
+        }
       },
       {
         "word": "当日",
         "reading": "とうじつ",
         "level": 2,
-        "meaning": "appointed day; very day"
+        "meaning": "appointed day; very day",
+        "translations": {
+          "es": "día en cuestión; día designado; ese mismo día",
+          "pt": "dia em questão; dia designado; naquele dia"
+        }
       }
     ],
     "characters": [
@@ -2030,19 +2562,31 @@
         "word": "周辺",
         "reading": "しゅうへん",
         "level": 2,
-        "meaning": "circumference; outskirts; environs"
+        "meaning": "circumference; outskirts; environs",
+        "translations": {
+          "es": "circunferencia; periferia; entorno",
+          "pt": "circunferência; periferia; arredores"
+        }
       },
       {
         "word": "深まる",
         "reading": "ふかまる",
         "level": 2,
-        "meaning": "to deepen; to heighten; to intensify"
+        "meaning": "to deepen; to heighten; to intensify",
+        "translations": {
+          "es": "profundizar; intensificar; aumentar",
+          "pt": "aprofundar; intensificar; aumentar"
+        }
       },
       {
         "word": "防止",
         "reading": "ぼうし",
         "level": 2,
-        "meaning": "prevention; check"
+        "meaning": "prevention; check",
+        "translations": {
+          "es": "prevención; comprobación",
+          "pt": "prevenção; verificação"
+        }
       }
     ],
     "characters": [
@@ -2076,13 +2620,21 @@
         "word": "とっくに",
         "reading": "とっくに",
         "level": 2,
-        "meaning": "long ago; already; a long time ago"
+        "meaning": "long ago; already; a long time ago",
+        "translations": {
+          "es": "hace mucho tiempo; hace ya mucho tiempo; ya",
+          "pt": "há muito tempo; já"
+        }
       },
       {
         "word": "いよいよ",
         "reading": "いよいよ",
         "level": 2,
-        "meaning": "at last; more and more"
+        "meaning": "at last; more and more",
+        "translations": {
+          "es": "al fin; cada vez más",
+          "pt": "por fim; cada vez mais"
+        }
       }
     ],
     "characters": [
@@ -2095,37 +2647,61 @@
         "word": "氏名",
         "reading": "しめい",
         "level": 2,
-        "meaning": "full name; identity"
+        "meaning": "full name; identity",
+        "translations": {
+          "es": "nombre completo; identidad",
+          "pt": "nome completo; identidade"
+        }
       },
       {
         "word": "問い合わせ",
         "reading": "といあわせ",
         "level": 2,
-        "meaning": "enquiry; ENQ"
+        "meaning": "enquiry; ENQ",
+        "translations": {
+          "es": "consulta; pregunta; solicitud",
+          "pt": "consulta; pergunta; solicitação"
+        }
       },
       {
         "word": "手続き",
         "reading": "てつづき",
         "level": 2,
-        "meaning": "procedure; (legal) process; formalities"
+        "meaning": "procedure; (legal) process; formalities",
+        "translations": {
+          "es": "procedimiento; proceso; curso de acción",
+          "pt": "procedimento; processo; tramitação"
+        }
       },
       {
         "word": "夜間",
         "reading": "やかん",
         "level": 2,
-        "meaning": "at night; nighttime"
+        "meaning": "at night; nighttime",
+        "translations": {
+          "es": "noche; de noche",
+          "pt": "noite; período noturno"
+        }
       },
       {
         "word": "整備",
         "reading": "せいび",
         "level": 2,
-        "meaning": "adjustment; completion; consolidation"
+        "meaning": "adjustment; completion; consolidation",
+        "translations": {
+          "es": "mantenimiento; servicio; instalar",
+          "pt": "manutenção; colocar em prática; desenvolvimento"
+        }
       },
       {
         "word": "看板",
         "reading": "かんばん",
         "level": 2,
-        "meaning": "sign; signboard; doorplate"
+        "meaning": "sign; signboard; doorplate",
+        "translations": {
+          "es": "letrero; señal; cartel",
+          "pt": "placa; sinal; outdoor"
+        }
       }
     ],
     "characters": [
@@ -2150,25 +2726,41 @@
         "word": "ふわふわ",
         "reading": "ふわふわ",
         "level": 2,
-        "meaning": "light; soft"
+        "meaning": "light; soft",
+        "translations": {
+          "es": "ligero; alegre; suave",
+          "pt": "levemente (flutuando, deslizando, etc.); com alegria; macio"
+        }
       },
       {
         "word": "おしゃれ",
         "reading": "おしゃれ",
         "level": 2,
-        "meaning": "smartly dressed; someone smartly dressed; fashion-conscious"
+        "meaning": "smartly dressed; someone smartly dressed; fashion-conscious",
+        "translations": {
+          "es": "estiloso; de moda; moderno",
+          "pt": "estiloso; da moda; moderno"
+        }
       },
       {
         "word": "古典",
         "reading": "こてん",
         "level": 2,
-        "meaning": "old book; classics; classic"
+        "meaning": "old book; classics; classic",
+        "translations": {
+          "es": "clásico (obra, especialmente libro); las obras clásicas",
+          "pt": "clássico (obra, especialmente livro); os clássicos"
+        }
       },
       {
         "word": "乾杯",
         "reading": "かんぱい",
         "level": 2,
-        "meaning": "toast (drink)"
+        "meaning": "toast (drink)",
+        "translations": {
+          "es": "salud; ¡brindemos!; ¡salud!",
+          "pt": "saúde; brindemos; parabéns"
+        }
       }
     ],
     "characters": [
@@ -2199,13 +2791,21 @@
         "word": "行為",
         "reading": "こうい",
         "level": 1,
-        "meaning": "act; deed; conduct"
+        "meaning": "act; deed; conduct",
+        "translations": {
+          "es": "acción; acto; comportamiento",
+          "pt": "ação; ato; comportamento"
+        }
       },
       {
         "word": "点検",
         "reading": "てんけん",
         "level": 1,
-        "meaning": "inspection; examination; checking"
+        "meaning": "inspection; examination; checking",
+        "translations": {
+          "es": "inspección detallada; examen exhaustivo; verificación",
+          "pt": "inspeção detalhada; exame minucioso; verificação"
+        }
       }
     ],
     "characters": [
@@ -2245,7 +2845,11 @@
         "word": "悪化",
         "reading": "あっか",
         "level": 1,
-        "meaning": "deterioration; growing worse; aggravation"
+        "meaning": "deterioration; growing worse; aggravation",
+        "translations": {
+          "es": "deterioro; empeorando; peor estado",
+          "pt": "deterioração; piorando; agravamento"
+        }
       }
     ],
     "characters": [
@@ -2291,7 +2895,11 @@
         "word": "企画",
         "reading": "きかく",
         "level": 1,
-        "meaning": "planning; project"
+        "meaning": "planning; project",
+        "translations": {
+          "es": "planificación; plan; proyecto",
+          "pt": "planejamento; plano; projeto"
+        }
       }
     ],
     "characters": [
@@ -2361,13 +2969,21 @@
         "word": "完璧",
         "reading": "かんぺき",
         "level": 1,
-        "meaning": "perfection; completeness; flawless"
+        "meaning": "perfection; completeness; flawless",
+        "translations": {
+          "es": "perfecto; completo; impecable",
+          "pt": "perfeito; completo; impecável"
+        }
       },
       {
         "word": "個性",
         "reading": "こせい",
         "level": 1,
-        "meaning": "individuality; personality; idiosyncrasy"
+        "meaning": "individuality; personality; idiosyncrasy",
+        "translations": {
+          "es": "individualidad; personalidad; peculiaridad",
+          "pt": "individualidade; personalidade; peculiaridade"
+        }
       }
     ],
     "characters": [
@@ -2417,7 +3033,11 @@
         "word": "挑戦",
         "reading": "ちょうせん",
         "level": 1,
-        "meaning": "challenge; defiance"
+        "meaning": "challenge; defiance",
+        "translations": {
+          "es": "desafío; atreverse; intentar",
+          "pt": "desafio; arriscar; tentar"
+        }
       }
     ],
     "characters": [
@@ -2492,7 +3112,11 @@
         "word": "公演",
         "reading": "こうえん",
         "level": 1,
-        "meaning": "public performance"
+        "meaning": "public performance",
+        "translations": {
+          "es": "representación pública; exposición en un país extranjero",
+          "pt": "apresentação pública; exposição em um país estrangeiro"
+        }
       }
     ],
     "characters": [
@@ -2511,25 +3135,41 @@
         "word": "受け継ぐ",
         "reading": "うけつぐ",
         "level": 1,
-        "meaning": "to inherit; to succeed; to take over"
+        "meaning": "to inherit; to succeed; to take over",
+        "translations": {
+          "es": "heredar; tener éxito; tomar el relevo",
+          "pt": "herdar; ter sucesso; assumir"
+        }
       },
       {
         "word": "審査",
         "reading": "しんさ",
         "level": 1,
-        "meaning": "judging; inspection; examination"
+        "meaning": "judging; inspection; examination",
+        "translations": {
+          "es": "evaluación; inspección; examen",
+          "pt": "avaliação; inspeção; exame"
+        }
       },
       {
         "word": "交渉",
         "reading": "こうしょう",
         "level": 1,
-        "meaning": "negotiations; discussions; connection"
+        "meaning": "negotiations; discussions; connection",
+        "translations": {
+          "es": "negociaciones; negociación; conversaciones",
+          "pt": "negociações; barganhas; discussões"
+        }
       },
       {
         "word": "励ます",
         "reading": "はげます",
         "level": 1,
-        "meaning": "to encourage; to cheer; to raise (the voice)"
+        "meaning": "to encourage; to cheer; to raise (the voice)",
+        "translations": {
+          "es": "animar; alentar; levantar el ánimo (a alguien)",
+          "pt": "incentivar; encorajar; animar"
+        }
       }
     ],
     "characters": [
@@ -2545,31 +3185,51 @@
         "word": "誠実",
         "reading": "せいじつ",
         "level": 1,
-        "meaning": "sincere; honest; faithful"
+        "meaning": "sincere; honest; faithful",
+        "translations": {
+          "es": "sincero; honesto; leal",
+          "pt": "sincero; honesto; leal"
+        }
       },
       {
         "word": "指摘",
         "reading": "してき",
         "level": 1,
-        "meaning": "pointing out; identification"
+        "meaning": "pointing out; identification",
+        "translations": {
+          "es": "indicar; identificar",
+          "pt": "indicar; identificar"
+        }
       },
       {
         "word": "不在",
         "reading": "ふざい",
         "level": 1,
-        "meaning": "absence"
+        "meaning": "absence",
+        "translations": {
+          "es": "ausencia; desprecio; indiferencia",
+          "pt": "ausência; desconsiderar; indiferença"
+        }
       },
       {
         "word": "出費",
         "reading": "しゅっぴ",
         "level": 1,
-        "meaning": "expenses; disbursements"
+        "meaning": "expenses; disbursements",
+        "translations": {
+          "es": "gastos; desembolsos",
+          "pt": "despesas"
+        }
       },
       {
         "word": "取材",
         "reading": "しゅざい",
         "level": 1,
-        "meaning": "choice of subject; collecting data"
+        "meaning": "choice of subject; collecting data",
+        "translations": {
+          "es": "reunir material (para un artículo, novela, etc.); recopilar información; cubrir (un evento, incidente, etc.)",
+          "pt": "recolher material (para um artigo, romance, etc.); coletar informações; cobrir (um evento, incidente, etc.)"
+        }
       }
     ],
     "characters": [
@@ -2601,13 +3261,21 @@
         "word": "前提",
         "reading": "ぜんてい",
         "level": 1,
-        "meaning": "preamble; premise; reason"
+        "meaning": "preamble; premise; reason",
+        "translations": {
+          "es": "condición; suposición; requisito previo",
+          "pt": "condição; suposição; precondição"
+        }
       },
       {
         "word": "改定",
         "reading": "かいてい",
         "level": 1,
-        "meaning": "reform"
+        "meaning": "reform",
+        "translations": {
+          "es": "revisión (de una regla, precio, etc.); modificación; cambio",
+          "pt": "revisão (de uma regra, preço, etc.); alteração; mudança"
+        }
       }
     ],
     "characters": [
@@ -2633,19 +3301,31 @@
         "word": "禁物",
         "reading": "きんもつ",
         "level": 1,
-        "meaning": "taboo; forbidden thing"
+        "meaning": "taboo; forbidden thing",
+        "translations": {
+          "es": "algo que debe evitarse (con cuidado); no; algo que definitivamente no se debe hacer",
+          "pt": "coisa que deve ser (cuidadosamente) evitada; coisa proibida; algo que definitivamente não se deve fazer"
+        }
       },
       {
         "word": "世代",
         "reading": "せだい",
         "level": 1,
-        "meaning": "generation; the world; the age"
+        "meaning": "generation; the world; the age",
+        "translations": {
+          "es": "generación",
+          "pt": "geração"
+        }
       },
       {
         "word": "傾ける",
         "reading": "かたむける",
         "level": 1,
-        "meaning": "to incline; to list; to bend"
+        "meaning": "to incline; to list; to bend",
+        "translations": {
+          "es": "inclinarse; inclinar; balancear",
+          "pt": "inclinar; inclinar-se; dobrar"
+        }
       }
     ],
     "characters": [
@@ -2671,19 +3351,31 @@
         "word": "到達",
         "reading": "とうたつ",
         "level": 1,
-        "meaning": "reaching; attaining; arrival"
+        "meaning": "reaching; attaining; arrival",
+        "translations": {
+          "es": "llegar; conseguir; llegada",
+          "pt": "atingir; alcançar; chegada"
+        }
       },
       {
         "word": "伴う",
         "reading": "ともなう",
         "level": 1,
-        "meaning": "to accompany; to bring with; to be accompanied by"
+        "meaning": "to accompany; to bring with; to be accompanied by",
+        "translations": {
+          "es": "acompañar; ir de la mano con; ser consecuente con",
+          "pt": "acompanhar; ir de mãos dadas; ser consequência de"
+        }
       },
       {
         "word": "体力",
         "reading": "たいりょく",
         "level": 1,
-        "meaning": "physical strength"
+        "meaning": "physical strength",
+        "translations": {
+          "es": "fuerza física; potencia; resistencia",
+          "pt": "força física; poder; resistência"
+        }
       }
     ],
     "characters": [
@@ -2753,25 +3445,41 @@
         "word": "取り組む",
         "reading": "とりくむ",
         "level": 1,
-        "meaning": "to tackle; to wrestle with; to engage in a bout"
+        "meaning": "to tackle; to wrestle with; to engage in a bout",
+        "translations": {
+          "es": "luchar contra; enfrentarse a; participar en un combate",
+          "pt": "lutar contra; enfrentar; participar de uma disputa"
+        }
       },
       {
         "word": "迅速",
         "reading": "じんそく",
         "level": 1,
-        "meaning": "quick; fast; rapid"
+        "meaning": "quick; fast; rapid",
+        "translations": {
+          "es": "(muy) rápido; rápido; ágil",
+          "pt": "(muito) rápido; rápido; ágil"
+        }
       },
       {
         "word": "成果",
         "reading": "せいか",
         "level": 1,
-        "meaning": "results; fruits"
+        "meaning": "results; fruits",
+        "translations": {
+          "es": "(bueno) resultado; resultado; frutos (del trabajo)",
+          "pt": "(bom) resultado; resultado; frutos (do seu trabalho)"
+        }
       },
       {
         "word": "読者",
         "reading": "どくしゃ",
         "level": 1,
-        "meaning": "reader"
+        "meaning": "reader",
+        "translations": {
+          "es": "lector",
+          "pt": "leitor"
+        }
       }
     ],
     "characters": [

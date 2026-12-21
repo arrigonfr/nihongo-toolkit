@@ -24,15 +24,14 @@ export const KANA_PAIRS = Object.fromEntries(
 );
 export const MODES = {
   classic: "Classic Memory",
+  review: "Mistake Review",
   timed: "Timed Challenge",
   moves: "Move Challenge",
   sudden: "Sudden Death",
-  review: "Mistake Review",
-  listening: "Listening Mode",
-  meaning: "Meaning Mode",
-  reverse: "Reverse Mode",
   marathon: "Marathon",
+  listening: "Listening Mode",
 };
+const REMOVED_MODES = new Set(["daily", "meaning", "reverse"]);
 export const GROUPS = {
   hiragana: "Basic hiragana",
   katakana: "Basic katakana",
@@ -70,10 +69,10 @@ export const DEFAULTS = {
   content: "words",
   pairing: "same-kanji",
   mode: "classic",
-  level: "all",
+  level: "5",
   groups: ["hiragana"],
-  grid: "6x5",
-  count: 15,
+  grid: "4x3",
+  count: 6,
   players: 1,
   back: "seigaiha",
   disappear: false,
@@ -179,6 +178,7 @@ export function validateSettings(value) {
   };
   value = {
     ...value,
+    mode: REMOVED_MODES.has(value.mode) ? DEFAULTS.mode : value.mode,
     shuffle: typeof value.shuffle === "boolean" ? (value.shuffle ? "mismatch" : "never") : value.shuffle,
   };
   const font = value.font ?? DEFAULTS.font;
@@ -233,11 +233,6 @@ export function effectiveSettings(settings, round = 1) {
   if (rules.mode === "moves") rules.moveLimit = true;
   if (rules.timer === "down") rules.timeLimit = true;
   if (rules.mode === "listening") rules.display = "audio";
-  if (rules.mode === "meaning") rules.display = "english";
-  if (rules.mode === "reverse") {
-    rules.pairing = "ar";
-    rules.display = rules.display === "english" ? "english" : "text";
-  }
   if (rules.mode === "marathon") {
     rules.count = Math.min(48, rules.count + (round - 1) * 2);
     rules.grid = "custom";

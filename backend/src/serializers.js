@@ -1,5 +1,5 @@
 import { rowsByWordIds } from "./async-database.js";
-import { translateExamples, translateSenses } from "./content-translations.js";
+import { contentTranslations, translateExamples, translateSenses } from "./content-translations.js";
 import { localExamples, localExamplesMany } from "./examples.js";
 import { enrichRadicals, extractComponents } from "./radicals.js";
 import { vocabularyAnswers } from "./vocabulary-answers.js";
@@ -171,26 +171,54 @@ export async function exampleWords(db, row, prefetched) {
   });
 }
 
-export async function practiceRecords(db, rows) {
+export async function practiceRecords(db, rows, { includeTranslations = false } = {}) {
   if (!rows.length) return [];
-  const words = await db
-    .prepare(`SELECT * FROM (
+  const [words, translatedByCharacter] = await Promise.all([
+    db
+      .prepare(`SELECT * FROM (
     SELECT kw.kanji_id, w.kanji_forms, w.kana_forms, w.senses,
       row_number() OVER (PARTITION BY kw.kanji_id ORDER BY w.is_common DESC, length(w.word), w.id) AS rank
     FROM kanji_words kw JOIN words w ON w.id = kw.word_id
     WHERE kw.kanji_id IN (SELECT value FROM json_each(?))
   ) WHERE rank <= 6 ORDER BY kanji_id, rank`)
-    .all(JSON.stringify(rows.map((row) => row.id)));
+      .all(JSON.stringify(rows.map((row) => row.id))),
+    includeTranslations
+      ? contentTranslations(
+          db,
+          "kanji",
+          rows.map((row) => ({ id: row.character, english: parse(row.meanings) })),
+        )
+      : Promise.resolve(new Map()),
+  ]);
   const grouped = new Map();
   for (const word of words) {
     if (!grouped.has(word.kanji_id)) grouped.set(word.kanji_id, []);
     grouped.get(word.kanji_id).push(word);
   }
   return Promise.all(
-    rows.map(async (row) => ({
-      ...kanjiRecord(row),
-      examples: await exampleWords(db, row, grouped.get(row.id) ?? []),
-    })),
+    rows.map(async (row) => {
+      const record = {
+        ...kanjiRecord(row),
+        examples: await exampleWords(db, row, grouped.get(row.id) ?? []),
+      };
+      if (!includeTranslations) return record;
+      const meanings = parse(row.meanings_by_language ?? "{}");
+      const meaningsByLanguage = Object.fromEntries(
+        ["es", "pt"].filter((language) => meanings[language]?.length).map((language) => [language, meanings[language]]),
+      );
+      const translated = translatedByCharacter.get(row.character) ?? {};
+      const machineTranslated = [];
+      for (const [language, { text, machine }] of Object.entries(translated)) {
+        if (meaningsByLanguage[language]) continue;
+        meaningsByLanguage[language] = text;
+        if (machine) machineTranslated.push(language);
+      }
+      return {
+        ...record,
+        meanings_by_language: meaningsByLanguage,
+        machine_translated_languages: machineTranslated,
+      };
+    }),
   );
 }
 

@@ -167,6 +167,42 @@ mountStudyControls({
     if (session?.question) renderQuestion();
   },
 });
+const settingsForm = $("settingsForm");
+const settingsPanel = $("settings");
+const quickSettings = document.createElement("fieldset");
+quickSettings.className = "imposters-quick-settings";
+const quickLegend = document.createElement("legend");
+quickLegend.textContent = "Quick setup";
+const quickGrid = document.createElement("div");
+quickGrid.className = "settings-grid ui-panel";
+quickGrid.append($("levelSelect").closest(".chips-field"), $("count").closest(".setting"), $("customWrap"));
+quickSettings.append(quickLegend, quickGrid);
+settingsPanel.before(settingsForm);
+settingsPanel.querySelector(".settings-body").append(...settingsForm.childNodes);
+const settingsSummary = document.createElement("p");
+settingsSummary.className = "imposters-settings-summary small";
+settingsSummary.dataset.i18nScope = "";
+settingsForm.append(quickSettings, settingsSummary, settingsPanel);
+
+function updateSettingsSummary() {
+  const mode = $("mode").value;
+  const level = $("levelSelect").value;
+  const count = $("count").value === "custom" ? Number($("customCount").value) : Number($("count").value);
+  if (!settingsForm.checkValidity() || !Number.isInteger(count) || count < 1 || count > 200) {
+    settingsSummary.textContent = "Fix invalid settings before starting.";
+    return;
+  }
+  const levels = level === "all" ? "All levels" : level === "none" ? "No levels selected"
+    : `JLPT ${level.split(",").map((value) => `N${value.replace(/^N/, "")}`).join(", ")}`;
+  const direction = $("variants").value === "all" ? "Both directions"
+    : $("variants").value === "none" ? "No direction selected"
+      : variants.find(([value]) => value === $("variants").value)?.[1];
+  const timer = ["timed", "high"].includes(mode) ? ` · ${$("seconds").value}s per question` : "";
+  const sudden = mode === "sudden" ? " · Ends after one incorrect or revealed answer" : "";
+  const audio = $("readingPrompt").value === "audio" && ["all", "reading-kanji"].includes($("variants").value)
+    ? " · Audio prompts" : "";
+  settingsSummary.textContent = `${modes.find(([value]) => value === mode)?.[1]} · ${levels} · ${count} question${count === 1 ? "" : "s"} · ${direction}${timer}${sudden}${audio}`;
+}
 const reviewKey = "nihon:imposters-review-v1";
 try {
   localStorage.removeItem(reviewKey);
@@ -192,6 +228,8 @@ let review = {},
   timerHandle = null;
 const sessionView = createSessionView({
   settings: $("settings"),
+  setupContainer: settingsForm,
+  openOnSetup: false,
   start: $("start"),
   results: $("results"),
   play: [$("game")],
@@ -213,8 +251,12 @@ function updateAvailability() {
       $(`${kind}Limit`),
       $(`${kind}Mode`).value === "limited" ? "" : "Used with limited assistance.",
     );
+  updateSettingsSummary();
 }
 $("settingsForm").addEventListener("change", updateAvailability);
+$("settingsForm").addEventListener("input", (event) => {
+  if (event.target.type === "number") updateSettingsSummary();
+});
 rememberControls(
   "nihon:imposters-settings-v1",
   [
@@ -323,6 +365,7 @@ $("start").addEventListener("click", async () => {
     count > 200 ||
     !$("settingsForm").checkValidity()
   ) {
+    settingsPanel.open = true;
     $("error").textContent = "Choose levels and question variants, and enter valid session settings.";
     return;
   }

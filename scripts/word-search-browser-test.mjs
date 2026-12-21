@@ -29,7 +29,6 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   await acceptStudyDialogs(page);
   const url = `${base}/kotoba-sagashi.html`;
-  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("nihon:word-search-v1")));
   const cell = (index) => page.locator(`[data-cell="${index}"]`);
   async function configure(values) {
     await setup();
@@ -47,7 +46,7 @@ try {
   async function start() {
     await setup();
     await page.click("#startButton");
-    await page.locator(".study-confirm-dialog").waitFor({ state: "detached" });
+    await page.locator(".study-confirm-dialog:not(.session-accessibility-dialog)").waitFor({ state: "detached" });
     await page.waitForFunction(() => !document.getElementById("startButton").disabled);
     assert.equal(await page.getAttribute("#notice", "data-error"), "false", await page.textContent("#notice"));
     assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), false, "Starting collapses settings");
@@ -56,9 +55,9 @@ try {
     if (await page.locator("#startButton").isVisible()) return;
     if (await page.locator("#endButton").isVisible() && await page.locator("#endButton").isEnabled()) {
       await page.click("#endButton");
-      await page.locator(".study-confirm-dialog").waitFor({ state: "detached" });
+      await page.locator(".study-confirm-dialog:not(.session-accessibility-dialog)").waitFor({ state: "detached" });
     }
-    await page.locator("[data-play-again]").click();
+    await page.locator("[data-change-settings]").click();
   }
   async function solutions(directions = allDirections, target = page) {
     return target.evaluate((directions) => {
@@ -88,30 +87,55 @@ try {
   }
   const allDirections = [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [-1, -1], [1, -1], [-1, 1]];
   await page.goto(url);
-  assert.equal(await page.locator('#setting-list').evaluate((select) => select.chipsApi.group.querySelector('[data-value="japaneseClue"] input').disabled), true);
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.equal(await page.locator('#setting-list [value="japaneseClue"]').count(), 0);
   assert.equal(await page.locator("#exportPuzzle").isVisible(), false);
-  assert.deepEqual(await page.locator("#settingsForm > fieldset > legend").allTextContents(), ["Session", "Vocabulary", "Grid & word placement", "Clue list", "Hints & reveals", "Timer & special mode limits", "Display & accessibility"]);
+  assert.deepEqual(await page.locator("#settingsPanel .settings-body > fieldset > legend").allTextContents(), ["Session", "Vocabulary", "Grid & word placement", "Clue list", "Hints & reveals", "Timer & special mode limits", "Display & accessibility"]);
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 1000 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `settings overflow at ${width}px`);
   }
   await page.setViewportSize({ width: 1280, height: 1000 });
+  assert.equal(await page.locator("#settingsDialog, #settingsButton").count(), 0);
+  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), false);
+  await page.locator("#settingsPanel summary").focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), true);
+  await page.keyboard.press("Space");
+  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), false);
+  assert.equal(await page.locator("[data-cell]").count(), 0);
+  await page.locator("#settingsPanel summary").click();
+  assert.equal(await page.locator("#setting-mistakes").isVisible(), false);
+  assert.equal(await page.locator("#setting-rounds").isVisible(), false);
+  assert.equal(await page.locator("#setting-seconds").isVisible(), false);
+  await configure({ mode: "timed", seconds: 45 });
+  assert.equal(await page.locator("#setting-timer").isDisabled(), true);
+  assert.equal(await page.locator("#setting-seconds").isVisible(), true);
+  assert.match(await page.locator(".word-search-settings-summary").textContent(), /45s limit/);
+  await configure({ mode: "sudden", mistakes: 1 });
+  assert.equal(await page.locator("#setting-mistakes").isVisible(), true);
+  assert.equal(await page.locator("#setting-rounds").isVisible(), false);
+  assert.match(await page.locator(".word-search-settings-summary").textContent(), /1 mistake max/);
+  assert.doesNotMatch(await page.locator(".word-search-settings-summary").textContent(), /s limit/);
+  await configure({ mode: "marathon", rounds: 4 });
+  assert.equal(await page.locator("#setting-mistakes").isVisible(), false);
+  assert.equal(await page.locator("#setting-rounds").isVisible(), true);
+  assert.match(await page.locator(".word-search-settings-summary").textContent(), /4 rounds/);
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.match(await page.locator(".word-search-settings-summary").textContent(), /4 rounds/);
+  await configure({ mode: "sudden" });
+  assert.equal(await page.locator("#setting-mistakes").inputValue(), "1", "Inactive limit preferences are preserved");
+  await configure({ mode: "classic" });
+  await configure({ hints: "limited", reveals: "limited", hintLimit: 5, revealLimit: 2 });
+  await page.click("#startButton");
+  await page.waitForSelector("[data-cell]");
   assert.equal(await page.evaluate(() => {
     const discoveries = document.querySelector("#wordList").closest(".card").getBoundingClientRect();
     const stats = document.querySelector('[aria-label="Puzzle statistics"]').getBoundingClientRect();
     const notebook = document.querySelector(".notebook").getBoundingClientRect();
     return Math.abs(discoveries.top - stats.top) < 1 && stats.left >= discoveries.right && notebook.top >= stats.bottom;
   }), true, "Stats sit beside discoveries and above the notebook");
-  assert.equal(await page.locator("#settingsDialog, #settingsButton").count(), 0);
-  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), true);
-  await page.locator("#settingsPanel summary").focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), false);
-  await page.keyboard.press("Space");
-  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), true);
-  assert.equal(await page.locator("[data-cell]").count(), 0);
-  await page.click("#startButton");
-  await page.waitForSelector("[data-cell]");
   assert.equal(await page.locator("#exportPuzzle").isVisible(), true);
   assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), false);
   assert.equal(await page.locator("[data-cell]").count(), 100);
@@ -159,39 +183,35 @@ try {
   assert.equal(await page.locator("#hintButton").isDisabled(), true);
   await page.click("#revealButton"); await page.click("#revealButton");
   assert.equal(await page.locator("#revealButton").isDisabled(), true);
-  assert.equal((await saved()).progress.review.length, 2);
+  assert.equal(await page.locator("#reviewCount").textContent(), "2");
+  const prior = new Set(first.map((entry) => entry.word));
   await solveAll();
   assert.match(await page.textContent("#results"), /Revealed|Accuracy|New discoveries/);
-  assert.equal((await saved()).progress.completed, 1);
-  const prior = new Set((await saved()).progress.recent);
   await start();
-  assert.ok((await saved()).progress.recent.slice(-8).every((key) => !prior.has(key)), "No repeats when fresh vocabulary exists");
+  assert.ok((await solutions()).every((entry) => !prior.has(entry.word)), "No repeats when fresh vocabulary exists");
   if (process.env.WORD_SEARCH_SCREENSHOT) await page.screenshot({ path: process.env.WORD_SEARCH_SCREENSHOT, fullPage: true });
 
-  await page.evaluate(() => {
-    const key = "nihon:word-search-v1", saved = JSON.parse(localStorage.getItem(key));
-    saved.settings.mode = "daily";
-    saved.settings.category = "animals";
-    saved.settings.list = "icon,japanese";
-    saved.progress.daily = { invalid: "obsolete snapshot" };
-    localStorage.setItem(key, JSON.stringify(saved));
-  });
+  await page.evaluate(() => localStorage.setItem("nihon:word-search-v1", JSON.stringify({
+    settings: { mode: "daily", category: "animals", list: "icon,japanese" },
+    progress: { daily: { invalid: "obsolete snapshot" } },
+  })));
   await page.reload();
-  assert.equal((await saved()).settings.mode, "classic");
-  assert.equal((await saved()).settings.list, "japanese");
-  assert.equal("category" in (await saved()).settings, false);
-  assert.equal("daily" in (await saved()).progress, false);
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.equal(await page.evaluate(() => localStorage.getItem("nihon:word-search-v1")), null);
+  assert.equal(await page.locator("#setting-mode").inputValue(), "classic");
+  assert.equal(await page.locator("#setting-list").inputValue(), "japanese");
+  assert.equal(await page.locator("#reviewCount").textContent(), "0", "Guest review is ephemeral");
   assert.equal(await page.locator('#setting-mode option[value="daily"], #setting-category, #setting-list option[value="icon"]').count(), 0);
   await start();
   await solveAll(allDirections);
 
-  await configure({ mode: "memory" }); await start();
+  await configure({ mode: "classic", list: "hidden" }); await start();
   assert.equal(await page.locator("#wordList li").count(), 0);
   await page.click("#hintButton");
   assert.match(await page.textContent("#selectionStatus"), /Hint/);
   await page.click("#revealButton");
   assert.equal(await page.locator("#wordList li").count(), 1);
-  await configure({ mode: "clue" }); await start();
+  await configure({ mode: "classic", list: "english" }); await start();
   assert.equal(await page.locator("#wordList .study-japanese").count(), 0);
 
   await configure({ mode: "sudden", mistakes: 1 }); await start();
@@ -208,7 +228,7 @@ try {
   await page.clock.fastForward(11_000);
   assert.match(await page.textContent("#results"), /Time is up/);
 
-  await configure({ mode: "marathon", rounds: 2, timer: false }); await start();
+  await configure({ mode: "marathon", list: "japanese", rounds: 2, timer: false }); await start();
   await solveAll();
   await page.click("#nextRound");
   await page.waitForFunction(() => document.querySelectorAll("[data-cell]").length === 121);
@@ -217,7 +237,7 @@ try {
   await solveAll();
   assert.match(await page.textContent("#results"), /Marathon complete/);
 
-  await configure({ mode: "kanji" }); await start();
+  await configure({ mode: "classic", script: "kanji", list: "japanese" }); await start();
   for (const entry of await solutions()) assert.match(entry.word, /\p{Script=Han}/u);
   await tapPath((await solutions())[0].cells);
   await page.locator("[data-kanji]").first().click();
@@ -246,7 +266,7 @@ try {
   assert.equal(await page.locator("[data-cell]").count(), 64);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Mobile page does not overflow horizontally");
   await configure({ fontSize: 40, contrast: true });
-  assert.equal(await page.getAttribute("html", "data-contrast"), "false", "Display settings wait for a new puzzle");
+  assert.equal(await page.getAttribute("html", "data-contrast"), "true", "Accessibility display settings apply live");
   await start();
   assert.equal(await page.locator("#setting-furigana, #setting-romaji, #setting-audio, #setting-appearance").count(), 0);
   if (await page.getAttribute("html", "data-theme") !== "dark") await toggleTheme(page);
@@ -273,6 +293,7 @@ try {
   await touchPage.locator(`[data-cell="${path.at(-1)}"]`).tap();
   assert.match(await touchPage.textContent("#progressText"), /1 of 8/);
   const touchDrag = touchSolutions.slice(1).find((entry) => entry.cells.length > 1).cells;
+  await touchPage.locator("#grid").scrollIntoViewIfNeeded();
   const touchStart = await touchPage.locator(`[data-cell="${touchDrag[0]}"]`).boundingBox();
   const touchEnd = await touchPage.locator(`[data-cell="${touchDrag.at(-1)}"]`).boundingBox();
   const cdp = await touchContext.newCDPSession(touchBrowserPage);
@@ -283,6 +304,7 @@ try {
     type: "touchMove", touchPoints: [{ x: from.x + (to.x - from.x) * step / 10, y: from.y + (to.y - from.y) * step / 10 }]
   });
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await touchPage.locator("#progressText").filter({ hasText: /2 of 8/ }).waitFor();
   assert.match(await touchPage.textContent("#progressText"), /2 of 8/, "Native touch drag selects a word");
   await touchContext.close();
 
@@ -292,10 +314,10 @@ try {
   await page.selectOption("#setting-level", "1", { force: true });
   await page.route("**/api/word-search/vocabulary?level=1", (route) => route.fulfill({ status: 503, json: { error: "Vocabulary is temporarily unavailable." } }));
   await page.click("#startButton");
-  await page.locator(".study-confirm-dialog").waitFor({ state: "detached" });
+  await page.locator(".study-confirm-dialog:not(.session-accessibility-dialog)").waitFor({ state: "detached" });
   await page.waitForFunction(() => !document.getElementById("startButton").disabled);
   assert.match(await page.textContent("#toolbarError"), /unavailable/);
-  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), true, "Failed generation leaves settings open");
+  assert.equal(await page.locator("#startButton").isVisible(), true, "Failed generation returns to setup");
   await page.goto(`${base}/index.html`);
   await page.click("#menuButton");
   assert.equal(await page.locator('#helperMenu [data-file="kotoba-sagashi.html"]').count(), 1);
@@ -303,16 +325,7 @@ try {
   await page.waitForURL(`${base}/kotoba-sagashi`);
   await page.locator("#startButton").waitFor();
   assert.deepEqual(errors, []);
-  await page.goto(`${base}/index.html`);
-  await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem("nihon:word-search-v1"));
-    saved.settings.list = "english,japaneseClue";
-    localStorage.setItem("nihon:word-search-v1", JSON.stringify(saved));
-  });
-  await page.goto(url);
-  assert.equal(await page.locator("#setting-list").inputValue(), "english");
-  assert.match(await page.textContent("#notice"), /Japanese descriptions are unavailable/);
-  console.log("Word Search browser checks passed: pointer, keyboard, touch, modes, legacy migration, notebook, and display.");
+  console.log("Word Search browser checks passed: pointer, keyboard, touch, modes, legacy cleanup, notebook, and display.");
 } finally {
   await browser?.close();
   await vite?.close();

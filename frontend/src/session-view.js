@@ -8,20 +8,23 @@
  *   start: Element,
  *   setup?: Element[],
  *   keepResults?: Element[],
- *   footer?: boolean
+ *   footer?: boolean,
+ *   openOnSetup?: boolean,
+ *   setupContainer?: Element,
+ *   replay?: () => void
  * }} config
  */
-export function createSessionView({ settings, play, results, start, setup = [], keepResults = [], footer = false }) {
+export function createSessionView({ settings, play, results, start, setup = [], keepResults = [], footer = false, openOnSetup = true, setupContainer = settings, replay }) {
   const startLine = document.createElement("div");
   startLine.className = "start-line";
   /** @type {Element} */
-  let setupPanel = settings;
+  let setupPanel = setupContainer;
   if (footer) {
     setupPanel = document.createElement("section");
     setupPanel.className = "session-setup";
-    settings.before(setupPanel);
-    setupPanel.append(settings, startLine);
-  } else settings.after(startLine);
+    setupContainer.before(setupPanel);
+    setupPanel.append(setupContainer, startLine);
+  } else setupContainer.after(startLine);
   startLine.append(start);
   const setupElements = [setupPanel, startLine, ...setup];
   /** @param {"setup" | "play" | "results"} stage */
@@ -30,7 +33,7 @@ export function createSessionView({ settings, play, results, start, setup = [], 
     for (const element of play) element.hidden = stage !== "play";
     for (const element of keepResults) element.hidden = stage === "setup";
     results.hidden = stage !== "results";
-    if (stage === "setup") settings.open = true;
+    if (stage === "setup") settings.open = openOnSetup;
   }
   show("setup");
   return {
@@ -49,12 +52,24 @@ export function createSessionView({ settings, play, results, start, setup = [], 
       again.type = "button";
       again.className = start.className;
       again.dataset.playAgain = "";
-      again.textContent = "Practice again";
-      again.addEventListener("click", () => {
+      again.textContent = replay ? "Play again" : "Practice again";
+      again.addEventListener("click", replay || (() => {
         show("setup");
         start.focus();
-      });
+      }));
       actions.append(again);
+      if (replay) {
+        const change = document.createElement("button");
+        change.type = "button";
+        change.dataset.changeSettings = "";
+        change.textContent = "Change settings";
+        change.addEventListener("click", () => {
+          show("setup");
+          settings.open = true;
+          settings.querySelector("summary")?.focus();
+        });
+        actions.prepend(change);
+      }
       results.append(actions);
     },
   };

@@ -164,7 +164,27 @@ try {
     assert.equal(await page.evaluate(() => localStorage.getItem("nihon:crossword-settings-v1")), null, "Legacy crossword settings storage is cleared on load");
     assert.equal(await page.locator('#themeSelect, #gameModeSelect option[value="daily"]').count(), 0);
     assert.equal(await page.locator("#crosswordGrid .cw-cell").count(), 0, "Opening the tool does not generate a puzzle");
+    await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+    assert.equal(await page.locator("#settingsDrawer").evaluate((drawer) => drawer.open), false, "Extra settings start collapsed");
+    for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 800 }]) {
+      await page.setViewportSize(viewport);
+      const collapsedTop = await page.locator("#newPuzzleBtn").evaluate((button) => button.getBoundingClientRect().top + scrollY);
+      if (viewport.width === 1280) assert.ok(collapsedTop < viewport.height, "New puzzle is in the initial desktop viewport");
+      await page.locator("#settingsDrawer").evaluate((drawer) => { drawer.open = true; });
+      const expandedTop = await page.locator("#newPuzzleBtn").evaluate((button) => button.getBoundingClientRect().top + scrollY);
+      assert.ok(expandedTop > collapsedTop + 200, `Collapsing extra settings moves New puzzle up at ${viewport.width}px`);
+      await page.locator("#settingsDrawer").evaluate((drawer) => { drawer.open = false; });
+    }
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator("#settingsDrawer > summary").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator("#settingsDrawer").evaluate((drawer) => drawer.open), true, "Keyboard opens extra settings");
     await page.selectOption("#sizeSelect", "small", { force: true });
+    await page.reload();
+    await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+    assert.equal(await page.locator("#settingsDrawer").evaluate((drawer) => drawer.open), false, "Reload collapses extra settings");
+    assert.equal(await page.locator("#sizeSelect").inputValue(), "small", "Reload preserves the selected puzzle size");
+    await page.locator("#settingsDrawer > summary").click();
     await page.click("#newPuzzleBtn");
     await page.waitForFunction(() => document.querySelector("#crosswordGrid .cw-cell:not(.block)"));
     assert.equal(batchCalls, 1, "one initial vocabulary request");
@@ -187,6 +207,8 @@ try {
     }), true, "Navigation overlays the active crossword tile");
     await page.click("#menuButton");
     await customize();
+    assert.equal(await page.locator("#settingsDrawer").evaluate((drawer) => drawer.open), false, "Returning to setup collapses extra settings");
+    assert.equal(await page.locator("#sizeSelect").inputValue(), "small", "Returning to setup preserves the selected puzzle size");
     await page.locator("#settingsDrawer").evaluate((node) => { node.open = true; });
     for (const [id, text] of [["kanjiFocusToggle", "Use Kanji meanings & readings as clues"]]) {
       assert.equal(await page.locator(`#${id}`).evaluate((input) => input.labels[0].textContent.trim()), text);
@@ -225,8 +247,7 @@ try {
     await newPuzzle();
     await customize();
     const kanaPuzzle = await snapshot();
-    await page.click('[data-mode="kanjiChallenge"]');
-    assert.equal(await page.locator("#answerModeSelect").isDisabled(), true);
+    await page.selectOption("#answerModeSelect", "kanji", { force: true });
     assert.equal(await page.inputValue("#answerModeSelect"), "kanji");
     assert.deepEqual(await snapshot(), kanaPuzzle, "Challenge changes preserve the active puzzle until New puzzle");
     await newPuzzle();
@@ -242,7 +263,7 @@ try {
     }
     await page.reload();
     await muteAudio();
-    await page.click('[data-mode="kanjiChallenge"]');
+    await page.selectOption("#answerModeSelect", "kanji", { force: true });
     await page.selectOption("#levelSelect", "2", { force: true });
     await page.selectOption("#sizeSelect", "small", { force: true });
     await page.click("#newPuzzleBtn");
@@ -251,7 +272,7 @@ try {
     assert.equal(await page.locator("#revealPuzzleBtn").isDisabled(), true);
     assert.equal(await page.textContent("#activeClueText"), "No crossword available.");
     await page.selectOption("#levelSelect", "5", { force: true });
-    await page.click('[data-mode="kanaChallenge"]');
+    await page.selectOption("#answerModeSelect", "kana", { force: true });
     await page.selectOption("#revealAvailSelect", "unlimited", { force: true });
     await newPuzzle();
     await revealAndCheck("kana");

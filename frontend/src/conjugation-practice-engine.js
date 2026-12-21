@@ -6,12 +6,11 @@ import { isFontSetting } from "./japanese-fonts.js";
 
 export const modes = {
   classic: "Classic Drill",
-  quick: "Quick Practice",
-  marathon: "Marathon",
-  timed: "Timed Challenge",
-  sudden: "Sudden Death",
   weak: "Weak Form Focus",
   mixed: "Mixed Review",
+  timed: "Timed Challenge",
+  marathon: "Marathon",
+  sudden: "Sudden Death",
   comparison: "Form Comparison",
   reverse: "Reverse Mode",
   irregular: "Irregular Verbs Focus",
@@ -451,12 +450,9 @@ export class PracticeSession {
     this.progress = progress;
     this.started = now;
     this.random = random;
-    const requestedLimit =
-      this.settings.mode === "quick"
-        ? 5
-        : ["marathon", "timed", "sudden"].includes(this.settings.mode)
-          ? Infinity
-          : this.settings.questions;
+    const requestedLimit = ["marathon", "timed", "sudden"].includes(this.settings.mode)
+      ? Infinity
+      : this.settings.questions;
     this.requestedLimit = requestedLimit;
     this.limit = Number.isFinite(requestedLimit) ? Math.min(requestedLimit, this.pool.length) : requestedLimit;
     this.recent = new Set();

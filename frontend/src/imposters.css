@@ -4,10 +4,12 @@
 body { min-height: 100vh; min-height: 100dvh; }
 .imposters-shell { max-width: 1000px; }
 .imposters-settings { margin-bottom: 16px; }
+.imposters-quick-settings { padding: 18px 20px 0; border: 0; min-width: 0; }
+.imposters-settings-summary { margin: 0; padding: 12px 20px; }
 .imposters-settings .imposters-setting-wide { grid-column: 1 / -1; }
-body details #settingsForm .imposters-question-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-body details #settingsForm .imposters-question-settings > .level-field { grid-column: auto; }
-body details #settingsForm .imposters-display-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body #settingsForm .imposters-question-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body #settingsForm .imposters-question-settings > .level-field { grid-column: auto; }
+body #settingsForm .imposters-display-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .imposters-settings .setting > label, .imposters-settings .setting > .field-label { font-size: .85em; font-weight: 650; }
 body details.imposters-settings .help-group .settings-grid { align-items: start; }
 body details.imposters-settings .help-group .setting { gap: 0; }
@@ -43,7 +45,7 @@ body details.imposters-settings .help-group .setting > .setting-availability { m
 .imposters-results [lang="ja"] { font-size: 22px; font-weight: 700; }
 .imposters-error { color: #b43e46; }
 @media (max-width: 740px) {
-  body details #settingsForm .imposters-question-settings, body details #settingsForm .imposters-display-settings { grid-template-columns: 1fr; }
+  body #settingsForm .imposters-question-settings, body #settingsForm .imposters-display-settings { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .imposters-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }

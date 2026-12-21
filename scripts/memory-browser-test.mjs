@@ -39,7 +39,7 @@ try {
   const card = (id) => page.locator(`[data-card="${id}"]`);
   async function confirmedClick(selector) {
     await page.click(selector);
-    await page.locator(".study-confirm-dialog").waitFor({ state: "detached" });
+    await page.locator(".study-confirm-dialog:not(.session-accessibility-dialog)").waitFor({ state: "detached" });
   }
   async function configure(values) {
     await setup();
@@ -57,7 +57,7 @@ try {
   async function start() {
     await setup();
     await page.click("#startButton");
-    await page.locator(".study-confirm-dialog").waitFor({ state: "detached" });
+    await page.locator(".study-confirm-dialog:not(.session-accessibility-dialog)").waitFor({ state: "detached" });
     await page.locator(".board-panel").waitFor({ state: "visible" });
     await page.waitForFunction(() => document.getElementById("startButton").disabled);
     await page.waitForFunction(() => !document.getElementById("startButton").disabled);
@@ -66,7 +66,7 @@ try {
   async function setup() {
     if (await page.locator("#startButton").isVisible()) return;
     if (await page.locator("#endButton").isVisible() && await page.locator("#endButton").isEnabled()) await confirmedClick("#endButton");
-    await page.locator("[data-play-again]").click();
+    await page.locator("[data-change-settings]").click();
   }
   async function scan() {
     const ids = await page.locator("[data-card]").evaluateAll((cards) => cards.map((card) => Number(card.dataset.card)));
@@ -105,7 +105,40 @@ try {
   assert.equal(await page.locator(".board-panel").isVisible(), false, "The board stays hidden until a session starts");
   await page.click("#helpButton");
   assert.match(await page.textContent("#helpDialog"), /Flip two cards/);
+  assert.match(await page.textContent("#helpDialog"), /Enable hints or reveals in Customize puzzle settings/);
   await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  await page.locator("[data-level-clear]").click();
+  assert.match(await page.locator(".memory-settings-summary").textContent(), /No levels selected/);
+  await page.locator("#setting-level").selectOption("5", { force: true });
+  await configure({ content: "kana", mode: "moves", flips: 9, timer: "down", seconds: 90 });
+  assert.match(await page.locator(".memory-settings-summary").textContent(), /90s limit · 9 flips max/);
+  assert.equal(await page.locator("#setting-moveLimit").isDisabled(), true);
+  await configure({ mode: "sudden", mistakes: 1, timer: "up" });
+  assert.match(await page.locator(".memory-settings-summary").textContent(), /1 mismatch max/);
+  assert.doesNotMatch(await page.locator(".memory-settings-summary").textContent(), /flips max|s limit/);
+  await configure({ mode: "marathon", rounds: 4 });
+  assert.match(await page.locator(".memory-settings-summary").textContent(), /4 boards/);
+  await configure({ mode: "moves" });
+  assert.equal(await page.locator("#setting-flips").inputValue(), "9", "Inactive limit preferences are preserved");
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.match(await page.locator(".memory-settings-summary").textContent(), /9 flips max/);
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 1000 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Summary fits at ${width}px`);
+    assert.equal(await page.locator(".memory-settings-summary").evaluate((node) => node.scrollWidth <= node.clientWidth + 1), true);
+  }
+  await page.locator("#settingsPanel > summary").click();
+  await page.locator("#setting-flips").fill("1");
+  assert.match(await page.locator(".memory-settings-summary").textContent(), /Fix invalid settings/);
+  await page.locator("#settingsPanel > summary").click();
+  await page.locator("#startButton").click();
+  assert.equal(await page.locator("#settingsPanel").evaluate((panel) => panel.open), true);
+  assert.match(await page.locator("#startError").textContent(), /Fix invalid settings/);
+  assert.equal(await page.locator("[data-card]").count(), 0, "Invalid settings cannot start a game");
+  await page.locator("#setting-flips").fill("9");
+  await configure({ mode: "classic" });
   await configure({ examples: false, content: "kana", pairing: "ht", grid: "custom", count: 2, players: 2 });
   assert.equal(await page.locator('#setting-pairing option[value="kh"]').count(), 0);
   assert.equal(await page.locator("#setting-level").isVisible(), false);
@@ -118,8 +151,9 @@ try {
   }
   await configure({ shuffle: "all" });
   await page.reload();
-  assert.equal(await page.inputValue("#setting-shuffle"), "never", "Guest settings reset on reload");
-  await configure({ examples: false, content: "kana", pairing: "ht", grid: "custom", count: 2, players: 2 });
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+  assert.equal(await page.inputValue("#setting-shuffle"), "all", "Guest settings survive reload");
+  await configure({ examples: false, content: "kana", pairing: "ht", grid: "custom", count: 2, players: 2, shuffle: "never" });
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const [group, examples] of [
@@ -181,6 +215,13 @@ try {
   assert.match(await page.textContent("#details"), /Hiragana|Katakana|Romaji/);
   await page.click("#saveItem");
   assert.equal(await page.textContent("#saveItem"), "Saved to notebook");
+  await page.locator("#setting-count").evaluate((input) => { input.value = "0"; });
+  await page.locator("[data-play-again]").click();
+  await page.locator("[data-card]").first().waitFor();
+  assert.equal(await page.locator("[data-card]").count(), 4, "Replay uses the original settings despite invalid setup edits");
+  await confirmedClick("#endButton");
+  await page.locator("[data-change-settings]").click();
+  await page.locator("#setting-count").fill("2");
 
   const order = () => page.locator("[data-card]").evaluateAll((cards) => cards.map((card) => Number(card.dataset.card)));
   for (const shuffle of ["never", "match", "mismatch", "all"]) {
@@ -372,7 +413,8 @@ try {
     await confirmedClick("#restartButton");
     await solve(pairs);
     await page.reload();
-    assert.equal(await page.locator("#setting-pairing").inputValue(), "same-kanji", "Guest pairing resets on reload");
+    await page.waitForFunction(() => document.documentElement.dataset.settingsReady === "true");
+    assert.equal(await page.locator("#setting-pairing").inputValue(), pairing, "Guest pairing survives reload");
   }
   await page.goto(`${base}/index.html`);
   await page.click("#menuButton");
@@ -385,7 +427,7 @@ try {
   await page.goto(url);
   assert.equal(await page.locator("#setting-display").inputValue(), "text");
   assert.equal(await page.evaluate(() => localStorage.getItem("nihon:memory-v1")), null);
-  console.log("Memory browser checks passed: matching, keyboard, turn locking, assistance, guest reset, challenges, audio, dictionary, mobile, notebook, shared controls, launcher.");
+  console.log("Memory browser checks passed: matching, keyboard, turn locking, assistance, guest settings, challenges, audio, dictionary, mobile, notebook, shared controls, launcher.");
 } finally {
   await browser?.close();
   await vite?.close();

@@ -21,7 +21,7 @@ interface Window {
 }
 
 interface HTMLElement {
-  chipsApi?: { sync(): void; current?: () => any; codec?: any };
+  chipsApi?: { sync(): void; current?: () => any; codec?: any; config?: { multiple?: boolean } };
   value?: any;
   disabled?: boolean;
   checked?: boolean;
@@ -80,7 +80,7 @@ interface Element {
   checkValidity?(): boolean;
   setSelectionRange?(start: number | null, end: number | null): void;
   add?(element: HTMLOptionElement | HTMLOptGroupElement, before?: HTMLElement | number | null): void;
-  chipsApi?: { sync(): void; current?: () => any; codec?: any };
+  chipsApi?: { sync(): void; current?: () => any; codec?: any; config?: { multiple?: boolean } };
 }
 
 interface HTMLFormControlsCollection {

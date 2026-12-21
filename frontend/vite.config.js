@@ -180,7 +180,7 @@ function toolNavigation(site, disabled = new Set(), editorial = false, { gaId = 
           tags.push({ tag: "noscript", injectTo: "body", children: "<style>.navigation .menu[hidden] { display: block; } .navigation .menu-button { display: none; }</style>" });
         }
         html = html.replace(/href="\.\/#helper=([^"]+)"/g, 'href="./$1"');
-        html = html.replace(/href="\.\/([^"?#]+\.html)([?#][^"]*)?"/g, (match, target, suffix = "") =>
+        html = html.replace(/href="(?:\.\/)?([^"/?#]+\.html)([?#][^"]*)?"/g, (match, target, suffix = "") =>
           seoPages[target] ? `href="./${publicPath(target)}${suffix}"` : match);
         if (reference) html = html.replaceAll('href="./', 'href="/');
         const seo = disabled.has(file) ? null : seoPages[file];

@@ -4,6 +4,10 @@
   display: block; margin: 0 0 6px; font-size: 12.5px; font-weight: 650; line-height: 1.4; color: var(--muted); letter-spacing: .01em;
 }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.chips.chips-grouped { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 10px 20px; }
+.chip-subgroup { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.chip-subgroup-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.chip-subgroup-items { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 .chips-vertical { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
 .chips-vertical .chip-option { width: 100%; }
 .chips.is-disabled { opacity: .55; }

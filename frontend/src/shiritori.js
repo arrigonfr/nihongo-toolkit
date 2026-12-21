@@ -1,5 +1,6 @@
 import { escapeHTML as escape, setHTML } from "./html.js";
 import { createSessionView } from "./session-view.js";
+import { mountSessionAccessibility } from "./session-accessibility.js";
 import "./shiritori.css";
 import { bind, toKana } from "wanakana";
 import {
@@ -25,6 +26,7 @@ import { mountSentenceExamples } from "./examples.js";
 import { mountGameExport } from "./game-export.js";
 import { applyJapaneseFont, isFontSetting } from "./japanese-fonts.js";
 import { setSettingAvailability } from "./settings-panel.js";
+import { isRestoringSettings } from "./settings-reset.js";
 import { modes, renderShiritoriShell } from "./shiritori-shell.js";
 import {
   audioHTML,
@@ -134,8 +136,44 @@ void bindToolBucket({
 
 mountStudyControls();
 bind($("wordInput"), { IMEMode: true });
+const settingsForm = $("settingsForm");
+const settingsPanel = $("settingsPanel");
+const quickSettings = document.createElement("fieldset");
+quickSettings.className = "shiritori-quick-settings";
+const quickLegend = document.createElement("legend");
+quickLegend.textContent = "Quick setup";
+const quickGrid = document.createElement("div");
+quickGrid.className = "settings-grid ui-panel";
+quickGrid.append($("setting-opponent").closest(".setting"), $("setting-players").closest(".setting"));
+quickSettings.append(quickLegend, quickGrid);
+settingsPanel.before(settingsForm);
+settingsPanel.querySelector(".settings-body").prepend(...settingsForm.childNodes);
+const settingsSummary = document.createElement("p");
+settingsSummary.className = "shiritori-settings-summary small";
+settingsSummary.dataset.i18nScope = "";
+settingsForm.append(quickSettings, settingsSummary, settingsPanel);
+mountSessionAccessibility(
+  $("accessibilityButton"),
+  $("setting-font").closest("fieldset"),
+  () => {
+    saveSettings();
+    applyAccessibility();
+  },
+);
+
+function updateSettingsSummary() {
+  const rules = parseRules(settings);
+  const opponent = settings.opponent === "computer" ? "vs computer"
+    : settings.players === 1 ? "solo" : `${settings.players} local players`;
+  const timer = rules.mode === "timed" ? ` · ${rules.timer}s per turn` : "";
+  const hints = rules.mode === "relaxed" ? "unlimited"
+    : rules.hints ? `${rules.hintLimit} per player` : "disabled";
+  const reveals = rules.mode === "relaxed" ? "unlimited"
+    : rules.reveal ? `${rules.revealLimit} per player` : "disabled";
+  settingsSummary.textContent = `${modes[rules.mode]} · ${opponent}${timer} · Hints: ${hints} · Reveals: ${reveals}`;
+}
 function applyAccessibility() {
-  const display = game?.settings || settings;
+  const display = settings;
   applyJapaneseFont(display.font, String(generation));
   document.documentElement.dataset.contrast = String(display.contrast);
   document.documentElement.style.setProperty(
@@ -161,7 +199,7 @@ function populateSettings() {
 }
 function syncAvailability() {
   const mode = $("setting-mode").value;
-  const forcedHints = ["relaxed", "beginner"].includes(mode);
+  const forcedHints = mode === "relaxed";
   const reasons = {
     players: $("setting-opponent").value !== "local" ? "Choose local players." : "",
     timer: mode !== "timed" ? "Used in Timed mode." : "",
@@ -195,12 +233,13 @@ function saveSettings() {
   syncAvailability();
   if (!$("settingsForm").checkValidity()) {
     showSettingsError("Enter valid values before these settings can be saved.");
+    settingsSummary.textContent = "Fix invalid settings before starting.";
     return;
   }
   const next = { ...settings };
   for (const node of document.querySelectorAll("[data-setting]")) {
     const key = node.dataset.setting;
-    if (node.disabled || node.closest("fieldset")?.disabled) continue;
+    if ((node.disabled || node.closest("fieldset")?.disabled) && !isRestoringSettings()) continue;
     next[key] =
       node.type === "checkbox" ? node.checked : typeof defaults[key] === "number" ? Number(node.value) : node.value;
   }
@@ -211,6 +250,7 @@ function saveSettings() {
     return;
   }
   settings = next;
+  updateSettingsSummary();
   applyAccessibility();
   renderChain();
   if (!game) render();
@@ -225,18 +265,14 @@ $("modePills").addEventListener("click", (event) => {
 });
 $("settingsForm").addEventListener("change", () => saveSettings());
 $("settingsForm").addEventListener("input", (event) => {
-  if (event.target.type === "number" && $("settingsForm").checkValidity()) saveSettings();
+  if (event.target.type === "number") saveSettings();
 });
 $("settingsForm").addEventListener("submit", (event) => {
   event.preventDefault();
   saveSettings();
 });
 populateSettings();
-$("settingsPanel")
-  .querySelector("summary")
-  .addEventListener("click", () => {
-    if (!$("settingsPanel").open) populateSettings();
-  });
+updateSettingsSummary();
 $("helpButton").addEventListener("click", () => $("helpDialog").showModal());
 document
   .querySelectorAll("[data-close]")
@@ -278,7 +314,7 @@ function enableControls() {
   $("hintButton").disabled = !playable || !assistAllowed(game.rules, player, "hint");
   $("revealButton").disabled = !playable || !assistAllowed(game.rules, player, "reveal");
   $("hintButton").textContent =
-    game?.active && game.rules.hints && !["relaxed", "beginner"].includes(game.rules.mode)
+    game?.active && game.rules.hints && game.rules.mode !== "relaxed"
       ? `Hint · ${Math.max(0, game.rules.hintLimit - player.hints)} left`
       : "Hint";
   $("revealButton").textContent =
@@ -423,6 +459,12 @@ function startError(message = "") {
   $("startError").textContent = message;
 }
 async function startGame() {
+  if (!settingsForm.checkValidity()) {
+    settingsPanel.open = true;
+    startError("Fix invalid settings before starting.");
+    settingsForm.reportValidity();
+    return;
+  }
   if (
     game?.active &&
     !(await confirmAction(
@@ -1009,6 +1051,9 @@ $("resetProgress").addEventListener("click", async () => {
 });
 const sessionView = createSessionView({
   settings: $("settingsPanel"),
+  setupContainer: settingsForm,
+  openOnSetup: false,
+  replay: () => { void startGame(); },
   start: $("newGame"),
   results: $("results"),
   footer: true,

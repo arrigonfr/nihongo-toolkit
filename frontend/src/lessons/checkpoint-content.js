@@ -3,7 +3,7 @@
 import { CURRICULUM } from "./curriculum.js";
 import inventoryData from "./checkpoint-inventory.json" with { type: "json" };
 
-/** @type {Record<string, {words: Array<{word: string, reading: string, level?: number, lessonNumber?: number, original?: string, meaning?: string}>, characters: string[]}>} */
+/** @type {Record<string, {words: Array<{word: string, reading: string, level?: number, lessonNumber?: number, original?: string, meaning?: string, translations?: Record<string, string>}>, characters: string[]}>} */
 export const CHECKPOINT_INVENTORY = inventoryData;
 
 export const PILOT_CHECKPOINT = {
@@ -291,14 +291,15 @@ for (const { character, mnemonic } of PILOT_CHECKPOINT.kanji) authoredKanjiCues.
  * Select the curated vocabulary and checks alongside reading and character exercises.
  * @param {typeof CHECKPOINT_GROUPS[number]} group
  * @param {import("./curriculum.js").LessonContent[]} lessons
+ * @param {string} [locale]
  */
-export function buildCheckpointMaterial(group, lessons) {
+export function buildCheckpointMaterial(group, lessons, locale = "en") {
   const allWords = lessons.flatMap((lesson, index) =>
     lesson.vocabulary.map((item) => ({ ...item, lessonNumber: group.start + index })),
   );
   const inventory = CHECKPOINT_INVENTORY[group.id];
   if (!inventory?.words.length) throw new Error(`Missing checkpoint inventory for lessons ${group.id}.`);
-  /** @type {Array<import("./curriculum.js").LessonVocabItem & {lessonNumber?: number, supplemental: boolean}>} */
+  /** @type {Array<import("./curriculum.js").LessonVocabItem & {lessonNumber?: number, supplemental: boolean, meaningLang?: string}>} */
   const vocabulary = inventory.words.map((selected) => {
     if (selected.lessonNumber !== undefined) {
       const lesson = lessons[selected.lessonNumber - group.start];
@@ -306,10 +307,17 @@ export function buildCheckpointMaterial(group, lessons) {
         entry.word === (selected.original || selected.word) && entry.reading === selected.reading,
       );
       if (!item) throw new Error(`Missing checkpoint vocabulary ${selected.word} for lessons ${group.id}.`);
-      return { ...item, word: selected.word, lessonNumber: selected.lessonNumber, supplemental: false };
+      return { ...item, word: selected.word, lessonNumber: selected.lessonNumber, supplemental: false, meaningLang: locale };
     }
     if (!selected.meaning) throw new Error(`Missing supplemental meaning for ${selected.word}.`);
-    return { word: selected.word, reading: selected.reading, meaning: selected.meaning, supplemental: true };
+    const localizedMeaning = locale !== "en" ? selected.translations?.[locale] : null;
+    return {
+      word: selected.word,
+      reading: selected.reading,
+      meaning: localizedMeaning || selected.meaning,
+      supplemental: true,
+      meaningLang: localizedMeaning ? locale : "en",
+    };
   });
   const anchor = vocabulary[0];
   const kanjiItems = inventory.characters.map((character) => ({

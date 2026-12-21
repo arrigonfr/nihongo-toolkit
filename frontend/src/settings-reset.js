@@ -1,8 +1,7 @@
-import { getAppearance } from "./appearance.js";
-import { getCloudSyncState, initializeCloudSync } from "./cloud-sync.js";
+import { getCloudSyncState, initializeCloudSync, subscribeCloudSync } from "./cloud-sync.js";
 import { confirmAction } from "./confirm-dialog.js";
+import { clearGuestSettings, readGuestSettings, writeGuestSettings } from "./guest-settings.js";
 import { legacyRoutes, pageFile } from "./routes.js";
-import { getStudyPreferences } from "./study-controls.js";
 import {
   clearToolSettingsRecord,
   getSavedToolSettingsRecord,
@@ -42,7 +41,10 @@ function settingsControls() {
     if (!node.id) return false;
     if (node.tagName === "SELECT" && EXCLUDED_SELECT_IDS.has(node.id)) return false;
     if (EXCLUDED_INPUT_IDS.has(node.id)) return false;
-    if (node.closest(".game-export-dialog, .study-confirm-dialog, .study-help-dialog")) return false;
+    if (
+      node.closest(".game-export-dialog, .study-confirm-dialog:not(.session-accessibility-dialog), .study-help-dialog")
+    )
+      return false;
     return true;
   });
 }
@@ -71,6 +73,9 @@ function capturePageSettings() {
 }
 
 let restoringSettings = false;
+export function isRestoringSettings() {
+  return restoringSettings;
+}
 let initialRestoreCompleted = false;
 let userChangedPageSettings = false;
 /** @type {ReturnType<typeof setTimeout> | null} */
@@ -113,7 +118,7 @@ function applyPageSettings(saved) {
         const strValue = String(rawValue);
         const hasOption = [...node.options].some((opt) => opt.value === strValue);
         if (!hasOption) {
-          if (node.dataset.list || node.dataset.levelChoices || node.dataset.chips || node.chipsApi) {
+          if (node.chipsApi?.config?.multiple) {
             node.add(new Option(strValue, strValue));
           } else {
             continue;
@@ -137,34 +142,43 @@ function applyPageSettings(saved) {
 }
 
 async function restoreSavedToolSettings() {
-  if (!getCloudSyncState().signedIn) return;
   const slug = currentToolSlug();
-  const saved = await getSavedToolSettingsRecord(slug);
-  if (saved) applyPageSettings(saved);
+  const signedIn = getCloudSyncState().signedIn;
+  const saved = signedIn ? await getSavedToolSettingsRecord(slug) : readGuestSettings(slug);
+  if (saved && getCloudSyncState().signedIn === signedIn) applyPageSettings(saved);
 }
 
 function scheduleAutoSaveSettings() {
   if (restoringSettings) return;
+  if (!initialRestoreCompleted) return;
   userChangedPageSettings = true;
-  if (!initialRestoreCompleted || !getCloudSyncState().signedIn) return;
   if (autoSaveTimer) clearTimeout(autoSaveTimer);
   autoSaveTimer = setTimeout(() => {
     autoSaveTimer = null;
-    if (!getCloudSyncState().signedIn) return;
     const controls = settingsControls();
     if (!controls.length) return;
     const invalid = controls.find(
-      (node) => node instanceof HTMLInputElement && node.type === "number" && !node.disabled && !node.checkValidity(),
+      (node) =>
+        node instanceof HTMLInputElement &&
+        node.type === "number" &&
+        !node.disabled &&
+        (node.value === "" || !node.checkValidity()),
     );
     if (invalid) return;
-    void saveToolSettingsRecord(currentToolSlug(), capturePageSettings());
+    if (getCloudSyncState().signedIn) void saveToolSettingsRecord(currentToolSlug(), capturePageSettings());
+    else writeGuestSettings(currentToolSlug(), capturePageSettings());
   }, 150);
 }
 
 document.addEventListener("change", (event) => {
   const target = event.target;
   if (!(target instanceof HTMLElement)) return;
-  if (target.closest(".game-export-dialog, .study-confirm-dialog, .study-help-dialog, .study-appearance")) return;
+  if (
+    target.closest(
+      ".game-export-dialog, .study-confirm-dialog:not(.session-accessibility-dialog), .study-help-dialog, .study-appearance",
+    )
+  )
+    return;
   if (settingsControls().includes(target)) {
     scheduleAutoSaveSettings();
   }
@@ -185,22 +199,35 @@ document.addEventListener("click", (event) => {
     scheduleAutoSaveSettings();
   }
 });
+document.addEventListener("nihon:settings-changed", scheduleAutoSaveSettings);
 
-document.addEventListener("nihon:before-google-signin", () => {
-  if (!userChangedPageSettings) return;
-  const controls = settingsControls();
-  if (controls.length > 0) {
-    void saveToolSettingsRecord(currentToolSlug(), capturePageSettings());
+window.addEventListener("pagehide", () => {
+  if (!initialRestoreCompleted || !userChangedPageSettings || getCloudSyncState().signedIn) return;
+  const invalid = settingsControls().some(
+    (node) =>
+      node instanceof HTMLInputElement &&
+      node.type === "number" &&
+      !node.disabled &&
+      (node.value === "" || !node.checkValidity()),
+  );
+  if (!invalid) writeGuestSettings(currentToolSlug(), capturePageSettings());
+});
+
+window.addEventListener("storage", (event) => {
+  if (!getCloudSyncState().signedIn && event.key === `nihon:guest-settings:${currentToolSlug()}` && !autoSaveTimer) {
+    void restoreSavedToolSettings();
   }
-  void saveToolSettingsRecord("shared", { ...getAppearance(), ...getStudyPreferences() });
 });
 
 async function reset() {
   if (!(await confirmAction("Reset every setting on this page to its default value?", { confirmLabel: "Reset" })))
     return;
+  if (autoSaveTimer) clearTimeout(autoSaveTimer);
+  autoSaveTimer = null;
+  userChangedPageSettings = false;
   if (getCloudSyncState().signedIn) {
     await clearToolSettingsRecord(currentToolSlug());
-  }
+  } else if (!clearGuestSettings(currentToolSlug())) return;
   location.reload();
 }
 
@@ -238,7 +265,47 @@ subscribeStudyStore(({ tools, source }) => {
   }
 });
 
-void initializeCloudSync().then(async () => {
-  await restoreSavedToolSettings();
-  initialRestoreCompleted = true;
-});
+document.body.inert = true;
+void initializeCloudSync()
+  .then(async () => {
+    const defaults = capturePageSettings();
+    await restoreSavedToolSettings();
+    initialRestoreCompleted = true;
+    document.body.inert = false;
+    document.documentElement.dataset.settingsReady = "true";
+    let signedIn = getCloudSyncState().signedIn;
+    subscribeCloudSync((state) => {
+      if (state.signedIn === signedIn) return;
+      signedIn = state.signedIn;
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      autoSaveTimer = null;
+      userChangedPageSettings = false;
+      initialRestoreCompleted = false;
+      document.body.inert = true;
+      applyPageSettings(defaults);
+      void restoreSavedToolSettings()
+        .then(() => {
+          initialRestoreCompleted = true;
+          document.body.inert = false;
+        })
+        .catch((error) => {
+          console.error("Settings could not be restored after the account changed.", error);
+          document.body.inert = false;
+          const notice = document.createElement("p");
+          notice.className = "study-storage-notice";
+          notice.setAttribute("role", "alert");
+          notice.textContent =
+            "Settings could not be restored after the account changed. Reload this page to try again.";
+          document.body.append(notice);
+        });
+    });
+  })
+  .catch((error) => {
+    console.error("Settings could not be restored.", error);
+    document.body.inert = false;
+    const notice = document.createElement("p");
+    notice.className = "study-storage-notice";
+    notice.setAttribute("role", "alert");
+    notice.textContent = "Settings could not be restored. Changes may not be saved.";
+    document.body.append(notice);
+  });

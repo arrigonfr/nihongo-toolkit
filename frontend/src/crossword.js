@@ -99,9 +99,7 @@ import { recordToolMisses } from "./study-store.js";
     answerSelect.value = effectiveAnswerMode(s) === "reverse" ? s.answerMode : effectiveAnswerMode(s);
     setSettingAvailability(
       answerSelect,
-      ["kanjiChallenge", "kanaChallenge", "reverse"].includes(s.gameMode)
-        ? "Answer mode is set by this challenge."
-        : "",
+      s.gameMode === "reverse" ? "Answer mode is set by this challenge." : "",
     );
 
     document.getElementById("levelSelect").value = s.level;
@@ -812,7 +810,9 @@ import { recordToolMisses } from "./study-store.js";
   results.className = "cw-study-panel";
   document.getElementById("cwWorkspace").after(results);
   const sessionView = createSessionView({
-    settings: document.querySelector(".cw-top-card"),
+    settings: document.getElementById("settingsDrawer"),
+    setupContainer: document.querySelector(".cw-top-card"),
+    openOnSetup: false,
     start: document.getElementById("newPuzzleBtn"),
     results,
     footer: true,
@@ -876,6 +876,7 @@ import { recordToolMisses } from "./study-store.js";
   Object.assign(state.settings, { audio: study.audio, furigana: study.furigana, romanization: study.romaji });
   bindAutomaticAudio(document.getElementById("automaticAudio"));
   mountStudyControls({
+    openSettings: false,
     onChange: (options) => {
       const drafts = [...document.querySelectorAll("#popoverAnswerInput, .cw-clue-inline-input")].map((input) => ({
         id: input.id,

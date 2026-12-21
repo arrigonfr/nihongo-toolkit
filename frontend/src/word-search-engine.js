@@ -4,17 +4,13 @@ import { matchesLevel, selectedLevels } from "./jlpt-levels.js";
 
 export const MODES = {
   classic: "Practice",
-  timed: "Timed",
   quick: "Quick Puzzle",
+  review: "Mixed Review",
+  timed: "Timed",
   marathon: "Marathon",
   sudden: "Sudden Death",
-  clue: "Clue Mode",
-  kanji: "Kanji Challenge",
-  kana: "Kana Challenge",
-  reverse: "Reverse Challenge",
-  memory: "No List Challenge",
-  review: "Mixed Review",
 };
+const REMOVED_MODES = new Set(["daily", "clue", "memory", "kanji", "kana", "reverse"]);
 export const DIRECTIONS = {
   forward: [
     [0, 1],
@@ -105,7 +101,7 @@ export function resolveReviewWords(saved, dictionary) {
 
 export function validateSettings(settings) {
   const { category: _category, ...current } = settings;
-  settings = { ...current, mode: current.mode === "daily" ? DEFAULTS.mode : current.mode };
+  settings = { ...current, mode: REMOVED_MODES.has(current.mode) ? DEFAULTS.mode : current.mode };
   const font = settings.font ?? DEFAULTS.font;
   if (!isFontSetting(font)) throw new Error("Choose an available Japanese font.");
   const enums = {
@@ -144,11 +140,7 @@ export function effectiveSettings(settings, round = 1) {
   result.directions = "all";
   if (result.mode === "quick") Object.assign(result, { size: 8, count: 5 });
   if (result.mode === "timed") result.timer = true;
-  if (result.mode === "kana" || result.mode === "kanji") result.script = result.mode;
-  if (result.mode === "clue") result.list = "english";
-  if (result.mode === "memory") result.list = "hidden";
   if (listStyles(result.list).includes("japaneseClue")) throw new Error(JAPANESE_CLUE_UNAVAILABLE);
-  if (result.mode === "reverse") result.directions = "reverse";
   if (result.mode === "marathon")
     Object.assign(result, {
       size: Math.min(20, result.size + round - 1),

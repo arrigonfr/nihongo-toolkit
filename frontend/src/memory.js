@@ -37,6 +37,8 @@ import {
 } from "./memory-engine.js";
 import { beginLoading } from "./request-loading.js";
 import { setSettingAvailability } from "./settings-panel.js";
+import { isRestoringSettings } from "./settings-reset.js";
+import { mountSessionAccessibility } from "./session-accessibility.js";
 import { rememberControls } from "./settings-storage.js";
 import { audioHTML, bindAutomaticAudio, japaneseHTML, mountStudyControls, speakJapanese } from "./study-controls.js";
 import { bindToolBucket } from "./study-store.js";
@@ -89,7 +91,7 @@ setHTML(
   `<div class="shell">
   <header><div class="brand"><span class="brand-mark" aria-hidden="true"><img src="/tool-icons/eawase.webp" alt=""></span><span class="brand-name">Eawase<span class="brand-note">NihongoToolkit</span></span></div><button id="themeButton" type="button" aria-label="Toggle theme">◐</button></header>
   <section class="intro tool-intro"><span class="eyebrow">絵合わせ · Japanese Memory</span><h1>A little memory.<br><span>A lasting connection.</span></h1><p>Turn a card. Recognize a sound. Bring two pieces of Japanese together, one pair at a time.</p></section>
-  <details id="settingsPanel" class="panel puzzle-settings" open><summary>Puzzle settings</summary><div class="settings-body">
+  <details id="settingsPanel" class="panel puzzle-settings"><summary>Customize puzzle settings</summary><div class="settings-body">
     <p class="small">Valid settings save automatically and apply to your next puzzle. Reading and appearance controls stay live. Script conversions are recognition exercises, not alternative standard spellings.</p>
     <form id="settingsForm"></form>
   </div></details>
@@ -107,7 +109,7 @@ setHTML(
       <div class="board-scroll"><div id="board" role="group" aria-label="Memory cards" aria-describedby="keyboardHelp"></div><div id="emptyBoard" data-i18n-scope><span aria-hidden="true">あ <span>↔</span> ア</span><h3>Two cards. One connection.</h3><p>Start with six pairs, or make the game your own.</p><p id="startError" class="start-error"></p></div></div>
       <button id="startButton" class="primary" type="button">Start matching →</button>
       <p id="feedback" role="status" aria-live="polite" data-i18n-scope>Choose your content above. Settings let you pick scripts, levels, and challenges.</p>
-      <div class="board-actions" data-i18n-scope><select id="hintType" aria-label="Hint type"><option value="pair">Highlight a pair</option><option value="meaning">Meaning</option><option value="reading">Reading / romaji</option></select><button id="hintButton" type="button" disabled>✧ Hint</button><button id="revealButton" type="button" disabled>Reveal pair</button><button id="restartButton" type="button" disabled>Restart</button><button id="endButton" type="button" disabled>End round</button></div>
+      <div class="board-actions" data-i18n-scope><select id="hintType" aria-label="Hint type"><option value="pair">Highlight a pair</option><option value="meaning">Meaning</option><option value="reading">Reading / romaji</option></select><button id="hintButton" type="button" disabled>✧ Hint</button><button id="revealButton" type="button" disabled>Reveal pair</button><button id="restartButton" type="button" disabled>Restart</button><button id="endButton" type="button" disabled>End round</button><button id="accessibilityButton" type="button">Accessibility</button></div>
       <p class="small" id="keyboardHelp" data-i18n-scope>Arrow keys to move · Enter / Space to flip. Match to keep your turn; a mismatch passes it to the other player.</p>
     </section>
     <section id="results" class="panel results" tabindex="-1" hidden></section>
@@ -115,7 +117,7 @@ setHTML(
     <section class="panel notebook"><div class="panel-heading" data-i18n-scope><h2>A closer look</h2><span aria-hidden="true">✎</span></div><div id="details"><p class="empty-detail" lang="ja">少しずつ。</p><p class="small" data-i18n-scope>Matched pairs open their reading, meaning, and examples here.</p></div></section>
     <section class="panel"><h2 data-i18n-scope>Your connections</h2><div id="matches" class="matches"><p class="small" data-i18n-scope>Your matched pairs will collect here.</p></div></section>
   </aside></div>
-  <p class="small credits" data-i18n-scope>JLPT levels are study estimates. Kana represent sounds, not English meanings.<br><a href="./data-sources.html" target="_blank" rel="noopener">Dictionary & sentence credits ↗</a></p>
+  <p class="small credits" data-i18n-scope>JLPT levels are study estimates. Kana represent sounds, not English meanings.<br><a href="./data-sources" target="_blank" rel="noopener">Dictionary & sentence credits ↗</a></p>
   <footer><span>A little practice goes a long way.</span><span lang="ja">ひとつずつ、つながる。</span></footer>
   <dialog id="reviewDialog" aria-labelledby="reviewTitle"><div class="dialog-head" data-i18n-scope><h2 id="reviewTitle">Your review notebook</h2><button type="button" data-close aria-label="Close notebook">×</button></div><div class="dialog-body"><p class="small" data-i18n-scope>Missed, assisted, unfinished, and saved items. Mistake Review uses this list, keeping your chosen filters. Imported vocabulary is personal study data, not dictionary verification.</p><div class="actions" data-i18n-scope><button id="exportReview" type="button">Export JSON</button><button id="importReview" type="button">Import JSON</button><button id="resetProgress" type="button">Reset progress</button></div><input id="reviewFile" type="file" accept=".json,application/json" hidden><p id="reviewNotice" role="status" data-i18n-scope></p><div id="reviewList"></div></div></dialog>
 </div>`,
@@ -176,8 +178,6 @@ const MODE_HELP = {
   sudden: "A set number of mismatches ends the round.",
   review: "Replay items saved in your notebook.",
   listening: "Match audio clues to their written forms (requires automatic audio).",
-  meaning: "Match Japanese with English meanings or sound descriptions.",
-  reverse: "Recall the Japanese from a prompt card first.",
   marathon: "Clear several boards in a row; each adds two pairs, up to 48.",
 };
 const chipOptions = (values, help = {}) =>
@@ -200,7 +200,14 @@ const mount = (id, config) => chipApis.push(mountChips($(id), { fieldClass: "mem
 $("setting-content").dataset.noSettingHelp = "";
 mount("setting-content", { options: chipOptions({ words: "Japanese words", kana: "Japanese syllabaries" }) });
 mount("setting-pairing", { options: chipOptions(WORD_PAIRS) });
-mount("setting-mode", { options: chipOptions(MODES, MODE_HELP) });
+mount("setting-mode", {
+  options: chipOptions(MODES, MODE_HELP),
+  groups: [
+    { label: "Standard", values: ["classic", "review"] },
+    { label: "Challenge", values: ["timed", "moves", "sudden", "marathon"] },
+    { label: "Focus", values: ["listening"] },
+  ],
+});
 mount("setting-display", { options: chipOptions(DISPLAYS) });
 mount("setting-grid", { options: chipOptions(GRIDS) });
 mount("setting-back", {
@@ -306,14 +313,14 @@ function syncAvailability() {
   const value = (key) => $("setting-" + key).value;
   const checked = (key) => $("setting-" + key).checked;
   const mode = value("mode");
-  const display = mode === "listening" ? "audio" : mode === "meaning" ? "english" : value("display");
+  const display = mode === "listening" ? "audio" : value("display");
   const reasons = {
     level: value("content") !== "words" ? "Used with word content." : "",
     pairing:
-      mode === "reverse" || ["audio", "english", "picture"].includes(display)
+      ["audio", "english", "picture"].includes(display)
         ? "The selected mode or card clues determine the pairing."
         : "",
-    display: ["listening", "meaning"].includes(mode) ? "Set by the selected game mode." : "",
+    display: mode === "listening" ? "Set by the selected game mode." : "",
     count: value("grid") !== "custom" ? "Choose a custom grid to set the pair count." : "",
     timer: mode === "timed" ? "Timed mode always counts down." : "",
     timeLimit: mode === "timed" || value("timer") === "down" ? "Countdown always enforces the time limit." : "",
@@ -332,6 +339,9 @@ function syncAvailability() {
     const key = input.dataset.setting;
     setSettingAvailability(input, reasons[key]);
   }
+  for (const key of ["seconds", "flips", "mistakes", "rounds", "hintLimit", "revealLimit"]) {
+    $("setting-" + key).closest("label, .setting").hidden = Boolean(reasons[key]);
+  }
   setSettingAvailability($("setting-groups"), value("content") !== "kana" ? "Used with syllabary content." : "");
 }
 function displaySettings() {
@@ -342,6 +352,45 @@ function displaySettings() {
 }
 bindAutomaticAudio($("automaticAudio"));
 mountStudyControls({ onChange: () => renderBoard() });
+const settingsForm = $("settingsForm");
+const settingsPanel = $("settingsPanel");
+const fields = [...settingsForm.querySelectorAll(":scope > fieldset")];
+const quickSettings = document.createElement("div");
+quickSettings.className = "memory-quick-settings";
+fields[1].querySelector(".settings-grid").prepend($("setting-pairing").closest(".chips-field"));
+quickSettings.append(fields[0], fields[2]);
+settingsPanel.before(settingsForm);
+settingsPanel.querySelector(".settings-body").append(...settingsForm.childNodes);
+const settingsSummary = document.createElement("p");
+settingsSummary.className = "memory-settings-summary small";
+settingsSummary.dataset.i18nScope = "";
+settingsForm.append(quickSettings, settingsSummary, settingsPanel);
+mountSessionAccessibility(
+  $("accessibilityButton"),
+  $("setting-font").closest("fieldset"),
+  (event) => {
+    if (event.target instanceof HTMLInputElement && !event.target.checkValidity()) {
+      event.target.reportValidity();
+      return;
+    }
+    saveSettings();
+  },
+);
+function updateSettingsSummary() {
+  const rules = effectiveSettings(settings);
+  const level = rules.level === "all" ? "all levels"
+    : rules.level === "none" ? "No levels selected"
+      : `JLPT ${rules.level.split(",").map((value) => `N${value}`).join(", ")}`;
+  const content = rules.content === "words" ? `Words · ${level}` : "Syllabaries";
+  const limits = [
+    rules.timeLimit && `${rules.seconds}s limit`,
+    rules.moveLimit && `${rules.flips} flips max`,
+    rules.mode === "sudden" && `${rules.mistakes} mismatch${rules.mistakes === 1 ? "" : "es"} max`,
+    rules.mode === "marathon" && `${rules.rounds} boards`,
+  ].filter(Boolean);
+  const clues = ["audio", "english", "picture"].includes(rules.display) ? DISPLAYS[rules.display] : WORD_PAIRS[rules.pairing];
+  settingsSummary.textContent = `${MODES[rules.mode]} · ${content} · ${rules.count} pairs · ${clues} · Hints: ${rules.hints}${limits.map((limit) => ` · ${limit}`).join("")}`;
+}
 // Chip titles are labels, which the shared help layer turns into tooltips: swap them for plain text.
 for (const id of ["setting-mode", "setting-grid", "setting-level", "setting-font"]) {
   const title = $(id).closest(".chips-field")?.querySelector(".chips-title");
@@ -352,6 +401,7 @@ for (const id of ["setting-mode", "setting-grid", "setting-level", "setting-font
   title.replaceWith(plain);
 }
 syncSettings();
+updateSettingsSummary();
 displaySettings();
 updateLifetime();
 rememberControls("nihon:memory-controls-v1", ["hintType"], (message) => notify(message, true));
@@ -368,12 +418,13 @@ $("settingsForm").onchange = () => {
   showStartError("");
 };
 $("settingsForm").oninput = (event) => {
-  if (event.target.type === "number" && $("settingsForm").checkValidity()) saveSettings();
+  if (event.target.type === "number") saveSettings();
 };
 function saveSettings() {
   syncAvailability();
   if (!$("settingsForm").checkValidity()) {
     $("settingsError").textContent = "Enter valid values before these settings can be saved.";
+    settingsSummary.textContent = "Fix invalid settings before starting.";
     return;
   }
   $("settingsError").textContent = "";
@@ -382,7 +433,7 @@ function saveSettings() {
   for (const input of document.querySelectorAll("[data-setting]")) {
     const key = input.dataset.setting;
     // Content changes normalize incompatible pairings and picture clues, even in modes that override them.
-    if (input.disabled && !(contentChanged && ["pairing", "display"].includes(key))) continue;
+    if (input.disabled && !isRestoringSettings() && !(contentChanged && ["pairing", "display"].includes(key))) continue;
     next[key] =
       typeof DEFAULTS[key] === "boolean"
         ? input.checked
@@ -393,7 +444,12 @@ function saveSettings() {
   next.groups = groupsOf($("setting-groups").value);
   try {
     settings = validateSettings(next);
+    if (game && !game.ended) {
+      Object.assign(game.rules, { font: settings.font, fontSize: settings.fontSize, contrast: settings.contrast });
+      Object.assign(baseSettings, { font: settings.font, fontSize: settings.fontSize, contrast: settings.contrast });
+    }
     syncSettings();
+    updateSettingsSummary();
     displaySettings();
     persist();
   } catch (error) {
@@ -410,19 +466,29 @@ document.querySelectorAll("[data-close]").forEach((button) => {
 
 const sessionView = createSessionView({
   settings: $("settingsPanel"),
+  setupContainer: settingsForm,
   start: $("startButton"),
   results: $("results"),
   footer: true,
+  openOnSetup: false,
+  replay: () => { void startGame(false, baseSettings); },
   play: [document.querySelector(".board-panel"), $("stats").closest("section")],
   keepResults: [document.querySelector(".sidebar")],
 });
 $("settingsPanel").after($("startError"));
-async function startGame(nextRound = false) {
+async function startGame(nextRound = false, replaySettings = null) {
   if (busy) return;
+  if (!nextRound && !replaySettings && !$("settingsForm").checkValidity()) {
+    settingsPanel.open = true;
+    showStartError("Fix invalid settings before starting.");
+    $("settingsForm").reportValidity();
+    return;
+  }
   const choice = game && !game.ended ? await confirmAction("Leave this round?", { review: true }) : "save";
   if (!choice) return;
   const next = nextRound ? round + 1 : 1;
-  const base = nextRound ? baseSettings : { ...settings, groups: [...settings.groups] };
+  const selected = replaySettings || (nextRound ? baseSettings : settings);
+  const base = { ...selected, groups: [...selected.groups] };
   const rules = effectiveSettings(base, next);
   if (rules.display === "audio" && !$("automaticAudio").checked) {
     const enable = await confirmAction("Listening cards need automatic audio. Enable it for this game?", {
